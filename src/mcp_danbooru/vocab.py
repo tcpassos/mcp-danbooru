@@ -8,19 +8,22 @@ A vocabulary is data in `data/vocabulary/<name>/`:
   characters.json {tag: {"series", "count", "appearance", "outfit", "sample"}}  (optional)
   info.json      {"description", "search_kinds", "outside", "outside_reason"}  (optional)
 
-Everything here is offline and in memory: about
-32k entries, so a lookup costs milliseconds.
+Everything here is offline and in memory. The index holds every tag that existed up
+to the model's training cutoff (a few hundred thousand), so nothing scans it whole: a
+word index answers searches, a sorted list answers prefixes, and close spellings are
+looked for among tags of about the same length that start with the same character.
 
-An index is never the whole truth: it holds the tags popular enough to have been
-learned. "Not found" therefore means "do not rely on this as a tag", not "this word
-is forbidden" — the caller can still say the same thing in plain language.
+An index is never the whole truth. "Not found" means "do not rely on this as a tag",
+not "this word is forbidden" — the caller can still say the same thing in plain language.
 """
 from __future__ import annotations
 
+import bisect
 import difflib
 import json
 import math
 import re
+from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -32,6 +35,57 @@ _WEIGHTED = re.compile(r"^\((.+):\s*-?\d+(?:\.\d+)?\)$")
 
 class VocabularyError(ValueError):
     """A vocabulary that is missing or unreadable."""
+
+
+#: How close a spelling must be to be offered as "did you mean" (difflib ratio).
+_CLOSE = 0.82
+#: The shortest/longest length ratio two strings can have and still reach _CLOSE:
+#: ratio = 2*matches/(a+b) <= 2*min/(min+max), so min/max >= _CLOSE/(2-_CLOSE).
+_LENGTH_SPAN = _CLOSE / (2 - _CLOSE)
+
+
+def _words(tag: str) -> list[str]:
+    """The words of a tag, brackets dropped: `fern (sousou no frieren)` -> fern, sousou, ..."""
+    return tag.replace("(", " ").replace(")", " ").split()
+
+
+def _prefixed(ordered: list[str], prefix: str) -> list[str]:
+    """The strings of a sorted list that start with `prefix`."""
+    start = bisect.bisect_left(ordered, prefix)
+    end = bisect.bisect_left(ordered, prefix + "\U0010ffff", start)
+    return ordered[start:end]
+
+
+class _Index:
+    """Lookup structures over a vocabulary's tags and aliases, built once."""
+
+    def __init__(self, tags: dict[str, tuple[str, int]], aliases: dict[str, str]):
+        self.names = sorted(tags)
+        self.alias_names = sorted(aliases)
+        postings: dict[str, list[str]] = defaultdict(list)
+        #: (first character, length) -> tags, for close spellings
+        self.shapes: dict[tuple[str, int], list[str]] = defaultdict(list)
+        for tag in tags:
+            for word in set(_words(tag)):
+                postings[word].append(tag)
+            self.shapes[(tag[0], len(tag))].append(tag)
+        self.postings = dict(postings)
+        self.words = sorted(postings)
+
+    def starting(self, word: str) -> set[str]:
+        """Tags with a word that starts with `word`."""
+        found: set[str] = set()
+        for match in _prefixed(self.words, word):
+            found.update(self.postings[match])
+        return found
+
+    def close(self, tag: str, n: int) -> list[str]:
+        """Up to `n` tags spelled like `tag`, closest first. A typo in the first character
+        is not looked for: that is what keeps this from comparing against every tag."""
+        low = math.ceil(len(tag) * _LENGTH_SPAN)
+        high = math.floor(len(tag) / _LENGTH_SPAN)
+        pool = [t for size in range(low, high + 1) for t in self.shapes.get((tag[0], size), ())]
+        return difflib.get_close_matches(tag, pool, n=n, cutoff=_CLOSE)
 
 
 def normalize(tag: str) -> str:
@@ -61,6 +115,10 @@ class Vocabulary:
     characters: dict[str, dict] = field(default_factory=dict)
     outside: list[re.Pattern[str]] = field(default_factory=list)
     outside_reason: str = ""
+
+    def __post_init__(self) -> None:
+        # Built once, here, so concurrent requests never race to build it.
+        self._index = _Index(self.tags, self.aliases)
 
     def filters(self) -> list[str]:
         """Every value `search(kind=...)` accepts: the tag categories that occur, plus
@@ -92,7 +150,7 @@ class Vocabulary:
                 result["character"] = self.characters[tag]
             # `fern` is a plant; the character is `fern (sousou no frieren)`. Point at
             # qualified names so a bare word is not mistaken for the character.
-            qualified = sorted((t for t in self.tags if t.startswith(tag + " (")),
+            qualified = sorted(_prefixed(self._index.names, tag + " ("),
                                key=lambda t: self.tags[t][1], reverse=True)[:4]
             if qualified and result["category"] not in ("character", "series"):
                 result["see_also"] = qualified
@@ -102,7 +160,7 @@ class Vocabulary:
         if any(pattern.match(tag) for pattern in self.outside):
             return {"input": raw, "status": "not_checked", "reason": self.outside_reason}
         suggestions = [hit["tag"] for hit in self.search(tag, limit=5)]
-        for near in difflib.get_close_matches(tag, self.tags, n=3, cutoff=0.82):
+        for near in self._index.close(tag, n=3):
             if near not in suggestions:
                 suggestions.append(near)
         return {"input": raw, "status": "not_found", "suggestions": suggestions[:6]}
@@ -132,34 +190,40 @@ class Vocabulary:
         def allowed(tag: str) -> bool:
             return wanted is None or wanted in (self.tags[tag][0], self.kinds.get(tag))
 
-        for tag in self.tags:
-            if not allowed(tag):
+        # Only tags holding at least one query word are looked at, from the word index.
+        holding = {word: self._index.starting(word) for word in dict.fromkeys(words)}
+        hits_of: dict[str, int] = defaultdict(int)
+        for word, tags in holding.items():
+            for tag in tags:
+                hits_of[tag] += words.count(word)
+        long_holding = set().union(*(tags for word, tags in holding.items() if len(word) >= 4))
+        if phrase in self.tags and allowed(phrase):
+            offer(phrase, 12.0)
+        for tag, hits in hits_of.items():
+            if tag == phrase or not allowed(tag):
                 continue
-            if tag == phrase:
-                offer(tag, 12.0)
-                continue
-            tag_words = tag.replace("(", " ").replace(")", " ").split()
-            hits = sum(1 for w in words if any(t.startswith(w) for t in tag_words))
             if hits == len(words):
                 # Prefer tags that are little more than the query itself.
-                offer(tag, 6.0 if tag.startswith(phrase) else 5.0 - 0.3 * (len(tag_words) - len(words)))
+                offer(tag, 6.0 if tag.startswith(phrase) else 5.0 - 0.3 * (len(_words(tag)) - len(words)))
             elif len(words) > 2 and hits >= len(words) - 1:
                 offer(tag, 2.0)
-            elif hits and any(len(w) >= 4 and any(t.startswith(w) for t in tag_words)
-                              for w in words):
-                partial[tag] = math.log10(self.tags[tag][1] + 1) - 0.5 * len(tag_words)
-        for alias, tag in self.aliases.items():
-            if tag in self.tags and allowed(tag):
-                if alias == phrase:
-                    offer(tag, 8.0)
-                elif len(words) == 1 and alias.startswith(phrase):
+            elif tag in long_holding:
+                partial[tag] = math.log10(self.tags[tag][1] + 1) - 0.5 * len(_words(tag))
+        alias = self.aliases.get(phrase)
+        if alias in self.tags and allowed(alias):
+            offer(alias, 8.0)
+        if len(words) == 1:
+            for name in _prefixed(self._index.alias_names, phrase):
+                tag = self.aliases[name]
+                if name != phrase and tag in self.tags and allowed(tag):
                     offer(tag, 3.0)
 
         if not scored:
             # Nothing holds every word ("reading book"): fall back to the most common
             # short tags that hold any one of them, so the caller still gets real tags.
             scored = partial
-        ranked = sorted(scored, key=lambda t: scored[t], reverse=True)[:max(1, min(limit, 30))]
+        # Equal scores: the more used tag first, then by name, so results never depend on order.
+        ranked = sorted(scored, key=lambda t: (-scored[t], -self.tags[t][1], t))[:max(1, min(limit, 30))]
         return [self._entry(tag) for tag in ranked]
 
 

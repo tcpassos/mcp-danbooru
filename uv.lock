@@ -544,8 +544,8 @@ cli = [
 ]
 
 [[package]]
-name = "mcp-danbooru-characters"
-version = "0.1.0"
+name = "mcp-danbooru"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastembed" },

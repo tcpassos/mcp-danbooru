@@ -1,10 +1,13 @@
-# mcp-danbooru-characters
+# mcp-danbooru
 
-An MCP server that lets AI models look up Danbooru anime character visual tags for image generation. Compatible with any booru-aware image generator.
+An MCP server that gives AI models Danbooru's tag vocabulary and its anime characters, for writing prompts for booru-trained image models such as Anima.
 
 ## What it does
 
-Given a character name or a set of visual traits, the server returns structured danbooru tag strings ready to paste into an image prompt. It understands relationships between character variants, can split appearance from outfit tags, and guides the model when a tag is ambiguous.
+- **Tags:** checks that a tag exists (and gives the canonical spelling of an alias), finds tags by name or by a plain-language concept, and lists tags that often go together.
+- **Characters:** given a character name or a set of visual traits, returns structured Danbooru tag strings ready to paste into an image prompt. It understands relationships between character variants, can split appearance from outfit tags, and guides the model when a tag is ambiguous.
+
+This repository was called `mcp-danbooru-characters` until version 0.2.0. Its `master` branch is frozen at 0.1.0 for installs that still name it; new work goes to `main`.
 
 ## Dataset
 
@@ -23,6 +26,25 @@ Character data comes from the [booru-characters](https://huggingface.co/datasets
 ## Tag index (`check_tags`, `search_tags`)
 
 `data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags with at least 100 posts, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild.
+
+### Refreshing the tag snapshot
+
+The index is there to match the tags the image model learned, so it is brought up to the model's training-data cutoff, not to today. `scripts/refresh_snapshot.py --until <cutoff>` reads the Danbooru API and:
+
+- adds every general, series and character tag that existed by the cutoff and is still in use (`--min-posts`, default 1);
+- adds the active tag aliases that lead to an indexed tag (an alias made later can only lead to a tag that existed by the cutoff, as `three-tone_hair` to `multicolored_hair`);
+- indexes a tag renamed after the cutoff into a name born after it under its old name, the one the model learned, with the new name as its alias (`pokemon_sword_and_shield` leads to `pokemon_swsh`). When both names existed by the cutoff (`china_dress` and `qipao`), both are indexed;
+- never removes a tag or an alias. Danbooru keeps renaming and retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before the change knows the old name.
+
+It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` embeddings. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
+
+```bash
+# Anima's anime training data has a September 2025 cutoff
+uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --dry-run --report report.md
+uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --report report.md
+```
+
+Run it when the model it serves changes, with that model's cutoff, and from a home connection: Danbooru's Cloudflare often turns away cloud servers. Use the report as the pull request description, and tag a release after the merge.
 
 ## Tools
 
@@ -52,14 +74,14 @@ Character data comes from the [booru-characters](https://huggingface.co/datasets
 ### Option A — run directly with `uvx` (recommended)
 
 ```bash
-uvx --from git+https://github.com/tcpassos/mcp-danbooru-characters mcp-danbooru
+uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.2.0 mcp-danbooru
 ```
 
 ### Option B — install from source
 
 ```bash
-git clone https://github.com/tcpassos/mcp-danbooru-characters
-cd mcp-danbooru-characters
+git clone https://github.com/tcpassos/mcp-danbooru
+cd mcp-danbooru
 pip install -e .
 mcp-danbooru
 ```
@@ -71,11 +93,11 @@ Add the server to your MCP client config (e.g. Claude Desktop `claude_desktop_co
 ```json
 {
   "mcpServers": {
-    "danbooru-characters": {
+    "danbooru": {
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/tcpassos/mcp-danbooru-characters",
+        "git+https://github.com/tcpassos/mcp-danbooru@v0.2.0",
         "mcp-danbooru"
       ]
     }
@@ -88,7 +110,7 @@ Or if running from a local install:
 ```json
 {
   "mcpServers": {
-    "danbooru-characters": {
+    "danbooru": {
       "command": "mcp-danbooru"
     }
   }

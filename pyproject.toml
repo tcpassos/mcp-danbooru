@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mcp-danbooru-characters"
-version = "0.1.0"
-description = "MCP server for Danbooru anime character tag lookup — Anima image generation helper"
+name = "mcp-danbooru"
+version = "0.2.0"
+description = "MCP server for Danbooru tags and characters, for booru-trained image models such as Anima"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"

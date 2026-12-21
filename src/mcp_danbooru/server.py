@@ -40,12 +40,18 @@ except Exception:
     _cooc_index = None
 
 mcp = FastMCP(
-    "DanbooruCharacters",
+    "Danbooru",
     instructions=(
-        "This server gives you access to a structured database of 21,000+ Danbooru anime characters. "
-        "Use it to build precise image-generation prompts for the Anima model.\n"
+        "This server knows Danbooru's tag vocabulary and 21,000+ Danbooru anime characters. "
+        "Use it to write prompts for booru-trained image models such as Anima.\n"
         "\n"
-        "CORE WORKFLOW:\n"
+        "TAGS:\n"
+        "- check_tags(tags) — check that each tag exists; aliases come back with the canonical tag.\n"
+        "- search_tags(query, kind) — find tags by the words in their names.\n"
+        "- suggest_tags(concept) — turn a plain-language idea ('camera low, looking up') into tags.\n"
+        "- get_related_tags(tags) — tags that often appear with the given ones.\n"
+        "\n"
+        "CHARACTERS:\n"
         "1. get_character_tags(name) — exact lookup when you know the character tag.\n"
         "2. search_characters(query) — fuzzy search when the name is uncertain.\n"
         "3. find_characters_by_trait(traits) — search by visual traits (e.g. '1girl, blue hair, twintails').\n"

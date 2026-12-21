@@ -1,3 +1,3 @@
-"""mcp-danbooru — Danbooru character tag lookup MCP server."""
+"""mcp-danbooru — MCP server for Danbooru tags and characters."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
