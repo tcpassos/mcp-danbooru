@@ -65,6 +65,10 @@ PAGES: list[tuple[str, str, bool, list[str] | str]] = [
     ("legwear", "garment", False, ALL),
     ("eyewear", "garment", False, ALL),
     ("image_composition", "framing", False, ALL),
+    # What a face shows. "Drawing styles" is how a face is drawn, and "meme faces",
+    # "looking at..." and "misc" mix in things that are not expressions.
+    ("face_tags", "expression", False, ["emotions", "smile", "smug", "surprised", "emotes"]),
+    ("eyes_tags", "expression", False, ["emotions and expressions", "eyes closed"]),
     # Sexual pages last: they only set the kind of tags no other page claimed, and
     # they flag every tag they list.
     ("sexual_attire", "garment", True, ALL),
@@ -75,6 +79,8 @@ PAGES: list[tuple[str, str, bool, list[str] | str]] = [
 
 # Plain tags that a sexual page mentions in passing; they are not explicit themselves.
 NOT_EXPLICIT: set[str] = {"tail", "tan"}
+# Tags about sex that a plain page lists among the others.
+EXPLICIT: set[str] = {"rape face"}
 
 # (page, needle in subsection) -> body region a garment covers. Longest needle wins.
 REGION_RULES: list[tuple[str, str, str]] = [
@@ -105,6 +111,16 @@ CURATED: dict[str, dict] = {
     "mole under eye": {"kind": "appearance", "slot": "face"},
     "facial mark": {"kind": "appearance", "slot": "face"},
     "scar on face": {"kind": "appearance", "slot": "face"},
+    # The "sexual" part of the face page: a face, or something done with a mouth. Listed
+    # here because the page does not tell one from the other.
+    **{tag: {"kind": "expression", "slot": "face", "explicit": True} for tag in (
+        "aroused", "ohhoai", "ohogao", "seductive smile")},
+    "glasgow smile": {"kind": "appearance", "slot": "face"},  # a wound
+    **{tag: {"kind": "expression", "slot": "face"} for tag in (
+        "averting eyes", "biting own lip", "crying", "crying with eyes open", "empty eyes",
+        "half-closed eyes", "happy tears", "jealous", "laughing", "narrowed eyes",
+        "nervous smile", "nervous sweating", "pleading eyes", "sparkling eyes", "sweatdrop",
+        "tearing up", "tongue out", "trembling", "wide-eyed", "yandere", "yawning")},
 }
 
 _HEADER = re.compile(r"\s*h[1-6](?:#[\w-]+)?\.\s*(.+)")
@@ -175,9 +191,11 @@ def build(bodies: dict[str, str]) -> dict[str, dict]:
     explicit: set[str] = set()
     for page, kind, is_explicit, rule in PAGES:
         for tag, section in parse(bodies.get(page, "")):
+            if not accepted(section, rule):
+                continue
             if is_explicit:
                 explicit.add(tag)
-            if tag in taxonomy or not accepted(section, rule):
+            if tag in taxonomy:
                 continue
             entry: dict = {"kind": kind, "group": page}
             if section:
@@ -189,10 +207,25 @@ def build(bodies: dict[str, str]) -> dict[str, dict]:
             taxonomy[tag] = entry
     for tag, entry in CURATED.items():
         taxonomy[tag] = {"group": "curated", **entry}
-    for tag in explicit - NOT_EXPLICIT:
+    for tag in (explicit | EXPLICIT) - NOT_EXPLICIT:
         if tag in taxonomy:
             taxonomy[tag]["explicit"] = True
     return taxonomy
+
+
+def keep_renamed(taxonomy: dict[str, dict], before: dict[str, dict], known: set[str],
+                 bodies: dict[str, str]) -> list[str]:
+    """Put back the tags of the previous taxonomy that no page mentions any more but the
+    index still has, and return them. The wiki moves on and renames tags (`arm hug`); the
+    index stops at the model's cutoff and keeps the name the model learned. A tag a page
+    still lists, or a CURATED one, is out because of the rules above, and stays out."""
+    listed = {tag for body in bodies.values() for tag, _ in parse(body)}
+    kept = sorted(tag for tag, entry in before.items()
+                  if tag not in taxonomy and tag in known and tag not in listed
+                  and entry.get("group") != "curated")
+    for tag in kept:
+        taxonomy[tag] = before[tag]
+    return kept
 
 
 def discover(bodies: dict[str, str]) -> None:
@@ -211,7 +244,7 @@ def main() -> None:
     extra = [a for a in sys.argv[1:] if not a.startswith("--")]
     pages = [p for p, *_ in PAGES] + extra
     bodies: dict[str, str] = {}
-    for page in pages:
+    for page in dict.fromkeys(pages):  # a page can be listed twice, for two kinds
         try:
             bodies[page] = fetch_body(page)
         except Exception as exc:  # noqa: BLE001 - report and continue with the other pages
@@ -222,8 +255,17 @@ def main() -> None:
             PAGES.append((page, "?", False, ALL))
         discover(bodies)
         return
+    missing = [page for page in dict.fromkeys(pages) if page not in bodies]
+    if missing:
+        sys.exit(f"nothing written: could not read {', '.join(missing)}")
     taxonomy = build(bodies)
     out = VOCAB / "taxonomy.json"
+    known = {tag.replace("_", " ") for tag, *_ in
+             json.loads((VOCAB / "tags.json").read_text(encoding="utf-8"))["tags"]}
+    before = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {}
+    kept = keep_renamed(taxonomy, before, known, bodies)
+    if kept:
+        print("kept, no longer on the wiki pages:", ", ".join(kept))
     out.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=0, sort_keys=True) + "\n",
                    encoding="utf-8")
     kinds: dict[str, int] = defaultdict(int)

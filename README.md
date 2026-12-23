@@ -15,17 +15,19 @@ Character data comes from the [booru-characters](https://huggingface.co/datasets
 
 ## Tag vocabulary search (`suggest_tags`)
 
-`suggest_tags` maps a natural-language concept ("camera angled low looking up", "soft god rays through the trees") to the canonical Danbooru tags the image model was trained on. It runs a lexical-dominant hybrid: literal tag-name containment plus a semantic search over each tag's Danbooru wiki description. The embeddings are precomputed into `data/tag_vocab/` (regenerate with `scripts/build_tag_vocab.py`); at runtime only the query is embedded.
+`suggest_tags` finds the tags the image model was trained on for an idea said in plain English ("holding back tears", "camera angled low looking up"), and says what each one means and how many posts have it. It adds up three signals: the words of the idea in a tag's name, its Danbooru aliases and its wiki description (BM25), the similarity of the idea to that description (embeddings), and how common the tag is. `kind` (such as `expression` or `pose`) puts the tags filed under it first and leaves out those filed under another; most tags are filed under none, and these stay.
+
+The embeddings and the shortened descriptions are precomputed into `data/tag_vocab/` (regenerate with `scripts/build_tag_vocab.py`); at runtime only the query is embedded. `scripts/eval_tag_vocab.py` measures the search on 98 ideas; run it before and after changing anything here.
 
 **Credits / attribution**
 
-- Tag descriptions: [**patvessel/danbooru-rag-G-v3**](https://huggingface.co/datasets/patvessel/danbooru-rag-G-v3) (licensed **CC-BY-SA-4.0**), a cleaned form of the Danbooru tag wiki ([patvessel/danbooru-wiki-2606](https://huggingface.co/datasets/patvessel/danbooru-wiki-2606)). Wiki content © its Danbooru contributors.
+- Tag descriptions: [**patvessel/danbooru-rag-G-v3**](https://huggingface.co/datasets/patvessel/danbooru-rag-G-v3) (licensed **CC-BY-SA-4.0**, as is the shortened copy in `data/tag_vocab/descriptions.json`), a cleaned form of the Danbooru tag wiki ([patvessel/danbooru-wiki-2606](https://huggingface.co/datasets/patvessel/danbooru-wiki-2606)). Wiki content © its Danbooru contributors.
 - Embedding model: [**sentence-transformers/all-MiniLM-L6-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 - Runtime embeddings via [**fastembed**](https://github.com/qdrant/fastembed) (ONNX, no PyTorch).
 
 ## Tag index (`check_tags`, `search_tags`)
 
-`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags with at least 100 posts, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild.
+`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags with at least 100 posts, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki renamed or dropped since the last build is kept while the index still has it.
 
 ### Refreshing the tag snapshot
 
@@ -36,7 +38,7 @@ The index is there to match the tags the image model learned, so it is brought u
 - indexes a tag renamed after the cutoff into a name born after it under its old name, the one the model learned, with the new name as its alias (`pokemon_sword_and_shield` leads to `pokemon_swsh`). When both names existed by the cutoff (`china_dress` and `qipao`), both are indexed;
 - never removes a tag or an alias. Danbooru keeps renaming and retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before the change knows the old name.
 
-It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` embeddings. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
+It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` data. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
 
 ```bash
 # Anima's anime training data has a September 2025 cutoff
@@ -58,8 +60,8 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 | `get_character_variants(name, max_results)` | Lists costume/form variants of a character. |
 | `list_series_characters(series, max_results)` | Lists all characters from a franchise, sorted by popularity. |
 | `check_tags(tags)` | Checks a list of tags against the Danbooru index (tags with at least 100 posts): `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
-| `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, framing, lighting, background, ...). |
-| `suggest_tags(concept, max_results)` | Turns a natural-language scene/pose/lighting/camera concept (e.g. `"camera angled low looking up"`) into native Danbooru tags. Semantic + lexical search over the tag vocabulary. |
+| `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
+| `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
 | `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), from co-occurrence data. |
 
 ## Prompts

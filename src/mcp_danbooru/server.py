@@ -28,9 +28,10 @@ except ImportError:
     )
 
 try:
-    from mcp_danbooru import vocab
+    from mcp_danbooru import tag_search, vocab
 except ImportError:
-    import vocab  # type: ignore[no-redef]  # run as a script
+    import tag_search  # type: ignore[no-redef]  # run as a script
+    import vocab  # type: ignore[no-redef]
 
 # Load local CSV index from the bundled data/ directory (no env vars needed).
 # Falls back to Danbooru HTTP API only if the CSV files are not present.
@@ -48,7 +49,7 @@ mcp = FastMCP(
         "TAGS:\n"
         "- check_tags(tags) — check that each tag exists; aliases come back with the canonical tag.\n"
         "- search_tags(query, kind) — find tags by the words in their names.\n"
-        "- suggest_tags(concept) — turn a plain-language idea ('camera low, looking up') into tags.\n"
+        "- suggest_tags(concept, kind) — tags for a plain-language idea ('holding back tears'), with what each means.\n"
         "- get_related_tags(tags) — tags that often appear with the given ones.\n"
         "\n"
         "CHARACTERS:\n"
@@ -435,8 +436,8 @@ def search_tags(query: str, kind: str | None = None, limit: int = 10) -> str:
     Args:
         query: Words the tag should contain.
         kind: Narrow the results to one kind of tag: a category (general, character,
-            series) or a taxonomy kind (appearance, garment, pose, framing, lighting,
-            background, ...). Omit to search everything.
+            series) or a taxonomy kind (appearance, garment, pose, expression, framing,
+            lighting, background, ...). Omit to search everything.
         limit: How many results, up to 30.
     """
     vocabulary = vocab.default()
@@ -454,36 +455,65 @@ def search_tags(query: str, kind: str | None = None, limit: int = 10) -> str:
     return json.dumps(report, ensure_ascii=False, indent=2)
 
 
+#: How much of a tag's wiki description a suggestion shows.
+_MEANING_MAX = 140
+
+
+#: A dot that does not end the sentence.
+_ABBREVIATED = re.compile(r"\b(?:e\.g|i\.e|a\.k\.a|lit|vs|etc|esp|approx)\.$", re.I)
+
+
+def _meaning(description: str) -> str:
+    """The first sentence of a description that says something, cut at a word when long."""
+    said = ""
+    for part in re.split(r"(?<=[.!?])\s", description):
+        said = f"{said} {part}".strip()
+        if len(said) >= 25 and not _ABBREVIATED.search(said):
+            break
+    return said if len(said) <= _MEANING_MAX else said[:_MEANING_MAX].rsplit(" ", 1)[0] + "..."
+
+
 @mcp.tool()
-def suggest_tags(concept: str, max_results: int = 8) -> str:
-    """Convert a natural-language SCENE / POSE / LIGHTING / CAMERA concept into
-    native Danbooru tags the image model was actually trained on.
+def suggest_tags(concept: str, max_results: int = 8, kind: str | None = None) -> str:
+    """Find the Danbooru tags for an idea said in plain English, by meaning: a pose, a
+    facial expression, a gesture, lighting, a camera angle, a place.
 
-    Use this when you have a free-text idea ("camera angled low looking up",
-    "soft god rays through the trees", "she peeks around the corner") and want the
-    canonical Danbooru tags that trigger reliably, instead of inventing weak
-    free-text. Weave the returned tags into the prompt alongside natural language.
+    Use it when you know what the picture should show but not the tag the image model
+    learned for it ("holding back tears", "sitting backwards on a chair", "camera low
+    looking up"). Give a short, concrete phrase, not a paragraph.
 
-    Best results with a SHORT, concrete concept (a phrase, not a paragraph).
+    Read the meanings before choosing: the first is not always the one. Under about 500
+    posts the model knows a tag weakly, so also say it in a sentence.
 
-    NOTE: this is for general scene/pose/lighting/camera/action vocabulary. For a
-    character's identity and appearance, use search_characters / get_character_tags
-    instead (those are authoritative; do not source character tags from here).
+    Not for who a character is or how they look: use search_characters and
+    get_character_tags for that.
 
-    Returns a comma-separated list of canonical Danbooru tags."""
+    Args:
+        concept: The idea, in English.
+        max_results: How many tags, up to 20.
+        kind: Prefer tags of this kind, and leave out those of the others: expression, pose, framing,
+            lighting, background, garment, appearance, act, exposure.
+
+    Returns one tag per line, best first: the tag, how many posts have it, its kind when
+    known, and what it means. A tag without a kind is not filed under any."""
+    wanted = (kind or "").strip().lower() or None
+    kinds = vocab.default().search_kinds
+    if wanted and wanted not in kinds:
+        return f"Error: unknown kind '{kind}'. Use one of: {', '.join(kinds)}"
     try:
-        try:
-            from .tag_search import search  # installed as a package
-        except ImportError:
-            from tag_search import search  # run as a script: python server.py
-        tags = search(concept, k=max_results)
+        found = tag_search.lookup(concept, k=max(1, min(max_results, 20)), kind=wanted)
     except FileNotFoundError as exc:
         return f"Error: {exc}"
     except Exception as exc:  # keep the server alive on any embed/index failure
         return f"Error: tag search failed: {exc}"
-    if not tags:
+    if not found:
         return f"No tags found for: {concept}"
-    return ", ".join(tags)
+    lines = []
+    for entry in found:
+        about = f"{entry['posts']} posts" + (f", {entry['kind']}" if "kind" in entry else "")
+        meaning = _meaning(entry["description"])
+        lines.append(f"{entry['tag']} ({about})" + (f": {meaning}" if meaning else ""))
+    return "\n".join(lines)
 
 
 @mcp.tool()
@@ -620,11 +650,7 @@ def run():
     # if deps/artifact are missing, suggest_tags returns an error but the rest works.
     import sys
     try:
-        try:
-            from .tag_search import warm
-        except ImportError:
-            from tag_search import warm
-        warm()
+        tag_search.warm()
     except Exception as exc:
         print(f"[mcp-danbooru] tag-search warmup skipped: {exc}", file=sys.stderr)
     try:

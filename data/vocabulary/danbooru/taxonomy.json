@@ -1,4 +1,29 @@
 {
+"+ +": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"+ -": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+". .": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"0 0": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"0w0": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 "1koma": {
 "group": "image_composition",
 "kind": "framing",
@@ -9,10 +34,20 @@
 "kind": "framing",
 "slot": "format"
 },
+"3 3": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
+},
 "360 panorama": {
 "group": "image_composition",
 "kind": "framing",
 "slot": "perspective/depth"
+},
+"3:": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "3d": {
 "group": "image_composition",
@@ -45,22 +80,177 @@
 "kind": "framing",
 "slot": "format"
 },
+"6 9": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
+},
 "69": {
 "explicit": true,
 "group": "sexual_positions",
 "kind": "act",
 "slot": "positions"
 },
+":/": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":3": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":<": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":>": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 ":>=": {
 "explicit": true,
-"group": "sex_acts",
-"kind": "act",
-"slot": "facial expressions"
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":c": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":d": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
+":i": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":o": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+":p": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":q": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+":t": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";)": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";3": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";<": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";>": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "one or two eyes closed"
+},
+";d": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";o": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";p": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+";q": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"<": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"<o> <o>": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"= =": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"> <": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"> @": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+">3<": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+">:(": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+">:)": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+">o<": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"@ @": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "\\": {
 "group": "gestures",
 "kind": "pose",
 "slot": "whole open hand"
+},
+"\\(^o^)/": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "\\m/": {
 "group": "gestures",
@@ -76,6 +266,26 @@
 "group": "posture",
 "kind": "pose",
 "slot": "basic arm position"
+},
+"^ ^": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"^^^": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
+},
+"^q^": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"^v^": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
 },
 "a-pose": {
 "group": "posture",
@@ -449,6 +659,16 @@
 "kind": "appearance",
 "slot": "types"
 },
+"anger vein": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"angry": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "anilingus": {
 "explicit": true,
 "group": "sex_acts",
@@ -574,6 +794,11 @@
 "kind": "garment",
 "slot": "limbs"
 },
+"annoyed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "antenna hair": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -634,6 +859,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"aqua light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "aqua pupils": {
 "group": "eyes_tags",
@@ -851,6 +1081,12 @@
 "kind": "pose",
 "slot": "basic arm position"
 },
+"aroused": {
+"explicit": true,
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "art deco": {
 "group": "image_composition",
 "kind": "framing",
@@ -982,6 +1218,11 @@
 "group": "sex_acts",
 "kind": "act",
 "slot": "stimulation"
+},
+"averting eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "aviator cap": {
 "group": "headwear",
@@ -1411,6 +1652,11 @@
 "kind": "framing",
 "slot": "techniques"
 },
+"bending knees": {
+"group": "posture",
+"kind": "pose",
+"slot": "basic positions"
+},
 "bent back": {
 "group": "posture",
 "kind": "pose",
@@ -1539,6 +1785,11 @@
 "kind": "garment",
 "slot": "bdsm"
 },
+"biting own lip": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "black background": {
 "group": "backgrounds",
 "kind": "background",
@@ -1613,6 +1864,11 @@
 "kind": "garment",
 "slot": "bdsm"
 },
+"blinking": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "one or two eyes closed"
+},
 "blonde hair": {
 "group": "hair_color",
 "kind": "appearance",
@@ -1667,6 +1923,11 @@
 "region": "other",
 "slot": "colours"
 },
+"blue light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
+},
 "blue pupils": {
 "group": "eyes_tags",
 "kind": "appearance",
@@ -1718,6 +1979,16 @@
 "group": "backgrounds",
 "kind": "background",
 "slot": "descriptive"
+},
+"blush": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"blush stickers": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "boar costume": {
 "group": "attire",
@@ -1838,6 +2109,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
+},
+"bored": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "bottomless": {
 "explicit": true,
@@ -2350,7 +2626,7 @@
 "bust chart": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "bust cup": {
 "explicit": true,
@@ -2426,6 +2702,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "very short hair"
+},
+"c:": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "calendar (medium)": {
 "group": "image_composition",
@@ -2688,7 +2969,7 @@
 "character chart": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "character hat ornament": {
 "group": "headwear",
@@ -2709,7 +2990,7 @@
 "chart": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "chasenmage": {
 "group": "hair_styles",
@@ -2967,6 +3248,11 @@
 "kind": "pose",
 "slot": "gestures encompassing at least two hands"
 },
+"clenched teeth": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "clitoris slip": {
 "explicit": true,
 "group": "nudity",
@@ -3000,6 +3286,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "view angle"
+},
+"closed eyes": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "cloth glansjob": {
 "explicit": true,
@@ -3103,6 +3394,11 @@
 "region": "top",
 "slot": "shirts and topwear"
 },
+"cocked eyebrow": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "coif": {
 "group": "attire",
 "kind": "garment",
@@ -3147,6 +3443,11 @@
 "kind": "garment",
 "region": "top",
 "slot": "shirts and topwear"
+},
+"color drain": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
 },
 "colored bangs": {
 "group": "hair_styles",
@@ -3243,6 +3544,16 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "hair buns"
+},
+"confident": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"confused": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "conjoined": {
 "explicit": true,
@@ -3481,6 +3792,16 @@
 "group": "posture",
 "kind": "pose",
 "slot": "movement of the body"
+},
+"crazy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"crazy smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
 },
 "crease": {
 "group": "image_composition",
@@ -3777,6 +4098,16 @@
 "group": "posture",
 "kind": "pose",
 "slot": "other postures potentially involving the whole body"
+},
+"crying": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
+"crying with eyes open": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "crystal wings": {
 "group": "wings",
@@ -4093,6 +4424,11 @@
 "region": "full",
 "slot": "traditional clothing"
 },
+"d:": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 "danyaji": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -4205,6 +4541,11 @@
 "region": "bottom",
 "slot": "pants and bottomwear"
 },
+"depressed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "depth of field": {
 "group": "image_composition",
 "kind": "framing",
@@ -4219,6 +4560,11 @@
 "group": "lighting",
 "kind": "lighting",
 "slot": "artificial"
+},
+"despair": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "detached leggings": {
 "group": "legwear",
@@ -4241,6 +4587,11 @@
 "group": "wings",
 "kind": "appearance",
 "slot": "location (body)"
+},
+"determined": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "detexted": {
 "group": "image_composition",
@@ -4277,7 +4628,7 @@
 "diagram": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "diamond-shaped pupils": {
 "group": "eyes_tags",
@@ -4338,6 +4689,21 @@
 "kind": "act",
 "slot": "miscellaneous fetishes"
 },
+"disappointed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"disdain": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"disgust": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "dispersion (optics)": {
 "group": "lighting",
 "kind": "lighting",
@@ -4347,6 +4713,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "techniques"
+},
+"distress": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "distress hand signal": {
 "group": "gestures",
@@ -4615,6 +4986,11 @@
 "kind": "framing",
 "slot": "flaws"
 },
+"doyagao": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smug"
+},
 "dragon wings": {
 "group": "wings",
 "kind": "appearance",
@@ -4713,6 +5089,16 @@
 "kind": "framing",
 "slot": "around the image"
 },
+"drop-shaped pupils": {
+"group": "eyes_tags",
+"kind": "appearance",
+"slot": "form of the pupils"
+},
+"drunk": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "duffel coat": {
 "group": "attire",
 "kind": "garment",
@@ -4749,6 +5135,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
+},
+"dx": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
 },
 "ear chain": {
 "group": "attire",
@@ -4797,6 +5188,11 @@
 "kind": "garment",
 "slot": "head and face"
 },
+"ecstasy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "egasumi": {
 "group": "image_composition",
 "kind": "framing",
@@ -4830,6 +5226,11 @@
 "kind": "garment",
 "slot": "limbs"
 },
+"embarrassed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "embers": {
 "group": "lighting",
 "kind": "lighting",
@@ -4839,6 +5240,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "techniques"
+},
+"empty eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "enema": {
 "explicit": true,
@@ -4850,6 +5256,11 @@
 "group": "wings",
 "kind": "appearance",
 "slot": "elemental wings"
+},
+"envy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "epaulettes": {
 "group": "attire",
@@ -4866,6 +5277,26 @@
 "kind": "framing",
 "slot": "subject matter"
 },
+"evil grin": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
+"evil smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
+"excited": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"exhausted": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "exhibitionism": {
 "explicit": true,
 "group": "sex_acts",
@@ -4876,6 +5307,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "techniques"
+},
+"expressionless": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "extra arms": {
 "explicit": true,
@@ -5049,7 +5485,7 @@
 "fake scrollbar": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "falling": {
 "group": "posture",
@@ -5336,6 +5772,11 @@
 "kind": "garment",
 "slot": "limbs"
 },
+"fingersmile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
 "fire": {
 "group": "lighting",
 "kind": "lighting",
@@ -5566,6 +6007,11 @@
 "region": "other",
 "slot": "style"
 },
+"flustered": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "flying": {
 "group": "posture",
 "kind": "pose",
@@ -5707,6 +6153,11 @@
 "kind": "framing",
 "slot": "perspective/depth"
 },
+"forced smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
 "forehead": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -5775,6 +6226,12 @@
 "group": "curated",
 "kind": "appearance",
 "slot": "face"
+},
+"french clothes": {
+"group": "attire",
+"kind": "garment",
+"region": "full",
+"slot": "traditional clothing"
 },
 "frilled hat": {
 "group": "headwear",
@@ -5862,6 +6319,11 @@
 "kind": "act",
 "slot": "stimulation"
 },
+"frown": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "fruit": {
 "group": "backgrounds",
 "kind": "background",
@@ -5882,6 +6344,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "prints"
+},
+"frustrated": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "fucked silly": {
 "explicit": true,
@@ -5909,6 +6376,11 @@
 "group": "posture",
 "kind": "pose",
 "slot": "other postures potentially involving the whole body"
+},
+"full-face blush": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "full-package futanari": {
 "explicit": true,
@@ -5951,11 +6423,21 @@
 "region": "other",
 "slot": "style"
 },
+"furious": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "furisode": {
 "group": "attire",
 "kind": "garment",
 "region": "full",
 "slot": "traditional clothing"
+},
+"furrowed brow": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "futa on male": {
 "explicit": true,
@@ -6112,6 +6594,12 @@
 "kind": "framing",
 "slot": "traditional japanese patterns"
 },
+"german clothes": {
+"group": "attire",
+"kind": "garment",
+"region": "full",
+"slot": "traditional clothing"
+},
 "geta": {
 "group": "attire",
 "kind": "garment",
@@ -6203,6 +6691,16 @@
 "kind": "act",
 "slot": "stimulation"
 },
+"glaring": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"glasgow smile": {
+"group": "curated",
+"kind": "appearance",
+"slot": "face"
+},
 "glass": {
 "group": "lighting",
 "kind": "lighting",
@@ -6223,6 +6721,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "techniques"
+},
+"gloom (expression)": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "glory hole": {
 "explicit": true,
@@ -6353,7 +6856,7 @@
 "grand scale": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "in relation to background"
+"slot": "perspective/depth"
 },
 "grape hat ornament": {
 "group": "headwear",
@@ -6387,6 +6890,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"green light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "green pupils": {
 "group": "eyes_tags",
@@ -6483,6 +6991,16 @@
 "kind": "framing",
 "slot": "composition"
 },
+"grimace": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"grin": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
 "groping": {
 "explicit": true,
 "group": "sex_acts",
@@ -6550,6 +7068,11 @@
 "group": "sex_acts",
 "kind": "act",
 "slot": "penetration and insertion"
+},
+"guilt": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "guimpe": {
 "group": "attire",
@@ -6754,6 +7277,11 @@
 "kind": "appearance",
 "slot": "ponytails"
 },
+"half-closed eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "halftone": {
 "group": "image_composition",
 "kind": "framing",
@@ -6886,11 +7414,21 @@
 "region": "full",
 "slot": "traditional clothing"
 },
+"happy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "happy sex": {
 "explicit": true,
 "group": "sex_acts",
 "kind": "act",
 "slot": "penetration and insertion"
+},
+"happy tears": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "hard hat": {
 "group": "headwear",
@@ -7499,6 +8037,11 @@
 "kind": "pose",
 "slot": "basic arm position"
 },
+"horrified": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
+},
 "horse ears": {
 "group": "ears_tags",
 "kind": "appearance",
@@ -7539,6 +8082,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "top of the head"
+},
+"hugging another's arm": {
+"group": "posture",
+"kind": "pose",
+"slot": "hugging doable by two or more characters"
 },
 "hugging object": {
 "group": "posture",
@@ -7805,6 +8353,12 @@
 "kind": "pose",
 "slot": "two open fingers"
 },
+"iranian clothes": {
+"group": "attire",
+"kind": "garment",
+"region": "full",
+"slot": "traditional clothing"
+},
 "irrumatio": {
 "explicit": true,
 "group": "sex_acts",
@@ -7839,6 +8393,11 @@
 "kind": "garment",
 "region": "full",
 "slot": "traditional clothing"
+},
+"jealous": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "jeans": {
 "group": "attire",
@@ -7982,6 +8541,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "helmets"
+},
+"keyhole-shaped pupils": {
+"group": "eyes_tags",
+"kind": "appearance",
+"slot": "form of the pupils"
 },
 "kigurumi": {
 "group": "attire",
@@ -8183,6 +8747,11 @@
 "region": "full",
 "slot": "traditional clothing"
 },
+"kubrick stare": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "kuji-in": {
 "group": "gestures",
 "kind": "pose",
@@ -8354,6 +8923,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "style"
+},
+"laughing": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "laurel crown": {
 "group": "attire",
@@ -8597,6 +9171,11 @@
 "kind": "lighting",
 "slot": "types"
 },
+"light smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
 "lightning": {
 "group": "lighting",
 "kind": "lighting",
@@ -8690,6 +9269,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "back of the head"
+},
+"lonely": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "long bangs": {
 "group": "hair_styles",
@@ -9524,7 +10108,7 @@
 "move chart": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "mullet": {
 "group": "hair_styles",
@@ -9828,6 +10412,11 @@
 "kind": "act",
 "slot": "miscellaneous fetishes"
 },
+"narrowed eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "native american clothes": {
 "group": "attire",
 "kind": "garment",
@@ -9927,6 +10516,21 @@
 "kind": "garment",
 "region": "other",
 "slot": "not headwear"
+},
+"nervous": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"nervous smile": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
+"nervous sweating": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "netorare": {
 "explicit": true,
@@ -10126,6 +10730,11 @@
 "kind": "pose",
 "slot": "gestures encompassing at least two hands"
 },
+"nose blush": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "nose hook": {
 "explicit": true,
 "group": "sexual_attire",
@@ -10137,6 +10746,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "accessories"
+},
+"nosebleed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "nosejob": {
 "explicit": true,
@@ -10212,11 +10826,21 @@
 "kind": "pose",
 "slot": "gestures encompassing at least two hands"
 },
+"o o": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 "o-ring legwear": {
 "group": "legwear",
 "kind": "garment",
 "region": "other",
 "slot": "style"
+},
+"o3o": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "obese": {
 "explicit": true,
@@ -10240,6 +10864,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "other"
+},
+"odd one out": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "in relation to background"
 },
 "oekaki": {
 "group": "image_composition",
@@ -10273,10 +10902,22 @@
 "kind": "framing",
 "slot": "format"
 },
+"ohhoai": {
+"explicit": true,
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "ohikaenasutte": {
 "group": "gestures",
 "kind": "pose",
 "slot": "whole open hand"
+},
+"ohogao": {
+"explicit": true,
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "oil lamp": {
 "group": "lighting",
@@ -10308,7 +10949,7 @@
 "omake": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "on back": {
 "group": "posture",
@@ -10336,6 +10977,11 @@
 "group": "nudity",
 "kind": "exposure",
 "slot": "exposed breasts"
+},
+"one eye closed": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "one side up": {
 "group": "hair_styles",
@@ -10432,6 +11078,11 @@
 "group": "nudity",
 "kind": "exposure",
 "slot": "misc / specific exposures that could fit multiple categories below"
+},
+"open mouth": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "open pants": {
 "explicit": true,
@@ -10541,6 +11192,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"orange light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "orange print": {
 "group": "attire",
@@ -10685,6 +11341,11 @@
 "kind": "lighting",
 "slot": "directional"
 },
+"overlooking": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "subject matter"
+},
 "overskirt": {
 "group": "attire",
 "kind": "garment",
@@ -10718,6 +11379,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "with brim"
+},
+"pain": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "painterly": {
 "group": "image_composition",
@@ -10807,6 +11473,11 @@
 "group": "backgrounds",
 "kind": "background",
 "slot": "mediums"
+},
+"panicking": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "panorama": {
 "group": "image_composition",
@@ -10927,6 +11598,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "top of the head"
+},
+"parted lips": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "partial border": {
 "group": "image_composition",
@@ -11120,6 +11796,11 @@
 "kind": "act",
 "slot": "same-sex acts"
 },
+"pensive": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "pentacle": {
 "group": "attire",
 "kind": "garment",
@@ -11268,7 +11949,7 @@
 "pinching gesture": {
 "group": "gestures",
 "kind": "pose",
-"slot": "three open fingers"
+"slot": "other gestures"
 },
 "pineapple print": {
 "group": "attire",
@@ -11295,6 +11976,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"pink light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "pink pupils": {
 "group": "eyes_tags",
@@ -11447,6 +12133,11 @@
 "kind": "background",
 "slot": "objects and nouns"
 },
+"pleading eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "pleated shorts": {
 "group": "attire",
 "kind": "garment",
@@ -11463,6 +12154,12 @@
 "group": "attire",
 "kind": "garment",
 "slot": "prints"
+},
+"plume": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "accessories"
 },
 "plump": {
 "explicit": true,
@@ -11646,6 +12343,11 @@
 "kind": "pose",
 "slot": "movement of the body"
 },
+"pout": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "pov": {
 "group": "image_composition",
 "kind": "framing",
@@ -11775,6 +12477,11 @@
 "kind": "act",
 "slot": "exhibitionism, publicity, stealth and voyeurism"
 },
+"puffy cheeks": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "pull out": {
 "explicit": true,
 "group": "sex_acts",
@@ -11831,6 +12538,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"purple light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "purple pupils": {
 "group": "eyes_tags",
@@ -12071,10 +12783,25 @@
 "region": "top",
 "slot": "shirts and topwear"
 },
+"raised eyebrow": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"raised eyebrows": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "raised fist": {
 "group": "gestures",
 "kind": "pose",
 "slot": "whole closed hand"
+},
+"raised inner eyebrows": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "ranguage": {
 "group": "image_composition",
@@ -12086,6 +12813,12 @@
 "group": "sex_acts",
 "kind": "act",
 "slot": "rape"
+},
+"rape face": {
+"explicit": true,
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "rash guard": {
 "group": "attire",
@@ -12125,6 +12858,16 @@
 "kind": "appearance",
 "slot": "form of the pupils"
 },
+"recurring image": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "composition"
+},
+"recursion": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "composition"
+},
 "red background": {
 "group": "backgrounds",
 "kind": "background",
@@ -12145,6 +12888,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"red light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "red pupils": {
 "group": "eyes_tags",
@@ -12186,7 +12934,7 @@
 "reference sheet": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "reference work": {
 "group": "image_composition",
@@ -12207,7 +12955,7 @@
 "relationship graph": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "removing eyewear": {
 "group": "eyewear",
@@ -12279,6 +13027,12 @@
 "group": "sexual_positions",
 "kind": "act",
 "slot": "positions"
+},
+"reverse fellatio": {
+"explicit": true,
+"group": "sex_acts",
+"kind": "act",
+"slot": "stimulation"
 },
 "reverse footjob": {
 "explicit": true,
@@ -12445,6 +13199,11 @@
 "region": "other",
 "slot": "with visor"
 },
+"rolling eyes": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "romper": {
 "group": "attire",
 "kind": "garment",
@@ -12552,6 +13311,16 @@
 "group": "posture",
 "kind": "pose",
 "slot": "poses"
+},
+"sad": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"sad smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
 },
 "saddle shoes": {
 "group": "attire",
@@ -12705,6 +13474,11 @@
 "kind": "appearance",
 "slot": "face"
 },
+"scared": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "scarf": {
 "group": "attire",
 "kind": "garment",
@@ -12749,11 +13523,27 @@
 "kind": "pose",
 "slot": "other postures potentially involving the whole body"
 },
+"scottish clothes": {
+"group": "attire",
+"kind": "garment",
+"region": "full",
+"slot": "traditional clothing"
+},
 "scouter": {
 "group": "eyewear",
 "kind": "garment",
 "region": "other",
 "slot": "types"
+},
+"scowl": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
+"screaming": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
 },
 "screenshot background": {
 "group": "backgrounds",
@@ -12785,7 +13575,13 @@
 "seating chart": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
+},
+"seductive smile": {
+"explicit": true,
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "see-through clothes": {
 "explicit": true,
@@ -12868,6 +13664,11 @@
 "region": "full",
 "slot": "traditional clothing"
 },
+"serious": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "sex": {
 "explicit": true,
 "group": "sex_acts",
@@ -12896,6 +13697,11 @@
 "group": "lighting",
 "kind": "lighting",
 "slot": "absence of light"
+},
+"shaded face": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "shadow": {
 "group": "lighting",
@@ -13214,6 +14020,11 @@
 "region": "other",
 "slot": "sunglasses"
 },
+"shy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "side braid": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -13313,6 +14124,11 @@
 "group": "sex_acts",
 "kind": "act",
 "slot": "stimulation"
+},
+"sigh": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "silent comic": {
 "group": "image_composition",
@@ -13427,6 +14243,11 @@
 "kind": "appearance",
 "slot": "types"
 },
+"skeptical": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "sketch": {
 "group": "image_composition",
 "kind": "framing",
@@ -13532,6 +14353,11 @@
 "kind": "act",
 "slot": "rape"
 },
+"sleepy": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "sleeveless": {
 "explicit": true,
 "group": "nudity",
@@ -13625,11 +14451,26 @@
 "kind": "act",
 "slot": "miscellaneous fetishes"
 },
+"smile": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
+},
+"smirk": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smug"
+},
 "smother": {
 "explicit": true,
 "group": "sex_acts",
 "kind": "act",
 "slot": "smother"
+},
+"smug": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smug"
 },
 "snake print": {
 "group": "attire",
@@ -13657,10 +14498,15 @@
 "kind": "background",
 "slot": "objects and nouns"
 },
+"sobbing": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
+},
 "social media composition": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "sock pull": {
 "explicit": true,
@@ -13759,6 +14605,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "prints"
+},
+"sparkling eyes": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "speed lines": {
 "group": "image_composition",
@@ -13918,6 +14769,11 @@
 "region": "other",
 "slot": "shoes and footwear"
 },
+"square pupils": {
+"group": "eyes_tags",
+"kind": "appearance",
+"slot": "form of the pupils"
+},
 "squatting": {
 "group": "posture",
 "kind": "pose",
@@ -13928,6 +14784,11 @@
 "group": "sexual_positions",
 "kind": "act",
 "slot": "positions"
+},
+"squinting": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "squirrel ears": {
 "group": "ears_tags",
@@ -14044,10 +14905,15 @@
 "kind": "garment",
 "slot": "prints"
 },
+"static background": {
+"group": "backgrounds",
+"kind": "background",
+"slot": "patterns"
+},
 "stats": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "composition"
+"slot": "miscellaneous"
 },
 "stealth bondage": {
 "explicit": true,
@@ -14087,6 +14953,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "techniques"
+},
+"stifled laugh": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smile"
 },
 "stiletto heels": {
 "group": "attire",
@@ -14276,6 +15147,11 @@
 "kind": "pose",
 "slot": "hand position"
 },
+"struggling": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "stud earrings": {
 "group": "attire",
 "kind": "garment",
@@ -14314,6 +15190,11 @@
 "kind": "garment",
 "region": "top",
 "slot": "shirts and topwear"
+},
+"sulking": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "sun": {
 "group": "lighting",
@@ -14389,6 +15270,11 @@
 "kind": "garment",
 "slot": "head and face"
 },
+"surprised": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "surreal": {
 "group": "image_composition",
 "kind": "framing",
@@ -14426,6 +15312,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "headwear and headgear"
+},
+"sweatdrop": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "sweater": {
 "group": "attire",
@@ -14499,6 +15390,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "composition"
+},
+"t t": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "t-pose": {
 "group": "posture",
@@ -14670,6 +15566,16 @@
 "region": "other",
 "slot": "types"
 },
+"tearing up": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
+"tears": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "teddy bear sex": {
 "explicit": true,
 "group": "sex_acts",
@@ -14813,6 +15719,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "limbs"
+},
+"thinking": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "third-party edit": {
 "group": "image_composition",
@@ -14959,6 +15870,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "brimless"
+},
+"tongue out": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "tonsure": {
 "group": "hair_styles",
@@ -15133,6 +16049,11 @@
 "kind": "act",
 "slot": "gender play and intersex"
 },
+"traumatized": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
+},
 "tree": {
 "group": "lighting",
 "kind": "lighting",
@@ -15142,6 +16063,11 @@
 "group": "lighting",
 "kind": "lighting",
 "slot": "absence of light"
+},
+"trembling": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "trench coat": {
 "group": "attire",
@@ -15267,6 +16193,11 @@
 "kind": "framing",
 "slot": "format"
 },
+"troll face": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "smug"
+},
 "tsuki ni kawatte oshioki yo": {
 "group": "gestures",
 "kind": "pose",
@@ -15307,6 +16238,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "other"
+},
+"turn pale": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
 },
 "turtleneck": {
 "group": "curated",
@@ -15447,6 +16383,11 @@
 "group": "lighting",
 "kind": "lighting",
 "slot": "misc"
+},
+"unamused": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "unbirthing": {
 "explicit": true,
@@ -15692,6 +16633,11 @@
 "region": "other",
 "slot": "shoes and footwear"
 },
+"uwu": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 "v": {
 "group": "posture",
 "kind": "pose",
@@ -15711,6 +16657,11 @@
 "group": "gestures",
 "kind": "pose",
 "slot": "two open fingers"
+},
+"v-shaped eyebrows": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "vaginal": {
 "explicit": true,
@@ -15945,6 +16896,12 @@
 "kind": "framing",
 "slot": "format"
 },
+"war bonnet": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "not headwear"
+},
 "waraji": {
 "group": "attire",
 "kind": "garment",
@@ -16011,6 +16968,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "hair texture"
+},
+"wavy mouth": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "surprised / scared / sad"
 },
 "wax play": {
 "explicit": true,
@@ -16129,6 +17091,11 @@
 "kind": "garment",
 "slot": "limbs"
 },
+"wide-eyed": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "widescreen": {
 "group": "image_composition",
 "kind": "framing",
@@ -16143,6 +17110,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "headwear and headgear"
+},
+"wince": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
 },
 "wind chime focus": {
 "group": "image_composition",
@@ -16268,6 +17240,11 @@
 "kind": "framing",
 "slot": "view angle"
 },
+"worried": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotions"
+},
 "woven hatching": {
 "group": "image_composition",
 "kind": "framing",
@@ -16326,6 +17303,16 @@
 "region": "other",
 "slot": "accessories"
 },
+"x mouth": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"x x": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
+},
 "x-ray": {
 "explicit": true,
 "group": "sex_acts",
@@ -16342,6 +17329,21 @@
 "group": "eyes_tags",
 "kind": "appearance",
 "slot": "form of the pupils"
+},
+"x3": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
+"x<": {
+"group": "eyes_tags",
+"kind": "expression",
+"slot": "emotions and expressions"
+},
+"xd": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
 },
 "xiangyun": {
 "group": "image_composition",
@@ -16364,6 +17366,11 @@
 "kind": "framing",
 "slot": "traditional japanese patterns"
 },
+"yandere": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
+},
 "yaoi": {
 "explicit": true,
 "group": "sex_acts",
@@ -16374,6 +17381,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "torso and misc"
+},
+"yawning": {
+"group": "curated",
+"kind": "expression",
+"slot": "face"
 },
 "yellow background": {
 "group": "backgrounds",
@@ -16390,6 +17402,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "colours"
+},
+"yellow light": {
+"group": "lighting",
+"kind": "lighting",
+"slot": "color"
 },
 "yellow pupils": {
 "group": "eyes_tags",

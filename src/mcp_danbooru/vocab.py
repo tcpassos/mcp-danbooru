@@ -255,12 +255,22 @@ def load(vocab_dir: Path, name: str) -> Vocabulary:
     taxonomy = _read(root / "taxonomy.json", required=False) or {}
     info = _read(root / "info.json", required=False) or {}
     characters = _read(root / "characters.json", required=False) or {}
+    # An alias that is also a real tag must not shadow it.
+    aliases = {a: t for a, t in aliases.items() if a not in tags}
+    # The taxonomy follows the live wiki, so it can name a tag by a spelling newer than
+    # the index: that kind belongs to the tag the index knows. A tag's own entry wins.
+    kinds: dict[str, str] = {}
+    for raw, meta in taxonomy.items():
+        if not isinstance(meta, dict) or not meta.get("kind"):
+            continue
+        tag = normalize(raw)
+        if tag in tags:
+            kinds[tag] = meta["kind"]
+        elif aliases.get(tag) in tags:
+            kinds.setdefault(aliases[tag], meta["kind"])
     return Vocabulary(
         name=name, description=info.get("description", ""), tags=tags,
-        # An alias that is also a real tag must not shadow it.
-        aliases={a: t for a, t in aliases.items() if a not in tags},
-        kinds={normalize(tag): meta["kind"] for tag, meta in taxonomy.items()
-               if isinstance(meta, dict) and meta.get("kind") and normalize(tag) in tags},
+        aliases=aliases, kinds=kinds,
         search_kinds=list(info.get("search_kinds", [])),
         characters={normalize(tag): data for tag, data in characters.items()
                     if isinstance(data, dict) and normalize(tag) in tags},

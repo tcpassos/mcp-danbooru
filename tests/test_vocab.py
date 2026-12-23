@@ -103,3 +103,16 @@ def test_search_tags_tool_rejects_an_unknown_kind():
     report = json.loads(server.search_tags("hat", kind="weather"))
     assert report["status"] == "error" and "garment" in report["error"]
     assert json.loads(server.search_tags("hat", kind="garment"))["results"]
+
+
+def test_expressions_are_a_kind():
+    danbooru = vocab.default()
+    assert "expression" in danbooru.filters()
+    for tag in ("smile", "pout", "smug", ":3", "crying with eyes open"):
+        assert danbooru.kinds[tag] == "expression"
+    assert "smug" in [hit["tag"] for hit in danbooru.search("smug", kind="expression")]
+
+
+def test_a_kind_reaches_a_tag_the_wiki_renamed():
+    # The wiki moved on to "hugging another's arm"; the model learned "arm hug".
+    assert vocab.default().kinds["arm hug"] == "pose"
