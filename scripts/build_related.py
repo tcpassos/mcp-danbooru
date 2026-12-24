@@ -76,11 +76,11 @@ def cache_dir() -> Path:
     return path
 
 
-def posts_file(until: dt.date, names: list[str]) -> Path:
-    """Where the posts x tags matrix is kept. Its columns are the index's tags in order, so
-    a different index has another file."""
-    index = hashlib.sha256("\n".join(names).encode()).hexdigest()[:12]
-    return cache_dir() / f"posts-{until.isoformat()}-{index}.npz"
+def posts_file(until: dt.date, snapshot: refresh.Snapshot) -> Path:
+    """Where the posts x tags matrix is kept: another file for another index, other aliases or
+    another posts file, which all change what is in it."""
+    made_of = json.dumps([SHA256, [tag[0] for tag in snapshot.tags], sorted(snapshot.aliases.items())])
+    return cache_dir() / f"posts-{until.isoformat()}-{hashlib.sha256(made_of.encode()).hexdigest()[:12]}.npz"
 
 
 def end_of(until: dt.date) -> dt.datetime:
@@ -129,6 +129,28 @@ def newest(path: Path) -> tuple[int, dt.datetime]:
     posts = pq.read_table(path, columns=["id", "created_at"])
     last = pc.max(posts["id"])
     return last.as_py(), posts.filter(pc.equal(posts["id"], last))["created_at"][0].as_py()
+
+
+def read_posts(snapshot: refresh.Snapshot, until: dt.date, path: Path | None = None) -> sp.csr_matrix:
+    """The posts x tags matrix, read again and kept in `posts_file`."""
+    names = [tag[0] for tag in snapshot.tags]
+
+    def parts():
+        dump = path or download()
+        yield from dump_posts(dump, until)
+        last, made = newest(dump)
+        if made < end_of(until):
+            with httpx.Client(base_url=refresh.API, headers={"User-Agent": refresh.USER_AGENT},
+                              timeout=60) as client:
+                yield from api_posts(client, last, until, cache_dir() / "posts")
+
+    print("Reading the posts ...", file=sys.stderr)
+    posts = matrix(parts(), names, snapshot.aliases)
+    kept = posts_file(until, snapshot)
+    part = kept.with_suffix(".part.npz")   # a run cut short leaves no broken file behind
+    sp.save_npz(part, posts, compressed=False)
+    part.replace(kept)
+    return posts
 
 
 def api_posts(client: httpx.Client, after: int, until: dt.date, cache: Path,
@@ -310,20 +332,10 @@ def main(argv: list[str] | None = None) -> int:
         with httpx.Client(base_url=refresh.API, headers={"User-Agent": refresh.USER_AGENT},
                           timeout=60) as client:
             alias_records = refresh.fetch_aliases(client)
-
-            def parts():
-                path = args.posts or download()
-                yield from dump_posts(path, args.until)
-                last, made = newest(path)
-                if made < end_of(args.until):
-                    yield from api_posts(client, last, args.until, cache_dir() / "posts")
-
-            print("Reading the posts ...", file=sys.stderr)
-            posts = matrix(parts(), names, snapshot.aliases)
+        posts = read_posts(snapshot, args.until, args.posts)
     except refresh.RefreshError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    sp.save_npz(posts_file(args.until, names), posts, compressed=False)
 
     print(f"Counting the pairs of {posts.shape[0]} posts ...", file=sys.stderr)
     used = np.bincount(posts.indices, minlength=len(names))

@@ -65,6 +65,28 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 
 `related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post up to the cutoff. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py --until <cutoff>` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked), and from the Danbooru API for posts newer than it. A renamed tag answers with the posts of the tag that replaced it; a tag Danbooru retired or emptied keeps the related tags it had.
 
+### Dictionary page data
+
+`scripts/build_dictionary.py` builds the data of a page that shows every tag by group, with its meaning and what it goes with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `dictionary/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
+
+```bash
+uv run --extra build python scripts/build_dictionary.py <page folder>                               # the same page again
+uv run --extra build python scripts/build_dictionary.py <page folder> --refresh --report report.md  # with what is new on Danbooru
+```
+
+It needs about 12 GB of memory. Read the report and the diff of `data/` and `dictionary/` before committing them. `dictionary/pictures.json` lists the drawn tags and is kept by hand.
+
+`--refresh` keeps the snapshot's cutoff, so tags created on Danbooru after it do not come in. To add them, move the cutoff first with `refresh_snapshot.py --until <cutoff>`. A new tag shows its meaning and no picture: the script draws nothing.
+
+The page shows every general tag, and every character or series tag, that is in a tag group. It leaves out:
+
+| Tags | Where the rule is |
+|---|---|
+| General tags in no group with fewer than 50 posts | `LOOSE_POSTS` in `scripts/build_dictionary.py` |
+| Character and series tags in no group | `Tree` in `scripts/build_dictionary.py` |
+| Tags that sexualize minors, told by their names and meanings | `Safety` in `scripts/build_dictionary.py` |
+| Artist and meta tags, which the index does not hold | `CATEGORIES` in `scripts/refresh_snapshot.py` |
+
 ## Tools
 
 | Tool | Description |

@@ -1,0 +1,2174 @@
+{
+"kneeling": {
+"img": "000_kneeling",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"on one knee": {
+"img": "001_on_one_knee",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"lying": {
+"img": "002_lying",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"crossed legs": {
+"img": "003_crossed_legs",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"fetal position": {
+"img": "004_fetal_position",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"on back": {
+"img": "005_on_back",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"on side": {
+"img": "007_on_side",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"on stomach": {
+"img": "006_on_stomach",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"sitting": {
+"img": "008_sitting",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"butterfly sitting": {
+"img": "009_butterfly_sitting",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"indian style": {
+"img": "010_indian_style",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"hugging own legs": {
+"img": "011_hugging_own_legs",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"reclining": {
+"img": "012_reclining",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"seiza": {
+"img": "013_seiza",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"sitting on lap": {
+"img": "014_sitting_on_lap",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"shoulder carry": {
+"img": "015_shoulder_carry",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"wariza": {
+"img": "016_wariza",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"yokozuwari": {
+"img": "017_yokozuwari",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"standing": {
+"img": "018_standing",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"balancing": {
+"img": "019_balancing",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"legs apart": {
+"img": "020_legs_apart",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"standing on one leg": {
+"img": "021_standing_on_one_leg",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"sitting backwards": {
+"img": "022_sitting_backwards",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"crawling": {
+"img": "023_crawling",
+"pack": 0,
+"small": 0,
+"shape": 0.778
+},
+"midair": {
+"img": "024_midair",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"falling": {
+"img": "025_falling",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"floating": {
+"img": "026_floating",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"flying": {
+"img": "027_flying",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"jumping": {
+"img": "028_jumping",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"running": {
+"img": "029_running",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"walking": {
+"img": "030_walking",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"all fours": {
+"img": "031_all_fours",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"prostration": {
+"img": "032_prostration",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"bowlegged pose": {
+"img": "034_bowlegged_pose",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"cowering": {
+"img": "035_cowering",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"fighting stance": {
+"img": "036_fighting_stance",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"squatting": {
+"img": "037_squatting",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"stretching": {
+"img": "038_stretching",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"upside-down": {
+"img": "039_upside_down",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"handstand": {
+"img": "040_handstand",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"dogeza": {
+"img": "033_dogeza",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"arm support": {
+"img": "041_arm_support",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"head rest": {
+"img": "042_head_rest",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"head down": {
+"img": "047_head_down",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"head tilt": {
+"img": "048_head_tilt",
+"pack": 1,
+"small": 0,
+"shape": 1
+},
+"head back": {
+"img": "049_head_back",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"looking back": {
+"img": "046_looking_back",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"arched back": {
+"img": "050_arched_back",
+"pack": 1,
+"small": 0,
+"shape": 0.778
+},
+"leaning back": {
+"img": "051_leaning_back",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"leaning forward": {
+"img": "052_leaning_forward",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"sway back": {
+"img": "053_sway_back",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"twisted torso": {
+"img": "054_twisted_torso",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arm behind back": {
+"img": "055_arm_behind_back",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arms behind back": {
+"img": "056_arms_behind_back",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arm up": {
+"img": "057_arm_up",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arm behind head": {
+"img": "058_arm_behind_head",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arms up": {
+"img": "064_arms_up",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"\\o/": {
+"img": "065_o",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"arms behind head": {
+"img": "066_arms_behind_head",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"outstretched arm": {
+"img": "069_outstretched_arm",
+"pack": 2,
+"small": 0,
+"shape": 0.778
+},
+"outstretched arms": {
+"img": "070_outstretched_arms",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"spread arms": {
+"img": "071_spread_arms",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"arm at side": {
+"img": "072_arm_at_side",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"arms at sides": {
+"img": "073_arms_at_sides",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"crossed arms": {
+"img": "074_crossed_arms",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"flexing": {
+"img": "075_flexing",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"reaching": {
+"img": "076_reaching",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"shrugging": {
+"img": "077_shrugging",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"v arms": {
+"img": "078_v_arms",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"w arms": {
+"img": "079_w_arms",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"stroking own chin": {
+"img": "080_stroking_own_chin",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"outstretched hand": {
+"img": "081_outstretched_hand",
+"pack": 2,
+"small": 1,
+"shape": 0.778
+},
+"v": {
+"img": "085_v",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"interlocked fingers": {
+"img": "086_interlocked_fingers",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"own hands clasped": {
+"img": "087_own_hands_clasped",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"own hands together": {
+"img": "088_own_hands_together",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"contrapposto": {
+"img": "089_contrapposto",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"crossed ankles": {
+"img": "090_crossed_ankles",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"leg up": {
+"img": "091_leg_up",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"leg lift": {
+"img": "092_leg_lift",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"outstretched leg": {
+"img": "093_outstretched_leg",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"split": {
+"img": "094_split",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"standing split": {
+"img": "095_standing_split",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"knees apart feet together": {
+"img": "097_knees_apart_feet_together",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"knees together feet apart": {
+"img": "098_knees_together_feet_apart",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"knee up": {
+"img": "099_knee_up",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"knees up": {
+"img": "100_knees_up",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"dorsiflexion": {
+"img": "101_dorsiflexion",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"pigeon-toed": {
+"img": "102_pigeon_toed",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"plantar flexion": {
+"img": "103_plantar_flexion",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"toe scrunch": {
+"img": "104_toe_scrunch",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"tiptoes": {
+"img": "105_tiptoes",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"back-to-back": {
+"img": "106_back_to_back",
+"pack": 3,
+"small": 1,
+"shape": 0.778
+},
+"cheek-to-cheek": {
+"img": "107_cheek_to_cheek",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"eye contact": {
+"img": "108_eye_contact",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"face-to-face": {
+"img": "109_face_to_face",
+"pack": 3,
+"small": 1,
+"shape": 1
+},
+"forehead-to-forehead": {
+"img": "110_forehead_to_forehead",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"head on chest": {
+"img": "111_head_on_chest",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"heads together": {
+"img": "112_heads_together",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"holding hands": {
+"img": "113_holding_hands",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"locked arms": {
+"img": "114_locked_arms",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"noses touching": {
+"img": "115_noses_touching",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"circle formation": {
+"img": "116_circle_formation",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"group hug": {
+"img": "117_group_hug",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"hug": {
+"img": "118_hug",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"hugging object": {
+"img": "119_hugging_object",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"hug from behind": {
+"img": "120_hug_from_behind",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"arm hug": {
+"img": "121_arm_hug",
+"pack": 4,
+"small": 1,
+"shape": 1
+},
+"carrying": {
+"img": "122_carrying",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"carrying over shoulder": {
+"img": "123_carrying_over_shoulder",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"carrying under arm": {
+"img": "124_carrying_under_arm",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"piggyback": {
+"img": "125_piggyback",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"princess carry": {
+"img": "126_princess_carry",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"sitting on shoulder": {
+"img": "127_sitting_on_shoulder",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"ghost pose": {
+"img": "131_ghost_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"ojou-sama pose": {
+"img": "132_ojou_sama_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"zombie pose": {
+"img": "133_zombie_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"rabbit pose": {
+"img": "128_rabbit_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"paw pose": {
+"img": "129_paw_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"claw pose": {
+"img": "130_claw_pose",
+"pack": 4,
+"small": 1,
+"shape": 0.778
+},
+"henshin pose": {
+"img": "134_henshin_pose",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"jojo pose": {
+"img": "135_jojo_pose",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"clenched hands": {
+"img": "136_clenched_hands",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"cupping hands": {
+"img": "137_cupping_hands",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"double v": {
+"img": "138_double_v",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"double \\m/": {
+"img": "139_double_m",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"fidgeting": {
+"img": "140_fidgeting",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"finger frame": {
+"img": "068_finger_frame",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"fist bump": {
+"img": "141_fist_bump",
+"pack": 5,
+"small": 2,
+"shape": 1
+},
+"heart hands": {
+"img": "067_heart_hands",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"index finger raised": {
+"img": "142_index_finger_raised",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"index fingers together": {
+"img": "143_index_fingers_together",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"open hands": {
+"img": "144_open_hands",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"steepled fingers": {
+"img": "145_steepled_fingers",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"x arms": {
+"img": "146_x_arms",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"x fingers": {
+"img": "147_x_fingers",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"heart hands duo": {
+"img": "148_heart_hands_duo",
+"pack": 5,
+"small": 2,
+"shape": 1
+},
+"akanbe": {
+"img": "059_akanbe",
+"pack": 5,
+"small": 2,
+"shape": 1
+},
+"beckoning": {
+"img": "149_beckoning",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"twirling hair": {
+"img": "150_twirling_hair",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"middle finger": {
+"img": "151_middle_finger",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"pinky out": {
+"img": "152_pinky_out",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"shushing": {
+"img": "061_shushing",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"thumbs down": {
+"img": "153_thumbs_down",
+"pack": 5,
+"small": 2,
+"shape": 0.778
+},
+"thumbs up": {
+"img": "154_thumbs_up",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing": {
+"img": "155_pointing",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing at another": {
+"img": "156_pointing_at_another",
+"pack": 6,
+"small": 2,
+"shape": 1
+},
+"pointing at self": {
+"img": "157_pointing_at_self",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing at viewer": {
+"img": "158_pointing_at_viewer",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing down": {
+"img": "159_pointing_down",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing forward": {
+"img": "160_pointing_forward",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"pointing up": {
+"img": "161_pointing_up",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"\\n/": {
+"img": "162_n",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"finger gun": {
+"img": "163_finger_gun",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"l hand": {
+"img": "164_l_hand",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"finger heart": {
+"img": "165_finger_heart",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"fox shadow puppet": {
+"img": "166_fox_shadow_puppet",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"kuji-in": {
+"img": "167_kuji_in",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"two-finger salute": {
+"img": "168_two_finger_salute",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"gyaru v": {
+"img": "169_gyaru_v",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"v over eye": {
+"img": "062_v_over_eye",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"v over mouth": {
+"img": "170_v_over_mouth",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"\\m/": {
+"img": "171_m",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"ok sign": {
+"img": "172_ok_sign",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"w": {
+"img": "173_w",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"facepalm": {
+"img": "174_facepalm",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"open hand": {
+"img": "175_open_hand",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"salute": {
+"img": "060_salute",
+"pack": 6,
+"small": 2,
+"shape": 0.778
+},
+"spread fingers": {
+"img": "176_spread_fingers",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"waving": {
+"img": "063_waving",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"clenched hand": {
+"img": "177_clenched_hand",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"curled fingers": {
+"img": "178_curled_fingers",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"fist pump": {
+"img": "179_fist_pump",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"raised fist": {
+"img": "180_raised_fist",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"hat tip": {
+"img": "181_hat_tip",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"bowing": {
+"img": "182_bowing",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"curtsey": {
+"img": "183_curtsey",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"adjusting eyewear": {
+"img": "184_adjusting_eyewear",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"hand on own ear": {
+"img": "082_hand_on_own_ear",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"hand on own head": {
+"img": "185_hand_on_own_head",
+"pack": 7,
+"small": 2,
+"shape": 0.778
+},
+"hands on own head": {
+"img": "186_hands_on_own_head",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own face": {
+"img": "187_hand_on_own_face",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own forehead": {
+"img": "189_hand_on_own_forehead",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own cheek": {
+"img": "190_hand_on_own_cheek",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hands on own cheeks": {
+"img": "191_hands_on_own_cheeks",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own chin": {
+"img": "192_hand_on_own_chin",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hands on own chin": {
+"img": "193_hands_on_own_chin",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hands on own face": {
+"img": "188_hands_on_own_face",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"head on hand": {
+"img": "194_head_on_hand",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on headwear": {
+"img": "195_hand_on_headwear",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own neck": {
+"img": "196_hand_on_own_neck",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hand on own chest": {
+"img": "197_hand_on_own_chest",
+"pack": 7,
+"small": 3,
+"shape": 0.778
+},
+"hands on own chest": {
+"img": "198_hands_on_own_chest",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own shoulder": {
+"img": "199_hand_on_own_shoulder",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own stomach": {
+"img": "200_hand_on_own_stomach",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on own stomach": {
+"img": "201_hands_on_own_stomach",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own arm": {
+"img": "202_hand_on_own_arm",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own elbow": {
+"img": "203_hand_on_own_elbow",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on another's waist": {
+"img": "212_hand_on_another_s_waist",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on another's waist": {
+"img": "213_hands_on_another_s_waist",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"hand on own hip": {
+"img": "204_hand_on_own_hip",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on own hips": {
+"img": "205_hands_on_own_hips",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own leg": {
+"img": "206_hand_on_own_leg",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on own legs": {
+"img": "207_hands_on_own_legs",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own thigh": {
+"img": "208_hand_on_own_thigh",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on own thighs": {
+"img": "209_hands_on_own_thighs",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on own knee": {
+"img": "210_hand_on_own_knee",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands on own knees": {
+"img": "211_hands_on_own_knees",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on another's hand": {
+"img": "214_hand_on_another_s_hand",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"hand in pocket": {
+"img": "083_hand_in_pocket",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hands in pockets": {
+"img": "084_hands_in_pockets",
+"pack": 8,
+"small": 3,
+"shape": 0.778
+},
+"hand on another's head": {
+"img": "215_hand_on_another_s_head",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"headpat": {
+"img": "216_headpat",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"hand on another's face": {
+"img": "217_hand_on_another_s_face",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"hands on another's face": {
+"img": "218_hands_on_another_s_face",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"hand on another's cheek": {
+"img": "219_hand_on_another_s_cheek",
+"pack": 8,
+"small": 3,
+"shape": 1
+},
+"cheek pinching": {
+"img": "221_cheek_pinching",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"cheek poking": {
+"img": "222_cheek_poking",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"cheek squash": {
+"img": "223_cheek_squash",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hands on another's cheeks": {
+"img": "220_hands_on_another_s_cheeks",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hand on another's chin": {
+"img": "224_hand_on_another_s_chin",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"arm around shoulder": {
+"img": "225_arm_around_shoulder",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hand on another's arm": {
+"img": "226_hand_on_another_s_arm",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hand on another's back": {
+"img": "227_hand_on_another_s_back",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hand on another's chest": {
+"img": "228_hand_on_another_s_chest",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hands on another's chest": {
+"img": "229_hands_on_another_s_chest",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hand on another's shoulder": {
+"img": "230_hand_on_another_s_shoulder",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"hands on another's shoulders": {
+"img": "231_hands_on_another_s_shoulders",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"angry": {
+"img": "232_angry",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"anger vein": {
+"img": "233_anger_vein",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"annoyed": {
+"img": "234_annoyed",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"clenched teeth": {
+"img": "235_clenched_teeth",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"glaring": {
+"img": "236_glaring",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"scowl": {
+"img": "237_scowl",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"blush": {
+"img": "238_blush",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"blush stickers": {
+"img": "239_blush_stickers",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"embarrassed": {
+"img": "240_embarrassed",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"full-face blush": {
+"img": "241_full_face_blush",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"nose blush": {
+"img": "242_nose_blush",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"bored": {
+"img": "243_bored",
+"pack": 9,
+"small": 3,
+"shape": 1
+},
+"closed eyes": {
+"img": "244_closed_eyes",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"confident": {
+"img": "245_confident",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"confused": {
+"img": "246_confused",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"crazy": {
+"img": "247_crazy",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"determined": {
+"img": "248_determined",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"disgust": {
+"img": "249_disgust",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"drunk": {
+"img": "250_drunk",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"excited": {
+"img": "251_excited",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"exhausted": {
+"img": "252_exhausted",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"expressionless": {
+"img": "253_expressionless",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"flustered": {
+"img": "254_flustered",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"furrowed brow": {
+"img": "255_furrowed_brow",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"grimace": {
+"img": "256_grimace",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"happy": {
+"img": "257_happy",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"nervous": {
+"img": "258_nervous",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"nosebleed": {
+"img": "259_nosebleed",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"one eye closed": {
+"img": "260_one_eye_closed",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+":o": {
+"img": "261_o",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"open mouth": {
+"img": "262_open_mouth",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"parted lips": {
+"img": "263_parted_lips",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"pain": {
+"img": "264_pain",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"pout": {
+"img": "265_pout",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"puffy cheeks": {
+"img": "266_puffy_cheeks",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"raised eyebrow": {
+"img": "267_raised_eyebrow",
+"pack": 10,
+"small": 4,
+"shape": 1
+},
+"raised eyebrows": {
+"img": "268_raised_eyebrows",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"raised inner eyebrows": {
+"img": "269_raised_inner_eyebrows",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"rolling eyes": {
+"img": "270_rolling_eyes",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"sad": {
+"img": "271_sad",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"depressed": {
+"img": "272_depressed",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"frown": {
+"img": "273_frown",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"gloom (expression)": {
+"img": "274_gloom_expression",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"tears": {
+"img": "275_tears",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"scared": {
+"img": "276_scared",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"panicking": {
+"img": "277_panicking",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"worried": {
+"img": "278_worried",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"serious": {
+"img": "279_serious",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"shaded face": {
+"img": "280_shaded_face",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"shy": {
+"img": "281_shy",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"sigh": {
+"img": "282_sigh",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"sleepy": {
+"img": "283_sleepy",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"squinting": {
+"img": "284_squinting",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"surprised": {
+"img": "285_surprised",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"thinking": {
+"img": "286_thinking",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"unamused": {
+"img": "287_unamused",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"v-shaped eyebrows": {
+"img": "288_v_shaped_eyebrows",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"wince": {
+"img": "289_wince",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"averting eyes": {
+"img": "348_averting_eyes",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"crying": {
+"img": "352_crying",
+"pack": 11,
+"small": 4,
+"shape": 1
+},
+"crying with eyes open": {
+"img": "353_crying_with_eyes_open",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"empty eyes": {
+"img": "344_empty_eyes",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"half-closed eyes": {
+"img": "349_half_closed_eyes",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"happy tears": {
+"img": "354_happy_tears",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"jealous": {
+"img": "355_jealous",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"laughing": {
+"img": "356_laughing",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"narrowed eyes": {
+"img": "350_narrowed_eyes",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"nervous smile": {
+"img": "357_nervous_smile",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"nervous sweating": {
+"img": "358_nervous_sweating",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"sparkling eyes": {
+"img": "345_sparkling_eyes",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"sweatdrop": {
+"img": "359_sweatdrop",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"tearing up": {
+"img": "360_tearing_up",
+"pack": 12,
+"small": 4,
+"shape": 1
+},
+"tongue out": {
+"img": "361_tongue_out",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"trembling": {
+"img": "362_trembling",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"yandere": {
+"img": "363_yandere",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"yawning": {
+"img": "364_yawning",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"smile": {
+"img": "299_smile",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+":d": {
+"img": "290_d",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"crazy smile": {
+"img": "291_crazy_smile",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"evil smile": {
+"img": "292_evil_smile",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"fingersmile": {
+"img": "293_fingersmile",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"forced smile": {
+"img": "294_forced_smile",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"grin": {
+"img": "295_grin",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"evil grin": {
+"img": "296_evil_grin",
+"pack": 12,
+"small": 5,
+"shape": 1
+},
+"light smile": {
+"img": "297_light_smile",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"sad smile": {
+"img": "298_sad_smile",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"smug": {
+"img": "302_smug",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"doyagao": {
+"img": "300_doyagao",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"smirk": {
+"img": "301_smirk",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"troll face": {
+"img": "303_troll_face",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"^^^": {
+"img": "304_",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"screaming": {
+"img": "305_screaming",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"sobbing": {
+"img": "306_sobbing",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"turn pale": {
+"img": "307_turn_pale",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"wavy mouth": {
+"img": "308_wavy_mouth",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+";)": {
+"img": "309_",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+";d": {
+"img": "310_d",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"xd": {
+"img": "311_xd",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"d:": {
+"img": "312_d",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+":3": {
+"img": "313_3",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+";3": {
+"img": "314_3",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"x3": {
+"img": "315_x3",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+"3:": {
+"img": "316_3",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+":p": {
+"img": "317_p",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+";p": {
+"img": "318_p",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+":q": {
+"img": "319_q",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+";q": {
+"img": "320_q",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+">:)": {
+"img": "321_",
+"pack": 13,
+"small": 5,
+"shape": 1
+},
+">:(": {
+"img": "322_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":t": {
+"img": "323_t",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":i": {
+"img": "324_i",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":/": {
+"img": "325_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"x mouth": {
+"img": "326_x_mouth",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":c": {
+"img": "327_c",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"c:": {
+"img": "328_c",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":<": {
+"img": "329_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+":>": {
+"img": "330_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+";o": {
+"img": "331_o",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"o3o": {
+"img": "332_o3o",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"o o": {
+"img": "333_o_o",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"0 0": {
+"img": "334_0_0",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"^ ^": {
+"img": "336_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"> <": {
+"img": "337_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+">o<": {
+"img": "338_o",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"@ @": {
+"img": "339_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"+ +": {
+"img": "340_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"= =": {
+"img": "341_",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"<o> <o>": {
+"img": "342_o_o",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"wide-eyed": {
+"img": "343_wide_eyed",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"x x": {
+"img": "346_x_x",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"blinking": {
+"img": "347_blinking",
+"pack": 14,
+"small": 5,
+"shape": 1
+},
+"looking afar": {
+"img": "045_looking_afar",
+"pack": 14,
+"small": 5,
+"shape": 0.778
+},
+"looking at viewer": {
+"img": "043_looking_at_viewer",
+"pack": 15,
+"small": 6,
+"shape": 1
+},
+"looking to the side": {
+"img": "044_looking_to_the_side",
+"pack": 15,
+"small": 6,
+"shape": 1
+}
+}

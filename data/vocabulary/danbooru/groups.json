@@ -4679,27 +4679,7 @@
 "unamused",
 "v-shaped eyebrows",
 "wince",
-"struggling",
-"averting eyes",
-"biting own lip",
-"crying",
-"crying with eyes open",
-"empty eyes",
-"half-closed eyes",
-"happy tears",
-"jealous",
-"laughing",
-"narrowed eyes",
-"nervous smile",
-"nervous sweating",
-"pleading eyes",
-"sparkling eyes",
-"sweatdrop",
-"tearing up",
-"tongue out",
-"trembling",
-"yandere",
-"yawning"
+"struggling"
 ]
 },
 {
@@ -7414,8 +7394,7 @@
 "legs apart",
 "standing on one leg"
 ]
-},
-"sitting backwards"
+}
 ]
 },
 {
@@ -7497,8 +7476,7 @@
 "under": [
 "scorpion pose"
 ]
-},
-"dogeza"
+}
 ]
 },
 {
@@ -7513,8 +7491,7 @@
 "under": [
 "head down",
 "head tilt",
-"head back",
-"looking back"
+"head back"
 ]
 },
 {
@@ -7703,8 +7680,7 @@
 "name": "hugging doable by two or more characters",
 "under": [
 "hug from behind",
-"waist hug",
-"arm hug"
+"waist hug"
 ]
 }
 ]
