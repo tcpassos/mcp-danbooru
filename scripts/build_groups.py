@@ -2,8 +2,9 @@
 
 `tag_groups` is the wiki's index of its groups, filed under areas (Body, Objects, ...).
 Every group on it is taken, so one the wiki adds later comes in with the next run and is
-named in the report. A tag stays in every group and subsection
-that lists it, unlike in taxonomy.json, which gives each tag a single kind.
+named in the report. A tag stays in every group and section
+that lists it, unlike in taxonomy.json, which gives each tag a single kind. The levels are
+the wiki's: titles inside titles, and tags listed below another tag.
 
 The wiki uses today's names and the index stops at the model's cutoff, so a tag is kept
 under the name the index knows; one the index does not have is left out.
@@ -19,10 +20,13 @@ import json
 import re
 import sys
 import time
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_taxonomy import _NOT_TAGS, CURATED, VOCAB, clean_header, fetch_page  # noqa: E402
+
+from mcp_danbooru.vocab import tags_under, walk  # noqa: E402
 
 INDEX = "tag_groups"
 
@@ -123,14 +127,37 @@ def _bullet(line: str) -> list[str]:
     return tags
 
 
-def parse_group(body: str) -> list[tuple[str, str]]:
-    """(tag, section) for every tag a page lists, in page order.
+#: A bullet with more words than this is a remark, not a title for what is below it.
+_TITLE_WORDS = 6
 
-    It reads more than build_taxonomy.parse, whose sections decide kinds: folded lists,
-    "see also", and a tag that is only named in the title of its section."""
-    found: list[tuple[str, str, str]] = []  # tag, section, the section above it
-    above: dict[int, str] = {}
-    level, section, in_toc = 0, "", False
+
+def _label(line: str) -> str:
+    """The title a bullet or header gives to what is below it: its text, a link by its name."""
+    text = re.sub(r"\[tn\].*?\[/tn\]|!(?:post|asset) #\d+|(?<!\[)\[/?\w+\](?!\])|</?\w+>", " ", line, flags=re.I)
+    text = _LINK.sub(lambda link: _clean(link.group(2) or "") or _name(_clean(link.group(1))), text)
+    text = re.sub(r'"([^"]+)":[^\s)]+', r"\1", text)  # "text":http://...
+    return _name(_clean(text).replace("tag group:", "")).replace("( ", "(").replace(" )", ")").strip(" .:*")
+
+
+def parse_group(body: str) -> list[dict]:
+    """The outline of a page: its titles, and the bullets as they are nested, in page order.
+
+    A node is {"text", "tags", "under"}: a title has no tags, and a bullet has those it lists,
+    or none when it only names what is below it, and no text when that is a remark. It reads
+    more than build_taxonomy.parse, whose sections decide kinds: folded lists, "see also", and
+    a tag that is only named in the title of its section."""
+    top: list[dict] = []
+    titles: list[tuple[int, dict]] = []  # the titles open here, each with its level
+    bullets: list[tuple[int, dict]] = []  # and the bullets, each with its depth
+    folds: list[list[tuple[int, dict]]] = []  # the titles to go back to after a folded list
+    in_toc = blank = False
+
+    def add(text: str, tags: list[str]) -> dict:
+        node: dict = {"text": text, "tags": tags, "under": []}
+        above = bullets or titles
+        (above[-1][1]["under"] if above else top).append(node)
+        return node
+
     for line in body.splitlines():
         low = line.strip().lower()
         if in_toc:
@@ -142,29 +169,85 @@ def parse_group(body: str) -> list[tuple[str, str]]:
             if not title or "table of contents" in title:
                 in_toc = True
             else:
-                above[level], level, section = section, level + 1, title
+                folds.append(list(titles))
+                bullets.clear()
+                titles.append((titles[-1][0] + 1 if titles else 1, add(title, [])))
+            continue
+        if "[/expand]" in low and folds:
+            titles = folds.pop()
+            bullets.clear()
             continue
         header = _HEADER.match(line)
         if header:
-            level, section = int(header.group(1)), clean_header(re.sub(r"(?<!\[)\[/?\w+\](?!\])", "", header.group(2)))
-            section = _clean(section.replace("tag_group:", "").replace("tag group:", ""))
-            above = {depth: name for depth, name in above.items() if depth < level}
-            parent = above[max(above)] if above else ""
-            above[level] = section
+            level = int(header.group(1))
+            bullets.clear()
+            while titles and titles[-1][0] >= level:
+                titles.pop()
+            node = add(_label(header.group(2)), [])
+            titles.append((level, node))
             if len(re.findall(r"\w{2,}", _LINK.sub("", header.group(2)))) == 0:
-                found += [(_clean(tag), section, parent) for tag, _ in _LINK.findall(header.group(2))
-                          if not _clean(tag).startswith(_NOT_TAGS)]
+                for tag, _ in _LINK.findall(header.group(2)):
+                    if not _clean(tag).startswith(_NOT_TAGS):
+                        add(_clean(tag), [_clean(tag)])
             continue
-        if line.lstrip().startswith("*"):
-            higher = [depth for depth in above if depth < level]
-            parent = above[max(higher)] if higher else ""
-            found += [(tag, section, parent) for tag in _bullet(line)]
-    # "Other" under two titles is two sections: each takes the title above it.
-    parents: dict[str, set[str]] = {}
-    for _, section, parent in found:
-        parents.setdefault(section, set()).add(parent)
-    return [(tag, (f"{parent}: {section}" if parent and len(parents[section]) > 1 else section) or "main")
-            for tag, section, parent in found]
+        bullet = re.match(r"\s*(\*+)", line)
+        if bullet:
+            depth = len(bullet.group(1))
+            if blank and bullets and depth > bullets[-1][0] + 1:
+                bullets.clear()  # another list, which starts deep, and not part of the last bullet
+            while bullets and bullets[-1][0] >= depth:
+                bullets.pop()
+            if not titles:
+                titles.append((7, add("main", [])))  # below any title of the page
+            text = _label(line.lstrip(" *"))
+            if len(text.split()) > _TITLE_WORDS:
+                text = text.split(" (")[0]  # the title of a long note
+            bullets.append((depth, add(text if len(text.split()) <= _TITLE_WORDS else "", _bullet(line))))
+        blank = not low
+    return top
+
+
+def _nodes(outline: list[dict]) -> Iterator[dict]:
+    for node in outline:
+        yield node
+        yield from _nodes(node["under"])
+
+
+def _join(found: list, nodes: list) -> list:
+    """Add nodes to a list of them, each tag or title once: what a second one has below it
+    joins the first."""
+    for node in nodes:
+        kind = "name" if isinstance(node, dict) and "name" in node else "tag"
+        name, under = (node[kind], node["under"]) if isinstance(node, dict) else (node, [])
+        at = next((i for i, there in enumerate(found)
+                   if there == name and kind == "tag" or isinstance(there, dict) and there.get(kind) == name), None)
+        if at is None:
+            found.append(node)
+        elif under:
+            old = found[at]["under"] if isinstance(found[at], dict) else []
+            found[at] = {kind: name, "under": _join(old, under)}
+    return found
+
+
+def _resolve(nodes: list[dict], name_of: Callable[[str], str | None]) -> list:
+    """The outline as groups.json holds it: a tag is its name, or {"tag", "under"} with others
+    below it; a title is {"name", "under"}.
+
+    `name_of` gives the name the index has for a tag, or None. A tag it does not have stays as
+    a title when there are tags below it. What is below a bullet of several tags goes below
+    the first."""
+    found: list = []
+    for node in nodes:
+        tags = [name for tag in node["tags"] if (name := name_of(tag))]
+        under = _resolve(node["under"], name_of)
+        if tags:
+            under = [below for below in under if below != tags[0]]
+            _join(found, [{"tag": tags[0], "under": under} if under else tags[0], *tags[1:]])
+        elif under and node["text"]:
+            _join(found, [{"name": node["text"], "under": under}])
+        else:
+            _join(found, under)
+    return found
 
 
 def build(bodies: dict[str, tuple[str, str]], tags: dict[str, str], aliases: dict[str, str]) -> dict:
@@ -172,22 +255,27 @@ def build(bodies: dict[str, tuple[str, str]], tags: dict[str, str], aliases: dic
     tag the index knows."""
     groups = []
     for name, (area, body) in bodies.items():
-        sections: dict[str, list[str]] = {}
-        listed = parse_group(body)
-        already = {tag for tag, _ in listed}
-        listed += [(tag, section) for (group, section), extra in ADDED.items()
-                   if group == name for tag in extra if tag not in already]
-        for tag, section in listed:
+        def name_of(tag: str) -> str | None:
             tag = tag if tag in tags else aliases.get(tag, tag)
-            if tags.get(tag) in CATEGORIES.get(name, {"general"}) and tag not in sections.setdefault(section, []):
-                sections[section].append(tag)
-        sections = {section: found for section, found in sections.items() if found}
-        if sections:
-            entry: dict = {"name": name, "area": area, "sections": sections}
+            return tag if tags.get(tag) in CATEGORIES.get(name, {"general"}) else None
+
+        outline = parse_group(body)
+        listed = list(_nodes(outline))
+        already = {tag for node in listed for tag in node["tags"]}
+        for (group, section), extra in ADDED.items():
+            if group == name:
+                title = next((node for node in listed if node["text"] == section and not node["tags"]), None)
+                if title is None:
+                    title = {"text": section, "tags": [], "under": []}
+                    outline.append(title)
+                title["under"] += [{"text": tag, "tags": [tag], "under": []} for tag in extra if tag not in already]
+        under = _resolve(outline, name_of)
+        if under:
+            entry: dict = {"name": name, "area": area}
             if name in EXPLICIT:
                 entry["explicit"] = True
-            groups.append(entry)
-    explicit = {tag for group in groups for found in group["sections"].values() for tag in found
+            groups.append({**entry, "under": under})
+    explicit = {tag for group in groups for tag in tags_under(group["under"])
                 if group["name"] in ALL_EXPLICIT or EXPLICIT_WORDS.search(tag)}
     return {"groups": groups, "explicit": sorted(explicit)}
 
@@ -208,8 +296,8 @@ def main() -> None:
     before = {g["name"] for g in json.loads(out.read_text(encoding="utf-8"))["groups"]} if out.is_file() else set()
     names = [g["name"] for g in groups]
     for group in groups:
-        size = len({tag for found in group["sections"].values() for tag in found})
-        print(f"{group['area']}: {group['name']}, {size} tags in {len(group['sections'])} subsections")
+        size = len(set(tags_under(group["under"])))
+        print(f"{group['area']}: {group['name']}, {size} tags in {sum(kind == 'name' for _, kind, _, _ in walk(group['under']))} sections")
     print()
     print("other lists of the index, not taken:", ", ".join(others) or "none")
     unlisted = {group for _, body in bodies.values() for group, page, _ in pages(body)[0]
@@ -219,7 +307,7 @@ def main() -> None:
     if before:
         print("new on the wiki:", ", ".join(n for n in names if n not in before) or "none")
         print("gone from the wiki:", ", ".join(sorted(before - set(names))) or "none")
-    print("tags in a group:", len({t for g in groups for found in g["sections"].values() for t in found}))
+    print("tags in a group:", len({t for g in groups for t in tags_under(g["under"])}))
     if "--dry-run" not in sys.argv:
         out.write_text(json.dumps(built, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 

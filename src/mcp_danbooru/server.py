@@ -3,6 +3,7 @@ import json
 import os
 import re
 import asyncio
+from collections.abc import Iterable
 
 try:
     # Installed as package (e.g. via pip install -e .)
@@ -526,17 +527,21 @@ _BROWSE_SAMPLE = 6
 def browse_tags(group: str | None = None, section: str | None = None, tag: str | None = None,
                 offset: int = 0) -> str:
     """Look through Danbooru's tag groups, the way its wiki files the tags: groups such as
-    posture, hands, face tags, lighting or food tags, each split into sections.
+    posture, hands, face tags, lighting or food tags, each split into sections, some of them
+    in turn, with tags listed below another one (glaring and scowl below angry).
 
     Use it to see which tags exist around a theme, or the neighbours of a tag. For the tag
     of one idea, suggest_tags is quicker.
 
     Args:
         group: A group's name. Alone, it lists the group's sections with their commonest tags.
-        section: A section of that group: lists its tags, most common first.
-        tag: A tag: says what it means and which groups and sections it is in. It does not go
-            with a group.
-        offset: Where to start in a section's tags, to go on with a long one.
+        section: A section of that group, or a tag that has others below it: lists its tags and
+            its own sections, each tag followed by those below it, starting with the ones that
+            hold the most common tags. When the group has two of a name, write the one above
+            it too: "legs > other".
+        tag: A tag: says what it means, everywhere it is filed and the tags below it. It does
+            not go with a group.
+        offset: Where to go on with a long section, as its last line says.
 
     With no arguments it lists every group. A few of them name brands, real people or game
     titles instead of describing a picture. Groups and tags that show nudity or sex are
@@ -546,8 +551,11 @@ def browse_tags(group: str | None = None, section: str | None = None, tag: str |
     if tag and (group or section):
         return "Error: give a tag, or a group and section, not both"
 
-    def common(tags: list[str]) -> list[str]:
-        return sorted(tags, key=lambda t: (-vocabulary.tags[t][1], t))
+    def posts(tag: str) -> int:
+        return vocabulary.tags[tag][1]
+
+    def common(tags: Iterable[str]) -> list[str]:
+        return sorted(set(tags), key=lambda t: (-posts(t), t))
 
     def mark(name: str, explicit: bool | None = None) -> str:
         return f"{name} (explicit)" if (name in vocabulary.explicit if explicit is None else explicit) else name
@@ -559,7 +567,13 @@ def browse_tags(group: str | None = None, section: str | None = None, tag: str |
         meaning = _meaning(tag_search.describe(name))
         lines = [f"{mark(name)}: {meaning}"] if meaning else []
         if places:
-            lines += [f"{mark(name)} is in:", *(f"{where} > {part}" for where, part in places)]
+            lines += [f"{mark(name)} is in:", *(" > ".join([place[0], *map(mark, place[1:])]) for place in places)]
+            below = {t for entry in vocabulary.groups for _, kind, title, under in vocab.walk(entry["under"])
+                     if (kind, title) == ("tag", name) for t in vocab.tags_under(under)}
+            if below:
+                found_below = common(below)
+                more = f" and {len(below) - _BROWSE_MAX} more" if len(below) > _BROWSE_MAX else ""
+                lines.append(f"below it: {', '.join(map(mark, found_below[:_BROWSE_MAX]))}{more}")
         else:
             lines.append(f"'{name}' is in no tag group" + (
                 "." if found["status"] in ("ok", "alias") else " and is not a known tag; try check_tags."))
@@ -573,25 +587,63 @@ def browse_tags(group: str | None = None, section: str | None = None, tag: str |
             if entry["area"] != area:
                 area = entry["area"]
                 lines.append(f"{area}:")
-            size = len({t for tags in entry["sections"].values() for t in tags})
+            size = len(set(vocab.tags_under(entry["under"])))
             lines.append(f"  {mark(entry['name'], entry.get('explicit', False))}, {size} tags")
         return "\n".join(lines)
 
     entry = vocabulary.group(group)
     if entry is None:
         return f"Error: unknown group '{group}'. Use one of: {', '.join(g['name'] for g in vocabulary.groups)}"
+    sections = [(path, name, under) for path, kind, name, under in vocab.walk(entry["under"]) if kind == "name"]
     if not section:
-        return "\n".join(f"{name} ({len(tags)}): {', '.join(map(mark, common(tags)[:_BROWSE_SAMPLE]))}"
-                         for name, tags in entry["sections"].items())
-    tags = entry["sections"].get(vocab.normalize(section))
-    if tags is None:
-        return f"Error: '{entry['name']}' has no section '{section}'. Use one of: {'; '.join(entry['sections'])}"
+        titles = {()}  # the paths made only of sections: one below a tag shows with that tag
+        lines = []
+        for path, name, under in sections:
+            if path in titles:
+                titles.add((*path, name))
+                tags = common(vocab.tags_under(under))
+                lines.append(f"{'  ' * len(path)}{name} ({len(tags)}): {', '.join(map(mark, tags[:_BROWSE_SAMPLE]))}")
+        return "\n".join(lines)
+
+    wanted = [vocab.normalize(part.replace("(explicit)", "")) for part in section.split(" > ")]
+
+    def called(kind_wanted: str) -> list[tuple[list[str], list]]:
+        found = [([*path, name], under) for path, kind, name, under in vocab.walk(entry["under"])
+                 if kind == kind_wanted and under and [*path, name][-len(wanted):] == wanted]
+        # A whole path is that section, even when a longer one ends the same.
+        return [match for match in found if match[0] == wanted] or found
+
+    matches = called("name") or called("tag")
+    if not matches and vocabulary.group(wanted[0]) is entry:  # a path as `tag` prints it
+        del wanted[0]
+        matches = called("name") or called("tag")
+    if len(matches) != 1:
+        problem = f"has {len(matches)} sections '{section}'" if matches else f"has no section '{section}'"
+        choices = [path for path, _ in matches] or [[*path, name] for path, name, _ in sections]
+        return f"Error: '{entry['name']}' {problem}. Use one of: {'; '.join(map(' > '.join, choices))}"
+
+    def most(node: str | dict) -> int:
+        return max(map(posts, vocab.tags_under([node])))
+
+    # Every line with the ones it is below, which a page that starts in the middle repeats.
+    rows: list[tuple[list[str], str]] = []
+
+    def write(nodes: list, above: list[str]) -> None:
+        # The tags come before the sections, which would seem to hold what follows them.
+        for node in sorted(nodes, key=lambda n: (isinstance(n, dict) and "name" in n, -most(n))):
+            _, kind, name, under = next(vocab.walk([node]))
+            line = "  " * len(above) + (f"{mark(name)}, {posts(name)} posts" if kind == "tag" else f"{name}:")
+            rows.append((above, line))
+            write(under, [*above, line])
+
+    write(matches[0][1], [])
     start = max(0, offset)
     end = start + _BROWSE_MAX
-    lines = [f"{mark(t)}, {vocabulary.tags[t][1]} posts" for t in common(tags)[start:end]]
-    if len(tags) > end:
-        lines.append(f"and {len(tags) - end} less common tags: offset={end}")
-    return "\n".join(lines) or f"'{section}' has {len(tags)} tags"
+    page = rows[start:end]
+    lines = [*(page[0][0] if page else []), *(line for _, line in page)]
+    if len(rows) > end:
+        lines.append(f"and {len(rows) - end} more lines: offset={end}")
+    return "\n".join(lines) or f"'{section}' has {len(rows)} lines"
 
 
 @mcp.tool()

@@ -5,9 +5,10 @@ A vocabulary is data in `data/vocabulary/<name>/`:
 
   tags.json      {"tags": [[tag, category, post_count], ...], "aliases": {alias: tag}}
   taxonomy.json  {tag: {"kind", "slot", "group", "explicit"}}         (optional)
-  groups.json    {"groups": [{"name", "area", "explicit", "sections": {name: [tag, ...]}}, ...],
-                 "explicit": [tag, ...]}: the wiki's tag groups, to browse by; a tag can be
-                 in several (optional)
+  groups.json    {"groups": [{"name", "area", "explicit", "under": [node, ...]}, ...],
+                 "explicit": [tag, ...]}: the wiki's tag groups, to browse by, with its levels.
+                 A node is a tag, {"tag", "under"} for a tag with others below it, or
+                 {"name", "under"} for a section; a tag can be in several (optional)
   characters.json {tag: {"series", "count", "appearance", "outfit", "sample"}}  (optional)
   info.json      {"description", "search_kinds", "outside", "outside_reason"}  (optional)
 
@@ -27,6 +28,7 @@ import json
 import math
 import re
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -101,6 +103,21 @@ def normalize(tag: str) -> str:
     return " ".join(text.lower().replace("_", " ").split())
 
 
+def walk(nodes: list, path: tuple[str, ...] = ()) -> Iterator[tuple[tuple[str, ...], str, str, list]]:
+    """(path to it, "tag" or "name", its name, what is below it) for all of an outline of
+    groups.json, in the wiki's order."""
+    for node in nodes:
+        kind = "name" if isinstance(node, dict) and "name" in node else "tag"
+        name, under = (node[kind], node["under"]) if isinstance(node, dict) else (node, [])
+        yield path, kind, name, under
+        yield from walk(under, (*path, name))
+
+
+def tags_under(nodes: list) -> Iterator[str]:
+    """Every tag of an outline; one filed in two places comes twice."""
+    return (name for _, kind, name, _ in walk(nodes) if kind == "tag")
+
+
 @dataclass
 class Vocabulary:
     name: str
@@ -139,10 +156,10 @@ class Vocabulary:
         return next((group for called in (wanted, f"{wanted} tags") for group in self.groups
                      if group["name"] == called), None)
 
-    def groups_of(self, tag: str) -> list[tuple[str, str]]:
-        """(group, section) for every place the wiki files `tag` under."""
-        return [(group["name"], section) for group in self.groups
-                for section, tags in group["sections"].items() if tag in tags]
+    def groups_of(self, tag: str) -> list[tuple[str, ...]]:
+        """Every place the wiki files `tag` under: the group, its sections and the tags above it."""
+        return [(group["name"], *path) for group in self.groups
+                for path, kind, name, _ in walk(group["under"]) if kind == "tag" and name == tag]
 
     def _entry(self, tag: str) -> dict:
         category, count = self.tags[tag]

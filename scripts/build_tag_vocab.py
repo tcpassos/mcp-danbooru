@@ -154,7 +154,7 @@ def fetch_wiki(tags: list[str]) -> dict[str, str]:
 
 def group_tags() -> list[str]:
     """The tags of the Danbooru tag groups."""
-    return sorted({t.replace(" ", "_") for g in vocab.default().groups for found in g["sections"].values() for t in found})
+    return sorted({t.replace(" ", "_") for g in vocab.default().groups for t in vocab.tags_under(g["under"])})
 
 
 def fill_from_wiki(tags: list[str], descriptions: dict[str, str]) -> None:
