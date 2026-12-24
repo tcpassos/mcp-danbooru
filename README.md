@@ -21,7 +21,7 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 **Credits / attribution**
 
-- Tag descriptions: [**patvessel/danbooru-rag-G-v3**](https://huggingface.co/datasets/patvessel/danbooru-rag-G-v3) (licensed **CC-BY-SA-4.0**, as is the shortened copy in `data/tag_vocab/descriptions.json`), a cleaned form of the Danbooru tag wiki ([patvessel/danbooru-wiki-2606](https://huggingface.co/datasets/patvessel/danbooru-wiki-2606)). Wiki content © its Danbooru contributors.
+- Tag descriptions: [**patvessel/danbooru-rag-G-v3**](https://huggingface.co/datasets/patvessel/danbooru-rag-G-v3) (licensed **CC-BY-SA-4.0**, as is the shortened copy in `data/tag_vocab/descriptions.json`), a cleaned form of the Danbooru tag wiki ([patvessel/danbooru-wiki-2606](https://huggingface.co/datasets/patvessel/danbooru-wiki-2606)). The texts of tags that dataset leaves out are read from the wiki itself, through its API, and belong to its contributors.
 - Embedding model: [**sentence-transformers/all-MiniLM-L6-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 - Runtime embeddings via [**fastembed**](https://github.com/qdrant/fastembed) (ONNX, no PyTorch).
 
@@ -31,14 +31,14 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 ### Tag groups (`browse_tags`)
 
-`groups.json` holds the tag groups of the Danbooru wiki, with their sections, in the areas its [index](https://danbooru.donmai.us/wiki_pages/tag_groups) files them under. A tag is in every group and section that lists it, unlike in the taxonomy, which gives each tag one kind.
+`groups.json` holds the tag groups of the Danbooru wiki, with their sections, in the areas its [index](https://danbooru.donmai.us/wiki_pages/tag_groups) files them under. A tag is in every group and section that lists it, unlike in the taxonomy, which gives each tag one kind. Asked about one tag, `browse_tags` also says what it means, from `data/tag_vocab/descriptions.json`, which covers the tags of the groups however rare they are.
 
 ```bash
 uv run python scripts/build_groups.py --dry-run   # only the report
 uv run python scripts/build_groups.py
 ```
 
-A group the wiki adds later comes in with the next run, and the report names it. Only tags of the index are kept, so run it again after refreshing the snapshot.
+A group the wiki adds later comes in with the next run, and the report names it. Run `uv run --extra build python scripts/build_tag_vocab.py --descriptions` afterwards, so that its tags have their meanings. Only tags of the index are kept, so run it again after refreshing the snapshot.
 
 ### Refreshing the tag snapshot
 
@@ -73,7 +73,7 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 | `check_tags(tags)` | Checks a list of tags against the Danbooru index (tags with at least 100 posts): `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
-| `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section, or the groups a tag is in. |
+| `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section, or what a tag means and the groups it is in. |
 | `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), from co-occurrence data. |
 
 ## Prompts

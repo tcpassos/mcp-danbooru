@@ -26,6 +26,7 @@ import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -147,6 +148,17 @@ def _build(meta: list[dict], descriptions: dict[str, str], vectors: np.ndarray,
     return index
 
 
+@lru_cache(maxsize=1)
+def _descriptions() -> dict[str, str]:
+    return json.loads(DESC_PATH.read_text(encoding="utf-8"))
+
+
+def describe(tag: str) -> str:
+    """What the wiki says a tag means, or an empty string. It also knows the rarer tags of
+    the tag groups, which the search leaves out."""
+    return _descriptions().get(tag.replace(" ", "_"), "")
+
+
 def _load_artifact() -> _Index:
     global _index
     if _index is None:
@@ -156,7 +168,7 @@ def _load_artifact() -> _Index:
                                         "Build it with: python scripts/build_tag_vocab.py")
         _index = _build(
             json.loads(META_PATH.read_text(encoding="utf-8")),
-            json.loads(DESC_PATH.read_text(encoding="utf-8")),
+            _descriptions(),
             np.load(EMB_PATH).astype(np.float32), vocab.default().aliases)
     return _index
 

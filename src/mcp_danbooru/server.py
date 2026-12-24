@@ -534,7 +534,8 @@ def browse_tags(group: str | None = None, section: str | None = None, tag: str |
     Args:
         group: A group's name. Alone, it lists the group's sections with their commonest tags.
         section: A section of that group: lists its tags, most common first.
-        tag: A tag: says which groups and sections it is in. It does not go with a group.
+        tag: A tag: says what it means and which groups and sections it is in. It does not go
+            with a group.
         offset: Where to start in a section's tags, to go on with a long one.
 
     With no arguments it lists every group. A few of them name brands, real people or game
@@ -555,10 +556,14 @@ def browse_tags(group: str | None = None, section: str | None = None, tag: str |
         found = vocabulary.check(tag)
         name = found["use"] if found["status"] == "alias" else vocab.normalize(tag)
         places = vocabulary.groups_of(name)
-        if not places:
-            return f"'{name}' is in no tag group" + (
-                "." if found["status"] in ("ok", "alias") else " and is not a known tag; try check_tags.")
-        return "\n".join([f"{mark(name)} is in:", *(f"{where} > {part}" for where, part in places)])
+        meaning = _meaning(tag_search.describe(name))
+        lines = [f"{mark(name)}: {meaning}"] if meaning else []
+        if places:
+            lines += [f"{mark(name)} is in:", *(f"{where} > {part}" for where, part in places)]
+        else:
+            lines.append(f"'{name}' is in no tag group" + (
+                "." if found["status"] in ("ok", "alias") else " and is not a known tag; try check_tags."))
+        return "\n".join(lines)
 
     if not group:
         if section:
