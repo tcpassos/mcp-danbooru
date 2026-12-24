@@ -1,5 +1,5 @@
 {
-  "description": "Danbooru tags with at least 100 posts: general, character and series (copyright) tags. Artist and meta tags are not included.",
+  "description": "Danbooru tags in use by the snapshot's date (`until`): general, character and series (copyright) tags. Artist and meta tags are not included.",
   "search_kinds": [
     "appearance",
     "garment",

@@ -124,7 +124,7 @@ def test_report_counts_what_is_added():
     new = refresh.Snapshot(tags=[["a", 0, 320], ["c", 3, 150], ["d", 4, 120], ["e", 4, 90]],
                            aliases={"x": "c", "y": "d"})
     text = refresh.report(old, new, dt.date(2026, 12, 21), dt.date(2025, 9, 30),
-                          described={"e"}, without_cooccurrence=2)
+                          described={"e"})
     assert "up to 2025-09-30" in text
     assert "Tags: 2 -> 4, +2 (2 character); none removed" in text
     assert "Tags that changed category: 1" in text

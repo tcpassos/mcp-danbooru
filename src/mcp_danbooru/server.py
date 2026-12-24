@@ -34,8 +34,8 @@ except ImportError:
     import tag_search  # type: ignore[no-redef]  # run as a script
     import vocab  # type: ignore[no-redef]
 
-# Load local CSV index from the bundled data/ directory (no env vars needed).
-# Falls back to Danbooru HTTP API only if the CSV files are not present.
+# Tags used together, from the bundled data/ directory (no env vars needed).
+# Falls back to the Danbooru HTTP API only if the index cannot be made.
 try:
     _cooc_index: CooccurrenceIndex | None = CooccurrenceIndex()
 except Exception:

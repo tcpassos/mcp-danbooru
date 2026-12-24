@@ -1,4 +1,4 @@
-"""Related tag lookup — local CSV index (primary) with HTTP API fallback.
+"""Related tag lookup — local index (primary) with HTTP API fallback.
 
 Core logic is kept separate from the MCP layer so it can be tested in isolation
 and reused in other projects without the MCP framework.
@@ -7,15 +7,12 @@ Usage:
     import asyncio
     from mcp_danbooru.related_tags import get_related_tags, CooccurrenceIndex, CATEGORY_GENERAL
 
-    # With local CSV (no API key needed):
-    index = CooccurrenceIndex(
-        cooc_csv="/path/to/danbooru_tags_cooccurrence.csv",
-        tags_csv="/path/to/danbooru_tags.csv",
-    )
+    # With the bundled data (no API key needed):
+    index = CooccurrenceIndex()
     tags = asyncio.run(get_related_tags("cunnilingus", limit=15, _index=index))
     tags = asyncio.run(get_related_tags("2girls, cunnilingus", limit=15, _index=index))
 
-    # Without CSV (falls back to Danbooru HTTP API):
+    # Without it (falls back to Danbooru HTTP API):
     tags = asyncio.run(get_related_tags("cunnilingus", limit=15))
 """
 from __future__ import annotations
@@ -25,10 +22,14 @@ import os
 import re
 import asyncio
 import logging
+import sqlite3
+import zlib
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 import httpx
+import numpy as np
 
 logger = logging.getLogger(__name__)
 
@@ -68,45 +69,56 @@ def clear_cache() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Local CSV index
+# Local index
 # ---------------------------------------------------------------------------
 
 # Inside the package when installed from a wheel; the repository's data/ otherwise.
 _DATA_DIR = (Path(__file__).resolve().parent / "data" if (Path(__file__).resolve().parent / "data").is_dir() else Path(__file__).resolve().parents[2] / "data")
-_DEFAULT_COOC_CSV = _DATA_DIR / "danbooru_tags_cooccurrence.csv"
+_DEFAULT_RELATED_DB = _DATA_DIR / "related.sqlite"
 _DEFAULT_TAGS_CSV = _DATA_DIR / "danbooru_tags.csv"
 
 
+def pack(ids: np.ndarray, posts: np.ndarray) -> bytes:
+    """The related tags of one tag, most posts first, for the `related` table: the ids and
+    the drop in posts from each to the next, compressed with like bytes side by side."""
+    drops = np.concatenate([posts[:1], posts[:-1] - posts[1:]])
+    numbers = np.concatenate([ids, drops]).astype("<u4")
+    return zlib.compress(numbers.view(np.uint8).reshape(-1, 4).T.tobytes(), 9)
+
+
+def unpack(blob: bytes) -> tuple[np.ndarray, np.ndarray]:
+    """The ids and the posts that `pack` wrote."""
+    planes = np.frombuffer(zlib.decompress(blob), np.uint8).reshape(4, -1)
+    ids, drops = planes.T.copy().view("<u4").reshape(2, -1).astype(np.int64)
+    drops[1:] *= -1
+    return ids, np.cumsum(drops)
+
+
 class CooccurrenceIndex:
-    """Tag co-occurrence index built from danbooru_tags_cooccurrence.csv.
+    """Tags used together on Danbooru, from data/related.sqlite (scripts/build_related.py).
 
-    Scans the CSV lazily per queried tag and caches results in-process.
-    This avoids loading the full 98 MB file into memory while still giving
-    instant responses for any tag that has been queried before.
-
-    Defaults to the data/ directory bundled with this package — no env vars
-    or external configuration needed.
+    Reads one row per tag asked about and keeps it in memory; the file itself is never
+    loaded. Defaults to the data/ directory bundled with this package — no env vars or
+    external configuration needed.
 
     Args:
-        cooc_csv: Path to danbooru_tags_cooccurrence.csv. Defaults to the
-                  bundled data/danbooru_tags_cooccurrence.csv.
+        related_db: Path to related.sqlite. Defaults to the bundled one.
         tags_csv: Path to danbooru_tags.csv for category filtering. Defaults
                   to the bundled data/danbooru_tags.csv.
     """
 
     def __init__(
         self,
-        cooc_csv: str | Path | None = None,
+        related_db: str | Path | None = None,
         tags_csv: str | Path | None = None,
         characters_jsonl: str | Path | None = None,
     ) -> None:
-        cooc_csv = cooc_csv or _DEFAULT_COOC_CSV
         tags_csv = tags_csv or _DEFAULT_TAGS_CSV
         characters_jsonl = characters_jsonl or (_DATA_DIR / "characters.jsonl")
-        self._cooc_csv = Path(cooc_csv)
+        self._related_db = Path(related_db or _DEFAULT_RELATED_DB)
         self._tags_csv = Path(tags_csv) if tags_csv else None
         self._characters_jsonl = Path(characters_jsonl)
-        self._tag_cache: dict[str, list[tuple[str, float]]] = {}
+        self._tag_cache: dict[str, list[tuple[str, int]]] = {}
         self._categories: dict[str, int] | None = None
         self._character_traits: frozenset[str] | None = None
 
@@ -157,26 +169,23 @@ class CooccurrenceIndex:
         self._categories = cats
         return cats
 
-    def _scan(self, tag: str) -> list[tuple[str, float]]:
-        """Scan the co-occurrence CSV for all entries involving *tag*."""
-        results: list[tuple[str, float]] = []
+    def related(self, tag: str) -> list[tuple[str, int]]:
+        """The tags most often used with *tag* and the posts they share, most first."""
         try:
-            with self._cooc_csv.open(encoding="utf-8", newline="") as f:
-                reader = csv.reader(f)
-                next(reader, None)  # skip header
-                for row in reader:
-                    if len(row) < 3:
-                        continue
-                    tag_a, tag_b = row[0], row[1]
-                    count = float(row[2])
-                    if tag_a == tag:
-                        results.append((tag_b, count))
-                    elif tag_b == tag:
-                        results.append((tag_a, count))
-        except Exception as exc:
-            logger.warning("CooccurrenceIndex: scan failed for %r: %s", tag, exc)
-        results.sort(key=lambda x: -x[1])
-        return results
+            uri = f"{self._related_db.resolve().as_uri()}?mode=ro&immutable=1"
+            with closing(sqlite3.connect(uri, uri=True)) as db:
+                row = db.execute("SELECT found FROM related JOIN tags USING (id) WHERE name = ?",
+                                 (tag,)).fetchone()
+                if row is None:
+                    return []
+                ids, posts = unpack(row[0])
+                names = dict(db.execute(
+                    f"SELECT id, name FROM tags WHERE id IN ({','.join('?' * len(ids))})",
+                    ids.tolist()))
+        except sqlite3.Error as exc:
+            logger.warning("CooccurrenceIndex: lookup failed for %r: %s", tag, exc)
+            return []
+        return [(names[i], count) for i, count in zip(ids.tolist(), posts.tolist())]
 
     def get_category(self, tag: str) -> int:
         return self._load_categories().get(tag, CATEGORY_GENERAL)
@@ -214,7 +223,7 @@ class CooccurrenceIndex:
         _char_traits = self._load_character_traits() if exclude_character_traits else frozenset()
         _noise = self._NOISE_TAGS if exclude_character_traits else frozenset()
 
-        def _filter(entries: list[tuple[str, float]]) -> list[tuple[str, float]]:
+        def _filter(entries: list[tuple[str, int]]) -> list[tuple[str, int]]:
             out = []
             for related, count in entries:
                 if related in _exclude_norm:
@@ -232,10 +241,10 @@ class CooccurrenceIndex:
             return out
 
         # Fetch and cache per-tag results.
-        per_tag: list[list[tuple[str, float]]] = []
+        per_tag: list[list[tuple[str, int]]] = []
         for tag in normalised_inputs:
             if tag not in self._tag_cache:
-                self._tag_cache[tag] = self._scan(tag)
+                self._tag_cache[tag] = self.related(tag)
             per_tag.append(_filter(self._tag_cache[tag]))
 
         if not any(per_tag):
@@ -406,7 +415,7 @@ async def get_related_tags(
             Optional ``httpx.AsyncClient`` for testing / custom transports.
             A default client is created when ``None``.
         _index:
-            Optional :class:`CooccurrenceIndex` built from local CSV files.
+            Optional :class:`CooccurrenceIndex` (the bundled data).
             When provided the HTTP API is not called at all — results come
             entirely from the index.  Takes priority over ``_client``.
 
@@ -416,7 +425,7 @@ async def get_related_tags(
         *intersection* of each tag's related set, ranked by average similarity
         position.
     """
-    # Fast path: use local CSV index when available.
+    # Fast path: use the local index when available.
     if _index is not None:
         _cats = DEFAULT_CATEGORIES if categories is _UNSET else ([] if categories is None else list(categories))
         return _index.query(

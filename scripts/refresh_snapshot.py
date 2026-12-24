@@ -26,17 +26,22 @@ It rewrites:
                                        that column)
   data/vocabulary/danbooru/info.json   gains `snapshot` (date, until, source, min_posts)
 
-and then the suggest_tags embeddings (data/tag_vocab/, scripts/build_tag_vocab.py, which
-takes the general tags with enough posts to be good suggestions).
+and then runs, in this order, what is built on that list:
 
-Not refreshed here: taxonomy.json is built from the wiki's tag-group pages, not from the
-tag list (scripts/build_taxonomy.py, run on its own and read its diff), and the
-co-occurrence table and characters.jsonl have no source that can be refreshed this way.
-The report counts what in them does not cover the new tags.
+  scripts/build_groups.py     the wiki's tag groups
+  scripts/build_tag_vocab.py  the descriptions and the suggest_tags embeddings, which take
+                              the general tags with enough posts to be good suggestions
+  scripts/build_related.py    the tags used together
+
+Not refreshed here: taxonomy.json (scripts/build_taxonomy.py, run on its own and read its
+diff) and characters.jsonl, which has no source that can be refreshed this way. The report
+counts the new characters it does not describe.
 
 When to run it: when the image model the server feeds changes, with that model's cutoff.
+Without `--until` it keeps the cutoff of the last run, and picks up what changed on the wiki.
 Run it from a home connection: Danbooru sits behind Cloudflare, which often turns away
-cloud servers. It reads the public API (about 500 requests, one per second), then the embeddings rebuild downloads the wiki descriptions and embeds them.
+cloud servers. It reads the public API (about 500 requests, one per second); the steps after it read the wiki and download
+the posts (5 GB, once).
 
     uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --dry-run --report report.md
     uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --report report.md
@@ -64,7 +69,6 @@ VOCAB = DATA / "vocabulary" / "danbooru"
 TAGS_JSON = VOCAB / "tags.json"
 INFO_JSON = VOCAB / "info.json"
 TAGS_CSV = DATA / "danbooru_tags.csv"
-COOC_CSV = DATA / "danbooru_tags_cooccurrence.csv"
 CHARACTERS = DATA / "characters.jsonl"
 
 API = "https://danbooru.donmai.us"
@@ -127,6 +131,14 @@ def _get(client: httpx.Client, path: str, query: dict[str, str], delay: float) -
     raise RefreshError(f"{path}: Danbooru kept asking to slow down (HTTP 429); try again later")
 
 
+def fetch_aliases(client: httpx.Client, delay: float = DELAY) -> list[dict]:
+    """Every active tag alias."""
+    return fetch_all(client, "/tag_aliases.json", {
+        "search[status]": "active",
+        "only": "id,antecedent_name,consequent_name,created_at",
+    }, delay)
+
+
 NAMES_PER_REQUEST = 50   # names asked for at once by `search[name_comma]`
 
 
@@ -144,10 +156,7 @@ def fetch(client: httpx.Client, min_posts: int, until: dt.date, indexed: set[str
         "only": "id,name,category,post_count",
     }, delay)
     time.sleep(delay)
-    aliases = fetch_all(client, "/tag_aliases.json", {
-        "search[status]": "active",
-        "only": "id,antecedent_name,consequent_name,created_at",
-    }, delay)
+    aliases = fetch_aliases(client, delay)
     # Renamed after `until` into a name born after it: the old name is what the model
     # learned. It has no posts left, so the tag list above misses it.
     existed = indexed | {t["name"] for t in tags}
@@ -277,21 +286,8 @@ def _character_entries() -> set[str]:
         return {json.loads(line).get("name") for line in f if line.strip()}
 
 
-def _without_cooccurrence(snapshot: Snapshot) -> int:
-    """General tags of the new snapshot that the co-occurrence table never mentions."""
-    if not COOC_CSV.exists():
-        return 0
-    seen: set[str] = set()
-    with COOC_CSV.open(encoding="utf-8", newline="") as f:
-        rows = csv.reader(f)
-        next(rows, None)
-        for row in rows:
-            seen.update(row[:2])
-    return sum(1 for name, category, _ in snapshot.tags if category == 0 and name not in seen)
-
-
 def report(old: Snapshot, new: Snapshot, today: dt.date, until: dt.date, *,
-           described: set[str], without_cooccurrence: int, show: int = 40) -> str:
+           described: set[str], show: int = 40) -> str:
     """What the refresh adds, in markdown. `described`: the character tags that
     characters.jsonl covers."""
     old_tags = {t[0]: t for t in old.tags}
@@ -312,7 +308,6 @@ def report(old: Snapshot, new: Snapshot, today: dt.date, until: dt.date, *,
         f"- Aliases: {len(old.aliases)} -> {len(new.aliases)} "
         f"(+{len(alias_added)}, {len(alias_changed)} now lead elsewhere)",
         f"- New character tags that characters.jsonl does not describe: {len(undescribed)}",
-        f"- General tags with no co-occurrence data: {without_cooccurrence}",
         "",
         "### Most used of the added tags",
         *[f"- `{n}` ({CATEGORIES[new_tags[n][1]]}, {new_tags[n][2]} posts)" for n in added[:show]],
@@ -330,20 +325,32 @@ def report(old: Snapshot, new: Snapshot, today: dt.date, until: dt.date, *,
 
 # --------------------------------------------------------------------------- main
 
-def rebuild_embeddings() -> None:
-    print("Running build_tag_vocab.py ...", file=sys.stderr)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_tag_vocab.py")], check=True, cwd=ROOT)
+def rebuild(until: dt.date) -> None:
+    """Everything built on the tag list. The descriptions cover the tags of the groups, so
+    the groups come first."""
+    for script, *options in (("build_groups.py",), ("build_tag_vocab.py",),
+                             ("build_related.py", "--until", until.isoformat())):
+        print(f"Running {script} ...", file=sys.stderr)
+        subprocess.run([sys.executable, str(ROOT / "scripts" / script), *options], check=True, cwd=ROOT)
+
+
+def last_until() -> dt.date | None:
+    until = json.loads(INFO_JSON.read_text(encoding="utf-8")).get("snapshot", {}).get("until")
+    return dt.date.fromisoformat(until) if until else None
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="fetch and report, write nothing")
     parser.add_argument("--report", type=Path, help="also write the report (markdown) here")
-    parser.add_argument("--until", type=dt.date.fromisoformat, required=True,
-                        help="the image model's training-data cutoff, YYYY-MM-DD")
+    parser.add_argument("--until", type=dt.date.fromisoformat, default=last_until(),
+                        help="the image model's training-data cutoff, YYYY-MM-DD (default: the last run's)")
     parser.add_argument("--min-posts", type=int, default=MIN_POSTS,
                         help=f"smallest post count a tag needs to be indexed (default {MIN_POSTS})")
     args = parser.parse_args(argv)
+
+    if args.until is None:
+        parser.error("--until is needed: there is no earlier run to take the date from")
 
     today = dt.date.today()
     print(f"Reading {API} ...", file=sys.stderr)
@@ -361,8 +368,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     new = build(tag_records, alias_records, args.until, args.min_posts, previous=old,
                 renamed_records=renamed_records, target_records=target_records)
-    text = report(old, new, today, args.until, described=_character_entries(),
-                  without_cooccurrence=_without_cooccurrence(new))
+    text = report(old, new, today, args.until, described=_character_entries())
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
@@ -370,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     write(new, args.min_posts, today, args.until)
-    rebuild_embeddings()
+    rebuild(args.until)
     print("Done. Read the report and `git diff --stat` before committing.", file=sys.stderr)
     return 0
 
