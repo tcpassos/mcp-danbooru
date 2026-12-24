@@ -126,7 +126,7 @@ def test_every_grouped_tag_is_in_the_index(danbooru):
 
 def test_a_tag_keeps_all_its_groups(danbooru):
     groups = {place[0] for place in danbooru.groups_of("looking back")}
-    assert {"posture", "eyes tags"} <= groups
+    assert {"eyes tags", "verbs and gerunds"} <= groups
 
 
 def test_browse_tags_goes_from_groups_to_sections_to_tags():

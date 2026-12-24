@@ -20,11 +20,11 @@ import json
 import re
 import sys
 import time
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_taxonomy import _NOT_TAGS, CURATED, VOCAB, clean_header, fetch_page  # noqa: E402
+from build_taxonomy import _NOT_TAGS, VOCAB, clean_header, fetch_page  # noqa: E402
 
 from mcp_danbooru.vocab import tags_under, walk  # noqa: E402
 
@@ -59,15 +59,6 @@ EXPLICIT_WORDS = re.compile(
     r"butt plug|sybian|onahole|aneros|tenga|cock ring|fingering|cameltoe|crotchless|no panties|bondage|bdsm|"
     r"gang ?bang|orgy|vulva|labia|mons pubis|cleft of venus|gags?|chastity|strap-on|lube|gimp suit|"
     r"lactation|breasts? out|ass grab|groping|breast grab)\b")
-
-#: Tags the group's own page does not list: (group, subsection) -> tags.
-ADDED: dict[tuple[str, str], list[str]] = {
-    ("posture", "basic positions"): ["sitting backwards"],
-    ("posture", "other postures potentially involving the whole body"): ["dogeza"],
-    ("posture", "posture of the head"): ["looking back"],
-    ("posture", "hugging doable by two or more characters"): ["arm hug"],
-    ("face tags", "emotions"): [tag for tag, entry in CURATED.items() if entry["kind"] == "expression"],
-}
 
 _HEADER = re.compile(r"\s*h([1-6])(?:#[\w-]+)?\.\s*(.+)", re.I)
 # As in build_taxonomy, with the text shown.
@@ -207,12 +198,6 @@ def parse_group(body: str) -> list[dict]:
     return top
 
 
-def _nodes(outline: list[dict]) -> Iterator[dict]:
-    for node in outline:
-        yield node
-        yield from _nodes(node["under"])
-
-
 def _join(found: list, nodes: list) -> list:
     """Add nodes to a list of them, each tag or title once: what a second one has below it
     joins the first."""
@@ -260,15 +245,6 @@ def build(bodies: dict[str, tuple[str, str]], tags: dict[str, str], aliases: dic
             return tag if tags.get(tag) in CATEGORIES.get(name, {"general"}) else None
 
         outline = parse_group(body)
-        listed = list(_nodes(outline))
-        already = {tag for node in listed for tag in node["tags"]}
-        for (group, section), extra in ADDED.items():
-            if group == name:
-                title = next((node for node in listed if node["text"] == section and not node["tags"]), None)
-                if title is None:
-                    title = {"text": section, "tags": [], "under": []}
-                    outline.append(title)
-                title["under"] += [{"text": tag, "tags": [tag], "under": []} for tag in extra if tag not in already]
         under = _resolve(outline, name_of)
         if under:
             entry: dict = {"name": name, "area": area}
