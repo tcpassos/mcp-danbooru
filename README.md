@@ -67,7 +67,7 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 
 ### Dictionary page data
 
-`scripts/build_dictionary.py` builds the data of a page that shows every tag by group, with its meaning and what it goes with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `dictionary/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
+`scripts/build_dictionary.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `dictionary/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
 
 ```bash
 uv run --extra build python scripts/build_dictionary.py <page folder>                               # the same page again
@@ -78,14 +78,17 @@ It needs about 12 GB of memory. Read the report and the diff of `data/` and `dic
 
 `--refresh` keeps the snapshot's cutoff, so tags created on Danbooru after it do not come in. To add them, move the cutoff first with `refresh_snapshot.py --until <cutoff>`. A new tag shows its meaning and no picture: the script draws nothing.
 
-The page shows every general tag, and every character or series tag, that is in a tag group. It leaves out:
+**Which tags enter the page** is decided by [`dictionary/rules.toml`](dictionary/rules.toml), a list of rules in one format:
 
-| Tags | Where the rule is |
-|---|---|
-| General tags in no group with fewer than 50 posts | `LOOSE_POSTS` in `scripts/build_dictionary.py` |
-| Character and series tags in no group | `Tree` in `scripts/build_dictionary.py` |
-| Tags that sexualize minors, told by their names and meanings | `Safety` in `scripts/build_dictionary.py` |
-| Artist and meta tags, which the index does not hold | `CATEGORIES` in `scripts/refresh_snapshot.py` |
+```toml
+[[rule]]
+name = "about people"
+include = { in = "people" }
+```
+
+A tag goes down the list and the first rule it meets includes or excludes it; one that meets none is left out. The top of the file says what a rule can ask. As it is, a tag has to be used enough, not sexualize children and involve people: "holding laptop" enters, "laptop" does not. Which groups are about people is a list in the same file, with whole areas of the wiki (body, attire, sex) and single groups. A new group in another area stays out until it is added there; the report names the groups in no list.
+
+Change the file and run the script without `--refresh` to see the result, with the number of tags each rule decided. Three kinds of tags never get this far: characters and series in no group (`Tree` in `scripts/build_dictionary.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `scripts/refresh_snapshot.py`). None of this touches the search tools, which see every tag.
 
 ## Tools
 
