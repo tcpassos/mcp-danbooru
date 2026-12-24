@@ -27,7 +27,7 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 ## Tag index (`check_tags`, `search_tags`)
 
-`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags with at least 100 posts, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki renamed or dropped since the last build is kept while the index still has it.
+`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags in use by the model's cutoff, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki renamed or dropped since the last build is kept while the index still has it.
 
 ### Tag groups (`browse_tags`)
 
@@ -49,15 +49,21 @@ The index is there to match the tags the image model learned, so it is brought u
 - indexes a tag renamed after the cutoff into a name born after it under its old name, the one the model learned, with the new name as its alias (`pokemon_sword_and_shield` leads to `pokemon_swsh`). When both names existed by the cutoff (`china_dress` and `qipao`), both are indexed;
 - never removes a tag or an alias. Danbooru keeps renaming and retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before the change knows the old name.
 
-It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` data. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`, and so is `groups.json`, with `build_groups.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
+It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then runs what is built on them: `build_groups.py`, `build_tag_vocab.py` and `build_related.py`. Two files stay as they are: `taxonomy.json`, which is rebuilt on its own with `build_taxonomy.py`, and `characters.jsonl`, whose missing characters the report counts.
 
 ```bash
 # Anima's anime training data has a September 2025 cutoff
 uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --dry-run --report report.md
 uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --report report.md
+# the same cutoff again, to pick up what changed on the wiki
+uv run --extra build python scripts/refresh_snapshot.py
 ```
 
 Run it when the model it serves changes, with that model's cutoff, and from a home connection: Danbooru's Cloudflare often turns away cloud servers. Use the report as the pull request description, and tag a release after the merge.
+
+### Tags used together (`get_related_tags`)
+
+`related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post up to the cutoff. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py --until <cutoff>` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked), and from the Danbooru API for posts newer than it. A renamed tag answers with the posts of the tag that replaced it; a tag Danbooru retired or emptied keeps the related tags it had.
 
 ## Tools
 
@@ -70,11 +76,11 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 | `get_character_outfit(name)` | Returns clothing tags only. |
 | `get_character_variants(name, max_results)` | Lists costume/form variants of a character. |
 | `list_series_characters(series, max_results)` | Lists all characters from a franchise, sorted by popularity. |
-| `check_tags(tags)` | Checks a list of tags against the Danbooru index (tags with at least 100 posts): `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
+| `check_tags(tags)` | Checks a list of tags against the Danbooru index: `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
 | `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section with their levels, or what a tag means, where it is filed and the tags below it. |
-| `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), from co-occurrence data. |
+| `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), most posts in common first. |
 
 ## Prompts
 

@@ -26,6 +26,7 @@ dev = [
 build = [
     "pyarrow>=15",
     "huggingface-hub>=0.20",
+    "scipy>=1.11",
 ]
 
 [project.scripts]
