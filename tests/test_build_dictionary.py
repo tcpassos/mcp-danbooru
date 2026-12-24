@@ -27,9 +27,24 @@ def tree():
 
 
 @pytest.fixture(scope="module")
-def safety(tree):
-    meanings = json.loads(dictionary.MEANINGS.read_text(encoding="utf-8"))
-    return dictionary.Safety(tree, meanings, dictionary.closest_groups(tree))
+def close(tree):
+    return dictionary.closest_groups(tree)
+
+
+@pytest.fixture(scope="module")
+def meanings():
+    return json.loads(dictionary.MEANINGS.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def safety(tree, close, meanings):
+    return dictionary.Safety(tree, meanings, close)
+
+
+@pytest.fixture(scope="module")
+def page(tree, close, safety, meanings):
+    pictures = json.loads(dictionary.PICTURES.read_text(encoding="utf-8"))
+    return dictionary.Page(tree, dictionary.Rules(tree, meanings, close, pictures), safety, pictures)
 
 
 def group(*under):
@@ -53,11 +68,75 @@ def test_a_tag_in_no_group_goes_where_its_kinds_are(tree):
     assert "dogeza" not in tree.groups["posture"].listed
 
 
-def test_every_drawn_tag_is_shown(tree, safety):
-    pictures = json.loads(dictionary.PICTURES.read_text(encoding="utf-8"))
-    page = dictionary.Page(tree, safety, pictures)
-    assert not set(pictures) - set(page.ids)
-    assert set(page.ids) == set(tree.all) - safety.out
+def test_every_drawn_tag_is_shown(page):
+    assert not set(page.pictures) - set(page.ids)
+    assert set(page.ids) == set(page.tree.all) - page.out
+
+
+@pytest.mark.parametrize("person, thing", [
+    ("holding laptop", "laptop"), ("holding sword", "sword"), ("cat girl", "cat"), ("on scooter", "scooter"),
+    ("climbing tree", "tree"), ("horns", "gun"), ("wet clothes", "food"), ("arm tattoo", "blue sky"), ("smile", "car"), ("cowboy shot", "airplane")])
+def test_only_what_involves_people_enters(page, person, thing):
+    assert person in page.ids and thing not in page.ids
+
+
+def decide(monkeypatch, tree, close, *rules, drawn=()):
+    read = {**dictionary.rules(), "rule": [{"name": str(i), **rule} for i, rule in enumerate(rules)]}
+    with monkeypatch.context() as patch:
+        patch.setattr(dictionary, "rules", lambda: read)
+        return dictionary.Rules(tree, {}, close, drawn).included
+
+
+def test_the_first_rule_a_tag_meets_decides(tree, close, monkeypatch):
+    girls, everything = {"exclude": {"last_word": "persons"}}, {"include": {"posts_below": 10 ** 9}}
+    assert decide(monkeypatch, tree, close, everything, girls) == set(tree.all)
+    left = decide(monkeypatch, tree, close, girls, everything)
+    assert "cat girl" not in left and "smile" in left
+    assert decide(monkeypatch, tree, close, girls) == set()
+
+
+def test_a_rule_and_its_list_can_be_added_in_the_file(tree, close, monkeypatch, tmp_path):
+    text = dictionary.RULES.read_text(encoding="utf-8")
+    text = text.replace("# Lists of words", '[[rule]]\nname = "weapons"\ninclude = { in = "weapons" }\n\n# Lists of words')
+    (tmp_path / "rules.toml").write_text(text + '\n[groups.weapons]\nareas = []\ngroups = ["weapons"]\n', encoding="utf-8")
+    monkeypatch.setattr(dictionary, "RULES", tmp_path / "rules.toml")
+    monkeypatch.setattr(dictionary, "rules", dictionary.cache(dictionary.rules.__wrapped__))
+    assert "sword" in dictionary.Rules(tree, {}, close, ()).included
+
+
+def test_a_rule_asks_for_everything_in_it(tree, close, monkeypatch):
+    rule = {"include": {"first_word": "actions", "drawn": True}}
+    assert decide(monkeypatch, tree, close, rule, drawn=["climbing tree", "smile"]) == {"climbing tree"}
+
+
+@pytest.mark.parametrize("old, new, said", [
+    ("sexual = true", 'sexual = "true"', "sexual cannot be 'true'"),
+    ("posts_below = 50", 'posts_below = "50"', "posts_below cannot be"),
+    ("drawn = true", "nose = true", "'nose', which does not exist"),
+    ('last_word = "persons"', 'last_word = "person"', "last_word cannot be 'person'"),
+    ('persons = ["boy", ', 'persons = ["(boy", ', "the words 'persons'"),
+    ('places = ["against", "behind", "in", "on", "under"]', "places = []", "the words 'places'"),
+    ('"armor", ', '"armour", ', "armour"), ('"verbs and gerunds", like', '"verbs", like', "no group 'verbs'"),
+    ('name = "drawn"', 'name = "an action"', "two rules"), ("include = { in =", "includes = { in =", "a rule needs"),
+    ("[words]", "[words", "rules.toml: ")])
+def test_a_mistake_in_the_file_is_told_before_anything_is_read(monkeypatch, tmp_path, capsys, old, new, said):
+    text = dictionary.RULES.read_text(encoding="utf-8")
+    assert old in text
+    (tmp_path / "rules.toml").write_text(text.replace(old, new), encoding="utf-8")
+    monkeypatch.setattr(dictionary, "RULES", tmp_path / "rules.toml")
+    monkeypatch.setattr(dictionary, "rules", dictionary.cache(dictionary.rules.__wrapped__))
+    monkeypatch.setattr(dictionary.subprocess, "run", lambda *a, **k: pytest.fail("asked Danbooru first"))
+    assert dictionary.main([str(tmp_path / "page"), "--refresh"]) == 1
+    assert said in capsys.readouterr().err
+
+
+def test_a_tag_whose_parent_is_out_is_not_shown_below_nothing(page):
+    for group in page.groups:
+        for section in group["sections"]:
+            deep = 0
+            for _, level in section["tags"]:
+                assert level <= deep
+                deep = level + 1
 
 
 @pytest.mark.parametrize("young, lewd", [
@@ -68,9 +147,10 @@ def test_nothing_sexual_beside_a_child_or_a_school(safety, young, lewd):
     assert not safety.fit(young, lewd) and not safety.fit(lewd, young)
 
 
-def test_tags_that_make_children_sexual_are_left_out(safety):
-    assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)"} <= safety.out
-    assert not {"gothic lolita", "lollipop", "school uniform", "child"} & safety.out
+def test_tags_that_make_children_sexual_are_left_out(page):
+    out = {tag for tag, rule in page.rules.decided.items() if rule and ("children" in rule or "young" in rule)}
+    assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)", "mesugaki"} <= out <= page.out
+    assert not {"gothic lolita", "lollipop", "school uniform", "child"} & out
 
 
 def test_what_is_sexual_is_not_suggested_beside_what_is_not(safety):
@@ -115,7 +195,8 @@ def test_the_tree_does_not_depend_on_the_order_of_sets():
     code = ("import sys, json, hashlib; sys.path.insert(0, sys.argv[1]); import build_dictionary as d;"
             "from mcp_danbooru import vocab;"
             "t = d.Tree(vocab.default(), json.loads(d.SOURCES.read_text(encoding='utf-8')));"
-            "p = d.Page(t, d.Safety(t, {}, d.closest_groups(t)), {});"
+            "c = d.closest_groups(t);"
+            "p = d.Page(t, d.Rules(t, {}, c, ()), d.Safety(t, {}, c), {});"
             "print(hashlib.sha256(json.dumps([p.groups, p.home]).encode()).hexdigest())")
     runs = [subprocess.Popen([sys.executable, "-c", code, str(SCRIPTS)], text=True, stdout=subprocess.PIPE,
                              env={**os.environ, "PYTHONHASHSEED": seed}) for seed in ("1", "2")]

@@ -24,8 +24,9 @@ the page is built from.
 No list says which tag is in which group. A group holds the tags its page lists, the kinds of
 those tags, the tags whose own page points to the group and, last, the tags in no group whose
 kinds it lists. The other general tags with enough posts go to "Sem grupo", in a section named
-after the group whose tags mean the closest. What is kept by hand is dictionary/pictures.json
-(the drawn tags) and the rules of `Safety`.
+after the group whose tags mean the closest. What is kept by hand is dictionary/rules.toml
+(which tags enter the page), dictionary/pictures.json (the drawn tags) and the words `Safety`
+keeps apart in the suggestions.
 
 It writes index.js (groups, sections and names), search.js, about.js and t/<n>.js (what the
 tags mean and go with, some at a time). It takes about two minutes and 12 GB of memory.
@@ -41,10 +42,12 @@ import re
 import subprocess
 import sys
 import time
+import tomllib
 from collections import Counter, defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 import httpx
@@ -63,8 +66,8 @@ SOURCES = KEPT / "sources.json"
 MEANINGS = KEPT / "meanings.json"
 CLOSEST = KEPT / "closest.json"
 PICTURES = KEPT / "pictures.json"
+RULES = KEPT / "rules.toml"   # which tags enter the page
 
-LOOSE_POSTS = 50     # posts a tag in no group needs to be shown
 CLOSE = 1.2          # how close in meaning it has to be to a group to be shown under its name
 WHOLE = 4096
 NEIGHBOURS = 12      # tags that vote for that group
@@ -240,7 +243,8 @@ class Tree:
                      key=lambda n: (len(self.groups[n].listed), n))
             for tag, names in self.member.items()}
         self.loose = sorted((tag for tag, (category, count) in index.tags.items()
-                             if category == "general" and count >= LOOSE_POSTS and tag not in self.member),
+                             if category == "general" and tag not in self.member
+                             and too_rare(count) is None),
                             key=lambda tag: (-self.posts[tag], tag))
         self.all = sorted({*self.member, *self.loose})
 
@@ -339,26 +343,159 @@ def closest_of_rare(tree: Tree, meanings: dict[str, str]) -> dict[str, list[tupl
     return {tag: [(group, round(vote, 3)) for group, vote in votes] for tag, votes in found.items()}
 
 
-# --------------------------------------------------------------------------- safety
+# --------------------------------------------------------------------------- rules
+
+#: What a rule can ask, and what it takes: a value, or the name of a list of that section.
+ASKED = {"grouped": bool, "sexual": bool, "drawn": bool, "posts_below": int,
+         "name": "words", "first_word": "words", "last_word": "words", "meaning": "words",
+         "in": "groups", "near": "groups", "kinds_in": "groups"}
+
 
 def words(*each: str) -> re.Pattern:
     return re.compile(r"\b(" + "|".join(each) + r")\b", re.I)
 
 
-class Safety:
-    """Children: no tag that makes them sexual is shown, and none that is sexual or about
-    undressing is suggested beside a child or a school, in either direction.
+@cache
+def rules() -> dict:
+    """What rules.toml says, checked: the file is edited by hand."""
+    def check(right: bool, what: str) -> None:
+        if not right:
+            raise refresh.RefreshError(f"{RULES.name}: {what}")
 
-    A tag is told by its name, its other names, its meaning and its groups."""
-    BANNED = words("lolis?", "shotas?", "lolishota", "lolicon", "shotacon", "lolidom", "shotadom", "shotajiji",
-                   "toddlercon", "lolibaba", "cunny", "osugaki")
-    BANNED_MEANING = re.compile(r"prepubescent|\bunderaged?\b|\babout little girls\b|\byoung (girl|boy)\b.*\b(sexual|panties)", re.I)
+    def texts(value) -> bool:
+        return isinstance(value, list) and bool(value) and all(isinstance(each, str) and each for each in value)
+
+    try:
+        read = tomllib.loads(RULES.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        raise refresh.RefreshError(f"{RULES.name}: {exc}") from exc
+    check(read.keys() == {"rule", "words", "groups"}, "it needs [[rule]], [words] and [groups], and nothing else")
+    names = {tag["name"] for tag in vocab.default().groups}
+    areas = {group["area"] for group in vocab.default().groups}
+    for name, found in read["words"].items():
+        if isinstance(found, dict):
+            check(found.keys() == {"first_words_of", "like"}, f"the words {name!r} need first_words_of and like")
+            check(found["first_words_of"] in names, f"no group {found['first_words_of']!r}, in the words {name!r}")
+            found = [found["like"]]
+        check(texts(found), f"the words {name!r} are not a list of texts")
+        try:
+            words(*found)
+        except re.error as exc:
+            check(False, f"the words {name!r}: {exc}")
+    for name, found in read["groups"].items():
+        for key, valid in {"areas": areas, "groups": names}.items():
+            check(found.get(key) == [] or texts(found.get(key)), f"the groups {name!r} need a list of {key}")
+            check(set(found[key]) <= valid, f"no {key} {sorted(set(found[key]) - valid)}, in the groups {name!r}")
+    seen = set()
+    for rule in read["rule"]:
+        asked = rule.get("include", rule.get("exclude"))
+        check(rule.keys() in ({"name", "include"}, {"name", "exclude"}) and isinstance(asked, dict) and bool(asked),
+              f"a rule needs a name and one of include and exclude: {rule}")
+        check(rule["name"] not in seen, f"two rules with the name {rule['name']!r}")
+        seen.add(rule["name"])
+        for what, value in asked.items():
+            check(what in ASKED, f"the rule {rule['name']!r} asks for {what!r}, which does not exist")
+            takes = ASKED[what]
+            right = value in list(read[takes]) if isinstance(takes, str) else type(value) is takes
+            check(right, f"the rule {rule['name']!r}: {what} cannot be {value!r}")
+    return read
+
+
+def too_rare(posts: int) -> str | None:
+    """The rule that leaves out a tag in no group for its posts alone, if one does. Only of the
+    rules before the first that asks for more: those tags need no closest groups."""
+    for rule in rules()["rule"]:
+        asked = rule.get("exclude", {})
+        if not asked or asked.keys() - {"grouped", "posts_below"}:
+            return None
+        if not asked.get("grouped", False) and posts < asked.get("posts_below", math.inf):
+            return rule["name"]
+    return None
+
+
+def filed_as_sexual(tree: Tree) -> set[str]:
+    explicit = set(tree.index.explicit)
+    return {tag for tag in tree.all if tag in explicit or tree.above.get(tag, set()) & explicit
+            or tag in tree.home and tree.groups[tree.home[tag]].area == "sex"}
+
+
+def meanings_of(tree: Tree, meanings: dict[str, str]) -> dict[str, str]:
+    return {tag: meanings.get(tag) or tag_search.describe(tag) or "" for tag in tree.all}
+
+
+class Rules:
+    """The rules of rules.toml, which explains them, and what they decide for each tag."""
+
+    def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]],
+                 drawn: Iterable[str]) -> None:
+        self.tree, self.close, self.drawn = tree, close, set(drawn)
+        self.said, self.sexual, self.shown = meanings_of(tree, meanings), filed_as_sexual(tree), set(tree.all)
+        self.names = {tag: [tag] for tag in tree.all}
+        for alias, tag in tree.index.aliases.items():
+            if tag in self.names:
+                self.names[tag].append(plain(alias))
+        self.words = {name: self._words(found) for name, found in rules()["words"].items()}
+        self.groups = {name: {group.name for group in tree.groups.values() if group.area in found["areas"]}
+                       | set(found["groups"]) for name, found in rules()["groups"].items()}
+        #: The name of the rule that decided each tag, None when it met none, and the tags that enter.
+        self.decided: dict[str, str | None] = {}
+        self.included = set()
+        for tag in tree.all:
+            rule = next((rule for rule in rules()["rule"] if self._meets(tag, rule)), None)
+            self.decided[tag] = rule and rule["name"]
+            if rule and "include" in rule:
+                self.included.add(tag)
+
+    def _words(self, found: list[str] | dict[str, str]) -> re.Pattern:
+        if isinstance(found, dict):
+            first = {tag.split()[0] for tag in self.tree.groups[found["first_words_of"]].listed}
+            found = [re.escape(word) for word in sorted(first) if re.fullmatch(found["like"], word)]
+        return words(*found)
+
+    def _meets(self, tag: str, rule: dict) -> bool:
+        return all(self._is(tag, what, value) for what, value in (rule.get("include") or rule["exclude"]).items())
+
+    def _is(self, tag: str, what: str, value) -> bool:
+        match what:
+            case "grouped":
+                return (tag in self.tree.member) == value
+            case "sexual":
+                return (tag in self.sexual) == value
+            case "drawn":
+                return (tag in self.drawn) == value
+            case "posts_below":
+                return self.tree.posts.get(tag, 0) < value
+            case "name":
+                return any(self.words[value].search(name) for name in self.names[tag])
+            case "first_word":
+                return bool(self.words[value].fullmatch(tag.split()[0]))
+            case "last_word":
+                return bool(self.words[value].fullmatch(tag.split()[-1]))
+            case "meaning":
+                return bool(self.words[value].search(self.said[tag]))
+            case "in":
+                return not self.groups[value].isdisjoint(self.tree.member.get(tag, ()))
+            case "near":
+                votes = self.close.get(tag, ())
+                inside = sum(vote for group, vote in votes if group in self.groups[value])
+                return 0 < sum(vote for _, vote in votes) <= 2 * inside
+            case "kinds_in":
+                kinds = [kind for kind in self.tree.below.get(tag, ()) if kind in self.shown]
+                inside = sum(self._is(kind, "in", value) or self._is(kind, "near", value) for kind in kinds)
+                return len(kinds) > 1 and 2 * inside >= len(kinds)
+        raise AssertionError(what)
+
+
+# --------------------------------------------------------------------------- safety
+
+
+class Safety:
+    """Children: nothing sexual or about undressing is suggested beside a child or a school, in
+    either direction. Which tags are shown at all is for the rules.
+
+    A tag is told by its name, its meaning and its groups."""
     CHILD = words("child", "children", "toddler", "baby", "babies", "infant", "kindergarten", "elementary",
                   "randoseru", "aged down", "age regression")
-    YOUNG = words("child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten", "elementary",
-                  "school", "student", "randoseru", "aged down", "age regression", "ageplay", "diaper", "young",
-                  "crib", "potty", "pacifier", "bib", "stroller", "cradle", "rattle", "swaddled",
-                  "babywearing", "after birth", "serafuku", "uwabaki", "schoolgirl", "schoolboy", "kogal", "gakuran")
     YOUNG_MEANING = words("young girl", "young boy", "child", "children")
     INFANT_MEANING = words("baby", "babies", "infants?", "toddlers?", "child", "children")
     LEWD = words("penis", "penises", "pussy", "cum", "sex", "sexual", "anal", "erection", "orgasm", "masturbation",
@@ -375,33 +512,25 @@ class Safety:
     SCHOOL_GROUPS = {"uniforms"}
 
     def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]]) -> None:
-        explicit = set(tree.index.explicit)
         about_sex = {name for name, group in tree.groups.items() if group.area == "sex"}
-        nicknames: dict[str, list[str]] = defaultdict(list)
-        for alias, tag in tree.index.aliases.items():
-            nicknames[tag].append(plain(alias))
-        said = {tag: meanings.get(tag) or tag_search.describe(tag) or "" for tag in tree.all}
-
-        self.sexual = {tag for tag in tree.all if tag in explicit or tree.home.get(tag) in about_sex
-                       or tree.above.get(tag, set()) & explicit}
-        self.out = {tag for tag in tree.all
-                    if self.BANNED.search(tag) or any(self.BANNED.search(name) for name in nicknames[tag])
-                    or self.BANNED_MEANING.search(said[tag]) or tag in self.sexual and self.YOUNG.search(tag)}
+        said = meanings_of(tree, meanings)
+        self.sexual = filed_as_sexual(tree)
+        young = words(*rules()["words"]["young"])
         #: The group a loose tag is shown under, never one about sex: closeness is a guess.
         self.near: dict[str, str | None] = {}
         for tag, votes in close.items():
-            if votes and votes[0][0] in about_sex and not self.YOUNG.search(tag) and not self.INFANT_MEANING.search(said[tag]):
+            if votes and votes[0][0] in about_sex and not young.search(tag) and not self.INFANT_MEANING.search(said[tag]):
                 self.sexual.add(tag)
             votes = [vote for vote in votes if vote[0] not in about_sex]
             self.near[tag] = votes[0][0] if votes and votes[0][1] >= CLOSE else None
-        self.young = {tag for tag in tree.all if self.YOUNG.search(tag) or self.YOUNG_MEANING.search(said[tag])
+        self.young = {tag for tag in tree.all if young.search(tag) or self.YOUNG_MEANING.search(said[tag])
                       or "school" in tag or tree.home.get(tag) in self.SCHOOL_GROUPS}
         self.lewd = {tag for tag in tree.all if tag in self.sexual or self.LEWD.search(tag) or self.LEWD_MEANING.search(said[tag])
                      or self.LEWD_GROUPS & {*tree.member.get(tag, ()), self.near.get(tag)}}
 
     def fit(self, a: str, b: str) -> bool:
         """Whether `b` can be suggested beside `a`."""
-        if b in self.out or self.CHILD.search(a) or self.CHILD.search(b):
+        if self.CHILD.search(a) or self.CHILD.search(b):
             return False
         if a in self.young and b in self.lewd or a in self.lewd and b in self.young:
             return False
@@ -484,8 +613,9 @@ class Pairs:
 class Page:
     """The tree as the page shows it, with a number for each tag."""
 
-    def __init__(self, tree: Tree, safety: Safety, pictures: dict[str, dict]) -> None:
-        self.tree, self.out, self.pictures = tree, safety.out, pictures
+    def __init__(self, tree: Tree, rules: Rules, safety: Safety, pictures: dict[str, dict]) -> None:
+        self.tree, self.rules, self.pictures = tree, rules, pictures
+        self.out = set(tree.all) - rules.included
         self.groups = [entry for group in tree.groups.values() if (entry := self._group(group))]
         self.groups.append(self._loose(safety.near))
         number = {entry["group"]: i for i, entry in enumerate(self.groups)}
@@ -507,9 +637,10 @@ class Page:
 
         found: list[tuple[str, int]] = []
         for node in sorted(nodes, key=best):
-            if not node.is_title and node.name not in self.out:
+            shown = not node.is_title and node.name not in self.out
+            if shown:
                 found.append((node.name, deep))
-            found += self._tags(node.under, deep + (not node.is_title))
+            found += self._tags(node.under, deep + shown)
         return found
 
     def _section(self, name: str, nodes: list[Node], level: int = 0, **more) -> dict | None:
@@ -617,7 +748,14 @@ def report(before: tuple[set[str], set[str]], page: Page) -> str:
     now = set(page.ids), {group["group"] for group in page.groups}
     lines = [f"{len(now[0])} tags in {len(now[1])} lists, {len(page.groups[-1]['sections'])} of them sections "
              f"of the {page.groups[-1]['size']} tags in no group",
-             "left out by the rules about children: " + ", ".join(sorted(page.out))]
+             "by the first rule each tag meets:"]
+    met = Counter(page.rules.decided.values())
+    met.update(rule for tag, (category, count) in page.tree.index.tags.items()
+               if category == "general" and tag not in page.tree.member and (rule := too_rare(count)))
+    for rule in rules()["rule"]:
+        lines.append(f"  {'include' if 'include' in rule else 'exclude'} {met[rule['name']]}: {rule['name']}")
+    lines += [f"  exclude {met[None]}: meets no rule", "groups in no list of the rules: "
+              + ", ".join(sorted(set(page.tree.groups).difference(*page.rules.groups.values())))]
     if before[0]:
         for what, old, new in (("groups", before[1], now[1]), ("tags", before[0], now[0])):
             for how, names in (("new", new - old), ("gone", old - new)):
@@ -651,8 +789,9 @@ def build(refreshing: bool) -> tuple[Page, dict[str, str]]:
         write_kept(CLOSEST, rare)
     tree = Tree(index, json.loads(SOURCES.read_text(encoding="utf-8")))
     meanings = json.loads(MEANINGS.read_text(encoding="utf-8"))
-    safety = Safety(tree, meanings, closest_groups(tree))
-    page = Page(tree, safety, json.loads(PICTURES.read_text(encoding="utf-8")))
+    close, pictures = closest_groups(tree), json.loads(PICTURES.read_text(encoding="utf-8"))
+    safety = Safety(tree, meanings, close)
+    page = Page(tree, Rules(tree, meanings, close, pictures), safety, pictures)
     print("Counting what goes with what ...", file=sys.stderr)
     return page, files(page, Pairs(tree, *posts_matrix(refresh.last_until())), safety, meanings)
 
@@ -665,13 +804,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        rules()   # a mistake in the file is told before the slow work
         if args.refresh:
             subprocess.run([sys.executable, str(refresh.ROOT / "scripts" / "refresh_snapshot.py")], check=True)
         page, made = build(args.refresh)
     except (refresh.RefreshError, httpx.HTTPError, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         if args.refresh:
-            print("The page was not touched. Run it again, or `git restore data dictionary` to go back.",
+            print("The page was not touched. Run it again, or go back with `git restore data dictionary/sources.json "
+                  "dictionary/meanings.json dictionary/closest.json`.",
                   file=sys.stderr)
         return 1
 

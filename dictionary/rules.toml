@@ -1,0 +1,97 @@
+# Which tags enter the dictionary page.
+#
+# A tag goes down the rules in order, and the first rule it meets decides: `include` or `exclude`.
+# A tag that meets none is left out. Characters and series in no group of the Danbooru wiki never
+# get here.
+#
+# What a rule can ask. When it asks for several things, all of them have to be true:
+#
+#   grouped      whether it is in a group of the wiki                       true or false
+#   sexual       whether Danbooru files it as sexual                        true or false
+#   drawn        whether it is in pictures.json                             true or false
+#   posts_below  it has fewer posts than this                               a number
+#   name         its name, or another name of it, has one of these words    a list of [words]
+#   first_word   its name starts with one of these words                    a list of [words]
+#   last_word    its name ends with one of these words                      a list of [words]
+#   meaning      its meaning has one of these words                         a list of [words]
+#   in           it is in one of these groups                               a list of [groups]
+#   near         it is in no group, and at least half of the tags closest   a list of [groups]
+#                in meaning are in these (an estimate)
+#   kinds_in     it has two kinds or more, and at least half are in or      a list of [groups]
+#                near these: "demon horns" is a kind of "horns"
+
+
+[[rule]]
+name = "used too little"       # keep it first; a lower number needs a run with --refresh
+exclude = { grouped = false, posts_below = 50 }
+
+[[rule]]
+name = "sexualizes children, by name"
+exclude = { name = "sexualized_children" }
+
+[[rule]]
+name = "sexualizes children, by meaning"
+exclude = { meaning = "sexualized_children_meaning" }
+
+[[rule]]
+name = "sexual and about the young"
+exclude = { sexual = true, name = "young" }
+
+[[rule]]
+name = "about people"          # smile
+include = { in = "people" }
+
+[[rule]]
+name = "close to what is about people"
+include = { near = "people" }
+
+[[rule]]
+name = "its kinds are about people"   # horns
+include = { kinds_in = "people" }
+
+[[rule]]
+name = "an action"             # climbing tree
+include = { first_word = "actions" }
+
+[[rule]]
+name = "a place to be"         # on scooter
+include = { first_word = "places" }
+
+[[rule]]
+name = "a kind of person"      # cat girl
+include = { last_word = "persons" }
+
+[[rule]]
+name = "drawn"
+include = { drawn = true }
+
+
+# Lists of words, which are regular expressions.
+[words]
+actions = { first_words_of = "verbs and gerunds", like = '\w+ing' }   # taken from the tags of that group
+places = ["against", "behind", "in", "on", "under"]
+persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
+sexualized_children = [
+    "lolis?", "shotas?", "lolishota", "lolicon", "shotacon", "lolidom", "shotadom", "shotajiji",
+    "toddlercon", "lolibaba", "cunny", "osugaki",
+]
+sexualized_children_meaning = [
+    'prepubescent\w*', 'underaged?', 'about little girls', 'young (girl|boy)\b.*\b(sexual|panties)\w*',
+]
+# Also never suggested in "Combina com" beside something sexual.
+young = [
+    "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten", "elementary",
+    "school", "student", "randoseru", "aged down", "age regression", "ageplay", "diaper", "young", "crib",
+    "potty", "pacifier", "bib", "stroller", "cradle", "rattle", "swaddled", "babywearing", "after birth",
+    "serafuku", "uwabaki", "schoolgirl", "schoolboy", "kogal", "gakuran",
+]
+
+
+# Lists of groups of the Danbooru wiki: whole areas, and groups of the other areas.
+[groups.people]
+areas = ["body", "attire and body accessories", "sex"]
+groups = [
+    "armor", "artistic license", "character count", "dances", "family relationships", "focus tags",
+    "gender nonconformity", "groups", "holding tags", "image composition", "jobs", "legendary creatures",
+    "sex objects", "sports", "transgender", "uniforms", "verbs and gerunds", "visual aesthetic",
+]
