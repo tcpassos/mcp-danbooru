@@ -152,6 +152,11 @@
 "kind": "expression",
 "slot": "emotes"
 },
+":|": {
+"group": "face_tags",
+"kind": "expression",
+"slot": "emotes"
+},
 ";)": {
 "group": "face_tags",
 "kind": "expression",
@@ -192,12 +197,12 @@
 "kind": "expression",
 "slot": "emotes"
 },
-"<": {
+"<o> <o>": {
 "group": "face_tags",
 "kind": "expression",
 "slot": "emotes"
 },
-"<o> <o>": {
+"<|> <|>": {
 "group": "face_tags",
 "kind": "expression",
 "slot": "emotes"
@@ -242,11 +247,6 @@
 "kind": "expression",
 "slot": "emotes"
 },
-"\\": {
-"group": "gestures",
-"kind": "pose",
-"slot": "whole open hand"
-},
 "\\(^o^)/": {
 "group": "face_tags",
 "kind": "expression",
@@ -266,6 +266,11 @@
 "group": "posture",
 "kind": "pose",
 "slot": "basic arm position"
+},
+"\\||/": {
+"group": "gestures",
+"kind": "pose",
+"slot": "whole open hand"
 },
 "^ ^": {
 "group": "face_tags",
@@ -326,6 +331,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
+},
+"adjusting another's hair": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
 },
 "adjusting clothes": {
 "explicit": true,
@@ -936,6 +946,11 @@
 "kind": "background",
 "slot": "patterns"
 },
+"arm around shoulder": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
 "arm at side": {
 "group": "posture",
 "kind": "pose",
@@ -955,6 +970,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "limbs"
+},
+"arm between breasts": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
 },
 "arm cutout": {
 "explicit": true,
@@ -2401,6 +2421,11 @@
 "kind": "framing",
 "slot": "subject matter"
 },
+"breast lift": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
+},
 "breast pump": {
 "explicit": true,
 "group": "sex_acts",
@@ -2425,6 +2450,11 @@
 "kind": "act",
 "slot": "stimulation"
 },
+"breast suppress": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
+},
 "breastfeeding": {
 "explicit": true,
 "group": "sex_acts",
@@ -2442,6 +2472,11 @@
 "group": "nudity",
 "kind": "exposure",
 "slot": "exposed breasts"
+},
+"breasts squeezed together": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
 },
 "bridal gauntlets": {
 "group": "attire",
@@ -3009,6 +3044,17 @@
 "kind": "garment",
 "slot": "bdsm"
 },
+"che vuoi? (italian gesture)": {
+"group": "gestures",
+"kind": "pose",
+"slot": "whole closed hand"
+},
+"cheating (relationship)": {
+"explicit": true,
+"group": "sex_acts",
+"kind": "act",
+"slot": "exhibitionism, publicity, stealth and voyeurism"
+},
 "checkered": {
 "group": "attire",
 "kind": "garment",
@@ -3036,6 +3082,21 @@
 "kind": "garment",
 "region": "other",
 "slot": "pattern"
+},
+"cheek pinching": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"cheek poking": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"cheek squash": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
 },
 "cheek-to-breast": {
 "group": "posture",
@@ -3404,6 +3465,11 @@
 "kind": "garment",
 "slot": "headwear and headgear"
 },
+"coin bangs": {
+"group": "hair_styles",
+"kind": "appearance",
+"slot": "traditional chinese"
+},
 "coke-bottle glasses": {
 "group": "eyewear",
 "kind": "garment",
@@ -3425,6 +3491,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "neck and shoulders"
+},
+"collar chain (jewelry)": {
+"group": "attire",
+"kind": "garment",
+"slot": "torso and misc"
 },
 "collar grab": {
 "explicit": true,
@@ -4429,6 +4500,18 @@
 "kind": "expression",
 "slot": "emotes"
 },
+"daisy chain (sex)": {
+"explicit": true,
+"group": "sex_acts",
+"kind": "act",
+"slot": "group sex"
+},
+"dalachi (headdress)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "other"
+},
 "danyaji": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -4775,6 +4858,10 @@
 "region": "other",
 "slot": "misc"
 },
+"dogeza": {
+"group": "curated",
+"kind": "pose"
+},
 "doggystyle": {
 "explicit": true,
 "group": "sexual_positions",
@@ -4820,6 +4907,12 @@
 "kind": "garment",
 "region": "other",
 "slot": "brimless"
+},
+"dongpo jin (headwear)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "other"
 },
 "donut hair bun": {
 "group": "hair_styles",
@@ -4916,6 +5009,11 @@
 "group": "hair_styles",
 "kind": "appearance",
 "slot": "traditional chinese"
+},
+"double number four (asl)": {
+"group": "gestures",
+"kind": "pose",
+"slot": "gestures encompassing at least two hands"
 },
 "double ok sign": {
 "group": "gestures",
@@ -5187,6 +5285,11 @@
 "group": "attire",
 "kind": "garment",
 "slot": "head and face"
+},
+"easytoon (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
 },
 "ecstasy": {
 "group": "face_tags",
@@ -5876,6 +5979,11 @@
 "kind": "background",
 "slot": "objects and nouns"
 },
+"flame painter (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "styles"
+},
 "flare": {
 "group": "lighting",
 "kind": "lighting",
@@ -5896,6 +6004,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "with brim"
+},
+"flat chest grab": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
 },
 "flat top chef hat": {
 "group": "headwear",
@@ -5935,6 +6048,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "shoes and footwear"
+},
+"flipaclip (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
 },
 "flipped hair": {
 "group": "hair_styles",
@@ -5980,6 +6098,11 @@
 "group": "backgrounds",
 "kind": "background",
 "slot": "objects and nouns"
+},
+"flower of life (pattern)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "other patterns"
 },
 "flower trim": {
 "group": "attire",
@@ -6567,6 +6690,12 @@
 "group": "attire",
 "kind": "garment",
 "slot": "limbs"
+},
+"gat (hat)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "with brim"
 },
 "gathers": {
 "group": "attire",
@@ -7304,6 +7433,11 @@
 "region": "full",
 "slot": "traditional clothing"
 },
+"hand between own legs": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
 "hand chains": {
 "group": "attire",
 "kind": "garment",
@@ -7324,6 +7458,11 @@
 "kind": "pose",
 "slot": "gestures encompassing at least two hands"
 },
+"hand in bra": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
+},
 "hand in pocket": {
 "group": "posture",
 "kind": "pose",
@@ -7333,6 +7472,106 @@
 "group": "gestures",
 "kind": "pose",
 "slot": "three open fingers"
+},
+"hand on another's arm": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hand on another's ass": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's back": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hand on another's cheek": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's chest": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hand on another's chin": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's crotch": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's ear": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's face": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's foot": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on members"
+},
+"hand on another's hand": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on members"
+},
+"hand on another's head": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's hip": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's knee": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's leg": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's neck": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hand on another's shoulder": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hand on another's stomach": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hand on another's thigh": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on another's waist": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
 },
 "hand on eyewear": {
 "group": "eyewear",
@@ -7346,15 +7585,100 @@
 "region": "other",
 "slot": "actions / states"
 },
+"hand on own arm": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
 "hand on own ass": {
 "group": "posture",
 "kind": "pose",
 "slot": "hand position"
 },
+"hand on own cheek": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hand on own chest": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hand on own chin": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hand on own crotch": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
 "hand on own ear": {
 "group": "posture",
 "kind": "pose",
 "slot": "hand position"
+},
+"hand on own elbow": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hand on own face": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hand on own foot": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on members"
+},
+"hand on own forehead": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hand on own head": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hand on own hip": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on own knee": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on own leg": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hand on own neck": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hand on own shoulder": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hand on own stomach": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hand on own thigh": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
 },
 "handcuffs": {
 "explicit": true,
@@ -7373,11 +7697,166 @@
 "kind": "pose",
 "slot": "variable number of open fingers of one hand"
 },
+"hands in pockets": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands somewhere else"
+},
+"hands on another's cheeks": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hands on another's chest": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hands on another's crotch": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on another's face": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hands on another's head": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hands on another's hips": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on another's knees": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on another's leg": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on another's neck": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
+},
+"hands on another's shoulder": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hands on another's shoulders": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hands on another's stomach": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
+"hands on another's thighs": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on another's waist": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on feet": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on members"
+},
 "hands on headwear": {
 "group": "headwear",
 "kind": "garment",
 "region": "other",
 "slot": "actions / states"
+},
+"hands on own arms": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hands on own cheeks": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hands on own chest": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hands on own chin": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hands on own crotch": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on own face": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hands on own feet": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on members"
+},
+"hands on own head": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
+"hands on own hips": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on own knees": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on own legs": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
+},
+"hands on own neck": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hands on own shoulders": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hands on own stomach": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - upper body (except breasts)"
+},
+"hands on own thighs": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on lower body"
 },
 "handsfree paizuri": {
 "explicit": true,
@@ -7621,6 +8100,11 @@
 "kind": "pose",
 "slot": "posture of at least two characters"
 },
+"head on hand": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on self - shoulders and up"
+},
 "head only": {
 "group": "image_composition",
 "kind": "framing",
@@ -7666,6 +8150,11 @@
 "group": "lighting",
 "kind": "lighting",
 "slot": "misc"
+},
+"headpat": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - shoulders and up"
 },
 "headphones": {
 "group": "attire",
@@ -8149,6 +8638,11 @@
 "region": "other",
 "slot": "with brim"
 },
+"icon (computing)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
+},
 "idle animation": {
 "group": "posture",
 "kind": "pose",
@@ -8163,6 +8657,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "traditional japanese patterns"
+},
+"image macro (meme)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "flaws"
 },
 "image sample": {
 "group": "image_composition",
@@ -8422,11 +8921,22 @@
 "region": "other",
 "slot": "other"
 },
+"jin (headwear)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "other"
+},
 "jingasa": {
 "group": "headwear",
 "kind": "garment",
 "region": "other",
 "slot": "with brim"
+},
+"jinggu ji (hairstyle)": {
+"group": "hair_styles",
+"kind": "appearance",
+"slot": "traditional chinese"
 },
 "jockstrap": {
 "explicit": true,
@@ -8465,6 +8975,12 @@
 "kind": "garment",
 "region": "full",
 "slot": "swimsuits and bodysuits"
+},
+"kabuto (helmet)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "helmets"
 },
 "kagome (pattern)": {
 "group": "image_composition",
@@ -9318,6 +9834,10 @@
 "kind": "pose",
 "slot": "posture of the head"
 },
+"looking back": {
+"group": "curated",
+"kind": "pose"
+},
 "looking for glasses": {
 "group": "eyewear",
 "kind": "garment",
@@ -9452,6 +9972,11 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
+},
+"luo ji (hairstyle)": {
+"group": "hair_styles",
+"kind": "appearance",
+"slot": "traditional chinese"
 },
 "lying": {
 "group": "posture",
@@ -11641,6 +12166,11 @@
 "kind": "appearance",
 "slot": "multiple colors"
 },
+"patting back": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on another person - below shoulders"
+},
 "paw pose": {
 "group": "posture",
 "kind": "pose",
@@ -11834,6 +12364,16 @@
 "region": "bottom",
 "slot": "pants and bottomwear"
 },
+"phonecard (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
+},
+"photo (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
+},
 "photo background": {
 "group": "backgrounds",
 "kind": "background",
@@ -11911,6 +12451,12 @@
 "group": "ears_tags",
 "kind": "appearance",
 "slot": "animal ears"
+},
+"piledriver (sex)": {
+"explicit": true,
+"group": "sexual_positions",
+"kind": "act",
+"slot": "positions"
 },
 "pillarboxed": {
 "group": "image_composition",
@@ -12150,6 +12696,12 @@
 "region": "bottom",
 "slot": "pants and bottomwear"
 },
+"plugsuit (evangelion)": {
+"group": "attire",
+"kind": "garment",
+"region": "full",
+"slot": "uniforms and costumes"
+},
 "plum blossom print": {
 "group": "attire",
 "kind": "garment",
@@ -12249,6 +12801,16 @@
 "kind": "background",
 "slot": "objects and nouns"
 },
+"poking another's breast": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
+},
+"poking own breast": {
+"group": "hands",
+"kind": "pose",
+"slot": "hands on breasts"
+},
 "polar opposites": {
 "group": "image_composition",
 "kind": "framing",
@@ -12300,6 +12862,11 @@
 "region": "other",
 "slot": "pattern"
 },
+"pom pom (clothes)": {
+"group": "attire",
+"kind": "garment",
+"slot": "other"
+},
 "pompadour": {
 "group": "hair_styles",
 "kind": "appearance",
@@ -12334,6 +12901,11 @@
 "slot": "body in frame"
 },
 "postcard": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
+},
+"poster (medium)": {
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
@@ -12722,6 +13294,11 @@
 "group": "ears_tags",
 "kind": "appearance",
 "slot": "animal ears"
+},
+"raccoon tails (hairstyle)": {
+"group": "hair_color",
+"kind": "appearance",
+"slot": "multiple colors"
 },
 "racing suit": {
 "group": "attire",
@@ -13215,6 +13792,11 @@
 "kind": "garment",
 "region": "other",
 "slot": "with brim"
+},
+"roots (hair)": {
+"group": "hair_color",
+"kind": "appearance",
+"slot": "multiple colors"
 },
 "rope braid": {
 "group": "hair_styles",
@@ -13842,6 +14424,11 @@
 "region": "top",
 "slot": "shirts and topwear"
 },
+"shitajiki (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "format"
+},
 "shocker (gesture)": {
 "group": "gestures",
 "kind": "pose",
@@ -13992,6 +14579,12 @@
 "group": "sexual_positions",
 "kind": "act",
 "slot": "bondage-specific"
+},
+"shrug (clothing)": {
+"group": "attire",
+"kind": "garment",
+"region": "top",
+"slot": "shirts and topwear"
 },
 "shrugging": {
 "group": "posture",
@@ -14211,6 +14804,10 @@
 "group": "posture",
 "kind": "pose",
 "slot": "basic positions"
+},
+"sitting backwards": {
+"group": "curated",
+"kind": "pose"
 },
 "sitting on face": {
 "explicit": true,
@@ -14610,6 +15207,12 @@
 "group": "curated",
 "kind": "expression",
 "slot": "face"
+},
+"spats (footwear)": {
+"group": "attire",
+"kind": "garment",
+"region": "other",
+"slot": "shoes and footwear"
 },
 "speed lines": {
 "group": "image_composition",
@@ -15497,6 +16100,12 @@
 "kind": "appearance",
 "slot": "natural colors"
 },
+"tang jin (headwear)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "other"
+},
 "tangzhuang": {
 "group": "attire",
 "kind": "garment",
@@ -15576,6 +16185,12 @@
 "kind": "expression",
 "slot": "emotions"
 },
+"teddy (lingerie)": {
+"explicit": true,
+"group": "sexual_attire",
+"kind": "garment",
+"slot": "lingerie"
+},
 "teddy bear sex": {
 "explicit": true,
 "group": "sex_acts",
@@ -15586,6 +16201,12 @@
 "group": "image_composition",
 "kind": "framing",
 "slot": "format"
+},
+"tengai (hat)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "brimless"
 },
 "tentacle clothes": {
 "explicit": true,
@@ -16191,7 +16812,7 @@
 "triptych (art)": {
 "group": "image_composition",
 "kind": "framing",
-"slot": "format"
+"slot": "composition"
 },
 "troll face": {
 "group": "face_tags",
@@ -16367,6 +16988,11 @@
 "kind": "garment",
 "region": "full",
 "slot": "traditional clothing"
+},
+"uchiwa (medium)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "traditional japanese patterns"
 },
 "ukiyo-e": {
 "group": "image_composition",
@@ -17467,6 +18093,11 @@
 "kind": "appearance",
 "slot": "traditional chinese"
 },
+"yuanbao ji (hairstyle)": {
+"group": "hair_styles",
+"kind": "appearance",
+"slot": "traditional chinese"
+},
 "yugake": {
 "group": "attire",
 "kind": "garment",
@@ -17488,6 +18119,11 @@
 "group": "nudity",
 "kind": "exposure",
 "slot": "focus on exposed ass or crotch"
+},
+"yukiwa (pattern)": {
+"group": "image_composition",
+"kind": "framing",
+"slot": "traditional japanese patterns"
 },
 "yuri": {
 "explicit": true,
@@ -17516,6 +18152,12 @@
 "group": "nudity",
 "kind": "exposure",
 "slot": "focus on exposed legs or feet"
+},
+"zhouzi jin (headwear)": {
+"group": "headwear",
+"kind": "garment",
+"region": "other",
+"slot": "other"
 },
 "zhuang hat": {
 "group": "headwear",
