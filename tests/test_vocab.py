@@ -121,11 +121,11 @@ def test_a_kind_reaches_a_tag_the_wiki_renamed():
 def test_every_grouped_tag_is_in_the_index(danbooru):
     assert len(danbooru.groups) > 80
     assert all(tag in danbooru.tags for group in danbooru.groups
-               for tags in group["sections"].values() for tag in tags)
+               for tag in vocab.tags_under(group["under"]))
 
 
 def test_a_tag_keeps_all_its_groups(danbooru):
-    groups = {group for group, _ in danbooru.groups_of("looking back")}
+    groups = {place[0] for place in danbooru.groups_of("looking back")}
     assert {"posture", "eyes tags"} <= groups
 
 
@@ -137,6 +137,38 @@ def test_browse_tags_goes_from_groups_to_sections_to_tags():
     assert tags[0].startswith("hand on own hip, ")
     assert server.browse_tags("tag group:hands") == server.browse_tags("Hands")
     assert "hands > hands on lower body" in server.browse_tags(tag="hand_on_own_hip")
+
+
+def test_browse_tags_keeps_the_levels_of_the_wiki():
+    sections = server.browse_tags("posture").splitlines()
+    arms = next(i for i, line in enumerate(sections) if line.startswith("arms ("))
+    assert sections[arms + 1].startswith("  basic arm position (")
+    tags = server.browse_tags("face tags", "emotions").splitlines()
+    angry = next(i for i, line in enumerate(tags) if line.startswith("angry, "))
+    assert tags[angry + 1].startswith("  clenched teeth, ")
+    assert "posture > basic positions > sitting > indian style" in server.browse_tags(tag="lotus position").splitlines()
+    below = server.browse_tags(tag="angry").splitlines()[-1]
+    assert below.startswith("below it: ") and "scowl" in below
+
+
+def test_browse_tags_asks_which_section_when_two_have_the_name():
+    said = server.browse_tags("eyewear", "types")
+    assert said.startswith("Error") and "glasses > types" in said
+    assert not server.browse_tags("eyewear", "glasses > types").startswith("Error")
+
+
+def test_browse_tags_takes_the_paths_it_prints():
+    sitting = server.browse_tags("posture", "basic positions > sitting")
+    assert "  lotus position, " in sitting
+    assert server.browse_tags("posture", "posture > basic positions > sitting") == sitting
+    assert server.browse_tags("posture", "sitting") == sitting
+    assert "body parts > torso > upper torso > nipples (explicit)" in server.browse_tags(tag="covered nipples")
+    assert not server.browse_tags("body parts", "upper torso > nipples (explicit)").startswith("Error")
+
+
+def test_a_page_that_starts_below_a_tag_or_section_names_it():
+    more = server.browse_tags("role-playing games", "role-playing games", offset=80).splitlines()
+    assert more[0] == "video game rpgs:" and more[1].startswith("  ")
 
 
 def test_browse_tags_says_what_a_tag_means_however_rare():
@@ -159,5 +191,6 @@ def test_browse_tags_marks_what_is_explicit_and_goes_on_with_a_long_section():
     assert "penis (explicit) is in:" in server.browse_tags(tag="penis").splitlines()
     first = server.browse_tags("real world locations", "countries")
     assert first.endswith("offset=80")
-    assert not set(first.splitlines()) & set(server.browse_tags("real world locations", "countries", offset=80).splitlines())
+    more = server.browse_tags("real world locations", "countries", offset=80)
+    assert set(first.splitlines()) & set(more.splitlines()) == {"japan, 665 posts"}  # the country it goes on with
     assert server.browse_tags("hands", tag="waving").startswith("Error")

@@ -37,8 +37,8 @@ def test_a_tag_is_in_every_section_that_lists_it_under_the_name_the_index_knows(
     tags = {"waving": "general", "palm (hand)": "general", "miku": "character"}
     assert build_groups.build(bodies, tags, {"wave": "waving"}) == {"groups": [
         {"name": "hands", "area": "body",
-         "sections": {"fingers": ["waving", "palm (hand)"], "more": ["waving"]}},
-        {"name": "posture", "area": "body", "sections": {"main": ["waving"]}},
+         "under": [{"name": "fingers", "under": ["waving", "palm (hand)"]}, {"name": "more", "under": ["waving"]}]},
+        {"name": "posture", "area": "body", "under": [{"name": "main", "under": ["waving"]}]},
     ], "explicit": []}
 
 
@@ -54,23 +54,65 @@ def test_sexual_tags_are_marked_and_plain_clothes_are_not():
     assert build_groups.build(bodies, tags, {})["explicit"] == ["69", "topless"]
 
 
+def outline(page: str, unknown: str = "") -> list:
+    """What groups.json holds for a page, when the index knows every tag but those."""
+    return build_groups._resolve(build_groups.parse_group(page), lambda tag: None if tag in unknown.split(", ") else tag)
+
+
 def test_titles_and_folded_lists_are_read_and_the_table_of_contents_is_not():
     page = ("[expand=Table of Contents]\n* [[nope]]\n[/expand]\nH4#gun. [b][[Gun]]s[/b]\n* !post #1: [[fn fal]]\n"
-            "[expand=Lipstick colors]\n* [[pink lips]]\n[/expand]\nh4. See also\n* [[nail polish]]\n")
-    assert build_groups.parse_group(page) == [
-        ("gun", "guns"), ("fn fal", "guns"), ("pink lips", "lipstick colors"), ("nail polish", "see also")]
+            "[expand=Lipstick colors]\n* [[pink lips]]\n[/expand]\n* [[glock]]\nh4. See also\n* [[nail polish]]\n")
+    assert outline(page) == [
+        {"name": "guns", "under": ["gun", "fn fal", {"name": "lipstick colors", "under": ["pink lips"]}, "glock"]},
+        {"name": "see also", "under": ["nail polish"]}]
 
 
 def test_a_tag_named_while_describing_another_is_not_listed():
     page = ("* [[lipstick]]: changes the color of [[lips]]\n* [[comic]] and [[4koma]], [[<o> <o>]]\n"
             "* See [[tag group:gestures]] for [[waving]]\n* These tags do not implicate [[gloves]]\n")
-    assert [tag for tag, _ in build_groups.parse_group(page)] == ["lipstick", "comic", "4koma", "<o> <o>"]
+    assert outline(page) == [{"name": "main", "under": ["lipstick", "comic", "4koma", "<o> <o>"]}]
 
 
-def test_a_repeated_title_takes_the_one_above_it():
-    page = "h4. Food\nh5. Other\n* [[cup]]\nh4. Tools\nh5. Other\n* [[axe]]\n"
-    assert build_groups.parse_group(page) == [("cup", "food: other"), ("axe", "tools: other")]
+def test_titles_keep_their_levels_also_when_one_is_skipped():
+    page = "h4. Arms\nh6. Hand position\n* [[v]]\nh6. Other\n* [[flexing]]\nh4. Legs\n* [[split]]\n"
+    assert outline(page) == [
+        {"name": "arms", "under": [{"name": "hand position", "under": ["v"]}, {"name": "other", "under": ["flexing"]}]},
+        {"name": "legs", "under": ["split"]}]
+
+
+def test_a_tag_keeps_those_listed_below_it():
+    page = "h4. Basic\n* [[sitting]]\n** [[indian style]]\n*** [[lotus position]]\n** [[seiza]]\n* [[^_^]]\n*** [[:3]]\n"
+    assert outline(page) == [{"name": "basic", "under": [
+        {"tag": "sitting", "under": [{"tag": "indian style", "under": ["lotus position"]}, "seiza"]},
+        {"tag": "^ ^", "under": [":3"]}]}]
+
+
+def test_a_bullet_that_is_no_tag_is_a_title_for_those_below_it_unless_it_is_a_remark():
+    page = ("h4. Faces\n* Mouth\n** [[fang]]\n* [[tag group:eyes tags | eye / pupils]]\n** [[wink]]\n* [[Eyebrows]]\n** [[raised eyebrow]]\n"
+            "* These ones are only for when nothing else fits\n** [[blank stare]]\n* Nothing here\n")
+    assert outline(page, "eyebrows") == [{"name": "faces", "under": [
+        {"name": "mouth", "under": ["fang"]}, {"name": "eye / pupils", "under": ["wink"]},
+        {"name": "eyebrows", "under": ["raised eyebrow"]}, "blank stare"]}]
+
+
+def test_what_is_below_two_tags_goes_below_the_first_and_a_second_listing_joins_it():
+    page = "* [[hand on own face]] / [[hands on own face]]\n** [[hand on own cheek]]\n* [[Hand on own face]]\n** [[facepalm]]\n"
+    assert outline(page) == [{"name": "main", "under": [
+        {"tag": "hand on own face", "under": ["hand on own cheek", "facepalm"]}, "hands on own face"]}]
 
 
 def test_a_bar_in_a_face_is_part_of_the_tag():
-    assert build_groups.parse_group("* [[:|]] / [[\\||/]] / [[:>=|smile]]") == [(":|", "main"), ("\\||/", "main"), (":>=", "main")]
+    assert outline("* [[:|]] / [[\\||/]] / [[:>=|smile]]") == [{"name": "main", "under": [":|", "\\||/", ":>="]}]
+
+
+def test_a_list_after_a_blank_line_that_starts_deep_is_not_part_of_the_last_bullet():
+    page = "h4. Censorship\n* [[blur censor]]\n* [[star censor]]\n\n*** [[novelty censor]]\n* [[menu]]\n\n** [[bento]]\n"
+    assert outline(page) == [{"name": "censorship", "under": [
+        "blur censor", "star censor", "novelty censor", {"tag": "menu", "under": ["bento"]}]}]
+
+
+def test_the_name_of_a_title_leaves_out_addresses_and_long_notes():
+    page = ('* Finches ("true finches":http://en.wikipedia.org/wiki/Finch)\n** [[brambling]]\n'
+            "* Japanese (untagged, see [[translation request]]; its dialects are here)\n** [[kansaiben]]\n")
+    assert outline(page, "translation request") == [{"name": "main", "under": [
+        {"name": "finches (true finches)", "under": ["brambling"]}, {"name": "japanese", "under": ["kansaiben"]}]}]
