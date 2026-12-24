@@ -116,3 +116,40 @@ def test_expressions_are_a_kind():
 def test_a_kind_reaches_a_tag_the_wiki_renamed():
     # The wiki moved on to "hugging another's arm"; the model learned "arm hug".
     assert vocab.default().kinds["arm hug"] == "pose"
+
+
+def test_every_grouped_tag_is_in_the_index(danbooru):
+    assert len(danbooru.groups) > 80
+    assert all(tag in danbooru.tags for group in danbooru.groups
+               for tags in group["sections"].values() for tag in tags)
+
+
+def test_a_tag_keeps_all_its_groups(danbooru):
+    groups = {group for group, _ in danbooru.groups_of("looking back")}
+    assert {"posture", "eyes tags"} <= groups
+
+
+def test_browse_tags_goes_from_groups_to_sections_to_tags():
+    assert "  hands, " in server.browse_tags() and "  sex acts (explicit), " in server.browse_tags()
+    sections = server.browse_tags("Hands").splitlines()
+    assert any(line.startswith("hands on lower body (") for line in sections)
+    tags = server.browse_tags("hands", "Hands on lower body").splitlines()
+    assert tags[0].startswith("hand on own hip, ")
+    assert server.browse_tags("tag group:hands") == server.browse_tags("Hands")
+    assert "hands > hands on lower body" in server.browse_tags(tag="hand_on_own_hip")
+
+
+def test_browse_tags_says_what_it_does_not_know():
+    assert "Use one of" in server.browse_tags("nope")
+    assert "Use one of" in server.browse_tags("hands", "nope")
+    assert server.browse_tags(section="nope").startswith("Error")
+    assert "not a known tag" in server.browse_tags(tag="zzzz qqqq")
+
+
+def test_browse_tags_marks_what_is_explicit_and_goes_on_with_a_long_section():
+    assert "penis (explicit), " in server.browse_tags("body parts", "lower torso")
+    assert server.browse_tags(tag="penis").startswith("penis (explicit) is in:")
+    first = server.browse_tags("real world locations", "countries")
+    assert first.endswith("offset=80")
+    assert not set(first.splitlines()) & set(server.browse_tags("real world locations", "countries", offset=80).splitlines())
+    assert server.browse_tags("hands", tag="waving").startswith("Error")

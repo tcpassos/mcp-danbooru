@@ -29,6 +29,17 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 `data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags with at least 100 posts, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki renamed or dropped since the last build is kept while the index still has it.
 
+### Tag groups (`browse_tags`)
+
+`groups.json` holds the tag groups of the Danbooru wiki, with their sections, in the areas its [index](https://danbooru.donmai.us/wiki_pages/tag_groups) files them under. A tag is in every group and section that lists it, unlike in the taxonomy, which gives each tag one kind.
+
+```bash
+uv run python scripts/build_groups.py --dry-run   # only the report
+uv run python scripts/build_groups.py
+```
+
+A group the wiki adds later comes in with the next run, and the report names it. Only tags of the index are kept, so run it again after refreshing the snapshot.
+
 ### Refreshing the tag snapshot
 
 The index is there to match the tags the image model learned, so it is brought up to the model's training-data cutoff, not to today. `scripts/refresh_snapshot.py --until <cutoff>` reads the Danbooru API and:
@@ -38,7 +49,7 @@ The index is there to match the tags the image model learned, so it is brought u
 - indexes a tag renamed after the cutoff into a name born after it under its old name, the one the model learned, with the new name as its alias (`pokemon_sword_and_shield` leads to `pokemon_swsh`). When both names existed by the cutoff (`china_dress` and `qipao`), both are indexed;
 - never removes a tag or an alias. Danbooru keeps renaming and retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before the change knows the old name.
 
-It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` data. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
+It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then rebuilds the `suggest_tags` data. `taxonomy.json` comes from the wiki's tag-group pages rather than from the tag list, so it is rebuilt on its own with `build_taxonomy.py`, and so is `groups.json`, with `build_groups.py`. The co-occurrence table and `characters.jsonl` are not refreshed; the report says how many new tags they do not cover.
 
 ```bash
 # Anima's anime training data has a September 2025 cutoff
@@ -62,6 +73,7 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 | `check_tags(tags)` | Checks a list of tags against the Danbooru index (tags with at least 100 posts): `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
+| `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section, or the groups a tag is in. |
 | `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), from co-occurrence data. |
 
 ## Prompts

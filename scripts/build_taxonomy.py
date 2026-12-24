@@ -25,13 +25,14 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VOCAB = ROOT / "data" / "vocabulary" / "danbooru"
-API = "https://danbooru.donmai.us/wiki_pages/tag_group:{}.json"
+API = "https://danbooru.donmai.us/wiki_pages/{}.json"
 USER_AGENT = "tag-taxonomy-builder/1.0"
 
 #: Accept every subsection of a page.
@@ -75,6 +76,9 @@ PAGES: list[tuple[str, str, bool, list[str] | str]] = [
     ("nudity", "exposure", True, ALL),
     ("sexual_positions", "act", True, ALL),
     ("sex_acts", "act", True, ALL),
+    # Where hands rest. "Strange hands" is anatomy. Last, so the tags other pages list keep
+    # the kind those give them.
+    ("hands", "pose", False, ["hands on", "hands somewhere else"]),
 ]
 
 # Plain tags that a sexual page mentions in passing; they are not explicit themselves.
@@ -115,6 +119,8 @@ CURATED: dict[str, dict] = {
     # here because the page does not tell one from the other.
     **{tag: {"kind": "expression", "slot": "face", "explicit": True} for tag in (
         "aroused", "ohhoai", "ohogao", "seductive smile")},
+    # Poses no page lists.
+    **{tag: {"kind": "pose"} for tag in ("dogeza", "looking back", "sitting backwards")},
     "glasgow smile": {"kind": "appearance", "slot": "face"},  # a wound
     **{tag: {"kind": "expression", "slot": "face"} for tag in (
         "averting eyes", "biting own lip", "crying", "crying with eyes open", "empty eyes",
@@ -124,13 +130,17 @@ CURATED: dict[str, dict] = {
 }
 
 _HEADER = re.compile(r"\s*h[1-6](?:#[\w-]+)?\.\s*(.+)")
-_LINK = re.compile(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]")
+# A link's bar is followed by the text to show, which can be empty: `[[palm (hand)|]]` shows
+# "palm". In a face such as `[[:|]]` the bar is part of the tag.
+_LINK = re.compile(r"\[\[((?:[^\]\w]|_)*\|(?:[^\]\w]|_)*|[^\]|]+)(?:\|[^\]]*)?\]\]")
 _SKIP_SECTIONS = ("see also", "related")
 _NOT_TAGS = ("tag group:", "list of ", "howto:", "help:", "about:")
 
 
-def fetch_body(page: str) -> str:
-    request = urllib.request.Request(API.format(page), headers={"User-Agent": USER_AGENT})
+def fetch_page(title: str) -> str:
+    """The text of a wiki page."""
+    url = API.format(urllib.parse.quote(title.replace(" ", "_"), safe=":"))
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.loads(response.read())["body"]
 
@@ -246,7 +256,7 @@ def main() -> None:
     bodies: dict[str, str] = {}
     for page in dict.fromkeys(pages):  # a page can be listed twice, for two kinds
         try:
-            bodies[page] = fetch_body(page)
+            bodies[page] = fetch_page(f"tag_group:{page}")
         except Exception as exc:  # noqa: BLE001 - report and continue with the other pages
             print(f"[{page}] fetch failed: {exc}", file=sys.stderr)
         time.sleep(1.0)  # one request per second: polite to a public API

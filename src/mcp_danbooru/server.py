@@ -50,6 +50,7 @@ mcp = FastMCP(
         "- check_tags(tags) — check that each tag exists; aliases come back with the canonical tag.\n"
         "- search_tags(query, kind) — find tags by the words in their names.\n"
         "- suggest_tags(concept, kind) — tags for a plain-language idea ('holding back tears'), with what each means.\n"
+        "- browse_tags(group, section, tag) — Danbooru's own tag groups (posture, hands, food...), to see what exists.\n"
         "- get_related_tags(tags) — tags that often appear with the given ones.\n"
         "\n"
         "CHARACTERS:\n"
@@ -514,6 +515,78 @@ def suggest_tags(concept: str, max_results: int = 8, kind: str | None = None) ->
         meaning = _meaning(entry["description"])
         lines.append(f"{entry['tag']} ({about})" + (f": {meaning}" if meaning else ""))
     return "\n".join(lines)
+
+
+#: How many tags browse_tags lists for a section, and names per section of a group.
+_BROWSE_MAX = 80
+_BROWSE_SAMPLE = 6
+
+
+@mcp.tool()
+def browse_tags(group: str | None = None, section: str | None = None, tag: str | None = None,
+                offset: int = 0) -> str:
+    """Look through Danbooru's tag groups, the way its wiki files the tags: groups such as
+    posture, hands, face tags, lighting or food tags, each split into sections.
+
+    Use it to see which tags exist around a theme, or the neighbours of a tag. For the tag
+    of one idea, suggest_tags is quicker.
+
+    Args:
+        group: A group's name. Alone, it lists the group's sections with their commonest tags.
+        section: A section of that group: lists its tags, most common first.
+        tag: A tag: says which groups and sections it is in. It does not go with a group.
+        offset: Where to start in a section's tags, to go on with a long one.
+
+    With no arguments it lists every group. A few of them name brands, real people or game
+    titles instead of describing a picture. Groups and tags that show nudity or sex are
+    marked "explicit"."""
+    vocabulary = vocab.default()
+
+    if tag and (group or section):
+        return "Error: give a tag, or a group and section, not both"
+
+    def common(tags: list[str]) -> list[str]:
+        return sorted(tags, key=lambda t: (-vocabulary.tags[t][1], t))
+
+    def mark(name: str, explicit: bool | None = None) -> str:
+        return f"{name} (explicit)" if (name in vocabulary.explicit if explicit is None else explicit) else name
+
+    if tag:
+        found = vocabulary.check(tag)
+        name = found["use"] if found["status"] == "alias" else vocab.normalize(tag)
+        places = vocabulary.groups_of(name)
+        if not places:
+            return f"'{name}' is in no tag group" + (
+                "." if found["status"] in ("ok", "alias") else " and is not a known tag; try check_tags.")
+        return "\n".join([f"{mark(name)} is in:", *(f"{where} > {part}" for where, part in places)])
+
+    if not group:
+        if section:
+            return "Error: name the group the section is in"
+        lines, area = [], None
+        for entry in vocabulary.groups:
+            if entry["area"] != area:
+                area = entry["area"]
+                lines.append(f"{area}:")
+            size = len({t for tags in entry["sections"].values() for t in tags})
+            lines.append(f"  {mark(entry['name'], entry.get('explicit', False))}, {size} tags")
+        return "\n".join(lines)
+
+    entry = vocabulary.group(group)
+    if entry is None:
+        return f"Error: unknown group '{group}'. Use one of: {', '.join(g['name'] for g in vocabulary.groups)}"
+    if not section:
+        return "\n".join(f"{name} ({len(tags)}): {', '.join(map(mark, common(tags)[:_BROWSE_SAMPLE]))}"
+                         for name, tags in entry["sections"].items())
+    tags = entry["sections"].get(vocab.normalize(section))
+    if tags is None:
+        return f"Error: '{entry['name']}' has no section '{section}'. Use one of: {'; '.join(entry['sections'])}"
+    start = max(0, offset)
+    end = start + _BROWSE_MAX
+    lines = [f"{mark(t)}, {vocabulary.tags[t][1]} posts" for t in common(tags)[start:end]]
+    if len(tags) > end:
+        lines.append(f"and {len(tags) - end} less common tags: offset={end}")
+    return "\n".join(lines) or f"'{section}' has {len(tags)} tags"
 
 
 @mcp.tool()

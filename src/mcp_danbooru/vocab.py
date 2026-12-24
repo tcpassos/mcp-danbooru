@@ -5,6 +5,9 @@ A vocabulary is data in `data/vocabulary/<name>/`:
 
   tags.json      {"tags": [[tag, category, post_count], ...], "aliases": {alias: tag}}
   taxonomy.json  {tag: {"kind", "slot", "group", "explicit"}}         (optional)
+  groups.json    {"groups": [{"name", "area", "explicit", "sections": {name: [tag, ...]}}, ...],
+                 "explicit": [tag, ...]}: the wiki's tag groups, to browse by; a tag can be
+                 in several (optional)
   characters.json {tag: {"series", "count", "appearance", "outfit", "sample"}}  (optional)
   info.json      {"description", "search_kinds", "outside", "outside_reason"}  (optional)
 
@@ -113,6 +116,10 @@ class Vocabulary:
     search_kinds: list[str] = field(default_factory=list)
     #: character tag -> what the character looks like, precomputed (see scripts/).
     characters: dict[str, dict] = field(default_factory=dict)
+    #: The tag groups of the wiki, in its order (see scripts/build_groups.py).
+    groups: list[dict] = field(default_factory=list)
+    #: Tags that show nudity or sex.
+    explicit: set[str] = field(default_factory=set)
     outside: list[re.Pattern[str]] = field(default_factory=list)
     outside_reason: str = ""
 
@@ -125,6 +132,17 @@ class Vocabulary:
         the vocabulary's public kinds."""
         kinds = self.search_kinds or sorted(set(self.kinds.values()))
         return sorted({cat for cat, _ in self.tags.values()} | set(kinds))
+
+    def group(self, name: str) -> dict | None:
+        """The tag group called `name`, also when written as "eyes" or "tag group:eyes tags"."""
+        wanted = normalize(name).removeprefix("tag group:").strip()
+        return next((group for called in (wanted, f"{wanted} tags") for group in self.groups
+                     if group["name"] == called), None)
+
+    def groups_of(self, tag: str) -> list[tuple[str, str]]:
+        """(group, section) for every place the wiki files `tag` under."""
+        return [(group["name"], section) for group in self.groups
+                for section, tags in group["sections"].items() if tag in tags]
 
     def _entry(self, tag: str) -> dict:
         category, count = self.tags[tag]
@@ -268,12 +286,15 @@ def load(vocab_dir: Path, name: str) -> Vocabulary:
             kinds[tag] = meta["kind"]
         elif aliases.get(tag) in tags:
             kinds.setdefault(aliases[tag], meta["kind"])
+    grouped = _read(root / "groups.json", required=False) or {}
     return Vocabulary(
         name=name, description=info.get("description", ""), tags=tags,
         aliases=aliases, kinds=kinds,
         search_kinds=list(info.get("search_kinds", [])),
         characters={normalize(tag): data for tag, data in characters.items()
                     if isinstance(data, dict) and normalize(tag) in tags},
+        groups=grouped.get("groups", []),
+        explicit=set(grouped.get("explicit", [])),
         outside=[re.compile(p) for p in info.get("outside", [])],
         outside_reason=info.get("outside_reason", ""))
 
