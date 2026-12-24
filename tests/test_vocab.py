@@ -139,6 +139,14 @@ def test_browse_tags_goes_from_groups_to_sections_to_tags():
     assert "hands > hands on lower body" in server.browse_tags(tag="hand_on_own_hip")
 
 
+def test_browse_tags_says_what_a_tag_means_however_rare():
+    said = server.browse_tags(tag="lotus_position").splitlines()
+    assert said[0].startswith("lotus position: ") and "opposing thighs" in said[0]
+    assert said[1] == "lotus position is in:"
+    said = server.browse_tags(tag="zettai ryouiki").splitlines()
+    assert said[0].startswith("zettai ryouiki: ")
+
+
 def test_browse_tags_says_what_it_does_not_know():
     assert "Use one of" in server.browse_tags("nope")
     assert "Use one of" in server.browse_tags("hands", "nope")
@@ -148,7 +156,7 @@ def test_browse_tags_says_what_it_does_not_know():
 
 def test_browse_tags_marks_what_is_explicit_and_goes_on_with_a_long_section():
     assert "penis (explicit), " in server.browse_tags("body parts", "lower torso")
-    assert server.browse_tags(tag="penis").startswith("penis (explicit) is in:")
+    assert "penis (explicit) is in:" in server.browse_tags(tag="penis").splitlines()
     first = server.browse_tags("real world locations", "countries")
     assert first.endswith("offset=80")
     assert not set(first.splitlines()) & set(server.browse_tags("real world locations", "countries", offset=80).splitlines())
