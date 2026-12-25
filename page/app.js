@@ -342,7 +342,7 @@ function spy() {
   $('spot').classList.toggle('long', s?.name.length > 36); $('spot').replaceChildren(el('span', {lang: s ? tongue(s) : LANG, textContent: s?.name ?? ''}), icon(DOWN));
   mark();
 }
-const mark = () => { for (const b of document.querySelectorAll('#index button,#pane button')) b.setAttribute('aria-current', b.of === here); };
+const mark = () => { for (const b of document.querySelectorAll('#index button,#pane li button')) b.setAttribute('aria-current', b.of === here); };
 // On the way to a section, that one is already the current.
 addEventListener('scrollend', () => { if (sent && Math.abs(sent[1] - scrollY) < 2) sent[2] = false; spy(); });
 for (const k of ['wheel', 'touchmove']) addEventListener(k, () => { if (sent?.[2]) { sent[2] = false; scrollTo({top: scrollY, behavior: 'instant'}); } }, {passive: true});
@@ -368,7 +368,7 @@ function index(on) {
 }
 $('spot').onclick = () => index($('index').hidden);
 
-/* ---- every group of the wiki in one sheet, under its area, with the sections of the one pointed at beside them ---- */
+/* ---- every group of the wiki in one sheet, under its area, with the sections of the one pressed beside them ---- */
 const AREAS = [...Map.groupBy(GROUPS, g => g.area ?? g.group)].map(([name, groups], at) => ({name, groups, at, lone: !groups[0].area}));
 const total = g => g.size ?? new Set(g.sections.flatMap(s => s.tags.map(t => t[0]))).size;
 // The areas go to as many columns as fit, none broken in two, the longest placed first so that the columns end level.
@@ -381,7 +381,7 @@ function columns(n) {
 let drawnFor;
 function lay() {
   if (drawnFor === room()) return; drawnFor = room();
-  const entry = g => Object.assign(press({lang: tongue(g), onclick: e => enter(g, e)}, el('span', {textContent: g.group}), el('small', {textContent: number(total(g))})), {of: g});
+  const entry = g => Object.assign(press({lang: tongue(g), onclick: () => enter(g)}, el('span', {textContent: g.group}), el('small', {textContent: number(total(g))})), {of: g});
   $('areas').replaceChildren(...columns(drawnFor).map(c => el('div', {className: 'column'}, ...c.map(a => {
     if (a.lone) return el('div', {className: 'area lone'}, entry(a.groups[0]));
     const items = el('ul', {id: `area-${a.at}`, hidden: narrow.matches}, ...a.groups.map(g => el('li', {}, entry(g))));
@@ -393,43 +393,27 @@ function unfold(b, on) {
   const y = b.getBoundingClientRect().top; for (const x of $('areas').querySelectorAll('h2 button')) { const open = x === b && on; x.setAttribute('aria-expanded', open); $(x.getAttribute('aria-controls')).hidden = !open; }
   $('atlas').scrollTop += b.getBoundingClientRect().top - y;
 }
-// `seen` is the group whose sections are listed; `loose` a sheet opened by the mouse alone, which closes when it leaves.
-let seen = null, loose = false;
+let seen = null; // the group whose sections are listed
+const lists = g => !narrow.matches && g.sections.length > 1;
 function list(g, soft) {
   if (seen === g) return; seen = g;
-  for (const b of $('areas').querySelectorAll('button')) if (b.of) { b.classList.toggle('seen', b.of === g); b.tabIndex = b.of === g || narrow.matches ? 0 : -1; }
-  $('pane').replaceChildren(el('div', {className: 'name'}, el('b', {lang: tongue(g), textContent: g.group}), el('small', {textContent: many(total(g))})), g.sections.length > 1 ? outline(g, s => { atlas(false); visit(g, s); $('menu').focus({preventScroll: true}); }) : ''); $('pane').scrollTop = 0; mark();
-  warm(g, g.sections[0]); if (soft && !still.matches) $('pane').animate({opacity: [.4, 1]}, {duration: 120, easing: EASE});
+  for (const b of $('areas').querySelectorAll('button')) if (b.of) { b.classList.toggle('seen', b.of === g); if (lists(b.of)) b.setAttribute('aria-expanded', b.of === g); b.tabIndex = b.of === g || narrow.matches ? 0 : -1; }
+  $('pane').replaceChildren(press({className: 'name', onclick: () => through(g)}, el('b', {lang: tongue(g), textContent: g.group}), el('small', {textContent: many(total(g))}), icon(RIGHT)), g.sections.length > 1 ? outline(g, s => { atlas(false); visit(g, s); $('menu').focus({preventScroll: true}); }) : ''); $('pane').scrollTop = 0; mark();
+  warm(g, g.sections[0]); if (soft && !still.matches) for (const e of $('pane').children) e.animate({opacity: [.4, 1]}, {duration: 120, easing: EASE});
 }
-// A finger has no pointer to rest: on a wide screen its first tap lists a group and the second opens it.
-function enter(g, e) { if (e.pointerType === 'touch' && !narrow.matches && seen !== g) return list(g, true); atlas(false); calm = true; pass(g); }
-function atlas(on, mouse = false) {
-  clearTimeout(aim); if ($('atlas').hidden === !on) { if (on && !mouse) loose = false; return; }
-  loose = on && mouse; if (on) { index(false); ask(false); lay(); }
+const through = g => { atlas(false); pass(g); };
+// Pressing a group lists its sections and pressing it again opens it; one with nothing to list opens at once.
+function enter(g) { if (seen === g || !lists(g)) through(g); else list(g, true); }
+function atlas(on) {
+  if ($('atlas').hidden === !on) return; if (on) { index(false); ask(false); lay(); }
   $('atlas').hidden = !on; $('menu').setAttribute('aria-expanded', on); document.documentElement.classList.toggle('mapping', on); if (!on) return;
   const home = GROUPS.includes(group) ? group : HOME; seen = null; list(home);
   const b = [...$('areas').querySelectorAll('button')].find(b => b.of === home); for (const x of $('areas').querySelectorAll('button')) if (x.of) x.setAttribute('aria-current', x === b);
   if (narrow.matches) { const h = b.closest('.area').querySelector('h2 button'); if (h) unfold(h, true); }
-  b.scrollIntoView({block: 'nearest'}); if (!mouse) b.focus({preventScroll: true});
+  b.scrollIntoView({block: 'nearest'}); b.focus({preventScroll: true});
 }
-$('menu').onclick = () => { if (loose) { loose = false; return; } atlas($('atlas').hidden); };
+$('menu').onclick = () => atlas($('atlas').hidden);
 matchMedia('(min-width:780px)').addEventListener('change', () => { index(false); atlas(false); });
-
-/* ---- the mouse opens the sheet by resting on its button, and lists a group by resting on it ---- */
-let aim, aimed, last = [], trace = [], calm = false; // `calm`: just clicked, so the sheet stays shut under the mouse
-for (const box of [$('menu'), $('atlas')]) {
-  box.addEventListener('pointermove', e => {
-    const [x, y] = last; if (e.pointerType !== 'mouse' || x === e.clientX && y === e.clientY) return; last = [e.clientX, e.clientY];
-    if (box === $('menu')) { if ($('atlas').hidden && !calm && aimed !== box) { aimed = box; clearTimeout(aim); aim = setTimeout(() => { aimed = null; atlas(true, true); }, 120); } else if (!$('atlas').hidden) clearTimeout(aim); return; }
-    trace.push([e.clientX, e.clientY, e.timeStamp]); while (e.timeStamp - trace[0][2] > 100) trace.shift();
-    const g = e.target.closest('#areas button')?.of; if (!g || g === seen) { clearTimeout(aim); aimed = null; return; }
-    // On its way to the sections it crosses other groups; those are listed only when the mouse rests.
-    const across = e.clientX - trace[0][0] > Math.abs(e.clientY - trace[0][1]) * .6; if (g === aimed && !across) return;
-    clearTimeout(aim); aimed = g; aim = setTimeout(() => { aimed = null; list(g, true); }, across ? 140 : 40);
-  });
-  box.addEventListener('pointerleave', e => { calm = false; aimed = null; last = []; trace = []; clearTimeout(aim); if (loose && e.pointerType === 'mouse' && !$('atlas').contains(document.activeElement)) aim = setTimeout(() => atlas(false), 350); });
-  box.addEventListener('pointerenter', () => { if (loose) clearTimeout(aim); });
-}
 $('areas').addEventListener('focusin', e => { if (e.target.of && e.target.matches(':focus-visible')) list(e.target.of); });
 $('atlas').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#atlas,#menu')) atlas(false); });
 $('index').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#index,#spot')) index(false); });
@@ -523,7 +507,7 @@ $('send').onclick = async () => {
 addEventListener('keydown', e => {
   if (mates.open) return;
   if (e.key === 'Escape') {
-    if (!$('atlas').hidden) { const back = !loose || $('atlas').contains(document.activeElement); atlas(false); if (back) $('menu').focus(); }
+    if (!$('atlas').hidden) { atlas(false); $('menu').focus(); }
     else if (!$('index').hidden) { index(false); $('spot').focus(); }
     else if (!$('people').hidden) { ask(false); $('stage').querySelector('.who').focus(); }
     else if (e.target === $('find')) { if (!$('find').value && $('top').classList.contains('finding')) { lens(false); $('lens').focus(); } }
@@ -535,7 +519,7 @@ addEventListener('keydown', e => {
   if (!$('atlas').hidden && $('atlas').contains(e.target) && !e.ctrlKey && !e.metaKey && !e.altKey) {
     const box = e.target.closest('#areas,#pane'), all = [...box.querySelectorAll('button')].filter(b => b.offsetParent), i = all.indexOf(e.target), cols = [...$('areas').children], c = cols.indexOf(e.target.closest('.column')), top = e.target.getBoundingClientRect().top;
     // Sideways: the entry at the same height of the next column, and the sections after the last one.
-    const beside = d => box === $('pane') ? d < 0 && $('areas').querySelector('.seen') : cols[c + d] ? [...cols[c + d].querySelectorAll('button')].sort((a, b) => Math.abs(a.getBoundingClientRect().top - top) - Math.abs(b.getBoundingClientRect().top - top))[0] : d > 0 && $('pane').querySelector('button');
+    const beside = d => box === $('pane') ? d < 0 && $('areas').querySelector('.seen') : cols[c + d] ? [...cols[c + d].querySelectorAll('button')].sort((a, b) => Math.abs(a.getBoundingClientRect().top - top) - Math.abs(b.getBoundingClientRect().top - top))[0] : d > 0 && ($('pane').querySelector('li button') ?? $('pane').querySelector('button'));
     const to = {ArrowDown: () => all[i + 1], ArrowUp: () => all[i - 1], ArrowRight: () => !narrow.matches && beside(1), ArrowLeft: () => !narrow.matches && beside(-1), Home: () => all[0], End: () => all.at(-1)}[e.key]; if (!to) return;
     e.preventDefault(); const next = to(); if (next) next.focus(); return;
   }
