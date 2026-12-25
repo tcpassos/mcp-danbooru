@@ -22,7 +22,7 @@
   ],
   "outside_reason": "quality, rating, year, meta and artist tags are not in this index; they are fixed by the model guide, not looked up",
   "snapshot": {
-    "date": "2026-12-25",
+    "date": "2026-12-21",
     "until": "2025-09-30",
     "source": "https://danbooru.donmai.us",
     "min_posts": 1

@@ -256,6 +256,8 @@ def missing(min_posts: int) -> list[str]:
 # --------------------------------------------------------------------------- what a tag looks like
 
 DANBOORU = "https://danbooru.donmai.us"
+#: Which posts `look` asks for, in the words of Danbooru's search. The only place that says it.
+WHICH_POSTS = "rating:general"
 AGENT = "mcp-danbooru-tagbook/1.0 (+https://github.com/tcpassos/mcp-danbooru)"
 LOOKED = ROOT / "build" / "look"
 DELAY = 1.0   # seconds between requests: polite to a public site
@@ -281,7 +283,7 @@ def thumbnail(post: dict) -> str | None:
 def posts_of(client, tag: str, count: int) -> list[dict]:
     """The best liked posts that have it, one of each artist, those of a single person first."""
     query = {"limit": "100", "only": "id,tag_string,tag_string_artist,media_asset"}
-    search = tag.replace(" ", "_")
+    search = f"{tag.replace(' ', '_')} {WHICH_POSTS}"
     answer = client.get("/posts.json", params=query | {"tags": f"{search} order:score"})
     if answer.status_code == 500:   # too many posts to put in order: the newest ones
         time.sleep(DELAY)
