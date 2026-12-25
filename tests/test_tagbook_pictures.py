@@ -1,0 +1,380 @@
+"""The sentences of the Tagbook, and drawing them: scripts/tagbook_sentences.py and tagbook_pictures.py."""
+from __future__ import annotations
+
+import io
+import json
+import re
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import tagbook_pictures as pictures  # noqa: E402
+import tagbook_sentences as sentences  # noqa: E402
+
+SKILL = "skills/update-tagbook/SKILL.md"
+
+
+def line(text: str) -> dict[str, str]:
+    return dict(zip(sentences.KEYS, text.rsplit(" | ", 5), strict=True))
+
+
+def test_the_kept_sentences_are_right_and_in_order():
+    items = sentences.read()
+    assert sentences.problems(items) == []
+    assert [item["tag"] for item in items] == sorted(item["tag"] for item in items)
+
+
+@pytest.mark.parametrize("person", sentences.settings()["people"])
+def test_every_sentence_makes_a_prompt_for_every_person(person):
+    for item in sentences.read():
+        if item["sentence"] != sentences.NONE:
+            made = sentences.prompt(item, person)
+            assert item["tag"] in made and not re.search(r"[{}]|\s,|,,", made.replace(item["tag"], "x")), item["tag"]
+
+
+@pytest.mark.parametrize("text, what", [
+    ("hat | F | - | one | green | wears a hat on her head.", "'her' is not true of everyone"),
+    ("hat | Z | - | one | green | wears a hat.", "frame"),
+    ("hat | F | - | one | red | wears a hat.", "background"),
+    ("hat | F | head | one | green | wears a hat.", "gives way"),
+    ("hat | F | - | one | green | wears a hat on {her} head.", "no such slot"),
+    ("hat | F | - | one | green | wears a hat on {} head.", "no such slot"),
+    ("hat | F | - | one | green | wears a hat on {their head.", "slots"),
+    ("hug | U | - | two | green | {person} hugs a friend.", "{person} and {other}"),
+    ("tie | U | - | one | green | wears a tie on {collared}.", "two tops"),
+    ("socks | B | feet | one | green | wears socks with {short}.", "two pairs"),
+    ("ruffles | B | top | one | green | wears a dress with ruffles.", "over the trousers"),
+    ("ponytail | F | - | one | green | has the hair tied behind.", "not everyone has hair"),
+    ("diving | B | - | one | none | is diving into blue water.", "'diving' in everyday clothes: wear {swim}"),
+    ("snow | B | - | two | none | {person} and {other} play in the snow.", "wear {warm} and {o_warm}"),
+    ("snow | B | top | two | none | {person} plays in the snow with {other} in {warm}.", "wear {warm} and {o_warm}"),
+    ("hat | F | - | one | green | wears a hat", "period"),
+    ("hat | O | - | one | green | a red hat.", "go together"),
+    ("sleeping | U | - | one | none | lies with closed eyes.", "wear {sleep}"),
+])
+def test_a_wrong_line_says_why(text, what):
+    assert what in sentences.problem(line(text))
+
+
+@pytest.mark.parametrize("text", [
+    "diving | B | top, legs, feet | one | none | is diving into blue water in {swim}.",
+    "tennis ball | U | - | one | green | holds a yellow tennis ball.",   # listed under `everyday`
+    "| | | F | eyes | one | green | has both eyes drawn as two lines.",
+    "sword | O | - | object | green | a long sword.",
+    "sex | - | - | one | none | -",
+])
+def test_a_right_line_passes(text):
+    assert sentences.problem(line(text)) is None
+
+
+@pytest.fixture
+def kept(tmp_path, monkeypatch):
+    """A Tagbook of a few tags, in place of the real one."""
+    for name, text in {
+        "sentences.txt": "# tag | frame | gives way | who | background | sentence\n"
+                         "beard | F | beard | one | green | has a long beard.\n"
+                         "hat | F | - | one | green | wears a red hat.\n"
+                         "sword | O | - | object | green | a long sword.\n",
+        "tags.json": json.dumps({"beard": {"posts": 50, "group": "Hair", "who": "m"},
+                                 "hat": {"posts": 90, "group": "Headwear"}, "sword": {"posts": 70, "group": "Weapons"},
+                                 "scarf": {"posts": 60, "group": "Neckwear"}, "rare": {"posts": 5, "group": "Hair"},
+                                 "lewd": {"posts": 99, "group": "Sex", "sexual": True}})}.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(sentences, "SENTENCES", tmp_path / "sentences.txt")
+    monkeypatch.setattr(sentences, "TAGS", tmp_path / "tags.json")
+    monkeypatch.setattr(pictures, "MANIFEST", tmp_path / "pictures.json")
+    sentences.tags.cache_clear()
+    yield tmp_path
+    sentences.tags.cache_clear()
+
+
+def test_missing_leaves_out_the_sexual_and_the_rare(kept):
+    assert sentences.missing(10) == ["scarf"]
+
+
+def add(kept, text: str) -> int:
+    (kept / "new.txt").write_text(text, encoding="utf-8")
+    return sentences.main(["add", str(kept / "new.txt")])
+
+
+def test_add_puts_lines_in_order_or_adds_none(kept, capsys):
+    scarf = "scarf | U | - | one | green | wears a red scarf.\n"
+    before = sentences.SENTENCES.read_bytes()
+    for wrong in ("cape | U | - | one | green | wears a cape.\n", "lewd | U | - | one | green | is lewd.\n",
+                  scarf, "hat | F | - | one | green | wears a hat on his head.\n"):
+        assert add(kept, scarf + wrong) == 1
+        assert sentences.SENTENCES.read_bytes() == before
+    assert add(kept, scarf + "beard | F | beard | one | green | has a short beard.\n") == 0
+    assert "1 lines added, 1 replaced" in capsys.readouterr().out
+    assert [item["tag"] for item in sentences.read()] == ["beard", "hat", "scarf", "sword"]
+    assert b"\r" not in sentences.SENTENCES.read_bytes()
+
+
+@pytest.mark.parametrize("data, what", [("hat".encode("utf-16"), "not UTF-8"), (b"", "no lines")])
+def test_a_file_that_cannot_be_read_says_so(kept, capsys, data, what):
+    (kept / "new.txt").write_bytes(data)
+    assert sentences.main(["add", str(kept / "new.txt")]) == 1
+    assert what in capsys.readouterr().err
+
+
+def test_a_mark_at_the_start_of_the_file_does_not_count(kept):
+    assert add(kept, "\ufeffhat | F | - | one | green | wears a big hat.\n") == 0
+
+
+def test_each_of_two_people_wears_their_own():
+    made = sentences.prompt(line("playing | B | top, legs, feet | two | none | "
+                                 "{person} in {swim} plays with {other} in {o_swim}."), "young-woman")
+    people = sentences.settings()["people"]
+    assert people["young-woman"]["swim"] in made and people["young-man"]["swim"] in made
+    assert people["young-man"]["top"] not in made and people["young-woman"]["top"] not in made
+
+
+def test_file_names_are_legal_and_different():
+    tags = sentences.tags()
+    names = {pictures.file_name(tag) for tag in tags}
+    assert len(names) == len(tags)
+    assert all(re.fullmatch(r"[a-z0-9-]{1,80}", name) for name in names)
+
+
+# --------------------------------------------------------------------------- drawing
+
+class Fake(BaseHTTPRequestHandler):
+    """A ComfyUI that draws a red square on the ground the prompt asks for."""
+    asked: list[dict] = []
+    #: Paint a hole of the ground's color in what it draws on green.
+    hole = False
+    #: What it says to the next ones it is asked to draw: "lost", "error" or a number of HTTP.
+    says: list = []
+
+    def log_message(self, *args):
+        pass
+
+    def answer(self, data: bytes, code: int = 200):
+        self.send_response(code)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        from PIL import Image, ImageDraw
+        if self.path.startswith("/object_info/"):
+            node = self.path.rsplit("/", 1)[1]
+            field, names = {"UNETLoader": ("unet_name", ["x.safetensors", "NovaAnimeAMV8029B.safetensors"]),
+                            "LoraLoaderModelOnly": ("lora_name", ["ANIMA\\Utility\\anima-turbo-lora-v0.2-40-blocks.safetensors"]),
+                            "CLIPLoader": ("clip_name", ["qwen_3_06b_base.safetensors"]),
+                            "VAELoader": ("vae_name", ["qwen_image_vae.safetensors"])}[node]
+            # Both of the ways ComfyUI has of listing them.
+            takes = [names] if node != "VAELoader" else ["COMBO", {"options": names}]
+            return self.answer(json.dumps({node: {"input": {"required": {field: takes}}}}).encode())
+        if self.path == "/system_stats":
+            return self.answer(b'{"system": {}, "devices": [{"name": "a card"}]}')
+        if self.path == "/queue":
+            return self.answer(b'{"queue_running": [], "queue_pending": []}')
+        if self.path.startswith("/history/"):
+            number = self.path.rsplit("/", 1)[1]
+            if Fake.asked[int(number)] == "error":
+                return self.answer(json.dumps({number: {"status": {"status_str": "error"}}}).encode())
+            image = {"filename": number, "subfolder": "", "type": "temp"}
+            return self.answer(json.dumps({number: {"status": {"status_str": "success", "completed": True},
+                                                    "outputs": {"out": {"images": [image]}}}}).encode())
+        number = int(re.search(r"filename=(\d+)", self.path)[1])
+        green = "green background" in Fake.asked[number]["prompt"]["inputs"]["text"]
+        made = Image.new("RGB", (896, 1152), (20, 200, 60) if green else (20, 60, 220))
+        draw = ImageDraw.Draw(made)
+        draw.rectangle((250, 300, 650, 900), fill=(200, 30, 30))
+        if Fake.hole and green:
+            draw.rectangle((350, 400, 550, 700), fill=(60, 120, 70))
+            draw.rectangle((445, 300, 455, 400), fill=(20, 200, 60))   # open to the ground by a slit
+        held = io.BytesIO()
+        made.save(held, "png")
+        self.answer(held.getvalue())
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        says = Fake.says.pop(0) if Fake.says else None
+        if says == "lost":
+            self.close_connection = True
+            return self.connection.close()
+        if isinstance(says, int):
+            return self.answer(b"no such node", says)
+        Fake.asked.append(says or body["prompt"])
+        self.answer(json.dumps({"prompt_id": str(len(Fake.asked) - 1)}).encode())
+
+
+@pytest.fixture
+def run(kept, monkeypatch):
+    for library in ("PIL", "scipy"):
+        pytest.importorskip(library)
+    Fake.asked, Fake.hole, Fake.says = [], False, []
+    monkeypatch.setattr(pictures.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(pictures, "AT_ONCE", 1)   # in order
+    server = HTTPServer(("127.0.0.1", 0), Fake)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield lambda *args: pictures.main([*args, "--url", f"http://127.0.0.1:{server.server_port}",
+                                       "--folder", str(kept / "pictures")])
+    server.shutdown()
+    server.server_close()
+
+
+def test_draw_makes_what_is_missing_and_then_only_what_changed(run, kept, monkeypatch, capsys):
+    from PIL import Image
+    assert run("draw") == 0   # not the beard: the young woman has none
+    found = pictures.manifest()
+    assert {who: list(tags) for who, tags in found.items()} == {"anyone": ["sword"], "young-woman": ["hat"]}
+    hat = found["young-woman"]["hat"]
+    cut = Image.open(kept / "pictures" / "young-woman" / "h" / f"{hat['file']}.avif")
+    assert cut.mode == "RGBA" and hat["side"] == ""
+    assert abs(cut.width / cut.height - 401 / 601) < .02   # only the square is left
+    assert (kept / "pictures" / "young-woman" / "original" / f"{hat['file']}.jpg").is_file()
+    assert len(list((kept / "pictures" / "sheets").iterdir())) == 1
+
+    drawn = len(Fake.asked)
+    assert run("draw") == 0 and len(Fake.asked) == drawn
+
+    add(kept, "hat | F | - | one | green | wears a blue hat.\n")
+    capsys.readouterr()
+    assert run("plan") == 0 and "the sentence changed: 1 (hat)" in capsys.readouterr().out
+    assert run("draw") == 0 and len(Fake.asked) == drawn + 1
+
+    changed = json.loads(json.dumps(sentences.settings()))
+    changed["people"]["young-woman"]["top"] = "a white shirt"
+    changed["model"]["files"]["vae"]["name"] = "another"   # the name of a file does not make it another picture
+    monkeypatch.setattr(sentences, "settings", lambda: changed)
+    assert run("plan") == 0 and "only with --look, the person or the model changed: 1" in capsys.readouterr().out
+    changed["model"]["files"]["vae"]["name"] = "qwen_image_vae.safetensors"
+    assert run("draw") == 0 and len(Fake.asked) == drawn + 1
+    assert run("draw", "--look") == 0 and len(Fake.asked) == drawn + 2
+
+
+def test_a_picture_the_cut_damages_is_drawn_on_the_other_color(run, capsys):
+    Fake.hole = True
+    assert run("draw", "--only", "hat") == 0
+    assert [("green" if "green screen" in graph["prompt"]["inputs"]["text"] else "blue") for graph in Fake.asked] == [
+        "green", "blue"]
+    assert pictures.manifest()["young-woman"]["hat"]["side"] == ""
+
+
+def test_what_fails_once_is_tried_again(run):
+    Fake.says = ["lost", 500]
+    assert run("draw", "--only", "hat") == 0
+    Fake.says = ["error"]
+    assert run("draw", "--only", "sword") == 0
+    assert set(pictures.manifest()) == {"young-woman", "anyone"}
+
+
+def test_a_refused_workflow_stops_at_once(run, capsys):
+    Fake.says = [400, "lost"]
+    assert run("draw") == 1
+    assert "refused the workflow: no such node" in capsys.readouterr().err and Fake.says == ["lost"]
+
+
+def test_three_failures_in_a_row_stop_the_run_and_what_was_drawn_has_its_sheet(run, kept, capsys):
+    tags = json.loads(sentences.TAGS.read_text(encoding="utf-8"))
+    for i in range(6):
+        tags[f"tie {i}"] = {"posts": 40 - i, "group": "Neckwear"}
+    sentences.TAGS.write_text(json.dumps(tags), encoding="utf-8")
+    sentences.tags.cache_clear()
+    add(kept, "".join(f"tie {i} | U | - | one | green | wears a red tie.\n" for i in range(6)))
+    Fake.says = [None, None] + ["lost"] * 3
+    assert run("draw") == 1
+    said = capsys.readouterr()
+    assert "three failed in a row" in said.err and "6 left: run it again" in said.out and Fake.says == []
+    assert sum(map(len, pictures.manifest().values())) == 2
+    assert len(list((kept / "pictures" / "sheets").iterdir())) == 1
+
+
+def test_a_live_machine_draws_what_a_dead_one_could_not(run, kept, capsys, monkeypatch):
+    monkeypatch.setattr(pictures, "AT_ONCE", 2)
+    add(kept, "scarf | U | - | one | green | wears a red scarf.\nrare | F | - | one | green | wears a red mask.\n")
+    dead = pictures.Comfy("http://127.0.0.1:9")
+    kinds = ("diffusion_model", "lora", "text_encoder", "vae")
+    dead.files = lambda: dict.fromkeys(kinds, "x")   # it was there when the run began
+    machines = pictures.machines
+    monkeypatch.setattr(pictures, "machines", lambda args: [dead, *machines(args)])
+    assert run("draw") == 0
+    said = capsys.readouterr()
+    assert "4 drawn, 0 failed" in said.out and "127.0.0.1:9" in said.err
+
+
+def test_what_comfyui_cannot_draw_is_left_behind(run, capsys):
+    Fake.says = ["error", None, "error", "error"]   # the hat, the sword, and the hat again
+    assert run("draw") == 1
+    assert "1 drawn, 1 failed: hat" in capsys.readouterr().out and Fake.says == []
+
+
+def test_drawing_with_no_pods_says_so(kept, monkeypatch, capsys):
+    monkeypatch.setattr(pictures.tagbook_pod, "KEPT", kept / "pod.json")
+    assert pictures.main(["preflight", "--pod"]) == 1
+    assert "no pods were rented" in capsys.readouterr().err
+
+
+def test_it_stops_by_itself(run, capsys):
+    assert run("draw", "--minutes", "0") == 1
+    assert "2 left: run it again to go on" in capsys.readouterr().out and not Fake.asked
+
+
+def test_a_model_that_is_not_there_is_named(run, monkeypatch, capsys):
+    changed = json.loads(json.dumps(sentences.settings()))
+    changed["model"]["files"]["vae"]["name"] = "another.safetensors"
+    monkeypatch.setattr(sentences, "settings", lambda: changed)
+    assert run("preflight") == 0
+    monkeypatch.setattr(pictures, "settings", lambda: changed)
+    assert run("preflight") == 1
+    assert "does not have another.safetensors: comfyui_models.py" in capsys.readouterr().err
+
+
+def test_a_stopped_run_goes_on_from_there(run, kept, monkeypatch, capsys):
+    make = pictures.make
+
+    def stopped(comfy, files, job, folder):
+        if job.tag == "sword":
+            raise KeyboardInterrupt
+        return make(comfy, files, job, folder)
+
+    monkeypatch.setattr(pictures, "make", stopped)
+    assert run("draw") == 1
+    assert "stopped" in capsys.readouterr().out and len(list((kept / "pictures" / "sheets").iterdir())) == 1
+    monkeypatch.setattr(pictures, "make", make)
+    assert run("draw") == 0 and "1 drawn, 0 failed" in capsys.readouterr().out
+
+
+def test_a_picture_no_line_asks_for_leaves_the_list(run, kept, capsys):
+    assert run("draw") == 0
+    add(kept, "hat | - | - | one | none | -\n")
+    capsys.readouterr()
+    assert run("plan") == 0 and "takes them off the list: 1 (hat)" in capsys.readouterr().out
+    assert run("draw") == 0
+    assert pictures.manifest() == {"young-woman": {}, "anyone": pictures.manifest()["anyone"]}
+
+
+def test_again_draws_what_did_not_change(run):
+    assert run("draw") == 0
+    drawn = len(Fake.asked)
+    assert run("draw", "--only", "hat", "--again") == 0 and len(Fake.asked) == drawn + 1
+
+
+def test_no_disk_no_drawing(run, monkeypatch, capsys):
+    monkeypatch.setattr(pictures, "free", lambda folder: 1.0)
+    assert run("draw") == 1
+    assert "only 1.0 GB free" in capsys.readouterr().err and not Fake.asked
+
+
+def test_draw_refuses_more_than_was_agreed(run, capsys):
+    assert run("draw", "--up-to", "1") == 1
+    assert "2 pictures to draw, more than 1" in capsys.readouterr().err and not Fake.asked
+
+
+def test_the_kept_pictures_are_of_kept_sentences():
+    lines = {item["tag"] for item in sentences.read() if item["sentence"] != sentences.NONE}
+    for tags in pictures.manifest().values():
+        assert tags.keys() <= lines
+
+
+def test_both_places_of_the_skill_say_the_same():
+    """Agents look for skills in one or the other: the second only points to the first."""
+    heads = [(ROOT / place / SKILL).read_text(encoding="utf-8").split("---")[1] for place in (".agents", ".claude")]
+    assert heads[0] == heads[1]

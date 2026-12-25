@@ -28,6 +28,12 @@ build = [
     "huggingface-hub>=0.20",
     "scipy>=1.11",
 ]
+# Drawing the Tagbook's pictures with ComfyUI.
+pictures = [
+    "huggingface-hub>=1.0",
+    "pillow>=11.3",
+    "scipy>=1.11",
+]
 
 [project.scripts]
 mcp-danbooru = "mcp_danbooru.server:run"

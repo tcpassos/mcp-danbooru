@@ -1,0 +1,249 @@
+# The people of the Tagbook's pictures, what they wear and the model that draws them.
+# tagbook/sentences.txt says what each tag looks like without naming any of this: it asks for it
+# with a slot, such as {their}, {hair_color} or {swim}, and each person fills it.
+
+# The people that `draw` draws. Adding one is a picture for almost every sentence.
+drawn = ["young-woman"]
+
+# Where scripts/tagbook_publish.py puts them, on Hugging Face, and the Space with the page.
+dataset = "tcpassos/danbooru-tag-pictures"
+space = "tcpassos/tagbook"
+
+# When a tag is drawn only on one sex, by the Danbooru posts of one person: a man has it, against a
+# woman, less than `rarer` or more than `oftener` times as often, in `posts` posts or more.
+[one_sex]
+rarer = 0.05
+oftener = 100
+posts = 20
+
+[model]
+# A change here, but for `files`, asks for every picture again.
+name = "Nova Anime AM v8.0 29B, Anima turbo LoRA v0.2"
+quality = "masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic, safe"
+size = [896, 1152]
+steps = 10
+cfg = 1.0
+sampler = "euler"
+scheduler = "simple"
+
+# The files. scripts/comfyui_models.py puts them in a ComfyUI, and checks that they are these.
+[model.files.diffusion_model]
+name = "NovaAnimeAMV8029B.safetensors"         # https://civitai.com/models/3070047, v8.0:2.9B
+folder = "diffusion_models"
+url = "https://civitai.com/api/download/models/3496613?fileId=3407841"
+sha256 = "cc10cba2072f9d14104dba715bcf273456cae31e0930cb84bd4e1a9fac045051"
+gigabytes = 5.71
+
+[model.files.lora]
+name = "anima-turbo-lora-v0.2.safetensors"     # https://civitai.com/models/2560840, v0.2
+folder = "loras"
+url = "https://civitai.com/api/download/models/2979642?fileId=2859181"
+sha256 = "1b55e40bdb1d0e5a78cb498f245fccfdaae97823265db957d2aabdcf4cd3caf1"
+gigabytes = 0.15
+# It was made for the 28 blocks of Anima, and this model put 12 more between them. ComfyUI uses a
+# copy with the blocks renumbered: where each of the 28 went.
+renumbered = "anima-turbo-lora-v0.2-40-blocks.safetensors"
+blocks = [0, 1, 3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 39]
+
+[model.files.text_encoder]
+name = "qwen_3_06b_base.safetensors"
+folder = "text_encoders"
+url = "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/text_encoders/qwen_3_06b_base.safetensors"
+sha256 = "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+gigabytes = 1.19
+
+[model.files.vae]
+name = "qwen_image_vae.safetensors"
+folder = "vae"
+url = "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad28bcdb79bf14fc6ddf101/split_files/vae/qwen_image_vae.safetensors"
+sha256 = "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+gigabytes = 0.25
+
+# The machine scripts/tagbook_pod.py rents on Runpod.
+[pod]
+card = "NVIDIA GeForce RTX 4090"
+image = "runpod/pytorch:3.1.1-cu1281-torch291-ubuntu2404"
+cuda = ["12.8", "12.9", "13.0", "13.1", "13.2"]   # the drivers this image works with
+comfyui = "v0.47.1"
+
+# Words of a tag or its sentence that ask for other clothes than the everyday ones. A sentence with
+# one of them needs one of the slots, or to say what is worn. `everyday` lists the tags where the
+# everyday clothes are right all the same.
+[places]
+swim = ['underwater', 'swimming', 'snorkel\w*', 'surf(ing|board)', 'diving', 'bathing', '(on|at) (a|the) beach', '(in|by) (a|the) (pool|sea|ocean|lake|river)', '(pool|sea|lake) water']
+sleep = ['in bed', '(in|on) (a|the) bed', 'bedroom', 'asleep', 'sleeping', 'wakes up', 'nightcap', 'futon']
+sport = ['gym', 'jogging', 'running on', 'exercis\w+', '(plays|playing) \w+ball', 'soccer', 'basketball', 'volleyball', 'tennis', 'golf', 'boxing', 'gymnastics', 'yoga', 'skating', 'skateboard', 'weightlifting', 'cheerlead\w*', 'handstand']
+warm = ['snow', 'snowing', 'snowman', 'snowball', 'blizzard', 'winter', 'skiing', 'skis', 'sled', 'shivering']
+formal = ['wedding', 'ballroom', 'gala', 'red carpet']
+everyday = [
+    "animal on lap", "basketball shorts", "broom surfing", "cold", "diving helmet", "diving regulator", "gym shorts",
+    "hanten (clothes)", "head on arm", "holding pom poms", "horizon", "lifebuoy hair ornament", "mouth drool",
+    "nose bubble", "running on liquid", "skateboard", "sky surfing", "sleeping animal", "sleeping on desk",
+    "sleeping on person", "sleeping upright", "sleeping with eyes open", "snorkel mask", "snow leopard ears",
+    "snow leopard girl", "snowman earrings", "snowman hair ornament", "sword surfing", "tennis ball", "yoga pants",
+]
+
+# In each person:
+#   sex               f or m, with the pronouns {they} {them} {their}
+#   tags, who, noun   the tags of the prompt, how a sentence starts, and the name in a picture of two
+#   other, same       who is beside in a picture of two, of the other sex or of the same
+#   hair ... feet     the parts of the look, which a tag can take the place of ("gives way")
+#   sleeveless, collared, open_neck, short    what to wear so that a tag can be seen
+#   swim, sleep, sport, warm, formal          what to wear where everyday clothes are out of place
+
+[people.young-woman]
+sex = "f"
+seed = 943
+tags = "1girl, solo, adult"
+who = "a beautiful adult woman in her mid twenties"
+noun = "the young woman"
+other = "young-man"
+same = "adult-woman"
+hair = "long blackish brown hair with a soft shine, wispy flicked ends at chest length"
+bangs = "long choppy bangs falling to a point between her eyes"
+eyes = "large light brown eyes"
+top = "a black v-neck t-shirt"
+legs = "dark blue jeans"
+feet = "white sneakers"
+hair_color = "blackish brown"
+sleeveless = "a black sleeveless top"
+collared = "a white collared shirt"
+open_neck = "a black off-shoulder top"
+short = "a black skirt"
+swim = "a plain dark blue one-piece swimsuit"
+sleep = "light grey pajamas with long sleeves"
+sport = "a white and red sports t-shirt and black sports shorts"
+warm = "a beige winter coat, a red knitted scarf and brown gloves"
+formal = "an elegant long white dress"
+
+[people.adult-woman]
+sex = "f"
+seed = 712
+tags = "1girl, solo, mature female"
+who = "a beautiful elegant woman in her late thirties"
+noun = "the woman"
+other = "adult-man"
+same = "young-woman"
+hair = "shoulder-length medium chocolate brown hair"
+hair_tag = "brown hair"
+bangs = "straight blunt bangs"
+eyes = "warm brown eyes, long eyelashes"
+top = "a grey turtleneck sweater"
+legs = "dark blue trousers"
+feet = "black flat shoes"
+hair_color = "chocolate brown"
+sleeveless = "a grey sleeveless top"
+collared = "a white collared shirt"
+open_neck = "a grey top with a wide open neck"
+short = "a dark blue skirt"
+swim = "a plain burgundy one-piece swimsuit"
+sleep = "cream colored satin pajamas with long sleeves"
+sport = "a light grey sports t-shirt and black sports trousers"
+warm = "a camel winter coat, a cream knitted scarf and brown gloves"
+formal = "an elegant long burgundy dress"
+
+[people.old-woman]
+sex = "f"
+seed = 722
+tags = "1girl, solo, old woman"
+who = "a beautiful graceful elderly woman in her late sixties"
+noun = "the elderly woman"
+other = "old-man"
+same = "adult-woman"
+hair = "voluminous curly silver grey hair"
+hair_tag = "grey hair"
+eyes = "bright kind brown eyes"
+face = "a smooth well cared for face with a few fine lines around the eyes"
+top = "a plum purple cardigan over a plum shirt"
+legs = "dark grey trousers"
+feet = "black flat shoes"
+hair_color = "silver grey"
+sleeveless = "a plum purple sleeveless top"
+collared = "a white collared shirt"
+open_neck = "a plum purple top with a wide open neck"
+short = "a dark grey skirt"
+swim = "a plain plum purple one-piece swimsuit"
+sleep = "pale lilac flannel pajamas with long sleeves"
+sport = "a plum purple sports jacket and dark grey sports trousers"
+warm = "a dark purple winter coat, a grey knitted scarf and grey gloves"
+formal = "an elegant long plum purple dress"
+
+[people.young-man]
+sex = "m"
+seed = 731
+tags = "1boy, solo, male focus, adult"
+who = "a handsome adult man in his mid twenties"
+noun = "the young man"
+other = "young-woman"
+same = "adult-man"
+hair = "tousled black hair"
+bangs = "messy bangs falling over his forehead"
+eyes = "dark brown eyes"
+face = "a slim jawline"
+top = "a black t-shirt"
+legs = "dark blue jeans"
+feet = "white sneakers"
+hair_color = "black"
+sleeveless = "a black sleeveless shirt"
+collared = "a white collared shirt"
+open_neck = "a black shirt with the collar open"
+short = "dark shorts"
+swim = "a dark blue short-sleeved swim shirt and black swim shorts"
+sleep = "light grey pajamas with long sleeves"
+sport = "a white and red sports t-shirt and black sports shorts"
+warm = "a black winter coat, a grey knitted scarf and black gloves"
+formal = "an elegant black suit with a white shirt and a black tie"
+
+[people.adult-man]
+sex = "m"
+seed = 743
+tags = "1boy, solo, male focus, mature male"
+who = "a handsome man in his early forties"
+noun = "the man"
+other = "adult-woman"
+same = "young-man"
+hair = "short styled black hair with clearly grey temples"
+beard = "light stubble"
+eyes = "dark brown eyes"
+face = "a strong jawline"
+top = "a burgundy shirt"
+legs = "black trousers"
+feet = "black shoes"
+hair_color = "black"
+sleeveless = "a burgundy sleeveless shirt"
+collared = "a white collared shirt"
+open_neck = "a burgundy shirt with the collar open"
+short = "black shorts"
+swim = "a burgundy short-sleeved swim shirt and black swim shorts"
+sleep = "dark burgundy pajamas with long sleeves"
+sport = "a light grey sports t-shirt and black sports trousers"
+warm = "a dark brown winter coat, a cream knitted scarf and brown gloves"
+formal = "an elegant dark grey suit with a white shirt and a burgundy tie"
+
+[people.old-man]
+sex = "m"
+seed = 750
+tags = "1boy, solo, male focus, old man"
+who = "a handsome distinguished elderly man in his late sixties"
+noun = "the elderly man"
+other = "old-woman"
+same = "adult-man"
+hair = "a bald head and neat short grey hair on the sides"
+hair_tag = "bald"
+beard = "a full grey moustache, a smooth clean-shaven chin and jaw"
+beard_tag = "mustache"
+eyes = "bright kind blue eyes"
+face = "a strong jaw and a few fine lines around the eyes"
+top = "a dark blue crew neck sweater"
+legs = "brown trousers"
+feet = "brown leather shoes"
+hair_color = "grey"
+sleeveless = "a dark blue sleeveless shirt"
+collared = "a white collared shirt"
+open_neck = "a dark blue shirt with the collar open"
+short = "brown shorts"
+swim = "a dark blue short-sleeved swim shirt and brown swim shorts"
+sleep = "striped flannel pajamas with long sleeves"
+sport = "a dark blue sports jacket and grey sports trousers"
+warm = "a dark brown winter coat, a dark blue knitted scarf and brown gloves"
+formal = "an elegant dark blue suit with a white shirt and a grey tie"
