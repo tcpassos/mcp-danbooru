@@ -83,6 +83,19 @@ When the place has its own outfit (a judo match, an astronaut, a chef) say it in
 - **Tags that are close need to differ.** Before writing "head tilt", see how the lines of its neighbors are: `grep` them.
 - Do not copy the meaning's words when they talk about tagging ("use this tag when").
 
+## When in doubt, look
+
+```bash
+uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"
+```
+
+It prints the whole meaning and the tags that go with this one, and leaves a sheet of six posts in `build/look/`. Open the sheet.
+
+- Use it when the meaning does not say what the thing looks like, or when a picture came out with the wrong shape. Most tags do not need it, and each one takes several requests to a public site: never run it over a whole list.
+- Take from the posts only what repeats: the shape, where it sits, how it is held, the usual color. Not the character, the clothes, the scene or the style of one of them.
+- The sheets are other people's art, only to look at. They stay in `build/`, out of git and of the dataset.
+- When the sentence already says the right shape and the picture is still wrong, the model cannot draw it: try other words once, then write `-`.
+
 ## What is not drawn
 
 - Every person in a picture is an adult. For a tag about children or school, draw the object or the garment (`O`, `object`), or write `-`.

@@ -37,7 +37,7 @@ uv run python scripts/tagbook_sentences.py missing --min-posts 1000 --limit 100
 
 It lists the tags that need a line, the most used first. When it lists none, go to step 3. Below 1000 posts there are thousands more: go lower only if the owner asks.
 
-Read [references/writing-sentences.md](references/writing-sentences.md) before writing the first line. Then, 100 tags at a time:
+Read [references/writing-sentences.md](references/writing-sentences.md) before writing the first line. It says when to look a tag up in posts of Danbooru, with `look`. Then, 100 tags at a time:
 
 1. Write the lines to a file such as `build/sentences.txt`.
 2. `uv run python scripts/tagbook_sentences.py add build/sentences.txt`. If any line is wrong it says why and adds none: correct them and run it again.
@@ -59,7 +59,7 @@ uv run --extra pictures python scripts/tagbook_pictures.py draw
 - If your commands have a time limit, use `--minutes 8` and run it again until nothing is left. It ends with an error code while some are left. Stop when a run draws none, or the same tags fail twice, and tell the owner.
 - It can be stopped with Ctrl+C and run again: it goes on from where it was, and each run leaves its own sheets. It uses ComfyUI's queue like anyone else: do not clear the queue or restart ComfyUI.
 - It cuts the background off by itself, and draws again on the other color when the cut damaged the picture. At the end it names the ones that stayed whole, with the colored background: give those another background color or other clothes in the line.
-- Look at the sheets it leaves in `pictures/sheets/`. For a wrong picture, rewrite the line, `add` it and `draw` again: the changed line is enough for it to be redrawn. A tag that turns out not to be drawable gets `-`, and the next `draw` takes its picture off the list.
+- Look at the sheets it leaves in `pictures/sheets/`. For a wrong picture, `look` at the tag if its shape is the mistake, rewrite the line, `add` it and `draw` again: the changed line is enough for it to be redrawn. A tag that turns out not to be drawable gets `-`, and the next `draw` takes its picture off the list.
 
 The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the list of them. Tell the owner where they are. On another machine `plan` says how many are not there: that is no reason to draw them again.
 
