@@ -256,7 +256,7 @@ after onahole job | - | - | one | none | -
 after peeing | - | - | one | none | -
 after tribadism | - | - | one | none | -
 afterglow (bang dream!) | - | - | one | none | -
-afterimage | B | - | one | blue | runs fast and leaves several faded copies behind {them}, afterimage.
+afterimage | B | - | one | none | runs fast to the side, and three faded see-through copies of the whole body follow close behind {them}, afterimage.
 against bed | B | - | one | none | sits on the floor with the back against bed.
 against bookshelf | C | - | one | none | leans with the back against bookshelf full of books.
 against chair | - | - | one | none | -
@@ -265,7 +265,7 @@ against desk | C | - | one | none | leans with the hips against desk, hands on t
 against door | C | - | one | none | leans with the back against door, a closed wooden door.
 against fence | C | - | one | none | leans with the back against fence, a wire fence outside.
 against fourth wall | - | - | one | none | -
-against glass | U | - | one | green | is leaning against glass, both palms and one cheek pressed on a clear window pane between {them} and the viewer.
+against glass | U | - | one | none | is pressed against glass, both flat palms and one cheek squashed on a wet window pane, seen from the other side of the window, with drops and reflections on it.
 against locker | C | - | one | none | leans with the back against locker, a row of grey metal lockers.
 against mirror | C | - | one | none | leans with one shoulder against mirror, a tall wall mirror showing the reflection.
 against object | - | - | one | none | -
@@ -2867,7 +2867,7 @@ burning paper | U | - | one | green | holds a burning paper, a sheet with flames
 burning photo | X | - | one | green | holds a burning photo, a picture with flames eating one corner.
 burnt clothes | C | top | one | green | has burnt clothes, a shirt with black burned holes, face dirty with soot.
 burnt hair | F | hair, bangs | one | green | has burnt hair, {hair_color} hair black, smoking and standing up after an explosion, comic.
-burnt tongue | F | eyes | one | green | has a burnt tongue, tongue out and tears in the eyes, a hot cup in one hand.
+burnt tongue | U | eyes | one | none | has a burnt tongue, the plain red tongue stuck out and tears in the corners of tightly shut eyes, one hand fanning the mouth, the other holding a steaming cup of tea.
 burp | F | - | one | green | lets out a burp, one hand near the mouth, embarrassed.
 bursting | U | - | one | green | is bursting, out of a big gift box, paper flying.
 bursting ass | - | - | one | none | -
@@ -3190,7 +3190,7 @@ center opening | - | - | one | none | -
 center-flap bangs | F | hair, bangs | one | green | has center-flap bangs, {hair_color} hair with a wide flap of fringe in the middle and the sides combed back.
 centipede girl | U | - | one:f | green | is a centipede girl, an adult woman with two long feelers and a long tail with many legs.
 centipede tattoo | U | top | one | green | has a centipede tattoo, a long black centipede drawn around one arm, with {sleeveless}.
-cephalopod eyes | X | eyes | one | green | has cephalopod eyes, squid eyes, with a wide w-shaped black pupil.
+cephalopod eyes | X | eyes | one | none | -
 cerberus | B | - | one | none | stands beside cerberus, a huge black dog with three heads.
 ceremony | C | top, legs | one | none | stands at a ceremony, in a white and golden robe on a stage with candles.
 cerise bouquet | - | - | one | none | -
@@ -3616,8 +3616,8 @@ clip studio paint | - | - | one | none | -
 clipboard | U | - | one | green | holds a brown clipboard with papers and a pen.
 clippers | X | hair, bangs | one | green | holds clippers, an electric {hair_color} hair cutting machine.
 clipping another's nails | U | - | two | green | {person} is clipping another's nails, holding the hand of {other} and a small nail clipper.
-clipping fingernails | X | - | one | green | is clipping fingernails, cutting the nails of one hand with a small silver clipper.
-clipping toenails | L | legs, feet | one | green | is clipping toenails, cutting the nails of the own bare foot with a small silver clipper, with {short}.
+clipping fingernails | X | - | one | none | -
+clipping toenails | B | legs, feet | one | none | is clipping toenails, sitting on the floor with one knee up and cutting a nail of that bare foot with a silver nail clipper, with {short}.
 clitoral hood | - | - | one | none | -
 clitoral injection | - | - | one | none | -
 clitoral piercing | - | - | one | none | -
@@ -3786,7 +3786,7 @@ collared sweater | U | top | one | green | wears a collared sweater, with a poin
 collared tunic | C | top | one | green | wears a collared tunic, with a pointed folded collar, a long loose top that covers the hips.
 collared vest | U | top | one | green | wears a collared vest, with a pointed folded collar, a sleeveless buttoned vest over {collared}.
 collateral damage | - | - | one | none | -
-collision | U | - | two | green | a collision, {person} and {other} knock their heads together, stars around.
+collision | U | - | two | none | a collision, {person} and {other} run into each other around a corner, foreheads knocking together, eyes shut, small yellow stars above.
 colombia pose (meme) | - | - | one | none | -
 colombian clothes | C | top, legs | one | green | wears colombian clothes, a white ruffled blouse and a wide long yellow, blue and red skirt.
 colonel sanders (cosplay) | - | - | one | none | -
@@ -4377,7 +4377,7 @@ curren chan (umamusume) (cosplay) | - | - | one | none | -
 currency strap | U | - | one | green | holds a stack of bills with a paper currency strap around it.
 curse | U | - | one | green | is under a curse, black smoke and purple symbols around the body.
 curse seal | U | - | one | green | has a curse seal, a black flame-like mark on the neck.
-cursor | U | - | one | green | stands beside a giant white computer mouse arrow, a cursor.
+cursor | U | - | one | none | -
 cursor (medium) | - | - | one | none | -
 cursor hair ornament | F | hair, bangs | one | green | wears a cursor hair ornament, a hairclip shaped like a white arrow cursor in {their} {hair_color} hair.
 curtain call challenge (meme) | - | - | one | none | -
@@ -5267,7 +5267,7 @@ ema | U | - | one | green | holds an ema, a small wooden japanese wish board wit
 emaciated | F | - | one | green | is emaciated, very thin cheeks and dark rings under the eyes.
 embarrassed | F | - | one | green | is embarrassed, face red, eyes looking away and a wavy mouth.
 embellished costume | - | - | one | none | -
-emblem ring | X | - | one | green | wears an emblem ring, a golden band with a carved crest on one finger of a raised hand.
+emblem ring | X | - | one | none | -
 embroidered bra | - | - | one | none | -
 embroidered dress | C | top, legs | one | green | wears an embroidered dress, with rich golden embroidery, that reaches the knees.
 embroidered garter belt | - | - | one | none | -
@@ -5306,7 +5306,7 @@ energon | - | - | one | none | -
 energy barrier | U | - | one | green | makes an energy barrier, a clear blue dome of light in front of the hands.
 energy claws | U | - | one | green | has energy claws, three long blades of blue light on each hand.
 energy clothes | C | top, legs | one | green | wears energy clothes, a robe made of glowing blue light over a dark bodysuit.
-energy drain | U | - | one | blue | suffers an energy drain, green light flowing out of the chest, knees weak.
+energy drain | U | - | one | none | suffers an energy drain, streams of glowing green light pulled out of the chest towards a dark purple orb, the body bent and the face tired.
 energy hair | F | hair, bangs | one | green | has energy hair, {hair_color} hair turned into glowing yellow flames.
 energy ring | - | - | one | none | -
 energy shield | U | - | one | green | holds an energy shield, a round shield of blue light.
@@ -5510,7 +5510,7 @@ eyewear view | - | - | one | none | -
 eyewear visible through hair | F | hair, bangs | one | green | has glasses whose arm shows through the side hair, eyewear visible through hair.
 f6 (osomatsu-san) | - | - | one | none | -
 fabric | U | - | one | green | holds a long piece of blue fabric with a flower print.
-face against glass | F | - | one | green | presses the whole face against glass, nose flat, comic.
+face against glass | F | - | one | none | presses the face against glass, the nose and one cheek flat on a window pane with a fogged spot of breath, seen from the other side of the window.
 face between breasts | - | - | one | none | -
 face chain | F | - | one | green | wears a face chain, a thin golden chain from the nose to one ear.
 face down | B | - | one | none | lies face down on a sofa with arms at the sides.
@@ -5592,7 +5592,7 @@ fake horns | F | hair, bangs | one | green | wears fake horns, a plastic hairban
 fake magazine cover | U | top | one | none | poses on a fake magazine cover with a big title and small text lines, in a smart jacket.
 fake magazine scan | - | - | one | none | -
 fake mustache | F | beard | one | green | wears a fake mustache, a big black false one stuck above the upper lip, smooth chin.
-fake nails | X | - | one | green | wears fake nails, long decorated pink nails with small stones, one hand raised, close view.
+fake nails | X | - | one | none | wears fake nails, very long pink nails with small shiny stones, a close view of the back of one hand with the fingers spread.
 fake nose | F | - | one | green | wears a fake nose, a big round plastic nose with glasses.
 fake phone screenshot | U | - | one | none | is seen on a mobile phone video call screen with buttons and a clock, fake phone screenshot.
 fake photograph | U | - | one | none | is shown inside a white framed fake photograph held with tape.
@@ -5639,7 +5639,7 @@ fan between breasts | - | - | one | none | -
 fan hair ornament | F | hair, bangs | one | green | wears a fan hair ornament, a hairclip shaped like a small open folding fan in {their} {hair_color} hair.
 fan meeting | - | - | one | none | -
 fan over face | F | - | one | green | has a fan over face, an open paper fan hiding nose and mouth.
-fan speaking | F | - | one | green | does fan speaking, whispering behind an open fan.
+fan speaking | U | - | one | none | is fan speaking, leaning forward with the mouth wide open in front of the round metal grid of a white electric fan on a table, in a summer room.
 fan to mouth | F | - | one | green | holds a fan to mouth, a closed fan at the lips.
 fanchild | - | - | one | none | -
 fang | F | - | one | green | has one small sharp fang showing in an open smile.
@@ -6694,7 +6694,7 @@ gamilas | - | - | one | none | -
 gaming chair | B | - | one | green | sits in a big black and red gaming chair.
 ganbare ganbare (itou life) | - | - | one | none | -
 ganbare! nakamura-kun!! cover parody | - | - | one | none | -
-ganbaru pose | U | - | one | green | does the ganbaru pose, both fists raised in front of the chest, eager.
+ganbaru pose | U | - | one | green | does the ganbaru pose, both elbows bent and close to the body, two small fists held up in front of the chest, a determined smile.
 gangnam style | C | - | one | green | dances gangnam style, both wrists crossed in front like riding a horse.
 gangster | C | top, legs | one | green | is a gangster, in a striped dark suit, a hat and a golden chain.
 ganguro | U | hair, bangs, top | one | green | is dressed as a ganguro, dark tan skin, white eye makeup, bleached hair and bright clothes.
@@ -6771,7 +6771,7 @@ genkou youshi | U | - | one | green | writes on genkou youshi, japanese paper wi
 genocide cutter | - | - | one | none | -
 genocide route (undertale) | - | - | one | none | -
 geokinesis | C | - | one | green | uses geokinesis, big rocks flying up around the raised hands.
-geometry | U | - | one | green | draws triangles and circles with a compass and a ruler, geometry.
+geometry | U | - | one | none | stands before a green chalkboard full of geometry, white chalk triangles, circles and angles with their measures, a big wooden compass in one hand.
 german army | C | top, legs | one | blue | is a modern soldier of the german army, in green spotted camouflage with a small flag on the arm.
 german clothes | C | top, legs | one | green | wears german clothes, traditional bavarian clothes with leather and embroidery, a big mug in one hand.
 german flag bikini | - | - | one | none | -
@@ -6917,7 +6917,7 @@ glowing eye | F | eyes | one | green | has a glowing eye, one eye shining with b
 glowing eyes | F | eyes | one | green | has glowing eyes, bright red eyes shining with light, shadowed face.
 glowing feather | U | - | one | green | holds a glowing feather, one white shining plume.
 glowing feet | L | legs, feet | one | green | has glowing feet, bare feet shining with golden light, with {short}.
-glowing finger | X | - | one | green | has a glowing finger, the raised index finger tip shining white.
+glowing finger | U | - | one | none | holds up a glowing finger, the tip of the raised index finger shining with a bright yellow light in a dark room, the other fingers closed.
 glowing fish | U | - | one | none | watches small glowing fish of blue light swim in dark water.
 glowing fist | U | - | one | green | has a glowing fist, one closed hand shining orange.
 glowing flower | U | - | one | none | holds a glowing flower, a blue shining blossom in the dark.
@@ -12230,7 +12230,7 @@ mythra (xenoblade) (cosplay) | - | - | one | none | -
 n7 armor | C | top, legs | one | green | wears n7 armor, dark grey space plates with a red and white stripe on one arm.
 na'vi | - | - | one | none | -
 nagae iku (cosplay) | - | - | one | none | -
-nagashi-bina | O | - | object | green | a nagashi-bina, a small paper doll pair on a straw boat floating on water.
+nagashi-bina | O | - | object | none | nagashi-bina, two small paper dolls in red and blue kimono lying side by side on a round straw tray that floats down a river, seen from above.
 nagatekkou | - | - | one | none | -
 nagato (kancolle) (cosplay) | - | - | one | none | -
 naginomori gakuen high school uniform | C | top, legs | one | green | wears the naginomori gakuen high school uniform, worn by an adult as a costume.
@@ -13262,7 +13262,7 @@ oyakodon (sex) | - | - | one | none | -
 p corp uniform | C | top, legs | one | green | wears a p corp uniform, a dark suit with a colored tie.
 pac-man eyes | - | - | one | none | -
 pachinko ball | X | - | one | green | holds one shiny small steel pachinko ball.
-pacifier | O | - | object | green | a small yellow and blue baby pacifier.
+pacifier | O | - | object | none | -
 pact holder | - | - | one | none | -
 padded cloak | C | - | one | green | wears a padded cloak, a thick quilted grey cape.
 padded coat | C | top | one | green | wears a padded coat, a long quilted navy winter coat.
@@ -17548,7 +17548,7 @@ standing restraints | - | - | one | none | -
 standing split | B | legs, feet | one | green | does a standing split, one leg raised straight up beside the head, in sports leggings.
 standing up | B | - | one | green | is standing up, from a chair with both hands on the arm rests.
 staple | - | - | one | none | -
-stapled | O | - | object | none | two sheets of paper stapled together at the corner.
+stapled | O | - | object | none | -
 stapled face | - | - | one | none | -
 stapler | U | - | one | green | presses a red stapler on papers.
 star (symbol) | U | - | one | green | holds a big shiny yellow star in both hands, star (symbol).
@@ -19015,7 +19015,7 @@ trad goth | - | - | one | none | -
 traditional bowtie | U | top | one | green | wears a traditional bowtie, a neat black bowtie at the collar of a white formal shirt.
 traditional halo | F | - | one | green | has a traditional halo, a flat golden disc of light behind the head like in old church paintings.
 traditional nun | B | top, legs, feet | one | green | is a traditional nun, in a long loose black robe, a white cloth around the face and a black veil, hands joined.
-traditional youkai | O | - | object | green | a traditional youkai, a japanese umbrella monster with one eye and one leg.
+traditional youkai | O | - | object | none | -
 traffic barrier | C | - | one | none | stands behind an orange and white traffic barrier.
 traffic baton | U | top | one | green | waves a red glowing traffic baton, in a yellow vest.
 traffic cone on head | F | - | one | green | has a traffic cone on head, an orange and white cone worn like a hat.
