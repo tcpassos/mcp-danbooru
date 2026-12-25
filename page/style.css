@@ -48,17 +48,18 @@ main{display:grid;grid-template-columns:minmax(360px,40%) minmax(0,1fr);gap:12px
 .path .lender{margin-inline-start:auto;font-weight:800}@media(max-width:560px){.path .lender{margin-inline-start:0}}
 /* on a tall window the picture stops where the person fills it */
 @media(min-width:780px){.view{max-height:calc(max(360px,(100vw - 40px)*.4)*1.29)}}
-/* a picture whose own edge cuts the person: that side goes against the frame */
+/* a picture whose own edge cuts the person: that side goes against the frame, or fades where it cannot */
+.half img.lr{--fade:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000)}.half img.full{--fade:linear-gradient(90deg,#0000,#000 10%)}
 .tile img.r,.mates img.r,.half img.r{object-position:100% 100%}.pair .b img.r{transform:none}.pair .a img.r{transform:scaleX(-1)}.tile img.lr,.mates img.lr,.half img.lr{object-fit:cover;object-position:50% 0}
-@container (min-aspect-ratio:13/10){.scene .half img.lr{display:block;width:auto;margin-inline:auto;object-fit:contain;filter:none;border-inline:5px solid var(--ink)}.scene .half img.lr.loan{filter:grayscale(1)}.scene .a:not(:last-child) img.lr{transform:translateX(-23cqw)}.scene .b img.lr{transform:translateX(24cqw)}}
+@container (min-aspect-ratio:13/10){.scene .half img.lr{display:block;width:auto;margin-inline:auto;object-fit:contain;filter:none;mask:var(--fade)}.scene .half img.lr.loan{filter:grayscale(1)}.scene .a:not(:last-child) img.lr{transform:translateX(-23cqw)}.scene .b img.lr{transform:translateX(24cqw)}}
 /* a small wide frame: clear of the person's button */
 @container (min-aspect-ratio:13/10) and (max-width:600px){.scene .a:last-child img:not(.r){object-position:88% 100%}.scene .a:last-child img.lr{margin-inline:auto 8%}}
 /* a picture that kept its own ground: a panel with a straight edge */
 .tile img.full,.mates img.full,.half img.full{object-fit:cover;object-position:50% 0}.half img.full,.half img.full.loan{filter:none}.half img.full.loan{filter:grayscale(1)}
-@container (min-aspect-ratio:9/10){.scene .a:last-child img.full{display:block;width:auto;margin-inline:auto 0;object-fit:contain;border-inline-start:5px solid var(--ink)}}
+@container (min-aspect-ratio:9/10){.scene .a:last-child img.full{display:block;width:auto;margin-inline:auto 0;object-fit:contain;mask:var(--fade)}}
 img.loan{filter:grayscale(1)}.half img.loan{filter:grayscale(1) drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
 /* what would sit under the person's button starts below it */
-.view .none{top:42px}.pair .a img{height:calc(100% - 40px);margin-top:40px}.pair .half img:is(.lr,.full){height:100%;margin-top:0;mask:none}.pair .half img.full{width:62%;transform:none}.pair .b img.full{margin-inline-start:38%}
+.view .none{top:42px}.pair .a img{height:calc(100% - 40px);margin-top:40px}.pair .half img:is(.lr,.full){height:100%;margin-top:0}.pair .half img.full{width:62%;transform:none}.pair .b img.full{margin-inline-start:38%}
 .scene{position:absolute;inset:0;overflow:hidden;border:5px solid var(--ink);container-type:size}
 .half{position:absolute;inset:0;background:var(--tone,var(--plain))}.half img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
 .pair .scene{background:var(--ink)}.pair .a{clip-path:polygon(0 0,61% 0,38% 100%,0 100%)}.pair .b{clip-path:polygon(calc(61% + 9px) 0,100% 0,100% 100%,calc(38% + 9px) 100%)}.pair .a img{transform:translateX(-23%)}.pair .b img{transform:translateX(24%)}
