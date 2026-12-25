@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tagbook</title>
+<meta name="description" content="The Danbooru tags that involve people, in the groups of the wiki, each with its meaning, a picture and the tags it goes with.">
+<meta name="languages" content="en pt-BR">
+<meta name="dataset" content="https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures/resolve/main/">
+<link rel="preconnect" href="https://huggingface.co" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="atlas"></button>
+  <button type="button" id="spot" aria-expanded="false" aria-controls="index"></button>
+  <label id="search"><input id="find" type="search" placeholder="Search tags" aria-label="Search tags" data-label="search.label" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+  <button type="button" id="lens" aria-expanded="false" aria-controls="search"></button>
+</header>
+<nav id="atlas" aria-label="Groups" data-label="page.groups" hidden><div id="areas"></div><div id="pane" role="group" aria-label="Sections" data-label="page.sections"></div></nav>
+<nav id="index" aria-label="Sections" data-label="page.sections" hidden></nav>
+<main>
+  <section id="stage" aria-label="Open tag" data-label="page.open_tag"></section>
+  <div id="sheet" role="region" aria-label="Tags" data-label="page.tags"><p class="empty" data-text="page.loading">Loading</p></div>
+</main>
+<footer id="tray" hidden>
+  <button type="button" id="stack" aria-expanded="false" aria-controls="picked"></button>
+  <ul id="picked" aria-label="Picked tags" data-label="picked.label"></ul>
+  <button type="button" id="send" class="slab" data-text="copy.button">Copy</button>
+</footer>
+<p id="live" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -65,20 +65,22 @@ Run it when the model it serves changes, with that model's cutoff, and from a ho
 
 `related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post up to the cutoff. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py --until <cutoff>` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked), and from the Danbooru API for posts newer than it. A renamed tag answers with the posts of the tag that replaced it; a tag Danbooru retired or emptied keeps the related tags it had.
 
-### Dictionary page data
+### Tagbook page data
 
-`scripts/build_dictionary.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `dictionary/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
+`scripts/build_tagbook.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `tagbook/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
 
 ```bash
-uv run --extra build python scripts/build_dictionary.py <page folder>                               # the same page again
-uv run --extra build python scripts/build_dictionary.py <page folder> --refresh --report report.md  # with what is new on Danbooru
+uv run --extra build python scripts/build_tagbook.py build/tagbook                               # the same data again
+uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh --report report.md  # with what is new on Danbooru
 ```
 
-It needs about 12 GB of memory. Read the report and the diff of `data/` and `dictionary/` before committing them. `dictionary/pictures.json` lists the drawn tags and is kept by hand.
+It needs about 12 GB of memory. Read the report and the diff of `data/` and `tagbook/` before committing them.
 
-`--refresh` keeps the snapshot's cutoff, so tags created on Danbooru after it do not come in. To add them, move the cutoff first with `refresh_snapshot.py --until <cutoff>`. A new tag shows its meaning and no picture: the script draws nothing.
+`--refresh` keeps the snapshot's cutoff, so tags created on Danbooru after it do not come in. To add them, move the cutoff first with `refresh_snapshot.py --until <cutoff>`. A new tag shows its meaning and no picture, until one is drawn.
 
-**Which tags enter the page** is decided by [`dictionary/rules.toml`](dictionary/rules.toml), a list of rules in one format:
+The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook). `scripts/tagbook_publish.py page` sends the data and the page.
+
+**Which tags enter the page** is decided by [`tagbook/rules.toml`](tagbook/rules.toml), a list of rules in one format:
 
 ```toml
 [[rule]]
@@ -88,7 +90,24 @@ include = { in = "people" }
 
 A tag goes down the list and the first rule it meets includes or excludes it; one that meets none is left out. The top of the file says what a rule can ask. As it is, a tag has to be used enough, not sexualize children and involve people: "holding laptop" enters, "laptop" does not. Which groups are about people is a list in the same file, with whole areas of the wiki (body, attire, sex) and single groups. A new group in another area stays out until it is added there; the report names the groups in no list.
 
-Change the file and run the script without `--refresh` to see the result, with the number of tags each rule decided. Three kinds of tags never get this far: characters and series in no group (`Tree` in `scripts/build_dictionary.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `scripts/refresh_snapshot.py`). None of this touches the search tools, which see every tag.
+Change the file and run the script with `--dry-run` to see, in seconds, which tags enter and leave and by which rule. Three kinds of tags never get this far: characters and series in no group (`Tree` in `scripts/build_tagbook.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `scripts/refresh_snapshot.py`). None of this touches the search tools, which see every tag.
+
+### Tagbook pictures
+
+A tag is drawn from one sentence, which says what it looks like on anyone. The people, what they wear and the model are in [`tagbook/pictures.toml`](tagbook/pictures.toml); the sentences, one line a tag, in [`tagbook/sentences.txt`](tagbook/sentences.txt). A new person needs no new sentence.
+
+```bash
+uv run python scripts/tagbook_sentences.py missing                  # the tags with no sentence, the most used first
+uv run python scripts/tagbook_sentences.py add lines.txt            # checks new lines and puts them in
+uv run --extra pictures python scripts/tagbook_pictures.py plan     # what is to be drawn, and why
+uv run --extra pictures python scripts/tagbook_pictures.py draw     # draws it with ComfyUI
+```
+
+The model, with where each file comes from, is in `pictures.toml` too, and `scripts/comfyui_models.py <ComfyUI folder>` installs it. For many pictures, `scripts/tagbook_pod.py` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
+
+Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `scripts/tagbook_publish.py` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). Tags that Danbooru files as sexual get no sentence and no picture.
+
+**With an AI agent**, ask it to "update the tags and generate the new pictures". The steps, and the guide for writing a sentence, are the skill in [`.agents/skills/update-tagbook`](.agents/skills/update-tagbook/SKILL.md), which Claude Code, Codex, Cursor and others find by themselves.
 
 ## Tools
 

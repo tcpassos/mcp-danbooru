@@ -1,2 +1,4 @@
 # Treat all JSONL data files as binary to prevent line-ending conversion
 *.jsonl binary
+# The scripts write these with the same line endings on every system
+tagbook/* text eol=lf

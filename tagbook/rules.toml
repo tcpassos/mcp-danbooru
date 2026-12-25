@@ -1,4 +1,4 @@
-# Which tags enter the dictionary page.
+# Which tags enter the Tagbook page.
 #
 # A tag goes down the rules in order, and the first rule it meets decides: `include` or `exclude`.
 # A tag that meets none is left out. Characters and series in no group of the Danbooru wiki never
@@ -8,7 +8,6 @@
 #
 #   grouped      whether it is in a group of the wiki                       true or false
 #   sexual       whether Danbooru files it as sexual                        true or false
-#   drawn        whether it is in pictures.json                             true or false
 #   posts_below  it has fewer posts than this                               a number
 #   name         its name, or another name of it, has one of these words    a list of [words]
 #   first_word   its name starts with one of these words                    a list of [words]
@@ -62,14 +61,15 @@ name = "a kind of person"      # cat girl
 include = { last_word = "persons" }
 
 [[rule]]
-name = "drawn"
-include = { drawn = true }
+name = "what the others miss"  # keep it short: a rule that says why is better
+include = { name = "missed" }
 
 
 # Lists of words, which are regular expressions.
 [words]
 actions = { first_words_of = "verbs and gerunds", like = '\w+ing' }   # taken from the tags of that group
 places = ["against", "behind", "in", "on", "under"]
+missed = ["^sweatdrop$", "^nervous sweating$"]   # these names alone, not the ones that contain them
 persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
 sexualized_children = [
     "lolis?", "shotas?", "lolishota", "lolicon", "shotacon", "lolidom", "shotadom", "shotajiji",
@@ -78,7 +78,7 @@ sexualized_children = [
 sexualized_children_meaning = [
     'prepubescent\w*', 'underaged?', 'about little girls', 'young (girl|boy)\b.*\b(sexual|panties)\w*',
 ]
-# Also never suggested in "Combina com" beside something sexual.
+# Also never suggested beside something sexual.
 young = [
     "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten", "elementary",
     "school", "student", "randoseru", "aged down", "age regression", "ageplay", "diaper", "young", "crib",

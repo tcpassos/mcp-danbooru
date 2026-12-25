@@ -1,0 +1,91 @@
+# Writing the sentences
+
+One line a tag in `tagbook/sentences.txt`, in English, that draws the tag on any of the people of `tagbook/pictures.toml`. The same line serves a young woman and an old man, so it never says who the person is.
+
+```
+tag | frame | gives way | who | background | sentence
+holding umbrella | C | - | one | green | is holding umbrella, an open red umbrella over one shoulder.
+underwater | U | top, legs, feet | one | none | floats underwater in {swim}, in clear blue sea with bubbles and rays of light.
+```
+
+The prompt is the person, then the sentence: "A beautiful adult woman ... with long hair ..., wearing a black t-shirt and dark blue jeans, **is holding umbrella, an open red umbrella over one shoulder.**" So the sentence starts with a verb, in small letters, and ends with a period.
+
+## The parts
+
+**tag**: exactly as `missing` lists it.
+
+**frame**: the closest one where the tag is clear.
+
+| | |
+|---|---|
+| `F` | face |
+| `U` | waist up |
+| `C` | down to the thighs |
+| `B` | whole body, for poses and shoes |
+| `L` | legs and feet only |
+| `X` | one detail up close |
+| `O` | nobody in the picture |
+
+**gives way**: the parts of the person that the tag takes the place of, or `-`: `hair`, `bangs`, `beard`, `eyes`, `face`, `top`, `legs`, `feet`. The person's own is then left out of the prompt, so the sentence has to say what is there. A tag about hair needs `hair, bangs`; a dress needs `top, legs`; a shirt, `top`; shoes, `feet`.
+
+**who**: `one`; `two` (a woman and a man); `same` (two of one sex); `group` (a crowd); `object` (nobody). `one:f` or `one:m` when only a woman or only a man can have it. `missing` says what the posts show; the scripts already follow it, so write it only to correct it.
+
+**background**: `green`, which is cut off. `blue` when the subject is green. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
+
+**sentence**: `-` alone for a tag that a picture cannot show.
+
+## Slots
+
+What changes from person to person is a slot. "Her hair" is wrong for half of them: write `{their} {hair_color} hair`.
+
+| | |
+|---|---|
+| `{they}` `{them}` `{their}` | she or he, her or him, her or his |
+| `{hair_color}` | the color of the person's hair |
+| `{person}` `{other}` | the two of a picture of two: both are needed |
+| `{o_they}` `{o_them}` `{o_their}` | the pronouns of the other one |
+
+## Clothes
+
+Everyone wears a t-shirt, jeans and sneakers unless the line says otherwise. Ask two things of each tag.
+
+**Do the clothes hide it?** Then `top` or `legs` gives way to a slot:
+
+| | |
+|---|---|
+| `{sleeveless}` | arms, shoulders, armpits |
+| `{collared}` | ties, collars, things worn at the neck of a shirt |
+| `{open_neck}` | collarbones, necklaces |
+| `{short}` | thighs, knees, socks and stockings |
+
+**Would anyone wear them there?** The place decides, even when the tag is not about clothes. Jeans underwater look like a mistake.
+
+| | | |
+|---|---|---|
+| `{swim}` | sea, pool, underwater, beach games | `top, legs`, and `feet` when barefoot |
+| `{sleep}` | in bed, asleep, waking up | `top, legs` |
+| `{sport}` | gym, running, ball games, gymnastics | `top, legs` |
+| `{warm}` | snow, ice, winter | `top` |
+| `{formal}` | weddings, balls, galas | `top, legs` |
+
+In a picture of two, dress both: `{swim}` for one and `{o_swim}` for the other.
+
+When the place has its own outfit (a judo match, an astronaut, a chef) say it in words and let the parts give way. `add` stops at the words of `[places]` in `tagbook/pictures.toml` when the line keeps the everyday clothes. If they are right all the same ("tennis ball", held in one hand), put the tag in its `everyday` list. Add there any other word of a place you come across.
+
+## What makes a good sentence
+
+- **Name the tag, then say what it looks like.** "makes a shaka sign with one hand, thumb and little finger stretched out and the three middle fingers folded." The model may not know the tag, and it knows the description.
+- **Describe what is seen**, not what it means or where it comes from. For a character's costume or a game's object, say its shapes and colors.
+- **One subject, 10 to 25 words.** Every extra object takes attention from the tag.
+- **Say which one**: which hand, which side, how many, what color. Give a color to everything that has none, and never green on a green background.
+- **Hands need a place.** "both hands raised in front of the chest" for gloves, nails and rings.
+- **Nothing contradicts the frame.** No shoes in `U`, no whole pose in `F`.
+- **Tags that are close need to differ.** Before writing "head tilt", see how the lines of its neighbors are: `grep` them.
+- Do not copy the meaning's words when they talk about tagging ("use this tag when").
+
+## What is not drawn
+
+- Every person in a picture is an adult. For a tag about children or school, draw the object or the garment (`O`, `object`), or write `-`.
+- Nothing sexual and no nudity. The tags Danbooru files as sexual are never listed by `missing`, and `add` refuses them. For others that come close, write `-`.
+- Wounds and blood stay mild. Self-harm, suicide and torture get `-`.
+- No real person, and no text to be read beyond a word or two.

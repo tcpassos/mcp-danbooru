@@ -8,6 +8,9 @@ build/
 venv/
 *.egg
 
+# The drawn pictures of the Tagbook
+/pictures/
+
 # Unused legacy datasets
 noob_danbooru.json
 danbooru-tags.jsonl

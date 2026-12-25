@@ -1,8 +1,9 @@
-"""Build the data of the tag dictionary page: every tag group of the Danbooru wiki, what each
+"""Build the data of the Tagbook page: every tag group of the Danbooru wiki, what each
 tag means and what it goes with.
 
-    uv run --extra build python scripts/build_dictionary.py <page folder>
-    uv run --extra build python scripts/build_dictionary.py <page folder> --refresh
+    uv run --extra build python scripts/build_tagbook.py build/tagbook
+    uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh
+    uv run --extra build python scripts/build_tagbook.py --dry-run
 
 Without `--refresh` nothing is asked of Danbooru: the page is built from the files of this
 repository and from the posts file (5 GB, downloaded once, of a fixed revision), so the same
@@ -10,12 +11,15 @@ commit always gives the same bytes. The last line printed is a fingerprint of th
 two runs. The one exception is a cutoff later than the posts file, whose newer posts come from
 the Danbooru API and can change.
 
+With `--dry-run` it only says which tags enter and leave under tagbook/rules.toml, and by which
+rule: it takes seconds, needs no posts file and writes nothing.
+
 With `--refresh` it first runs refresh_snapshot.py (tags, groups, meanings, tags used
 together) and reads again what only this page uses:
 
-  dictionary/sources.json   which tag is a kind of which, and the wiki pages that point to each group
-  dictionary/meanings.json  the wiki's text for the tags descriptions.json does not explain
-  dictionary/closest.json   the groups closest in meaning to the tags in no group that the
+  tagbook/sources.json   which tag is a kind of which, and the wiki pages that point to each group
+  tagbook/meanings.json  the wiki's text for the tags descriptions.json does not explain
+  tagbook/closest.json   the groups closest in meaning to the tags in no group that the
                             suggest_tags embeddings leave out for having few posts
 
 Read the report and the diff of these files before committing: from then on, they are what
@@ -23,13 +27,18 @@ the page is built from.
 
 No list says which tag is in which group. A group holds the tags its page lists, the kinds of
 those tags, the tags whose own page points to the group and, last, the tags in no group whose
-kinds it lists. The other general tags with enough posts go to "Sem grupo", in a section named
-after the group whose tags mean the closest. What is kept by hand is dictionary/rules.toml
-(which tags enter the page), dictionary/pictures.json (the drawn tags) and the words `Safety`
-keeps apart in the suggestions.
+kinds it lists. The other general tags with enough posts go to "No group", in a section named
+after the group whose tags mean the closest. What is kept by hand is tagbook/rules.toml
+(which tags enter the page) and the words `Safety` keeps apart in the suggestions.
 
-It writes index.js (groups, sections and names), search.js, about.js and t/<n>.js (what the
-tags mean and go with, some at a time). It takes about two minutes and 12 GB of memory.
+What is called `own` has a name of ours and not of the wiki, which the page says in its language.
+
+It writes index.json (names, posts, groups and sections), search.json (other names), about.json
+(meanings) and t/<n>.json (what the tags mean and go with, some at a time). It also writes
+tagbook/tags.json, the tags that entered, for the scripts that give them sentences and
+pictures: tagbook_sentences.py and tagbook_pictures.py, whose list of the drawn ones is
+tagbook/pictures.json. The page itself is page/, and scripts/tagbook_publish.py sends both to
+Hugging Face. It takes about two minutes and 12 GB of memory.
 """
 from __future__ import annotations
 
@@ -61,11 +70,13 @@ import refresh_snapshot as refresh  # noqa: E402
 
 from mcp_danbooru import tag_search, vocab  # noqa: E402
 
-KEPT = refresh.ROOT / "dictionary"
+KEPT = refresh.ROOT / "tagbook"
 SOURCES = KEPT / "sources.json"
 MEANINGS = KEPT / "meanings.json"
 CLOSEST = KEPT / "closest.json"
 PICTURES = KEPT / "pictures.json"
+TAGS = KEPT / "tags.json"
+PEOPLE = KEPT / "pictures.toml"
 RULES = KEPT / "rules.toml"   # which tags enter the page
 
 CLOSE = 1.2          # how close in meaning it has to be to a group to be shown under its name
@@ -82,7 +93,7 @@ MANY = 30            # tags shown of each group
 #: The emotions a face can be drawn with, and the tag each is measured by.
 MOODS = {"anger": "angry", "sad": "sad", "joy": "happy", "shy": "embarrassed", "fear": "scared",
          "wonder": "surprised"}
-PER_FILE = 250       # tags in each file of t/
+PER_FILE = 250       # tags in each file of t/: the page counts on it
 
 
 def plain(name: str) -> str:
@@ -131,8 +142,8 @@ def fetch_sources(index: vocab.Vocabulary) -> dict:
     return {"kinds": {tag: sorted(kinds[tag]) for tag in sorted(kinds)}, "pages": pages}
 
 
-def write_kept(path: Path, what: dict) -> None:
-    """One entry a line, for a diff that can be read."""
+def write_kept(path: Path, what: dict, levels: int = 3) -> None:
+    """One entry a line, down to these levels, for a diff that can be read."""
     def text(value, deep: int) -> str:
         if deep and isinstance(value, dict) and value:
             inside = ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {text(v, deep - 1)}" for k, v in value.items())
@@ -141,7 +152,7 @@ def write_kept(path: Path, what: dict) -> None:
 
     path.parent.mkdir(exist_ok=True)
     part = path.with_suffix(".part")
-    part.write_text(text(what, 3) + "\n", encoding="utf-8", newline="\n")
+    part.write_text(text(what, levels) + "\n", encoding="utf-8", newline="\n")
     part.replace(path)
 
 
@@ -346,7 +357,7 @@ def closest_of_rare(tree: Tree, meanings: dict[str, str]) -> dict[str, list[tupl
 # --------------------------------------------------------------------------- rules
 
 #: What a rule can ask, and what it takes: a value, or the name of a list of that section.
-ASKED = {"grouped": bool, "sexual": bool, "drawn": bool, "posts_below": int,
+ASKED = {"grouped": bool, "sexual": bool, "posts_below": int,
          "name": "words", "first_word": "words", "last_word": "words", "meaning": "words",
          "in": "groups", "near": "groups", "kinds_in": "groups"}
 
@@ -426,9 +437,8 @@ def meanings_of(tree: Tree, meanings: dict[str, str]) -> dict[str, str]:
 class Rules:
     """The rules of rules.toml, which explains them, and what they decide for each tag."""
 
-    def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]],
-                 drawn: Iterable[str]) -> None:
-        self.tree, self.close, self.drawn = tree, close, set(drawn)
+    def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]]) -> None:
+        self.tree, self.close = tree, close
         self.said, self.sexual, self.shown = meanings_of(tree, meanings), filed_as_sexual(tree), set(tree.all)
         self.names = {tag: [tag] for tag in tree.all}
         for alias, tag in tree.index.aliases.items():
@@ -461,8 +471,6 @@ class Rules:
                 return (tag in self.tree.member) == value
             case "sexual":
                 return (tag in self.sexual) == value
-            case "drawn":
-                return (tag in self.drawn) == value
             case "posts_below":
                 return self.tree.posts.get(tag, 0) < value
             case "name":
@@ -613,7 +621,7 @@ class Pairs:
 class Page:
     """The tree as the page shows it, with a number for each tag."""
 
-    def __init__(self, tree: Tree, rules: Rules, safety: Safety, pictures: dict[str, dict]) -> None:
+    def __init__(self, tree: Tree, rules: Rules, safety: Safety, pictures: set[str]) -> None:
         self.tree, self.rules, self.pictures = tree, rules, pictures
         self.out = set(tree.all) - rules.included
         self.groups = [entry for group in tree.groups.values() if (entry := self._group(group))]
@@ -660,7 +668,7 @@ class Page:
     def _group(self, group: Group) -> dict | None:
         bare = [node for node in group.top if not node.is_title]
         sections = [self._section(title(group.name), bare), *self._sections(group.top),
-                    self._section("Outras", group.rest, pt=True)]
+                    self._section("Others", group.rest, own="others")]
         size = len(set(group.nodes) - self.out)
         return {"group": title(group.name), "area": title(group.area), "size": size,
                 "sections": [section for section in sections if section]} if size else None
@@ -672,8 +680,8 @@ class Page:
                 under[near[tag]].append((tag, 0))
         named = sorted((name for name in under if name), key=lambda name: -len(under[name]))
         sections = [{"name": title(name), "level": 0, "size": len(under[name]), "tags": under[name]} for name in named]
-        sections.append({"name": "Outras", "pt": True, "level": 0, "size": len(under[None]), "tags": under[None]})
-        return {"group": "Sem grupo", "pt": True, "area": None, "size": sum(map(len, under.values())),
+        sections.append({"name": "Others", "own": "others", "level": 0, "size": len(under[None]), "tags": under[None]})
+        return {"group": "No group", "own": "no_group", "area": None, "size": sum(map(len, under.values())),
                 "sections": sections}
 
     def goes(self, tag: str, matches: list[tuple[str, int, float]], safety: Safety) -> list[list[int]]:
@@ -694,10 +702,6 @@ class Page:
         return found
 
 
-def script(**values) -> str:
-    return "".join(f"window.{name} = {packed(value)};\n" for name, value in values.items())
-
-
 def packed(value) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
@@ -709,42 +713,37 @@ def files(page: Page, pairs: Pairs, safety: Safety, meanings: dict[str, str]) ->
     for alias, tag in tree.index.aliases.items():
         if alias.isascii():
             nicknames[tag].append(alias)
-    pictures = {}
-    for tag in names:
-        if tag in page.pictures:
-            mood = pairs.mood(tag)
-            pictures[tag] = {**page.pictures[tag], **({"mood": mood} if mood else {}), "posts": tree.posts[tag]}
-    # A tag is its number in NAMES, with how deep it is when below another.
+    moods = {ids[tag]: mood for tag in names if tag in page.pictures and (mood := pairs.mood(tag))}
+    # A tag is its number in the names, with how deep it is when below another.
     groups = [{**group, "sections": [
         {**section, "tags": [[ids[tag], deep] if deep else ids[tag] for tag, deep in section["tags"]]}
         for section in group["sections"]]} for group in page.groups]
     said = [about(tag, meanings) for tag in names]
     found = {
-        "index.js": script(NAMES=names, HOMES=[page.home[tag] for tag in names], PICTURES=pictures, TREE=groups),
-        "search.js": script(POSTS=[tree.posts[tag] for tag in names], ALSO=[" ".join(nicknames[tag]) for tag in names]),
-        "about.js": script(ABOUT=said)}
+        "index.json": packed({"names": names, "homes": [page.home[tag] for tag in names],
+                              "posts": [tree.posts[tag] for tag in names], "moods": moods, "tree": groups}),
+        "search.json": packed([" ".join(nicknames[tag]) for tag in names]),
+        "about.json": packed(said)}
     matches = pairs.matches()
     for start in range(0, len(names), PER_FILE):
         part = {i: [said[i], page.goes(names[i], matches.get(names[i], []), safety)]
                 for i in range(start, min(start + PER_FILE, len(names)))}
-        found[f"t/{start // PER_FILE}.js"] = f"Object.assign(window.MORE??={{}},{packed(part)});"
+        found[f"t/{start // PER_FILE}.json"] = packed(part)
     return found
 
 
-def names_in(folder: Path) -> tuple[set[str], set[str]]:
-    """The tags and groups of the page as it is in the folder."""
-    path = folder / "index.js"
-    if not path.is_file():
-        return set(), set()
-    kept = dict(re.findall(r"^window\.(\w+) = (.*);$", path.read_text(encoding="utf-8"), re.M))
-    try:
-        return set(json.loads(kept["NAMES"])), {group["group"] for group in json.loads(kept["TREE"])}
-    except (KeyError, ValueError):   # not a page of ours, or one cut short: nothing to compare with
-        return set(), set()
+def committed() -> dict[str, dict]:
+    """The tags of the Tagbook as last committed, to tell what changed however many times this
+    runs. Without git, or before the first commit, as the last run left them."""
+    git = subprocess.run(["git", "show", f"HEAD:{TAGS.relative_to(refresh.ROOT).as_posix()}"], cwd=refresh.ROOT,
+                         capture_output=True, check=False)
+    if git.returncode == 0:
+        return json.loads(git.stdout)
+    return json.loads(TAGS.read_text(encoding="utf-8")) if TAGS.is_file() else {}
 
 
-def report(before: tuple[set[str], set[str]], page: Page) -> str:
-    """What the page has, and what changed since the last run into the same folder."""
+def report(before: dict[str, dict], page: Page) -> str:
+    """What the page has, and what changed since the last commit."""
     now = set(page.ids), {group["group"] for group in page.groups}
     lines = [f"{len(now[0])} tags in {len(now[1])} lists, {len(page.groups[-1]['sections'])} of them sections "
              f"of the {page.groups[-1]['size']} tags in no group",
@@ -756,11 +755,59 @@ def report(before: tuple[set[str], set[str]], page: Page) -> str:
         lines.append(f"  {'include' if 'include' in rule else 'exclude'} {met[rule['name']]}: {rule['name']}")
     lines += [f"  exclude {met[None]}: meets no rule", "groups in no list of the rules: "
               + ", ".join(sorted(set(page.tree.groups).difference(*page.rules.groups.values())))]
-    if before[0]:
-        for what, old, new in (("groups", before[1], now[1]), ("tags", before[0], now[0])):
-            for how, names in (("new", new - old), ("gone", old - new)):
-                lines.append(f"{how} {what} ({len(names)}): {', '.join(sorted(names)) or 'none'}")
+    if before:
+        lines.append("changes since the last commit, or since the last run where git has none:")
+        groups = [{facts["group"] for facts in before.values()}, {page.groups[i]["group"] for i in page.home.values()}]
+        for how, names in (("new", groups[1] - groups[0]), ("gone", groups[0] - groups[1])):
+            lines.append(f"{how} groups ({len(names)}): {', '.join(sorted(names)) or 'none'}")
+        for how, names in (("new", now[0] - set(before)), ("gone", set(before) - now[0])):
+            lines.append(f"{how} tags ({len(names)}){'' if names else ': none'}")
+            by: dict[str, list[str]] = defaultdict(list)   # which rule brought it or took it away
+            for tag in sorted(names):
+                by[page.rules.decided.get(tag, "not among the tags the rules see") or "meets no rule"].append(tag)
+            lines += [f"  {rule} ({len(tags)}): {', '.join(tags)}" for rule, tags in by.items()]
     return "\n".join(lines) + "\n"
+
+
+# --------------------------------------------------------------------------- the tags, for the pictures
+
+def one_sex(tags: Iterable[str], posts: sp.csr_matrix, column: dict[str, int]) -> dict[str, str]:
+    """The tags seen almost only on one sex, "f" or "m", by the posts of one person. Posts of
+    someone dressed as the other sex say nothing of it, and do not count."""
+    limits = tomllib.loads(PEOPLE.read_text(encoding="utf-8"))["one_sex"]
+
+    def have(tag: str) -> np.ndarray:
+        found = np.zeros(posts.shape[0], bool)
+        if tag in column:
+            found[posts[:, [column[tag]]].tocoo().row] = True
+        return found
+
+    woman, man = have("1girl"), have("1boy")
+    alone = have("solo")
+    for other in ("crossdressing", "otoko no ko", "trap"):   # the last is the older name of the second
+        alone &= ~have(other)
+    counts, sizes = [], []
+    for those in (alone & woman & ~man, alone & man & ~woman):
+        counts.append(np.bincount(posts[those].indices, minlength=posts.shape[1]))
+        sizes.append(int(those.sum()))
+    found = {}
+    for tag in tags:
+        if tag in column:
+            women, men = (int(count[column[tag]]) for count in counts)
+            times = (men + .5) / sizes[1] / ((women + .5) / sizes[0])
+            # Few posts of women would also leave a man with none.
+            if times < limits["rarer"] and women * sizes[1] / sizes[0] >= limits["posts"]:
+                found[tag] = "f"
+            elif times > limits["oftener"] and men >= limits["posts"]:
+                found[tag] = "m"
+    return found
+
+
+def for_pictures(page: Page, who: dict[str, str]) -> dict[str, dict]:
+    """What the scripts of the sentences and the pictures have to know of each tag."""
+    return {tag: {"posts": page.tree.posts[tag], "group": page.groups[page.home[tag]]["group"],
+                  **({"sexual": True} if tag in page.rules.sexual else {}),
+                  **({"who": who[tag]} if tag in who else {})} for tag in sorted(page.ids)}
 
 
 # --------------------------------------------------------------------------- main
@@ -773,56 +820,83 @@ def posts_matrix(until: dt.date) -> tuple[sp.csr_matrix, dict[str, int]]:
     return posts, {plain(name): i for i, name in enumerate(names)}
 
 
-def build(refreshing: bool) -> tuple[Page, dict[str, str]]:
+def drawn() -> set[str]:
+    """The tags with a picture, of anyone."""
+    return {tag for tags in json.loads(PICTURES.read_text(encoding="utf-8")).values() for tag in tags}
+
+
+def read_wiki() -> None:
+    """Asks Danbooru again for what only the page uses."""
+    print("Reading the wiki ...", file=sys.stderr)
     index = vocab.default()
-    if refreshing:
-        print("Reading the wiki ...", file=sys.stderr)
-        sources = fetch_sources(index)
-        tree = Tree(index, sources)
-        asked = missing(tree.all)
-        found = wiki.fetch_wiki([tag.replace(" ", "_") for tag in asked])
-        meanings = {tag: text for tag in asked if (text := found.get(tag.replace(" ", "_")))}
-        rare = closest_of_rare(tree, meanings)
-        # All or none: the page is made of the three.
-        write_kept(SOURCES, sources)
-        write_kept(MEANINGS, meanings)
-        write_kept(CLOSEST, rare)
-    tree = Tree(index, json.loads(SOURCES.read_text(encoding="utf-8")))
+    sources = fetch_sources(index)
+    tree = Tree(index, sources)
+    asked = missing(tree.all)
+    found = wiki.fetch_wiki([tag.replace(" ", "_") for tag in asked])
+    meanings = {tag: text for tag in asked if (text := found.get(tag.replace(" ", "_")))}
+    rare = closest_of_rare(tree, meanings)
+    # All or none: the page is made of the three.
+    write_kept(SOURCES, sources)
+    write_kept(MEANINGS, meanings)
+    write_kept(CLOSEST, rare)
+
+
+def arranged() -> tuple[Page, Safety, dict[str, str]]:
+    """The page with its tags in place, from the files of this repository alone."""
+    tree = Tree(vocab.default(), json.loads(SOURCES.read_text(encoding="utf-8")))
     meanings = json.loads(MEANINGS.read_text(encoding="utf-8"))
-    close, pictures = closest_groups(tree), json.loads(PICTURES.read_text(encoding="utf-8"))
+    close, pictures = closest_groups(tree), drawn()
     safety = Safety(tree, meanings, close)
-    page = Page(tree, Rules(tree, meanings, close, pictures), safety, pictures)
+    return Page(tree, Rules(tree, meanings, close), safety, pictures), safety, meanings
+
+
+def build() -> tuple[Page, dict[str, str], dict[str, dict]]:
+    page, safety, meanings = arranged()
     print("Counting what goes with what ...", file=sys.stderr)
-    return page, files(page, Pairs(tree, *posts_matrix(refresh.last_until())), safety, meanings)
+    posts, column = posts_matrix(refresh.last_until())
+    facts = for_pictures(page, one_sex(page.ids, posts, column))
+    return page, files(page, Pairs(page.tree, posts, column), safety, meanings), facts
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("folder", type=Path, help="the page's folder")
+    parser.add_argument("folder", type=Path, nargs="?", help="where to write the data of the page")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="only say which tags the rules let in and leave out, in seconds, and write nothing")
     parser.add_argument("--refresh", action="store_true", help="read Danbooru again first (about half an hour)")
     parser.add_argument("--report", type=Path, help="also write the report here")
     args = parser.parse_args(argv)
+    if args.dry_run and args.refresh or not args.dry_run and not args.folder:
+        parser.error("it takes a folder, or --dry-run alone")
 
     try:
         rules()   # a mistake in the file is told before the slow work
+        if args.dry_run:
+            text = report(committed(), arranged()[0])
+            print(text)
+            if args.report:
+                args.report.write_text(text, encoding="utf-8", newline="\n")
+            return 0
         if args.refresh:
             subprocess.run([sys.executable, str(refresh.ROOT / "scripts" / "refresh_snapshot.py")], check=True)
-        page, made = build(args.refresh)
+            read_wiki()
+        page, made, facts = build()
     except (refresh.RefreshError, httpx.HTTPError, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         if args.refresh:
-            print("The page was not touched. Run it again, or go back with `git restore data dictionary/sources.json "
-                  "dictionary/meanings.json dictionary/closest.json`.",
+            print("The page was not touched. Run it again, or go back with `git restore data tagbook/sources.json "
+                  "tagbook/meanings.json tagbook/closest.json`.",
                   file=sys.stderr)
         return 1
 
-    text = report(names_in(args.folder), page)
+    text = report(committed(), page)
+    write_kept(TAGS, facts, levels=1)
     (args.folder / "t").mkdir(parents=True, exist_ok=True)
     whole = hashlib.sha256()
     for name in sorted(made):
         (args.folder / name).write_text(made[name], encoding="utf-8", newline="\n")
         whole.update(f"{name}\0{made[name]}\0".encode())
-    for old in (args.folder / "t").glob("*.js"):
+    for old in (args.folder / "t").glob("*.json"):
         if f"t/{old.name}" not in made:
             old.unlink()
     print(text)
