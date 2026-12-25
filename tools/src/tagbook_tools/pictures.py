@@ -163,13 +163,12 @@ def asked(people: list[str]) -> Iterator[tuple[str, str, dict[str, str]]]:
              if item["sentence"] != sentences.NONE and item["tag"] in known and not known[item["tag"]].get("sexual")]
     items.sort(key=lambda item: (-known[item["tag"]]["posts"], item["tag"]))
     for person in people:
-        sex = sentences.person(person)["sex"]
         for item in items:
-            kind, _, only = item["who"].partition(":")
+            kind = item["who"].partition(":")[0]
             if kind in ("object", "group"):
                 if person == people[0]:
                     yield ANYONE, person, item
-            elif (only or known[item["tag"]].get("who", sex)) == sex:
+            elif sentences.fits(item, person, known[item["tag"]].get("who")):
                 yield person, person, item
 
 
@@ -293,7 +292,7 @@ def make(comfy: Comfy, files: dict[str, str], job: Job, folder: Path) -> dict[st
     if ground != "none":
         def cut(picture: Image.Image, ground: str) -> cutout.Cut | None:
             try:
-                return cutout.cut(picture, ground, feet=item["frame"] in "BL", pieces=item["frame"] == "O")
+                return cutout.cut(picture, ground, feet=item["frame"] in "BL")
             except (ValueError, IndexError):   # no ground to be found
                 return None
 
@@ -303,8 +302,16 @@ def make(comfy: Comfy, files: dict[str, str], job: Job, folder: Path) -> dict[st
             other = cut(picture_b, "blue" if ground == "green" else "green")
             if other and (best is None or other.lost < best.lost):
                 best, data, picture = other, data_b, picture_b
-        if best and best.good:   # else the picture stays whole
+        if best and best.good:
             picture, side = best.picture, "" if item["frame"] in "BO" and best.side == "lr" else best.side
+        else:   # both colors are in it, or it lets them through: a picture of its own, not cut
+            data, picture = drawn("none")
+    return keep(job, data, picture, side, folder)
+
+
+def keep(job: Job, data: bytes, picture: Image.Image, side: str, folder: Path) -> dict[str, str]:
+    """Writes a picture in its sizes, with the original beside, and gives its entry of the manifest."""
+    from PIL import Image
 
     write_whole(folder / job.who / "original" / f"{job.name}.jpg", data)
     made = {}
@@ -315,9 +322,9 @@ def make(comfy: Comfy, files: dict[str, str], job: Job, folder: Path) -> dict[st
         small.save(held, "avif", quality=50, speed=7)
         made[name] = held.getvalue()
         write_whole(folder / path(job.who, name, job.name), made[name])
-    if item["frame"] == "L":   # the feet are below: the page puts the name on top
+    if job.line["frame"] == "L":   # the feet are below: the page puts the name on top
         side = f"{side} t".strip()
-    return {"file": job.name, "picture": digest(made[""]), "side": side, **made_of(item, job.model_of)}
+    return {"file": job.name, "picture": digest(made[""]), "side": side, **made_of(job.line, job.model_of)}
 
 
 def sheets(done: list[Job], folder: Path) -> list[Path]:
@@ -329,7 +336,8 @@ def sheets(done: list[Job], folder: Path) -> list[Path]:
     run = time.strftime("%Y%m%d-%H%M%S")
     for start in range(0, len(done), 40):
         part = done[start:start + 40]
-        sheet = Image.new("RGB", (wide * across, high * -(-len(part) // across)), "#e9e6df")
+        # A color that is in few pictures: what shows through is a hole.
+        sheet = Image.new("RGB", (wide * across, high * -(-len(part) // across)), "#c99bcc")
         write = ImageDraw.Draw(sheet)
         for i, job in enumerate(part):
             x, y = i % across * wide, i // across * high
@@ -451,7 +459,7 @@ def _draw(args) -> int:
             print("sheet:", sheet)
         print(f"{len(done)} drawn, {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
         if whole:
-            print(f"the background could not be cut off {len(whole)}: {', '.join(whole)}")
+            print(f"drawn with a background, no color could be cut off: {len(whole)} ({', '.join(whole)})")
         if left := len(now) - len(done):
             print(f"{left} left: run it again to go on")
     return int(len(done) < len(now))

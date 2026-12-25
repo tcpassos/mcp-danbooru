@@ -1,6 +1,6 @@
 # Writing the sentences
 
-One line a tag in `tagbook/sentences.txt`, in English, that draws the tag on any of the people of `tagbook/pictures.toml`. The same line serves a young woman and an old man, so it never says who the person is.
+One line a tag in `tagbook/sentences.txt`, in English, that draws the tag on any of the people of `tagbook/pictures.toml`. The same line serves a young woman and an old man, so it never says who the person is, unless the tag itself does.
 
 ```
 tag | frame | gives way | who | background | sentence
@@ -28,7 +28,9 @@ The prompt is the person, then the sentence: "A beautiful adult woman ... with l
 
 **gives way**: the parts of the person that the tag takes the place of, or `-`: `hair`, `bangs`, `beard`, `eyes`, `face`, `top`, `legs`, `feet`. The person's own is then left out of the prompt, so the sentence has to say what is there. A tag about hair needs `hair, bangs`; a dress needs `top, legs`; a shirt, `top`; shoes, `feet`.
 
-**who**: `one`; `two` (a woman and a man); `same` (two of one sex); `group` (a crowd); `object` (nobody). `one:f` or `one:m` when only a woman or only a man can have it. `missing` says what the posts show; the scripts already follow it, so write it only to correct it.
+**who**: `one`; `two` (a woman and a man); `same` (two of one sex); `group` (a crowd); `object` (nobody). `one:` and who alone can have it, when the tag says who the person is: a sex (`one:f`, `one:m`) or people of `pictures.toml` by name, for an age (`one:old-woman,old-man` for `old`). `missing` says the sex the posts show; the scripts already follow it, so write a sex only to correct it. Ages are never found by the scripts.
+
+Ask it of each tag: would someone who searches it be surprised by this person? A young woman is wrong for `balding`, `groom` or `wrinkled skin`. She is right for what anyone can put on or do, even when the posts are mostly of men: `fake beard`, `suit`, `knight`. A person who does not fit is not drawn, and the page shows the picture of one who does, in grey, as soon as there is one. Until then the tag has only its meaning.
 
 **background**: `green`, which is cut off. `blue` when the subject is green. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
 

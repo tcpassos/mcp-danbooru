@@ -69,6 +69,15 @@ def test_every_drawn_tag_is_shown(page):
     assert set(page.ids) == set(page.tree.all) - page.out
 
 
+def test_what_a_tag_goes_with_begins_by_what_is_drawn_with_it_most(page, safety, monkeypatch):
+    matches = [("smirk", 100, 30.0), ("grin", 4000, 4.0), ("smug", 900, 9.0), ("pout", 60, 2.0)]
+    names = list(page.ids)
+    said = {page.groups[group]["group"]: [names[i] for i in tags] for group, *tags in page.goes("smile", matches, safety)}
+    assert said == {"face tags": ["grin", "smug", "smirk", "pout"]} or said == {"Face tags": ["grin", "smug", "smirk", "pout"]}
+    monkeypatch.setattr(tagbook, "MANY", 3)      # the least typical one is left out, however common
+    assert [len(tags) for _, *tags in page.goes("smile", matches, safety)] == [3]
+
+
 @pytest.mark.parametrize("person, thing", [
     ("holding laptop", "laptop"), ("holding sword", "sword"), ("cat girl", "cat"), ("on scooter", "scooter"),
     ("climbing tree", "tree"), ("horns", "gun"), ("wet clothes", "food"), ("arm tattoo", "blue sky"), ("smile", "car"), ("cowboy shot", "airplane")])
@@ -100,6 +109,19 @@ def test_a_rule_and_its_list_can_be_added_in_the_file(tree, close, monkeypatch, 
     assert "sword" in tagbook.Rules(tree, {}, close).included
 
 
+def test_a_hidden_group_is_not_listed_and_its_tags_stay_in_the_others(page):
+    assert {"phrases", "metatags", "drawing software"} == page.rules.hidden
+    groups = {group["group"] for group in page.groups}
+    assert "Attire" in groups and not {"Phrases", "Metatags", "Drawing software"} & groups
+    assert page.groups[page.home["pixel art"]]["group"] == "Image composition"
+
+
+def test_what_only_hidden_groups_have_is_told(page, monkeypatch):
+    assert "only in hidden groups" not in tagbook.report({}, page)
+    monkeypatch.setattr(page.rules, "included", page.rules.included | {"ara ara"})
+    assert "not shown (1): ara ara" in tagbook.report({}, page)
+
+
 def test_a_rule_asks_for_everything_in_it(tree, close, monkeypatch):
     rule = {"include": {"first_word": "actions", "posts_below": 1000}}
     found = decide(monkeypatch, tree, close, rule)
@@ -115,6 +137,7 @@ def test_a_rule_asks_for_everything_in_it(tree, close, monkeypatch):
     ('places = ["against", "behind", "in", "on", "under"]', "places = []", "the words 'places'"),
     ('"armor", ', '"armour", ', "armour"), ('"verbs and gerunds", like', '"verbs", like', "no group 'verbs'"),
     ('name = "what the others miss"', 'name = "an action"', "two rules"), ("include = { in =", "includes = { in =", "a rule needs"),
+    ('groups = ["phrases"]', 'groups = ["phrase"]', "no groups ['phrase'], in [hidden]"),
     ("[words]", "[words", "rules.toml: ")])
 def test_a_mistake_in_the_file_is_told_before_anything_is_read(monkeypatch, tmp_path, capsys, old, new, said):
     text = tagbook.RULES.read_text(encoding="utf-8")

@@ -64,10 +64,24 @@ uv run tagbook draw
 - It refuses more than 300 at once. Go over it, or use `--look` (every picture again), only when the owner agreed to that number.
 - If your commands have a time limit, use `--minutes 8` and run it again until nothing is left. It ends with an error code while some are left. Stop when a run draws none, or the same tags fail twice, and tell the owner.
 - It can be stopped with Ctrl+C and run again: it goes on from where it was, and each run leaves its own sheets. It uses ComfyUI's queue like anyone else: do not clear the queue or restart ComfyUI.
-- It cuts the background off by itself, and draws again on the other color when the cut damaged the picture. At the end it names the ones that stayed whole, with the colored background: give those another background color or other clothes in the line.
-- Look at the sheets it leaves in `pictures/sheets/`. For a wrong picture, `look` at the tag if its shape is the mistake, rewrite the line, `add` it and `draw` again: the changed line is enough for it to be redrawn. A tag that turns out not to be drawable gets `-`, and the next `draw` takes its picture off the list.
+- It cuts the background off by itself, and draws again on the other color when the cut damaged the picture. When neither color works, as with glass or clothes of both colors, it draws the picture with a background of its own and does not cut it. At the end it names those.
 
 The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the list of them. Tell the owner where they are. On another machine `--dry-run` says how many are not there: that is no reason to draw them again.
+
+### Check what was drawn
+
+`draw` sees when the cut takes a big piece of the picture away. It does not see a small one, nor a wrong drawing: only you do. Open every sheet the run left in `pictures/sheets/`, with the lines of its tags beside, and ask of each picture, one by one:
+
+1. **Is it the tag?** Someone who does not know the tag would learn it from this picture, and not something else with the same name (a hair bow, not a bow and arrows).
+2. **Is it who it should be?** The person of the line with their own face and hair, except for what gives way, or for `object` only the thing, with nobody. A print, a code or a sign easily brings in a character of its own.
+3. **Is the body right?** Count the arms and the legs, and the people when the tag says how many. Look at the hands when the tag is about them.
+4. **Is it well cut?** No clothes, legs or glass through which the purple of the sheet shows, no green or blue of the ground left, and the thing the tag names is not cut by the edge.
+
+When a sheet is too small to tell, open the picture: `pictures/<person>/<first letter>/` has it cut, and `pictures/<person>/original/` as it was drawn. Things and groups are of the person `anyone`. A detail that takes nothing from the tag, such as a finger in the back, is not a mistake.
+
+For each wrong one, `look` at the tag if its shape is the mistake, rewrite the line to say what went wrong ("both legs straight and close together", "a white sticker with only the code"), `add` it and `draw` again: the changed line is enough. When only the cut is wrong, change its background: the other color, or `none`. Check the new one the same way. If it is still wrong, write `-`: the next `draw` takes its picture off the list, and no picture is better than a wrong one.
+
+Tell the owner how many you checked, which ones you changed and which ones you gave up on. Only publish what was checked. If there are too many to check, ask the owner before drawing: they may choose to go without it, and then say so again before publishing.
 
 ### On rented cards
 

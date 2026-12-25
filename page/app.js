@@ -147,20 +147,21 @@ const PEOPLE = [
   {id: 'young-woman', tags: ['1girl'], text: 'adult woman in her twenties'}, {id: 'adult-woman', tags: ['1girl', 'mature female']}, {id: 'old-woman', tags: ['1girl', 'old woman']},
   {id: 'young-man', tags: ['1boy'], text: 'adult man in his twenties'}, {id: 'adult-man', tags: ['1boy', 'mature male']}, {id: 'old-man', tags: ['1boy', 'old man']}]
   .map(p => ({...p, name: T(`person.${p.id}`), age: T(`person.${p.id}.age`), art: LOOKS[p.id]}));
-const drawn = p => !!p.art, DRAWN = PEOPLE.find(drawn);
+const DRAWN = PEOPLE.filter(p => Object.keys(p.art ?? {}).length);   // nobody else can be chosen
 // `asked` goes to the chat, so that a pose alone can go too; until someone is, the pictures show the one drawn.
 let asked = null;
-const who = () => asked ?? DRAWN, words = p => [...p.tags, p.text].filter(Boolean).join(', ');
+const who = () => asked ?? DRAWN[0], words = p => [...p.tags, p.text].filter(Boolean).join(', ');
 function person(p) {
   const old = asked, sheet = group, left = row()?.scrollLeft; asked = p === asked ? null : p; const y = scrollY;
   // the sheet changes height with who has pictures: the first tile in view stays where it is
   const tiles = () => [...document.querySelectorAll('#sheet .tile')], n = tiles().findIndex(t => t.getBoundingClientRect().top >= shade()), at = n < 0 ? 0 : tiles()[n].getBoundingClientRect().top;
   group = null; show(sheet, null, y); stage(); if (y && n >= 0) scrollTo({top: scrollY + tiles()[n].getBoundingClientRect().top - at, behavior: 'instant'}); if (left) row().scrollLeft = left; tray();
   const gone = one && lent(one) ? `; ${T(`person.${lent(one).id}.picture`)}` : '';
-  say((asked ? T('picked.added', {what: asked.name}) + (drawn(asked) ? '' : T('person.no_pictures')) : T('picked.taken', {what: old.name})) + gone);
+  say(T(asked ? 'picked.added' : 'picked.taken', {what: (asked ?? old).name}) + gone);
 }
 function ask(on) { const b = $('stage').querySelector('.who'), l = $('people'); if (l.hidden === !on) return; if (on) stack(false); l.hidden = !on; b.setAttribute('aria-expanded', on); if (on) (l.querySelector('[aria-pressed=true]') ?? l.querySelector('.shown')).focus({preventScroll: true}); }
-const people = () => el('div', {className: 'people', id: 'people', hidden: true}, ...[[T('person.woman'), 0], [T('person.man'), 3]].map(([sex, i]) => el('div', {role: 'group', ariaLabel: sex}, el('b', {ariaHidden: 'true', textContent: sex}), ...PEOPLE.slice(i, i + 3).map(p => press({className: `${drawn(p) ? '' : 'undrawn'} ${p === who() ? 'shown' : ''}`, ariaPressed: p === asked, onclick: () => { person(p); $('stage').querySelector('.who').focus({preventScroll: true}); }}, p.age, drawn(p) ? null : el('i', {className: 'say', textContent: T('person.no_pictures')}))))));
+const people = () => el('div', {className: 'people', id: 'people', hidden: true}, ...[['1girl', T('person.woman')], ['1boy', T('person.man')]].map(([sex, name]) => [name, DRAWN.filter(p => p.tags[0] === sex)]).filter(([, some]) => some.length).map(([name, some]) =>
+  el('div', {role: 'group', ariaLabel: name}, el('b', {ariaHidden: 'true', textContent: name}), ...some.map(p => press({className: p === who() ? 'shown' : '', ariaPressed: p === asked, onclick: () => { person(p); $('stage').querySelector('.who').focus({preventScroll: true}); }}, p.age)))));
 
 /* ---- the open tag, alone or with another ---- */
 let group, here, sent, one = (HOME.sections.flatMap(s => s.tags).find(t => art(t[0])) ?? HOME.sections.find(s => s.tags.length).tags[0])[0], two = null, part = null, wish = null, trail = [], more = false, added = [];
@@ -205,7 +206,7 @@ function stage() {
       b || slim && more || !(t.goes || t.lost) ? null : past(t)),
     ...t.lost ? [el('div', {className: 'mates lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); }))]
     : !t.goes ? [el('div', {className: 'mates wait', ariaBusy: 'true'}, el('h2', {textContent: T('tag.matches')}))] : parts.length ? [el('div', {className: 'mates'}, el('h2', {}, narrow.matches ? folds() : T('tag.matches')), ...!shown ? [] : [
-      el('div', {className: 'parts', role: 'group', ariaLabel: T('tag.matches')}, ...parts.map(([p]) => press({lang: tongue(TREE.find(g => g.group === p)), ariaPressed: p === part, onclick: () => { part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); }}, p)), press({className: 'rest', ariaHasPopup: 'dialog', onclick: () => groups(parts.map(([p]) => p))})),
+      el('div', {className: 'parts', role: 'group', ariaLabel: T('tag.matches')}, ...parts.map(([p]) => press({lang: tongue(TREE.find(g => g.group === p)), ariaPressed: p === part, onclick: () => { part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); }}, p)), press({className: 'rest', ariaHasPopup: 'dialog', onclick: () => groups(new Map(parts.map(([p, tags]) => [p, tags.length])))})),
       press({className: 'turn', ariaLabel: T('tag.previous'), onclick: () => turn(-1)}, icon(LEFT)), press({className: 'turn', ariaLabel: T('tag.next'), onclick: () => turn(1)}, icon(RIGHT)),
       el('ul', {onscroll: ends, className: goes.some(art) ? !narrow.matches ? '' : all > 6 ? 'duo' : 'whole' : all > (narrow.matches ? 6 : 12) ? 'low' : 'low whole'}, ...goes.map((x, i) => el('li', {}, press({tabIndex: x === two || !t.goes[part].includes(two) && !i ? 0 : -1, className: `${TAGS[x].mood ?? ''} ${art(x) ? '' : 'text'} ${has(x) ? 'on' : ''}`, ariaPressed: x === two, onclick: () => pair(x)}, art(x) ? pic(x) : null, label(x), lentTo(x), has(x) ? el('i', {className: 'say', textContent: T('picked.mark')}) : null))))])] : []);
   fold(); ends(); measure();
@@ -213,11 +214,12 @@ function stage() {
 // The others open in a sheet of their own, under their areas as in the menu.
 // Pressed outside the sheet it closes, not when a press only ends there.
 let pressed; const mates = el('dialog', {id: 'groups', ariaLabel: T('tag.match_groups'), onpointerdown: e => { pressed = e.target; }, onclick: e => { if (e.target === mates && pressed === mates) mates.close(); }}); document.body.append(mates);
-function groups(names) {
+// `counts`: how many tags of each group go with the open one.
+function groups(counts) {
   const choose = p => { mates.close(); part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); };
   mates.replaceChildren(el('div', {className: 'head'}, el('h2', {}, T('tag.matches')), press({ariaLabel: T('page.close'), onclick: () => mates.close()}, icon(CROSS))),
-    el('div', {className: 'all'}, ...AREAS.map(a => [a, a.groups.filter(g => names.includes(g.group))]).filter(([, gs]) => gs.length).sort(([a], [b]) => b.lone - a.lone).map(([a, gs]) => el('section', a.lone ? {} : {'aria-labelledby': `mates-${a.at}`},
-      a.lone ? null : el('h3', {id: `mates-${a.at}`, lang: 'en', textContent: a.name}), el('div', {}, ...gs.map(g => press({lang: tongue(g), ariaPressed: g.group === part, onclick: () => choose(g.group)}, g.group)))))));
+    el('div', {className: 'all'}, ...AREAS.map(a => [a, a.groups.filter(g => counts.has(g.group))]).filter(([, gs]) => gs.length).sort(([a], [b]) => b.lone - a.lone).map(([a, gs]) => el('section', a.lone ? {} : {'aria-labelledby': `mates-${a.at}`},
+      a.lone ? null : el('h3', {id: `mates-${a.at}`, lang: 'en', textContent: a.name}), el('div', {}, ...gs.map(g => press({lang: tongue(g), ariaPressed: g.group === part, onclick: () => choose(g.group)}, el('span', {textContent: g.group}), ' ', el('i', {textContent: counts.get(g.group)}))))))));
   mates.showModal(); const b = mates.querySelector('[aria-pressed=true]'); b.focus({preventScroll: true}); b.scrollIntoView({block: 'nearest'});
 }
 // The groups that go in one row stay in sight, the open one among them; the others wait behind a button.

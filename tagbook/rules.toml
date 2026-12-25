@@ -65,6 +65,13 @@ name = "what the others miss"  # keep it short: a rule that says why is better
 include = { name = "missed" }
 
 
+# Groups of the Danbooru wiki, and whole areas, that the page does not list. It takes no tag away from
+# the other groups it is in: "pixel art" is still in "image composition".
+[hidden]
+areas = ["metatags"]     # about the file, not about what it shows
+groups = ["phrases"]     # what is written in it
+
+
 # Lists of words, which are regular expressions.
 [words]
 actions = { first_words_of = "verbs and gerunds", like = '\w+ing' }   # taken from the tags of that group

@@ -248,16 +248,18 @@ class Tree:
         for name, group in self.groups.items():
             for tag in group.nodes:
                 self.member[tag].append(name)
-        #: The one group a tag is shown under: the smallest that lists it, the most precise.
-        self.home = {
-            tag: min([n for n in names if tag in self.groups[n].listed] or names,
-                     key=lambda n: (len(self.groups[n].listed), n))
-            for tag, names in self.member.items()}
+        #: The one group that says the most of a tag.
+        self.home = {tag: self.smallest(tag, names) for tag, names in self.member.items()}
         self.loose = sorted((tag for tag, (category, count) in index.tags.items()
                              if category == "general" and tag not in self.member
                              and too_rare(count) is None),
                             key=lambda tag: (-self.posts[tag], tag))
         self.all = sorted({*self.member, *self.loose})
+
+    def smallest(self, tag: str, names: list[str]) -> str:
+        """Of these groups the smallest that lists the tag, the most precise."""
+        return min([n for n in names if tag in self.groups[n].listed] or names,
+                   key=lambda n: (len(self.groups[n].listed), n))
 
     def _file_parents(self) -> None:
         """A tag in no group goes to the group and section that list most of its kinds."""
@@ -380,7 +382,8 @@ def rules() -> dict:
         read = tomllib.loads(RULES.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as exc:
         raise Wrong(f"{RULES.name}: {exc}") from exc
-    check(read.keys() == {"rule", "words", "groups"}, "it needs [[rule]], [words] and [groups], and nothing else")
+    check(read.keys() == {"rule", "hidden", "words", "groups"},
+          "it needs [[rule]], [hidden], [words] and [groups], and nothing else")
     names = {tag["name"] for tag in vocab.default().groups}
     areas = {group["area"] for group in vocab.default().groups}
     for name, found in read["words"].items():
@@ -393,10 +396,11 @@ def rules() -> dict:
             words(*found)
         except re.error as exc:
             check(False, f"the words {name!r}: {exc}")
-    for name, found in read["groups"].items():
+    for where, found in {"[hidden]": read["hidden"],
+                         **{f"the groups {name!r}": found for name, found in read["groups"].items()}}.items():
         for key, valid in {"areas": areas, "groups": names}.items():
-            check(found.get(key) == [] or texts(found.get(key)), f"the groups {name!r} need a list of {key}")
-            check(set(found[key]) <= valid, f"no {key} {sorted(set(found[key]) - valid)}, in the groups {name!r}")
+            check(found.get(key) == [] or texts(found.get(key)), f"{where} needs a list of {key}")
+            check(set(found[key]) <= valid, f"no {key} {sorted(set(found[key]) - valid)}, in {where}")
     seen = set()
     for rule in read["rule"]:
         asked = rule.get("include", rule.get("exclude"))
@@ -410,6 +414,11 @@ def rules() -> dict:
             right = value in list(read[takes]) if isinstance(takes, str) else type(value) is takes
             check(right, f"the rule {rule['name']!r}: {what} cannot be {value!r}")
     return read
+
+
+def groups_in(found: dict[str, list[str]], groups: dict[str, Group]) -> set[str]:
+    """The names of the groups that a list of rules.toml has, whole areas included."""
+    return {name for name, group in groups.items() if group.area in found["areas"] or name in found["groups"]}
 
 
 def too_rare(posts: int) -> str | None:
@@ -451,8 +460,8 @@ class Rules:
         self.said, self.sexual, self.shown = meanings_of(tree, meanings), filed_as_sexual(tree), set(tree.all)
         self.names = names_of(tree)
         self.words = {name: self._words(found) for name, found in rules()["words"].items()}
-        self.groups = {name: {group.name for group in tree.groups.values() if group.area in found["areas"]}
-                       | set(found["groups"]) for name, found in rules()["groups"].items()}
+        self.groups = {name: groups_in(found, tree.groups) for name, found in rules()["groups"].items()}
+        self.hidden = groups_in(rules()["hidden"], tree.groups)
         #: The name of the rule that decided each tag, None when it met none, and the tags that enter.
         self.decided: dict[str, str | None] = {}
         self.included = set()
@@ -645,7 +654,8 @@ class Page:
     def __init__(self, tree: Tree, rules: Rules, safety: Safety, pictures: set[str]) -> None:
         self.tree, self.rules, self.pictures = tree, rules, pictures
         self.out = set(tree.all) - rules.included
-        self.groups = [entry for group in tree.groups.values() if (entry := self._group(group))]
+        self.groups = [entry for name, group in tree.groups.items()
+                       if name not in rules.hidden and (entry := self._group(group))]
         self.groups.append(self._loose(safety.near))
         number = {entry["group"]: i for i, entry in enumerate(self.groups)}
         self.ids: dict[str, int] = {}
@@ -653,8 +663,9 @@ class Page:
             for section in entry["sections"]:
                 for tag, _ in section["tags"]:
                     self.ids.setdefault(tag, len(self.ids))
-        self.home = {tag: number[title(tree.home[tag])] if tag in tree.home else len(self.groups) - 1
-                     for tag in self.ids}
+        #: The list a tag is shown under.
+        self.home = {tag: number[title(tree.smallest(tag, [n for n in tree.member[tag] if n not in rules.hidden]))]
+                     if tag in tree.home else len(self.groups) - 1 for tag in self.ids}
 
     def _tags(self, nodes: list[Node], deep: int = 0) -> list[tuple[str, int]]:
         """The tags of a section and how deep each is: the drawn ones first, then the most used,
@@ -698,7 +709,7 @@ class Page:
         under: dict[str | None, list] = defaultdict(list)
         for tag in self.tree.loose:
             if tag not in self.out:
-                under[near[tag]].append((tag, 0))
+                under[near[tag] if near[tag] not in self.rules.hidden else None].append((tag, 0))
         named = sorted((name for name in under if name), key=lambda name: -len(under[name]))
         sections = [{"name": title(name), "level": 0, "size": len(under[name]), "tags": under[name]} for name in named]
         sections.append({"name": "Others", "own": "others", "level": 0, "size": len(under[None]), "tags": under[None]})
@@ -706,20 +717,19 @@ class Page:
                 "sections": sections}
 
     def goes(self, tag: str, matches: list[tuple[str, int, float]], safety: Safety) -> list[list[int]]:
-        """What a tag goes with, by group from the strongest: [group, tag, tag, ...]. A few drawn
-        ones come first."""
+        """What a tag goes with, by group from the strongest: [group, tag, tag, ...]. Of each group
+        it is the strongest ones, and the ones most often drawn together come first."""
         by: dict[int, list] = defaultdict(list)
         strong: Counter = Counter()
         for other, together, lift in matches:
             if other in self.ids and safety.fit(tag, other):
                 weight = round(math.log(lift) * math.log(together), 6)
-                by[self.home[other]].append((-weight, other))
+                by[self.home[other]].append((-weight, other, together))
                 strong[self.home[other]] += round(weight * lift ** .25, 6)
         found = []
         for group, _ in sorted(strong.items(), key=lambda each: (-round(each[1], 4), each[0])):
-            near = [other for _, other in sorted(by[group])][:MANY]
-            drawn = [other for other in near if other in self.pictures][:3]
-            found.append([group, *(self.ids[other] for other in dict.fromkeys(drawn + near))])
+            near = sorted(sorted(by[group])[:MANY], key=lambda each: (-each[2], each[1]))
+            found.append([group, *(self.ids[other] for _, other, _ in near)])
         return found
 
 
@@ -778,7 +788,9 @@ def report(before: dict[str, dict], page: Page) -> str:
     for rule in rules()["rule"]:
         lines.append(f"  {'include' if 'include' in rule else 'exclude'} {met[rule['name']]}: {rule['name']}")
     lines += [f"  exclude {met[None]}: meets no rule", "groups in no list of the rules: "
-              + ", ".join(sorted(set(page.tree.groups).difference(*page.rules.groups.values())))]
+              + ", ".join(sorted(set(page.tree.groups).difference(page.rules.hidden, *page.rules.groups.values())))]
+    if unseen := sorted(page.rules.included - set(page.ids)):
+        lines.append(f"let in, but only in hidden groups, so not shown ({len(unseen)}): {', '.join(unseen)}")
     if before:
         lines.append("changes since the last commit, or since the last run where git has none:")
         groups = [{facts["group"] for facts in before.values()}, {page.groups[i]["group"] for i in page.home.values()}]
