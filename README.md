@@ -104,7 +104,7 @@ name = "about people"
 include = { in = "people" }
 ```
 
-A tag goes down the list and the first rule it meets includes or excludes it; one that meets none is left out. The top of the file says what a rule can ask. As it is, a tag has to be used enough, not sexualize children and involve people: "holding laptop" enters, "laptop" does not. Which groups are about people is a list in the same file, with whole areas of the wiki (body, attire, sex) and single groups. A new group in another area stays out until it is added there; the report names the groups in no list.
+A tag goes down the list and the first rule it meets includes or excludes it; one that meets none is left out. The top of the file says what a rule can ask. As it is, a tag has to be used enough, not sexualize children and involve people: "holding laptop" enters, "laptop" does not. Which groups are about people is a list in the same file, with whole areas of the wiki (body, attire, sex) and single groups. A new group in another area stays out until it is added there; the report names the groups in no list. `[hidden]`, in the same file, takes a group off the menu of the page and leaves its tags in the other groups they are in.
 
 After changing the file, `tagbook build --dry-run` says in seconds which tags enter and leave, and by which rule. Three kinds of tags never get this far: characters and series in no group (`Tree` in `page.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `index.py`). None of this touches the search tools, which see every tag.
 

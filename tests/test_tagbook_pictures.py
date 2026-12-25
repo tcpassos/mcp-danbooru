@@ -54,6 +54,9 @@ def test_every_sentence_makes_a_prompt_for_every_person(person):
     ("hat | F | - | one | green | wears a hat", "period"),
     ("hat | O | - | one | green | a red hat.", "go together"),
     ("sleeping | U | - | one | none | lies with closed eyes.", "wear {sleep}"),
+    ("old | F | - | one:grandpa | green | is old.", "who cannot be 'one:grandpa'"),
+    ("hug | U | - | two:f | green | {person} hugs {other}.", "who cannot be 'two:f'"),
+    ("old | F | - | one:old-woman,old-man | green | is an old man.", "'man' is not true of everyone"),
 ])
 def test_a_wrong_line_says_why(text, what):
     assert what in sentences.problem(line(text))
@@ -65,6 +68,8 @@ def test_a_wrong_line_says_why(text, what):
     "| | | F | eyes | one | green | has both eyes drawn as two lines.",
     "sword | O | - | object | green | a long sword.",
     "sex | - | - | one | none | -",
+    "old woman | F | - | one:old-woman | green | is an old woman.",
+    "old | F | - | one:old-woman, old-man | green | is very old.",
 ])
 def test_a_right_line_passes(text):
     assert sentences.problem(line(text)) is None
@@ -173,11 +178,16 @@ def test_file_names_are_legal_and_different():
 
 # --------------------------------------------------------------------------- drawing
 
+def ground_of(graph: dict) -> str:
+    said = graph["prompt"]["inputs"]["text"]
+    return next((ground for ground in sentences.GROUNDS if f"{ground} background" in said), "none")
+
+
 class Fake(BaseHTTPRequestHandler):
     """A ComfyUI that draws a red square on the ground the prompt asks for."""
     asked: list[dict] = []
-    #: Paint a hole of the ground's color in what it draws on green.
-    hole = False
+    #: The grounds on which it paints a hole of nearly their color in what it draws.
+    holes: tuple[str, ...] = ()
     #: What it says to the next ones it is asked to draw: "lost", "error" or a number of HTTP.
     says: list = []
 
@@ -212,13 +222,15 @@ class Fake(BaseHTTPRequestHandler):
             return self.answer(json.dumps({number: {"status": {"status_str": "success", "completed": True},
                                                     "outputs": {"out": {"images": [image]}}}}).encode())
         number = int(re.search(r"filename=(\d+)", self.path)[1])
-        green = "green background" in Fake.asked[number]["prompt"]["inputs"]["text"]
-        made = Image.new("RGB", (896, 1152), (20, 200, 60) if green else (20, 60, 220))
+        ground = ground_of(Fake.asked[number])
+        color, close = {"green": ((20, 200, 60), (60, 120, 70)), "blue": ((20, 60, 220), (60, 70, 140)),
+                        "none": ((90, 80, 70), None)}[ground]
+        made = Image.new("RGB", (896, 1152), color)
         draw = ImageDraw.Draw(made)
         draw.rectangle((250, 300, 650, 900), fill=(200, 30, 30))
-        if Fake.hole and green:
-            draw.rectangle((350, 400, 550, 700), fill=(60, 120, 70))
-            draw.rectangle((445, 300, 455, 400), fill=(20, 200, 60))   # open to the ground by a slit
+        if ground in Fake.holes:
+            draw.rectangle((350, 400, 550, 700), fill=close)
+            draw.rectangle((445, 300, 455, 400), fill=color)   # open to the ground by a slit
         held = io.BytesIO()
         made.save(held, "png")
         self.answer(held.getvalue())
@@ -237,7 +249,7 @@ class Fake(BaseHTTPRequestHandler):
 
 @pytest.fixture
 def run(kept, monkeypatch):
-    Fake.asked, Fake.hole, Fake.says = [], False, []
+    Fake.asked, Fake.holes, Fake.says = [], (), []
     monkeypatch.setattr(pictures.time, "sleep", lambda seconds: None)
     monkeypatch.setattr(pictures, "AT_ONCE", 1)   # in order
     server = HTTPServer(("127.0.0.1", 0), Fake)
@@ -279,11 +291,61 @@ def test_draw_makes_what_is_missing_and_then_only_what_changed(run, kept, monkey
 
 
 def test_a_picture_the_cut_damages_is_drawn_on_the_other_color(run, capsys):
-    Fake.hole = True
+    Fake.holes = ("green",)
     assert run("--only", "hat") == 0
-    assert [("green" if "green screen" in graph["prompt"]["inputs"]["text"] else "blue") for graph in Fake.asked] == [
-        "green", "blue"]
+    assert [ground_of(graph) for graph in Fake.asked] == ["green", "blue"]
     assert pictures.manifest()["young-woman"]["hat"]["side"] == ""
+
+
+def test_a_picture_no_color_can_cut_is_drawn_whole(run, kept):
+    from PIL import Image
+    Fake.holes = ("green", "blue")
+    assert run("--only", "hat") == 0
+    assert [ground_of(graph) for graph in Fake.asked] == ["green", "blue", "none"]
+    hat = pictures.manifest()["young-woman"]["hat"]
+    whole = Image.open(kept / "pictures" / "young-woman" / "h" / f"{hat['file']}.avif")
+    assert hat["side"] == "full" and whole.size == (560, 720)
+
+
+def test_a_loose_piece_stays_and_a_sparkle_does_not():
+    from PIL import Image, ImageDraw
+
+    from tagbook_tools import cutout
+    made = Image.new("RGB", (896, 1152), (70, 180, 70))
+    draw = ImageDraw.Draw(made)
+    draw.rectangle((300, 300, 700, 900), fill=(200, 30, 30))
+    draw.rectangle((0, 100, 150, 200), fill=(250, 250, 250))     # a balloon, at the edge
+    draw.rectangle((800, 100, 830, 130), fill=(250, 250, 90))
+    found = cutout.cut(made, "green", feet=False)
+    assert found.good and found.side == ""                       # the edge cuts the balloon, not the subject
+    assert abs(found.picture.width - 701) < 4 and abs(found.picture.height - 801) < 4
+
+
+def test_clothes_near_the_color_of_the_ground_are_missed_when_they_go_away_with_it():
+    from PIL import Image, ImageDraw
+
+    from tagbook_tools import cutout
+    made = Image.new("RGB", (896, 1152), (70, 180, 70))
+    draw = ImageDraw.Draw(made)
+    draw.rectangle((250, 200, 650, 700), fill=(200, 30, 30))
+    draw.rectangle((250, 700, 650, 1151), fill=(80, 130, 80))   # a green skirt, down to the edge
+    assert not cutout.cut(made, "green", feet=False).good
+    draw.rectangle((250, 700, 650, 1151), fill=(30, 30, 120))
+    assert cutout.cut(made, "green", feet=False).good
+
+
+def test_jeans_on_a_blue_floor_are_not_its_shadow():
+    from PIL import Image, ImageDraw
+
+    from tagbook_tools import cutout
+    picture = Image.new("RGB", (400, 500), (40, 70, 200))
+    draw = ImageDraw.Draw(picture)
+    draw.rectangle((150, 60, 250, 300), fill=(200, 60, 50))
+    draw.rectangle((150, 300, 250, 470), fill=(28, 45, 78))    # the jeans, down to the floor
+    draw.ellipse((60, 455, 150, 485), fill=(32, 55, 155))       # the shadow
+    made = cutout.cut(picture, "blue", feet=True)
+    assert made.good and abs(made.picture.width - 101) < 6 and abs(made.picture.height - 411) < 6
+    assert made.picture.getchannel("A").getpixel((made.picture.width // 2, made.picture.height - 20)) == 255
 
 
 def test_what_fails_once_is_tried_again(run):
@@ -376,6 +438,21 @@ def test_a_picture_no_line_asks_for_leaves_the_list(run, kept, capsys):
     assert run("--dry-run") == 0 and "takes them off the list: 1 (hat)" in capsys.readouterr().out
     assert run() == 0
     assert pictures.manifest() == {"young-woman": {}, "anyone": pictures.manifest()["anyone"]}
+
+
+def test_a_tag_of_one_age_is_drawn_only_on_who_has_it(kept):
+    add(kept, "scarf | F | - | one:old-woman,young-man | green | wears a red scarf.\nbeard | F | beard | one:old-man | green | has a long beard.\n")
+    drawn = {person: {item["tag"] for who, _, item in pictures.asked([person]) if who == person}
+             for person in ("young-woman", "old-woman", "young-man", "old-man")}
+    assert drawn == {"young-woman": {"hat"}, "old-woman": {"hat", "scarf"}, "young-man": {"hat", "scarf"},
+                     "old-man": {"hat", "beard"}}
+
+
+def test_the_prompt_shown_is_of_someone_who_has_the_tag(kept, capsys):
+    add(kept, "scarf | F | - | one:old-woman | green | wears a red scarf.\n")
+    for tag, who in {"scarf": "old woman", "beard": "1boy", "hat": "1girl, solo, adult"}.items():
+        capsys.readouterr()
+        assert main(["sentences", "prompt", tag]) == 0 and who in capsys.readouterr().out
 
 
 def test_again_draws_what_did_not_change(run):

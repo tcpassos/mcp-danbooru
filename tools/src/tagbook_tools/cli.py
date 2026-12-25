@@ -100,7 +100,7 @@ def parser() -> argparse.ArgumentParser:
     what.add_parser("check", help="what is wrong in sentences.txt")
     show = what.add_parser("prompt", help="what is sent to the model")
     show.add_argument("tag")
-    show.add_argument("--person", default="young-woman")
+    show.add_argument("--person", help="the first one who can have the tag when none is given")
 
     one = command(draw, "draw the missing pictures with ComfyUI", "say what is to be drawn and why; it needs no ComfyUI")
     one.add_argument("--url", action="append", help="ComfyUI's address, http://127.0.0.1:8188 when none is given; "

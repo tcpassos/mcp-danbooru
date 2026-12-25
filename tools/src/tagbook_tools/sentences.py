@@ -42,6 +42,7 @@ SELF = {"they", "them", "their", "hair_color", "short"} | TOPS | PLACES
 PAIR = {"person", "other"} | {f"o_{slot}" for slot in ("they", "them", "their", *PLACES)}
 
 # What only one person can be called or have.
+SEXES = {"f", "m"}
 FIXED = re.compile(r"\b(she|hers?|herself|he|his|him|himself|wom[ae]n|m[ae]n|girls?|boys?)\b", re.I)
 LOWER = re.compile(r"\b(dress|gown|robe|kimono|swimsuit|skirt|leotard|bodysuit|jeans)\b", re.I)
 
@@ -82,6 +83,16 @@ def slots(item: dict[str, str]) -> set[str]:
     return {name for _, name, _, _ in string.Formatter().parse(item["sentence"]) if name is not None}
 
 
+def limits(item: dict[str, str]) -> set[str]:
+    """Who alone can have the tag: a sex, or people by their names. Empty for everyone."""
+    return {part.strip() for part in item["who"].partition(":")[2].split(",")} - {""}
+
+
+def fits(item: dict[str, str], name: str, seen: str | None = None) -> bool:
+    """Whether this person can be drawn with the tag. `seen` is the only sex the posts show it on."""
+    return bool((limits(item) or {seen or person(name)["sex"]}) & {name, person(name)["sex"]})
+
+
 def gives(item: dict[str, str]) -> set[str]:
     return {part.strip() for part in item["gives"].split(",")} - {NONE}
 
@@ -95,8 +106,8 @@ def place_words() -> dict[str, re.Pattern]:
 def problem(item: dict[str, str]) -> str | None:
     """What is wrong with a line, or None."""
     said, gone = item["sentence"], gives(item)
-    kind, _, sex = item["who"].partition(":")
-    if kind not in KINDS or sex not in ("", "f", "m"):
+    kind, only = item["who"].partition(":")[0], limits(item)
+    if kind not in KINDS or only - SEXES - set(settings()["people"]) or only and kind != "one":
         return f"who cannot be {item['who']!r}"
     if said == NONE:
         return None
@@ -119,7 +130,8 @@ def problem(item: dict[str, str]) -> str | None:
     if kind in ("object", "group"):
         return "slots without a person" if asks else None
     own = said.replace(item["tag"], "")
-    if not sex and (found := FIXED.search(own)):
+    if len({person(name)["sex"] if name not in SEXES else name for name in only}) != 1 and (
+            found := FIXED.search(own)):
         return f"{found[0]!r} is not true of everyone: use a slot"
     if kind == "one" and asks & PAIR or kind != "one" and not {"person", "other"} <= asks:
         return "a picture of two needs {person} and {other}, and one of one cannot have them"
@@ -386,5 +398,7 @@ def show_prompt(args) -> int:
     item = next((item for item in read() if item["tag"] == args.tag), None)
     if item is None or item["sentence"] == NONE:
         raise Wrong(f"{args.tag!r} has no sentence")
-    print(prompt(item, args.person))
+    seen = tags().get(item["tag"], {}).get("who")
+    name = args.person or next(name for name in [*settings()["drawn"], *settings()["people"]] if fits(item, name, seen))
+    print(prompt(item, name))
     return 0

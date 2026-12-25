@@ -53,7 +53,7 @@
 4th live dream ~bloom the dream believers~ | - | - | one | none | -
 501st joint fighter wing | - | - | one | none | -
 5boys | U | - | group | green | 5boys, five adult men in different clothes stand side by side, smiling.
-5girls | U | - | group | green | 5girls, five adult women in different clothes stand side by side, smiling.
+5girls | U | - | group | none | 5girls, five adult women in different clothes stand side by side, smiling.
 5koma | U | - | one | none | 5koma, five framed drawings one above the other showing {them}.
 5others | - | - | one | none | -
 6 9 | F | eyes | one | green | has a 6 9 face, dizzy eyes drawn as the numbers 6 and 9.
@@ -920,7 +920,7 @@ armpit hair | - | - | one | none | -
 armpit hold | - | - | one | none | -
 armpit onigiri | - | - | one | none | -
 armpit peek | - | - | one | none | -
-armpit stubble | U | top | one | green | wears {sleeveless} and has armpit stubble, one arm raised behind {their} head and very short dark hairs in the armpit.
+armpit stubble | U | top | one:m | green | wears {sleeveless} and has armpit stubble, one arm raised behind {their} head and very short dark hairs in the armpit.
 armpits | - | - | one | none | -
 arms across body | U | - | one | green | has arms across body, one arm raised to one side and the other across the chest in a hero pose.
 arms around another's back | U | - | two | green | {person} hugs {other} with both arms around back, faces side by side.
@@ -1052,7 +1052,7 @@ asymmetrical eyelashes | X | eyes | one | green | has asymmetrical eyelashes, on
 asymmetrical eyes | F | eyes | one | green | has asymmetrical eyes, one side clearly longer than the other, wide open.
 asymmetrical eyewear | F | - | one | green | wears asymmetrical eyewear, one round glass and one square glass.
 asymmetrical footwear | L | feet | one | green | wears asymmetrical footwear, one side clearly longer than the other, shoes seen up close.
-asymmetrical gloves | U | - | one | green | wears asymmetrical gloves, one side clearly longer than the other, both hands raised in front of the chest.
+asymmetrical gloves | U | - | one | blue | wears asymmetrical gloves, one side clearly longer than the other, both hands raised in front of the chest.
 asymmetrical hair | U | hair, bangs | one | green | has asymmetrical hair, one side clearly longer than the other, well visible.
 asymmetrical horns | F | hair, bangs | one | green | has asymmetrical horns, one side clearly longer than the other, on top of {their} head, over {hair_color} hair.
 asymmetrical jacket | U | top | one | green | wears an asymmetrical jacket, one side clearly longer than the other.
@@ -1245,9 +1245,9 @@ balancing | B | - | one | green | is balancing on a narrow wooden beam with both
 balancing ball | B | top, legs, feet | one | green | sits on a balancing ball, a big blue rubber exercise ball, in {sport}.
 balancing on finger | U | - | one | green | balances a spinning orange ball on one raised finger, balancing on finger, in a red sleeveless sports top.
 balancing on head | U | - | one | green | is balancing a stack of books on head, arms out to the sides.
-bald | F | hair, bangs | one | green | is bald, a smooth shining head without any hair.
+bald | F | hair, bangs | one:m | green | is bald, a smooth shining head without any hair.
 bald female | F | hair, bangs | one:f | green | is bald female, an adult woman with a smooth shaved head, seen clearly.
-balding | F | hair, bangs | one | green | is balding, thin short {hair_color} hair with a high bare forehead.
+balding | F | hair, bangs | one:m | green | is balding, thin short {hair_color} hair with a high bare forehead.
 baldric | C | - | one | green | wears a baldric, a wide brown leather strap across the chest that holds a sword.
 balenciaga | - | - | one | none | -
 ball | U | - | one | green | holds a red ball in both hands.
@@ -1255,7 +1255,7 @@ ball and chain restraint | L | - | one | green | has a ball and chain restraint,
 ball bra | - | - | one | none | -
 ball hands | B | - | one | green | is drawn in a very simple style with round balls in place of the hands, ball hands.
 ball pit | U | - | one | none | sits in a ball pit, among hundreds of colorful plastic balls.
-ballerina | B | top, legs, feet | one:f | green | is a ballerina, in a white dance suit with a stiff round skirt and ballet shoes, on the tips of the toes.
+ballerina | B | top, legs, feet | one:f | green | is a ballerina, in a white dance suit with a stiff round skirt and ballet shoes, standing upright on the tips of the toes with both legs straight and close together, arms in a circle in front of the waist.
 ballerino | B | top, legs, feet | one | green | is a ballerino, in a white shirt and black tights, one arm raised in a ballet pose.
 ballet | B | top, legs, feet | one | green | is doing ballet, standing on the tips of the toes with the arms in a circle above the head, in a dance suit and a stiff round skirt or tights.
 ballet boots | - | - | one | none | -
@@ -1381,7 +1381,7 @@ barber cape | U | - | one | green | wears a barber cape, a big plain white haird
 barber chair | B | - | one | none | sits in a barber chair, a big leather chair with a metal footrest.
 barber pole | C | - | one | green | stands beside a barber pole, a turning post with red, white and blue stripes.
 barbie mugshot (meme) | - | - | one | none | -
-barcode | O | - | object | none | a black and white printed barcode with numbers.
+barcode | O | - | object | green | a white paper sticker with a printed barcode, black upright bars with a row of numbers below.
 barcode scanner | U | - | one | green | holds a barcode scanner, a small black gun with a red light, over a box of cereal.
 barcode tattoo | F | top | one | green | has a barcode tattoo, black upright bars with numbers drawn on the side of the neck, with {open_neck}.
 bard | C | top, legs | one | blue | is a bard, in a green tunic, a cape and a feathered hat, playing a lute.
@@ -2320,7 +2320,7 @@ body soaping | - | - | one | none | -
 body switch | - | - | one | none | -
 body tube | - | - | one | none | -
 bodyboard | C | top, legs, feet | one | green | holds a bodyboard, a short blue foam board, in {swim}.
-bodybuilder | U | top | one | green | is a bodybuilder, with big arm muscles, both arms bent up, in a sports tank top.
+bodybuilder | U | top | one:m | green | is a bodybuilder, with big arm muscles, both arms bent up, in a sports tank top.
 bodycon | C | top, legs | one | green | wears a bodycon, a tight plain red dress to the knees.
 bodyguard | U | top | two | green | {person} is a bodyguard, in a black suit with an ear piece, one arm out in front of {other}.
 bodypaint | U | top | one | green | has bodypaint, colorful painted patterns on both arms and the neck, with {sleeveless}.
@@ -2887,8 +2887,8 @@ buster bros!!! | - | - | one | none | -
 buster shirt (fate) | - | - | one | none | -
 bustier | - | - | one | none | -
 butcher's nails | - | - | one | none | -
-butler | C | top, legs | one | green | is a butler, in a black tailcoat, a grey vest and white gloves, a towel over one arm.
-butler bowing | C | top, legs | one | green | does a butler bowing, one hand on the chest and body bent, in a black tailcoat and white gloves.
+butler | C | top, legs | one:m | green | is a butler, in a black tailcoat, a grey vest and white gloves, a towel over one arm.
+butler bowing | C | top, legs | one:m | green | does a butler bowing, one hand on the chest and body bent, in a black tailcoat and white gloves.
 butt bump | - | - | one | none | -
 butt crack | - | - | one | none | -
 butt crush | - | - | one | none | -
@@ -3038,7 +3038,7 @@ captured | B | - | one | none | sits captured inside a big iron cage.
 captured alien (meme) | - | - | one | none | -
 capybara ears | F | - | one | green | has capybara ears, tiny round brown ears.
 capybara girl | U | - | one:f | green | is a capybara girl, an adult woman with tiny round ears and a calm sleepy face.
-car keys | X | - | one | green | holds up car keys, a black remote key on a ring.
+car keys | X | - | one | none | holds up car keys, a black remote key on a ring.
 carabiner | X | - | one | green | holds a carabiner, a silver metal climbing hook.
 caramelldansen (meme) | C | - | one | green | does the caramelldansen, both hands on the head like rabbit ears and hips swinging.
 carapace | U | top | one | green | has carapace, hard dark insect plates over shoulders and arms.
@@ -3500,7 +3500,7 @@ choker | F | top | one | green | wears a choker, a plain black band close around
 choker jewel | F | - | one | green | wears a choker jewel, a black neck band with a big red gem.
 choker pull | F | - | one | green | does a choker pull, one finger hooked under a black neck band.
 chokha | C | top, legs | one | green | wears a chokha, a long black caucasian coat with cartridge tubes on the chest and a dagger.
-choo choo train | U | - | group | green | does the choo choo train dance, people in a row behind each other with arms making circles.
+choo choo train | U | - | group | none | the choo choo train dance on a stage: one dancer in front, and behind them four more in one straight line, each leaning a little further to the side, so that their heads and arms open like a fan.
 chopper crying (meme) | - | - | one | none | -
 chopping | U | - | one | green | is chopping, carrots on a wooden board with a kitchen knife.
 choppy bangs | F | hair, bangs | one | green | has choppy bangs, {hair_color} hair with a thin uneven fringe in separate points.
@@ -3666,7 +3666,7 @@ clothes in mouth | - | - | one | none | -
 clothes iron | U | - | one | green | presses a shirt with a steaming clothes iron on a board.
 clothes lift | - | - | one | none | -
 clothes on and off | - | - | one | none | -
-clothes on bed | O | - | object | green | clothes on bed, a shirt and jeans laid out on a white bed.
+clothes on bed | O | - | object | none | clothes on bed, a white shirt and a pair of jeans folded side by side on a made bed in an empty bedroom.
 clothes on chair | O | - | object | green | clothes on chair, a sweater and trousers hung over a wooden chair.
 clothes on floor | O | - | object | green | clothes on floor, a pile of shirts and socks on a wooden floor.
 clothes on shoulders | U | top | one | green | has clothes on shoulders, a dark jacket laid over the back with empty sleeves.
@@ -3828,7 +3828,7 @@ column | B | - | one | none | stands beside a tall white stone column.
 column lineup | - | - | one | none | -
 column lineup background | - | - | one | none | -
 comb | U | hair, bangs | one | green | pulls a black comb through {their} {hair_color} hair.
-comb over | F | hair, bangs | one | green | has a comb over, {hair_color} hair combed flat from one side to the other.
+comb over | F | hair, bangs | one:m | green | has a comb over, {hair_color} hair combed flat from one side to the other.
 combat boots | L | feet | one | green | wears combat boots, heavy black army boots with laces and thick soles.
 combat helmet | F | - | one | green | wears a combat helmet, a brown army helmet with a strap under the chin.
 combat shirt | U | top | one | blue | wears a combat shirt, a tight green military shirt with patterned sleeves.
@@ -4174,7 +4174,7 @@ cropped torso | - | - | one | none | -
 cropped vest | U | top | one | green | wears a cropped vest, cut very short, ending above the waist, a sleeveless buttoned vest over {collared}.
 crosier | C | top, legs | one | green | holds a crosier, a tall golden staff with a curled end, in a white bishop robe.
 cross background | U | - | one | none | stands before a big white cross background on dark red.
-cross bracelet | X | - | one | green | wears a cross bracelet, a thin chain with a small silver cross around one wrist.
+cross bracelet | X | - | one | none | wears a cross bracelet, a thin chain with a small silver cross around one wrist.
 cross brooch | U | - | one | green | wears a cross brooch, a golden cross pinned on the chest.
 cross choker | F | top | one | green | wears {open_neck} and a cross choker, a tight black band around {their} neck with a small silver cross hanging from the front.
 cross cutout | U | top | one | green | wears a black long-sleeved top with a cross cutout, a small cross-shaped hole at the upper back, seen from behind.
@@ -4566,7 +4566,7 @@ denki anma | - | - | one | none | -
 dent | O | - | object | green | a silver metal pot with a big dent in its side.
 dental chair | B | - | one | none | lies in a dental chair, a blue tilted seat under a round lamp.
 dentist | U | top | one | green | is a dentist, in a white coat and a mask, holding a small mirror and a probe.
-dentures | U | - | one | green | holds a set of dentures, false teeth with pink gums.
+dentures | U | - | one:old-woman,old-man | green | holds a set of dentures, false teeth with pink gums.
 deodorant | U | top | one | green | uses a deodorant stick on one raised underarm, in a sports t-shirt.
 depressed | B | - | one | green | is depressed, sitting in a corner hugging the knees under a dark cloud.
 depth charge projector | - | - | one | none | -
@@ -7206,7 +7206,7 @@ grand servant (fate/grand order) | - | - | one | none | -
 grandfather and granddaughter | - | - | one | none | -
 grandfather and grandson | - | - | one | none | -
 grandfather clock | C | - | one | none | stands beside a grandfather clock, a tall wooden clock with a pendulum.
-grandma | U | hair, bangs | one:f | green | is a kind grandma, an old woman with grey hair in a bun, glasses and a knitted shawl.
+grandma | U | hair, bangs | one:old-woman | green | is a kind grandma, an old woman with grey hair in a bun, glasses and a knitted shawl.
 grandmother and granddaughter | - | - | one | none | -
 grandmother and grandson | - | - | one | none | -
 grape earrings | F | - | one | green | wears grape earrings, small bunches of purple grapes hanging from the ears.
@@ -7531,7 +7531,7 @@ grocery bag | U | - | one | green | carries a brown grocery bag full of vegetabl
 groin | - | - | one | none | -
 groin attack | - | - | one | none | -
 groin tendon | - | - | one | none | -
-groom | C | top, legs | one | green | is a groom, in a white wedding suit with a flower on the chest.
+groom | C | top, legs | one:m | green | is a groom, in a white wedding suit with a flower on the chest.
 grooming | U | - | one | green | is grooming, a brown horse with a brush.
 groucho glasses | F | - | one | green | wears groucho glasses, black glasses with a big plastic nose and a mustache.
 ground pound | B | - | one | none | does a ground pound, falling with one fist on the cracking floor.
@@ -9794,7 +9794,7 @@ invisibility cloak | U | - | one | green | wears an invisibility cloak, only the
 invisible | - | - | one | none | -
 invisible chair | B | - | one | green | sits in the air as if on an invisible chair, no chair under {them}.
 invisible floor | B | - | one | none | stands in the open sky on an invisible floor.
-invisible man | U | hair, bangs, top | one | green | is an invisible man, a hat, sunglasses and bandages with no face.
+invisible man | U | hair, bangs, top | one:m | green | is an invisible man, a hat, sunglasses and bandages with no face.
 invisible object | U | - | one | green | holds an invisible object, both hands around nothing.
 invisible penis | - | - | one | none | -
 invisible table | - | - | one | none | -
@@ -11955,7 +11955,7 @@ moth hair ornament | F | hair, bangs | one | green | wears a moth hair ornament,
 moth wings | B | - | one | green | has moth wings, wide pale brown ones with eye spots open behind the back.
 mother and child | - | - | one | none | -
 mother and daughter | U | - | group | green | mother and daughter, an elderly woman hugs a young adult woman who looks like her, both smiling.
-mother and son | U | - | group | green | mother and son, an elderly woman stands beside a tall young adult man, holding his arm, both smiling.
+mother and son | U | - | group | blue | mother and son, an elderly woman stands beside a tall young adult man, holding his arm, both smiling.
 motion blur | B | - | one | none | runs past so fast that everything is smeared sideways, motion blur.
 motion lines | U | - | one | green | waves one hand fast with small curved motion lines around it.
 motion slit | - | - | one | none | -
@@ -12795,11 +12795,11 @@ okapi tail | B | - | one | green | has an okapi tail, a thin brown one with a tu
 okina mask | F | - | one | green | wears an okina mask, a white theater mask of an old smiling face with a long thin beard.
 okita souji (koha-ace) (cosplay) | - | - | one | none | -
 okobo | L | legs, feet | one | green | wears okobo, very tall thick wooden japanese sandals with a slope at the front, white japanese socks.
-old | U | hair, bangs, face | one | green | is a very old person of ninety with deep wrinkles and thin white hair.
-old man | U | hair, bangs, beard, face | one:m | green | is an old man of eighty with deep wrinkles and a long white beard.
+old | U | hair, bangs, face | one:old-woman,old-man | green | is a very old person of ninety with deep wrinkles and thin white hair.
+old man | U | hair, bangs, beard, face | one:old-man | green | is an old man of eighty with deep wrinkles and a long white beard.
 old school swimsuit | - | - | one | none | -
 old tales (nikke) | - | - | one | none | -
-old woman | U | hair, bangs, face | one:f | green | is an old woman of eighty with wrinkles and grey hair in a bun.
+old woman | U | hair, bangs, face | one:old-woman | green | is an old woman of eighty with wrinkles and grey hair in a bun.
 old-fashioned swimsuit | C | top, legs, feet | one | green | wears an old-fashioned swimsuit, a red and white striped old one-piece bathing suit with sleeves to the knees.
 olive branch | U | - | one | blue | holds an olive branch with narrow leaves and green fruits.
 omake | - | - | one | none | -
@@ -14339,7 +14339,7 @@ pop art | U | - | one | none | is drawn as pop art, bright flat colors, thick li
 pop tab | X | - | one | green | holds the small metal pop tab of a can on one finger.
 pop-up book | U | - | one | green | opens a pop-up book with a paper castle standing up.
 pop-up headlights | - | - | one | none | -
-pope | C | hair, bangs, top, legs | one | green | is a pope, in a white robe with a golden cross, a tall white hat and a staff.
+pope | C | hair, bangs, top, legs | one:m | green | is a pope, in a white robe with a golden cross, a tall white hat and a staff.
 popped button | - | - | one | none | -
 popped collar | U | top | one | green | wears a dark jacket with a popped collar, the collar turned up around the neck.
 popping | U | - | one | green | is popping, a red balloon with a needle, pieces flying.
@@ -14461,7 +14461,7 @@ pretzel pose | - | - | one | none | -
 price list | U | - | one | green | points at a price list, a board with drinks and numbers.
 pride month | - | - | one | none | -
 pride trooper uniform | C | top, legs | one | green | wears the pride trooper uniform, worn by an adult as a costume.
-priest | B | top, legs, feet | one | green | is a priest, in a long black robe with a white collar and a cross on a chain, a book in one hand.
+priest | B | top, legs, feet | one:m | green | is a priest, in a long black robe with a white collar and a cross on a chain, a book in one hand.
 priest (dq3) (cosplay) | - | - | one | none | -
 priestess | C | top, legs | one | green | is a priestess, in a long white and golden robe with a staff and a veil.
 primarch | - | - | one | none | -
@@ -14869,7 +14869,7 @@ qipao | B | top, legs, feet | one | green | wears a qipao, a long red silk chine
 qiqi (genshin impact) (cosplay) | - | - | one | none | -
 qixie | - | - | one | none | -
 qixiong ruqun | B | top, legs, feet | one | green | wears a qixiong ruqun, a chinese dress with a long skirt tied high at the chest over a thin blouse and a long scarf.
-qr code | O | - | object | none | a square black and white qr code.
+qr code | O | - | object | green | a white paper sticker with a printed square qr code, small black squares in a pattern.
 quad braids | F | hair, bangs | one | green | has quad braids, {hair_color} hair in four plaits.
 quad buns | F | hair, bangs | one | green | has quad buns, {hair_color} hair in four small round balls.
 quad drills | F | hair, bangs | one | green | has quad drills, {hair_color} hair in four thick spiral locks.
@@ -17012,7 +17012,7 @@ sleeves pushed up | U | top | one | green | wears a grey sweater with the sleeve
 sleeves rolled up | U | top | one | green | wears a white shirt with the sleeves rolled up to the elbows.
 sleeves tied together | - | - | one | none | -
 sleigh | B | top | one | none | sits in a red sleigh with golden runners in the snow, in {warm}.
-slender man | C | face, top, legs | one | none | is slender man, very tall and thin in a black suit with a blank white face, in a foggy forest.
+slender man | C | face, top, legs | one:m | none | is slender man, very tall and thin in a black suit with a blank white face, in a foggy forest.
 slice of life | U | - | one | none | sits at breakfast with toast and tea in morning light, a slice of life scene.
 slicing | C | - | one | green | is slicing, a flying water melon with a sword in two halves.
 slide | B | - | one | none | goes down a yellow playground slide with arms up.
@@ -17207,7 +17207,7 @@ solid snake (cosplay) | - | - | one | none | -
 solo | - | - | one | none | -
 solo focus | - | - | one | none | -
 sombrero | F | hair, bangs | one | green | wears a sombrero, a very wide mexican straw hat with colorful edge.
-somersault | B | top, legs, feet | one | green | does a somersault, rolling over the head on a mat, in {sport}.
+somersault | B | top, legs, feet | one | green | does a somersault, rolled up like a ball in the air above a gym mat, knees hugged to the chest, seen from the side, in {sport}.
 sometimes like this/also like that (meme) | - | - | one | none | -
 son goku (cosplay) | - | - | one | none | -
 sonic adventure pose | - | - | one | none | -
@@ -17548,7 +17548,7 @@ standing restraints | - | - | one | none | -
 standing split | B | legs, feet | one | green | does a standing split, one leg raised straight up beside the head, in sports leggings.
 standing up | B | - | one | green | is standing up, from a chair with both hands on the arm rests.
 staple | - | - | one | none | -
-stapled | O | - | object | green | two sheets of paper stapled together at the corner.
+stapled | O | - | object | none | two sheets of paper stapled together at the corner.
 stapled face | - | - | one | none | -
 stapler | U | - | one | green | presses a red stapler on papers.
 star (symbol) | U | - | one | green | holds a big shiny yellow star in both hands, star (symbol).
@@ -19584,7 +19584,7 @@ unworn blouse | O | - | object | green | a blouse, worn by nobody, lying flat an
 unworn boots | O | - | object | green | boots, worn by nobody, lying flat and seen from above.
 unworn bow | O | - | object | green | a bow, worn by nobody, lying flat and seen from above.
 unworn bowtie | O | - | object | green | a bowtie, worn by nobody, lying flat and seen from above.
-unworn bra | O | - | object | green | a bra, worn by nobody, lying flat and seen from above.
+unworn bra | - | - | object | none | -
 unworn bracelet | O | - | object | green | a bracelet, worn by nobody, lying flat and seen from above.
 unworn buruma | - | - | one | none | -
 unworn camisole | O | - | object | green | a camisole, worn by nobody, lying flat and seen from above.
@@ -19626,13 +19626,13 @@ unworn mittens | O | - | object | green | mittens, worn by nobody, lying flat an
 unworn neckerchief | O | - | object | green | a neckerchief, worn by nobody, lying flat and seen from above.
 unworn necklace | - | - | one | none | -
 unworn necktie | O | - | object | green | a necktie, worn by nobody, lying flat and seen from above.
-unworn panties | O | - | object | green | panties, worn by nobody, lying flat and seen from above.
+unworn panties | - | - | object | none | -
 unworn pants | O | - | object | green | pants, worn by nobody, lying flat and seen from above.
 unworn pantyhose | O | - | object | green | pantyhose, worn by nobody, lying flat and seen from above.
 unworn ribbon | O | - | object | green | a ribbon, worn by nobody, lying flat and seen from above.
 unworn ring | - | - | one | none | -
 unworn robe | O | - | object | green | a robe, worn by nobody, lying flat and seen from above.
-unworn sandals | O | - | object | green | sandals, worn by nobody, lying flat and seen from above.
+unworn sandals | O | - | object | blue | sandals, worn by nobody, lying flat and seen from above.
 unworn sarong | O | - | object | green | a sarong, worn by nobody, lying flat and seen from above.
 unworn scarf | O | - | object | green | a scarf, worn by nobody, lying flat and seen from above.
 unworn scrunchie | O | - | object | green | a scrunchie, worn by nobody, lying flat and seen from above.
@@ -19972,7 +19972,7 @@ waist sash | C | top | one | green | wears a waist sash, a loose white shirt wit
 waist tassel | C | top, legs | one | green | wears a waist tassel, a long dress with a golden thread bunch hanging from the belt.
 waistband | C | - | one | green | pulls the elastic waistband of grey sport trousers, showing its stripe.
 waistcoat | U | top | one | green | wears a waistcoat, a formal black buttoned vest over a white shirt with a tie.
-waiter | C | top, legs | one | green | is a waiter, in a white shirt, black vest, bow tie and long apron, carrying a tray.
+waiter | C | top, legs | one:m | green | is a waiter, in a white shirt, black vest, bow tie and long apron, carrying a tray.
 waiting | B | - | one | none | is waiting, sitting on a bench, looking at a watch.
 waiting for kiss | - | - | one | none | -
 waitress | C | top, legs | one | green | is a waitress, in a short-sleeved shirt with an apron, carrying a round tray with a cup.
@@ -20547,7 +20547,7 @@ wringing hair | F | hair, bangs | one | green | is wringing hair, wet long {hair
 wringing skirt | - | - | one | none | -
 wrinkled fabric | C | top | one | green | wears a wrinkled fabric, a white shirt full of folds, wrinkled fabric.
 wrinkled frown (detective pikachu) | - | - | one | none | -
-wrinkled skin | F | hair, face | one | green | has very wrinkled skin, many deep lines on the face of an old person with white hair.
+wrinkled skin | F | hair, face | one:old-woman,old-man | green | has very wrinkled skin, many deep lines on the face of an old person with white hair.
 wrist bell | X | - | one | green | wears a wrist bell, a red cord with a small golden bell around one hand joint.
 wrist belt | U | - | one | green | wears a wrist belt, a black leather strap with a buckle around one wrist, hand raised.
 wrist bow | U | top | one | green | wears a wrist bow, a big red bow tied around one wrist, raised hand, with {sleeveless}.

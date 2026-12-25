@@ -12,14 +12,17 @@ from scipy import ndimage as nd
 
 #: Pixels of the subject taken out, in a picture of about a million, from which the cut is not good.
 TOO_MUCH = 17000
+#: How big a loose piece is, beside the biggest, to belong to the subject.
+PIECE = .02
 
 
 @dataclass
 class Cut:
     picture: Image.Image
-    #: The sides of the picture that cut the subject: "" for none, "r" or "lr".
+    #: The sides of the picture that cut the subject, its biggest piece: "" for none, "r" or "lr".
     side: str
-    #: How many pixels inside the subject went away without being the color of the ground.
+    #: How many pixels went away in solid pieces without being the color of the ground: clothes close
+    #: to it, or what is seen through a glass.
     lost: int
 
     @property
@@ -27,14 +30,13 @@ class Cut:
         return self.lost < TOO_MUCH
 
 
-def cut(picture: Image.Image, ground: str, feet: bool, pieces: bool) -> Cut:
-    """`feet`: the subject stands on the ground, which has its shadow. `pieces`: an object, that can
-    have more than one."""
+def cut(picture: Image.Image, ground: str, feet: bool) -> Cut:
+    """`feet`: the subject stands on the ground, which has its shadow."""
     picture = picture.convert("RGB")
     blue = ground == "blue"
     if blue:   # the rest is worked out for green
         picture = _swapped(picture)
-    found = _green(np.asarray(picture).astype(np.float32), feet, blue, pieces)
+    found = _green(np.asarray(picture).astype(np.float32), feet, blue)
     if blue:
         found.picture = _swapped(found.picture)
     if found.side == "l":   # the page puts a cut side against its right frame
@@ -71,7 +73,7 @@ def _is_gap(off: np.ndarray) -> bool:
     return np.abs(off).max() < 12 or (np.abs(off).max() < 32 and off[2] < 0)
 
 
-def _green(a: np.ndarray, feet: bool, blue: bool, pieces: bool) -> Cut:
+def _green(a: np.ndarray, feet: bool, blue: bool) -> Cut:
     red, green, other = a[..., 0], a[..., 1], a[..., 2]
     greener = green - np.maximum(red, other)
     h, w = green.shape
@@ -89,7 +91,8 @@ def _green(a: np.ndarray, feet: bool, blue: bool, pieces: bool) -> Cut:
     like = (greener > np.minimum(.13, .45 * ratio) * green) & (green > np.maximum(55, .55 * blue * ground[..., 1]))
     low = np.zeros_like(like)   # a shadow on the floor turns teal: there a weaker green is enough
     low[int(h * .72):] = feet
-    like |= low & (greener > .04 * green) & (green > 45) & (red < .75 * green)
+    # It is far lighter than jeans, which have the hue of a blue one.
+    like |= low & (greener > .04 * green) & (green > np.maximum(45, .6 * blue * ground[..., 1])) & (red < .75 * green)
 
     label, count = nd.label(nd.binary_opening(like, iterations=2))
     size = np.bincount(label.ravel())
@@ -115,18 +118,24 @@ def _green(a: np.ndarray, feet: bool, blue: bool, pieces: bool) -> Cut:
     label, _ = nd.label(alpha > .05)
     size = np.bincount(label.ravel())
     size[0] = 0
-    alpha = np.where((size > (.02 * size.max() if pieces else size.max() - 1))[label], alpha, 0)
+    # Two legs, a balloon with words or a floating sword are pieces of the subject; sparkles are not.
+    biggest = label == size.argmax()
+    alpha = np.where((size > PIECE * size.max())[label], alpha, 0)
     if not feet:   # crumbs of loose strands become noise around the head
         label, _ = nd.label(alpha > .35)
         crumb = (np.bincount(label.ravel()) < 900)[label] & (label > 0)
         alpha = np.where(crumb | (nd.binary_dilation(crumb, iterations=2) & (alpha < .35)), 0, alpha)
 
+    # Not the loose hair and the soft edges, which are thin. Nor a shadow, which is the ground darker,
+    # and on the floor also of a slightly other hue; but inside the subject it is dark clothes.
     gone = alpha < .3
     whole = nd.binary_closing(np.pad(~gone, 40), iterations=9)[40:-40, 40:-40]
-    holes = nd.binary_opening(nd.binary_fill_holes(whole) & gone, iterations=3)
-    lost = int((holes & (np.abs(a - ground).max(2) > 30)).sum())
+    light = (a * ground).sum(2, keepdims=True) / np.maximum((ground * ground).sum(2, keepdims=True), 1)
+    other_hue = np.abs(a - light * ground).max(2) > np.where(low, 40, 15)
+    gone &= (np.abs(a - ground).max(2) > 30) & (other_hue | nd.binary_fill_holes(whole))
+    lost = int(nd.binary_opening(gone, iterations=8).sum())
 
     made = Image.fromarray(np.dstack([np.clip(color, 0, 255), alpha * 255]).astype("uint8"), "RGBA")
     made = made.crop(Image.fromarray((alpha > .2).astype("uint8")).getbbox())
-    side = "".join(name for name, x in (("l", 0), ("r", w - 1)) if (alpha[:, x] > .5).sum() > .03 * h)
+    side = "".join(name for name, x in (("l", 0), ("r", w - 1)) if (biggest & (alpha > .5))[:, x].sum() > .03 * h)
     return Cut(made, side, lost)
