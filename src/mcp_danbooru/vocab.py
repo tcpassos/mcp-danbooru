@@ -6,7 +6,7 @@ A vocabulary is data in `data/vocabulary/<name>/`:
   tags.json      {"tags": [[tag, category, posts, created, retired], ...],
                   "aliases": {name: [tag, since, created, posts]},
                   "past_aliases": [[name, tag, since, until], ...]}
-                 (scripts/refresh_snapshot.py explains them)
+                 (tools/src/tagbook_tools/index.py explains them)
   taxonomy.json  {tag: {"kind", "slot", "group", "explicit"}}         (optional)
   groups.json    {"groups": [{"name", "area", "explicit", "under": [node, ...]}, ...],
                  "explicit": [tag, ...]}: the wiki's tag groups, to browse by, with its levels.
@@ -156,9 +156,9 @@ class Vocabulary:
     #: The kinds a caller may filter a search by. Kinds left out still classify tags
     #: but are not offered as filters.
     search_kinds: list[str] = field(default_factory=list)
-    #: character tag -> what the character looks like, precomputed (see scripts/).
+    #: character tag -> what the character looks like, precomputed.
     characters: dict[str, dict] = field(default_factory=dict)
-    #: The tag groups of the wiki, in its order (see scripts/build_groups.py).
+    #: The tag groups of the wiki, in its order (see tools/src/tagbook_tools/groups.py).
     groups: list[dict] = field(default_factory=list)
     #: Tags that show nudity or sex.
     explicit: set[str] = field(default_factory=set)

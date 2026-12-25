@@ -11,19 +11,13 @@ Inputs:
                                    CC BY-SA 4.0, credited in data/tag_vocab/NOTICE.md)
   - the Danbooru wiki              for the tags that dataset leaves out (one request per
                                    second, 100 tags each)
-
-Run (needs the `build` extra: pyarrow, huggingface-hub):
-    uv run --extra build python scripts/build_tag_vocab.py
-    uv run --extra build python scripts/build_tag_vocab.py --descriptions   # only those
 """
 from __future__ import annotations
 
 import csv
 import json
 import re
-import sys
 import time
-from pathlib import Path
 
 import httpx
 import numpy as np
@@ -31,8 +25,11 @@ import numpy as np
 from mcp_danbooru import vocab
 from mcp_danbooru.tag_search import DESC_PATH, EMB_PATH, META_PATH, MIN_COUNT, MODEL_NAME, _ART_DIR
 
-ROOT = Path(__file__).resolve().parents[1]
-TAGS_CSV = ROOT / "data" / "danbooru_tags.csv"
+from .paths import DATA, ROOT
+
+TAGS_CSV = DATA / "danbooru_tags.csv"
+#: What tags mean, written in plain words from the wiki, and which version of it.
+DESCRIPTIONS, REVISION = "patvessel/danbooru-rag-G-v3", "fea846a5a37be0343c2b1d4fe98258b5179a8319"
 WIKI_API = "https://danbooru.donmai.us/wiki_pages.json"
 RETRIES = 5
 USER_AGENT = "mcp-danbooru-tag-vocab/1.0 (+https://github.com/tcpassos/mcp-danbooru)"
@@ -61,9 +58,10 @@ def load_descriptions() -> dict[str, str]:
     from huggingface_hub import hf_hub_download
 
     path = hf_hub_download(
-        "patvessel/danbooru-rag-G-v3",
+        DESCRIPTIONS,
         "data/train-00000-of-00001.parquet",
         repo_type="dataset",
+        revision=REVISION,
     )
     table = pq.read_table(path, columns=["tag", "embed_text"])
     tags = table.column("tag").to_pylist()
@@ -201,14 +199,8 @@ def write_descriptions(tags: list[str], descriptions: dict[str, str]) -> None:
     print(f"Wrote {DESC_PATH.relative_to(ROOT)}  ({len(short)} descriptions)")
 
 
-def main() -> None:
-    if "--descriptions" in sys.argv[1:]:
-        indexed = [m["tag"] for m in json.loads(META_PATH.read_text(encoding="utf-8"))]
-        described = list(dict.fromkeys([*indexed, *group_tags()]))
-        descriptions = load_descriptions()
-        fill_from_wiki(described, descriptions)
-        write_descriptions(described, descriptions)
-        return
+def run() -> None:
+    """Reads what the tags mean again, and embeds it."""
     counts = load_counts()
     print(f"{len(counts)} general tags (count >= {MIN_COUNT})")
     descriptions = load_descriptions()
@@ -238,7 +230,3 @@ def main() -> None:
     write_descriptions(described, descriptions)
     print(f"Wrote {EMB_PATH.relative_to(ROOT)}  shape={vecs.shape}")
     print(f"Wrote {META_PATH.relative_to(ROOT)}  ({len(tags)} tags)")
-
-
-if __name__ == "__main__":
-    main()

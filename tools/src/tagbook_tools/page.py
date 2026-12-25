@@ -1,30 +1,18 @@
-"""Build the data of the Tagbook page: every tag group of the Danbooru wiki, what each
-tag means and what it goes with.
+"""Build the data of the Tagbook page: every tag group of the Danbooru wiki, what each tag means and
+what it goes with.
 
-    uv run --extra build python scripts/build_tagbook.py build/tagbook
-    uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh
-    uv run --extra build python scripts/build_tagbook.py --dry-run
+Nothing is asked of Danbooru: the page is built from the files of this repository and from the posts
+file (5 GB, downloaded once, of a fixed revision), so the same commit always gives the same bytes. The
+last line printed is a fingerprint of them, to compare two runs.
 
-Without `--refresh` nothing is asked of Danbooru: the page is built from the files of this
-repository and from the posts file (5 GB, downloaded once, of a fixed revision), so the same
-commit always gives the same bytes. The last line printed is a fingerprint of them, to compare
-two runs.
-
-With `--dry-run` it only says which tags enter and leave under tagbook/rules.toml, and by which
-rule: it takes seconds, needs no posts file and writes nothing.
-
-With `--refresh` it first runs refresh_snapshot.py (tags, groups, meanings, tags used
-together) and reads again what only this page uses:
+`read_wiki`, a part of `tagbook tags`, reads what only this page uses:
 
   tagbook/sources.json   which tag is a kind of which, and the wiki pages that point to each group
   tagbook/meanings.json  the wiki's text for the tags descriptions.json does not explain
   tagbook/closest.json   the groups closest in meaning to the tags in no group that the
-                            suggest_tags embeddings leave out for having few posts
+                         suggest_tags embeddings leave out for having few posts
 
 and gives the sentences and the pictures of renamed tags the name of today.
-
-Read the report and the diff of these files before committing: from then on, they are what
-the page is built from.
 
 No list says which tag is in which group. A group holds the tags its page lists, the kinds of
 those tags, the tags whose own page points to the group and, last, the tags in no group whose
@@ -34,16 +22,13 @@ after the group whose tags mean the closest. What is kept by hand is tagbook/rul
 
 What is called `own` has a name of ours and not of the wiki, which the page says in its language.
 
-It writes index.json (names, posts, groups and sections), search.json (other names), about.json
-(meanings) and t/<n>.json (what the tags mean and go with, some at a time). It also writes
-tagbook/tags.json, the tags that entered, for the scripts that give them sentences and
-pictures: tagbook_sentences.py and tagbook_pictures.py, whose list of the drawn ones is
-tagbook/pictures.json. The page itself is page/, and scripts/tagbook_publish.py sends both to
-Hugging Face. It takes about two minutes and 9 GB of memory.
+It writes, in build/tagbook, index.json (names, posts, groups and sections), search.json (other
+names), about.json (meanings) and t/<n>.json (what the tags mean and go with, some at a time). It also
+writes tagbook/tags.json, the tags that entered, for the sentences and the pictures. The page itself is
+page/, and `tagbook publish` sends both to Hugging Face. It takes about two minutes and 9 GB of memory.
 """
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import math
@@ -63,15 +48,15 @@ import httpx
 import numpy as np
 import scipy.sparse as sp
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_related  # noqa: E402
-import build_tag_vocab as wiki  # noqa: E402
-import refresh_snapshot as refresh  # noqa: E402
-import tagbook_pictures  # noqa: E402
+from mcp_danbooru import tag_search, vocab
 
-from mcp_danbooru import tag_search, vocab  # noqa: E402
+from . import meanings as wiki
+from . import related, tags as reading
+from .errors import Wrong
+from .index import API, DELAY, USER_AGENT, fetch_all, read_snapshot
+from .paths import BUILD, KEPT, ROOT
+from .pictures import follow_names
 
-KEPT = refresh.ROOT / "tagbook"
 SOURCES = KEPT / "sources.json"
 MEANINGS = KEPT / "meanings.json"
 CLOSEST = KEPT / "closest.json"
@@ -79,6 +64,20 @@ PICTURES = KEPT / "pictures.json"
 TAGS = KEPT / "tags.json"
 PEOPLE = KEPT / "pictures.toml"
 RULES = KEPT / "rules.toml"   # which tags enter the page
+
+#: What the page reads, as `build` writes it.
+BUILT = BUILD / "tagbook"
+#: What it was made from, by the digest of each.
+MADE_FROM = BUILD / "tagbook.json"
+REPORT = BUILD / "tagbook.md"
+#: Everything the build reads. Not tags.json, which it writes, nor what only the pictures use. The
+#: revision of the posts file is in the code.
+INPUTS = {
+    "the tags": ["data/vocabulary", "data/tag_vocab", "tagbook/sources.json", "tagbook/meanings.json",
+                 "tagbook/closest.json"],
+    "the rules": ["tagbook/rules.toml"],
+    "the pictures": ["tagbook/pictures.json", "tagbook/pictures.toml"],
+    "the code": ["tools/src", "src/mcp_danbooru"]}
 
 CLOSE = 1.2          # how close in meaning it has to be to a group to be shown under its name
 WHOLE = 4096
@@ -124,16 +123,16 @@ def fetch_sources(index: vocab.Vocabulary) -> dict:
     diff shows only what changed."""
     kinds: dict[str, set[str]] = defaultdict(set)
     pages: dict[str, dict[str, list[str]]] = {}
-    with httpx.Client(base_url=refresh.API, headers={"User-Agent": refresh.USER_AGENT}, timeout=60) as client:
-        for record in refresh.fetch_all(client, "/tag_implications.json", {
+    with httpx.Client(base_url=API, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+        for record in fetch_all(client, "/tag_implications.json", {
                 "search[status]": "active", "only": "id,antecedent_name,consequent_name"}):
             tag, kind = known(record["antecedent_name"], index), known(record["consequent_name"], index)
             if tag and kind and tag != kind:
                 kinds[tag].add(kind)
         for group in index.groups:
-            time.sleep(refresh.DELAY)
+            time.sleep(DELAY)
             pointing: dict[str, list[str]] = {}
-            for page in sorted(refresh.fetch_all(client, "/wiki_pages.json", {
+            for page in sorted(fetch_all(client, "/wiki_pages.json", {
                     "search[linked_to]": "tag_group:" + group["name"].replace(" ", "_"),
                     "only": "id,title,body"}), key=lambda page: page["title"]):
                 if tag := known(page["title"], index):
@@ -323,20 +322,20 @@ def closest(tree: Tree, tags: list[str], asked: np.ndarray,
 
 def closest_groups(tree: Tree) -> dict[str, list[tuple[str, float]]]:
     """The closest groups of every loose tag: counted here for those with a shipped embedding,
-    as the last refresh left them for the others."""
+    as `read_wiki` left them for the others."""
     vectors, at = shipped_vectors()
     tags = [tag for tag in tree.loose if tag in at]
     kept = json.loads(CLOSEST.read_text(encoding="utf-8"))
     if new := [tag for tag in tree.loose if tag not in at and tag not in kept]:
         # Their closest group also tells whether they are about sex: never show them without it.
-        raise refresh.RefreshError(f"{len(new)} tags are not in {CLOSEST.name}, such as {new[0]}: run it with --refresh")
+        raise Wrong(f"{len(new)} tags are not in {CLOSEST.name}, such as {new[0]}: `tagbook tags --only wiki`")
     rare = {tag: [(group, vote) for group, vote in kept.get(tag, ()) if group in tree.groups]
             for tag in tree.loose if tag not in at}
     return closest(tree, tags, vectors[[at[tag] for tag in tags]], vectors, at) | rare
 
 
 def closest_of_rare(tree: Tree, meanings: dict[str, str]) -> dict[str, list[tuple[str, float]]]:
-    """The closest groups of the loose tags without a shipped embedding. Run on a refresh only:
+    """The closest groups of the loose tags without a shipped embedding. Only when the wiki is read:
     the model's numbers can change a little from one machine to another."""
     from fastembed import TextEmbedding
 
@@ -344,12 +343,12 @@ def closest_of_rare(tree: Tree, meanings: dict[str, str]) -> dict[str, list[tupl
     tags = sorted(tag for tag in tree.loose if tag not in at)
     if not tags:
         return {}
-    # Worded as build_tag_vocab.py words the shipped ones.
+    # Worded as meanings.py words the shipped ones.
     texts = [f"Danbooru tag '{tag}'. {meanings[tag]}" if tag in meanings else tag for tag in tags]
     try:
         model = TextEmbedding(model_name=wiki.MODEL_NAME)
     except ValueError as exc:   # what fastembed raises when it cannot download it
-        raise refresh.RefreshError(str(exc)) from exc
+        raise Wrong(str(exc)) from exc
     asked = np.asarray(list(model.embed(texts)))
     found = closest(tree, tags, whole(asked), vectors, at)
     return {tag: [(group, round(vote, 3)) for group, vote in votes] for tag, votes in found.items()}
@@ -372,7 +371,7 @@ def rules() -> dict:
     """What rules.toml says, checked: the file is edited by hand."""
     def check(right: bool, what: str) -> None:
         if not right:
-            raise refresh.RefreshError(f"{RULES.name}: {what}")
+            raise Wrong(f"{RULES.name}: {what}")
 
     def texts(value) -> bool:
         return isinstance(value, list) and bool(value) and all(isinstance(each, str) and each for each in value)
@@ -380,7 +379,7 @@ def rules() -> dict:
     try:
         read = tomllib.loads(RULES.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as exc:
-        raise refresh.RefreshError(f"{RULES.name}: {exc}") from exc
+        raise Wrong(f"{RULES.name}: {exc}") from exc
     check(read.keys() == {"rule", "words", "groups"}, "it needs [[rule]], [words] and [groups], and nothing else")
     names = {tag["name"] for tag in vocab.default().groups}
     areas = {group["area"] for group in vocab.default().groups}
@@ -760,7 +759,7 @@ def files(page: Page, pairs: Pairs, safety: Safety, meanings: dict[str, str]) ->
 def committed() -> dict[str, dict]:
     """The tags of the Tagbook as last committed, to tell what changed however many times this
     runs. Without git, or before the first commit, as the last run left them."""
-    git = subprocess.run(["git", "show", f"HEAD:{TAGS.relative_to(refresh.ROOT).as_posix()}"], cwd=refresh.ROOT,
+    git = subprocess.run(["git", "show", f"HEAD:{TAGS.relative_to(ROOT).as_posix()}"], cwd=ROOT,
                          capture_output=True, check=False)
     if git.returncode == 0:
         return json.loads(git.stdout)
@@ -829,7 +828,7 @@ def one_sex(tags: Iterable[str], posts: sp.csr_matrix, column: dict[str, int]) -
 
 
 def for_pictures(page: Page, who: dict[str, str]) -> dict[str, dict]:
-    """What the scripts of the sentences and the pictures have to know of each tag."""
+    """What the sentences and the pictures have to know of each tag."""
     return {tag: {"posts": page.tree.posts[tag], "group": page.groups[page.home[tag]]["group"],
                   **({"sexual": True} if tag in page.rules.sexual else {}),
                   **({"who": who[tag]} if tag in who else {})} for tag in sorted(page.ids)}
@@ -838,10 +837,10 @@ def for_pictures(page: Page, who: dict[str, str]) -> dict[str, dict]:
 # --------------------------------------------------------------------------- main
 
 def posts_matrix() -> tuple[sp.csr_matrix, dict[str, int]]:
-    snapshot = refresh.read_snapshot()
+    snapshot = read_snapshot()
     names = [tag[0] for tag in snapshot.tags]
-    kept = build_related.posts_file(snapshot)
-    posts = sp.load_npz(kept).tocsr() if kept.is_file() else build_related.read_posts(snapshot)
+    kept = related.posts_file(snapshot)
+    posts = sp.load_npz(kept).tocsr() if kept.is_file() else related.read_posts(snapshot)
     return posts, {plain(name): i for i, name in enumerate(names)}
 
 
@@ -850,7 +849,7 @@ def drawn() -> set[str]:
     return {tag for tags in json.loads(PICTURES.read_text(encoding="utf-8")).values() for tag in tags}
 
 
-def read_wiki() -> None:
+def read_wiki() -> str:
     """Asks Danbooru again for what only the page uses."""
     print("Reading the wiki ...", file=sys.stderr)
     index = vocab.default()
@@ -864,8 +863,9 @@ def read_wiki() -> None:
     write_kept(SOURCES, sources)
     write_kept(MEANINGS, meanings)
     write_kept(CLOSEST, rare)
-    for former, tag in tagbook_pictures.follow_names():
-        print(f"the sentence of {former!r} is of {tag!r} now", file=sys.stderr)
+    moved = follow_names()
+    return "\n".join([f"## Sentences that follow a renamed tag ({len(moved)})", "",
+                      *(f"- `{former}` is `{tag}` now" for former, tag in moved)]) + "\n"
 
 
 def arranged() -> tuple[Page, Safety, dict[str, str]]:
@@ -884,55 +884,59 @@ def build() -> tuple[Page, dict[str, str], dict[str, dict]]:
     return page, files(page, Pairs(page.tree), safety, meanings), facts
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("folder", type=Path, nargs="?", help="where to write the data of the page")
-    parser.add_argument("--dry-run", action="store_true",
-                        help="only say which tags the rules let in and leave out, in seconds, and write nothing")
-    parser.add_argument("--refresh", action="store_true", help="read Danbooru again first (about 40 minutes)")
-    parser.add_argument("--report", type=Path, help="also write the report here")
-    args = parser.parse_args(argv)
-    if args.dry_run and args.refresh or not args.dry_run and not args.folder:
-        parser.error("it takes a folder, or --dry-run alone")
+def digests() -> dict[str, str]:
+    """What the build reads, now."""
+    found = {}
+    for what, paths in INPUTS.items():
+        seen = hashlib.sha256()
+        for path in paths:
+            for file in sorted((ROOT / path).rglob("*") if (ROOT / path).is_dir() else [ROOT / path]):
+                if file.is_file() and "__pycache__" not in file.parts:
+                    seen.update(f"{file.relative_to(ROOT).as_posix()}\0{hashlib.sha256(file.read_bytes()).hexdigest()}\0".encode())
+        found[what] = seen.hexdigest()
+    return found
 
-    try:
-        rules()   # a mistake in the file is told before the slow work
-        if args.dry_run:
-            text = report(committed(), arranged()[0])
-            print(text)
-            if args.report:
-                args.report.write_text(text, encoding="utf-8", newline="\n")
-            return 0
-        if args.refresh:
-            subprocess.run([sys.executable, str(refresh.ROOT / "scripts" / "refresh_snapshot.py")], check=True)
-            for read in (vocab.load, tag_search._descriptions, rules):   # what was read before the refresh
-                read.cache_clear()
-            read_wiki()
-        page, made, facts = build()
-    except (refresh.RefreshError, httpx.HTTPError, subprocess.CalledProcessError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        if args.refresh:
-            print("The page was not touched. Run it again, or go back with `git restore data tagbook/sources.json "
-                  "tagbook/meanings.json tagbook/closest.json tagbook/sentences.txt tagbook/pictures.json`.",
-                  file=sys.stderr)
-        return 1
 
+def stale() -> list[str] | None:
+    """What changed since the page was built, or None when it was not built on this computer."""
+    if not MADE_FROM.is_file() or not (BUILT / "index.json").is_file():
+        return None
+    made, now = json.loads(MADE_FROM.read_text(encoding="utf-8")), digests()
+    changed = [what for what in now if made.get(what) != now[what]]
+    names = json.loads((BUILT / "index.json").read_text(encoding="utf-8"))["names"]
+    if not changed and sorted(names) != sorted(json.loads(TAGS.read_text(encoding="utf-8"))):
+        changed = [TAGS.name]   # put back by hand, or by git
+    return changed
+
+
+def tell(text: str) -> None:
+    print(text)
+    REPORT.parent.mkdir(exist_ok=True)
+    REPORT.write_text(text, encoding="utf-8", newline="\n")
+
+
+def run(dry_run: bool = False) -> int:
+    """`tagbook build`"""
+    if left := reading.cut_short():
+        raise Wrong(left)
+    rules()   # a mistake in the file is told before the slow work
+    if dry_run:
+        tell(report(committed(), arranged()[0]))
+        return 0
+    made_from = digests()   # before: what changes meanwhile is not in it
+    page, made, facts = build()
     text = report(committed(), page)
+    MADE_FROM.unlink(missing_ok=True)
     write_kept(TAGS, facts, levels=1)
-    (args.folder / "t").mkdir(parents=True, exist_ok=True)
+    (BUILT / "t").mkdir(parents=True, exist_ok=True)
     whole = hashlib.sha256()
     for name in sorted(made):
-        (args.folder / name).write_text(made[name], encoding="utf-8", newline="\n")
+        (BUILT / name).write_text(made[name], encoding="utf-8", newline="\n")
         whole.update(f"{name}\0{made[name]}\0".encode())
-    for old in (args.folder / "t").glob("*.json"):
+    for old in (BUILT / "t").glob("*.json"):
         if f"t/{old.name}" not in made:
             old.unlink()
-    print(text)
-    if args.report:
-        args.report.write_text(text, encoding="utf-8", newline="\n")
+    MADE_FROM.write_text(json.dumps(made_from, indent=2) + "\n", encoding="utf-8")
+    tell(text)
     print("fingerprint", whole.hexdigest()[:16])
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

@@ -86,7 +86,7 @@ When the place has its own outfit (a judo match, an astronaut, a chef) say it in
 ## When in doubt, look
 
 ```bash
-uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"
+uv run tagbook sentences look "haramaki"
 ```
 
 It prints the whole meaning and the tags that go with this one, and leaves a sheet of six posts in `build/look/`. Open the sheet.

@@ -1,4 +1,4 @@
-"""The rules of scripts/build_tagbook.py that a rebuild depends on."""
+"""The rules of page.py that a rebuild depends on."""
 from __future__ import annotations
 
 import json
@@ -6,19 +6,15 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
-sys.path.insert(0, str(SCRIPTS))
-pytest.importorskip("scipy")
-pytest.importorskip("pyarrow")
-import build_tagbook as tagbook  # noqa: E402
-import build_related  # noqa: E402
-from refresh_snapshot import Snapshot  # noqa: E402
-
-from mcp_danbooru import vocab  # noqa: E402
+from mcp_danbooru import vocab
+from tagbook_tools import page as tagbook
+from tagbook_tools import related as build_related
+from tagbook_tools.cli import main
+from tagbook_tools.errors import Wrong
+from tagbook_tools.index import Snapshot
 
 
 @pytest.fixture(scope="module")
@@ -69,7 +65,7 @@ def test_a_tag_in_no_group_goes_where_its_kinds_are(tree):
 
 
 def test_every_drawn_tag_is_shown(page):
-    assert not set(page.pictures) - set(page.ids)   # when a rule changed: `tagbook_pictures.py draw`
+    assert not set(page.pictures) - set(page.ids)   # when a rule changed: `tagbook draw`
     assert set(page.ids) == set(page.tree.all) - page.out
 
 
@@ -126,8 +122,8 @@ def test_a_mistake_in_the_file_is_told_before_anything_is_read(monkeypatch, tmp_
     (tmp_path / "rules.toml").write_text(text.replace(old, new), encoding="utf-8")
     monkeypatch.setattr(tagbook, "RULES", tmp_path / "rules.toml")
     monkeypatch.setattr(tagbook, "rules", tagbook.cache(tagbook.rules.__wrapped__))
-    monkeypatch.setattr(tagbook.subprocess, "run", lambda *a, **k: pytest.fail("asked Danbooru first"))
-    assert tagbook.main([str(tmp_path / "page"), "--refresh"]) == 1
+    monkeypatch.setattr(tagbook, "build", lambda: pytest.fail("began the slow work first"))
+    assert main(["build"]) == 1
     assert said in capsys.readouterr().err
 
 
@@ -156,16 +152,6 @@ def test_a_tag_is_judged_by_its_former_names_too(tree, monkeypatch):
     assert "smile" in tagbook.Safety(tree, meanings, close).lewd
 
 
-def test_a_refresh_reads_the_new_index(monkeypatch, tmp_path):
-    seen = []
-    monkeypatch.setattr(tagbook.subprocess, "run", lambda *a, **k: seen.append(tagbook.vocab.default()))
-    def read_wiki():
-        assert tagbook.vocab.default() is not seen[0]
-        raise tagbook.refresh.RefreshError("enough")
-    monkeypatch.setattr(tagbook, "read_wiki", read_wiki)
-    assert tagbook.main([str(tmp_path), "--refresh"]) == 1
-
-
 def test_tags_that_make_children_sexual_are_left_out(page):
     out = {tag for tag, rule in page.rules.decided.items() if rule and ("children" in rule or "young" in rule)}
     assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)", "mesugaki",
@@ -187,7 +173,7 @@ def test_a_rare_tag_has_its_closest_groups_kept(tree):
 def test_a_rare_tag_without_its_groups_stops_the_build(tree, monkeypatch, tmp_path):
     (tmp_path / "closest.json").write_text("{}")
     monkeypatch.setattr(tagbook, "CLOSEST", tmp_path / "closest.json")
-    with pytest.raises(tagbook.refresh.RefreshError, match="--refresh"):
+    with pytest.raises(Wrong, match="tagbook tags --only wiki"):
         tagbook.closest_groups(tree)
 
 
@@ -204,30 +190,31 @@ def test_a_refresh_that_fails_changes_no_file(monkeypatch, tmp_path):
     monkeypatch.setattr(tagbook, "fetch_sources", lambda index: {"kinds": {}, "pages": {}})
 
     def refused(tags):
-        raise tagbook.refresh.RefreshError("refused")
+        raise Wrong("refused")
     monkeypatch.setattr(tagbook.wiki, "fetch_wiki", refused)
-    with pytest.raises(tagbook.refresh.RefreshError):
+    with pytest.raises(Wrong):
         tagbook.read_wiki()
     assert [path.read_text() for path in sorted(tmp_path.iterdir())] == ["{}", "{}", "{}"]
 
 
 def test_the_tree_does_not_depend_on_the_order_of_sets():
-    code = ("import sys, json, hashlib; sys.path.insert(0, sys.argv[1]); import build_tagbook as d;"
+    code = ("import json, hashlib; from tagbook_tools import page as d;"
             "from mcp_danbooru import vocab;"
             "t = d.Tree(vocab.default(), json.loads(d.SOURCES.read_text(encoding='utf-8')));"
             "c = d.closest_groups(t);"
             "p = d.Page(t, d.Rules(t, {}, c), d.Safety(t, {}, c), {});"
             "print(hashlib.sha256(json.dumps([p.groups, p.home]).encode()).hexdigest())")
-    runs = [subprocess.Popen([sys.executable, "-c", code, str(SCRIPTS)], text=True, stdout=subprocess.PIPE,
+    runs = [subprocess.Popen([sys.executable, "-c", code], text=True, stdout=subprocess.PIPE,
                              env={**os.environ, "PYTHONHASHSEED": seed}) for seed in ("1", "2")]
     assert len({run.communicate()[0] for run in runs}) == 1
     assert not any(run.returncode for run in runs)
 
 
 def test_a_dry_run_tells_what_a_rule_changed_and_writes_nothing(monkeypatch, capsys, tmp_path):
+    monkeypatch.setattr(tagbook, "REPORT", tmp_path / "report.md")
     kept = {path: path.read_bytes() for path in tagbook.KEPT.iterdir()}
     monkeypatch.setattr(tagbook, "committed", lambda: json.loads(tagbook.TAGS.read_text(encoding="utf-8")))
-    assert tagbook.main(["--dry-run"]) == 0
+    assert main(["build", "--dry-run"]) == 0
     said = capsys.readouterr().out
     assert said.count("): none") == 4   # as it is, the rules give what is kept
 
@@ -238,7 +225,7 @@ def test_a_dry_run_tells_what_a_rule_changed_and_writes_nothing(monkeypatch, cap
     monkeypatch.setattr(tagbook, "RULES", changed)
     tagbook.rules.cache_clear()
     try:
-        assert tagbook.main(["--dry-run"]) == 0
+        assert main(["build", "--dry-run"]) == 0
     finally:
         tagbook.rules.cache_clear()
     gone = capsys.readouterr().out.split("gone tags")[1]

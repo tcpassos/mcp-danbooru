@@ -1,4 +1,4 @@
-"""Build `vocabularies/danbooru/taxonomy.json` from Danbooru's tag-group wiki pages.
+"""Build data/vocabulary/danbooru/taxonomy.json from Danbooru's tag-group wiki pages.
 
 The taxonomy says what KIND of thing a tag is (appearance, garment, pose, framing,
 lighting, background), which lets `search_tags` filter by kind and lets the character
@@ -15,25 +15,26 @@ Two rules shape it, both learned from getting them wrong:
    the kind, with the sexual pages last, so a plain tag they happen to mention keeps
    its plain kind.
 
-Usage (network: a couple of dozen read-only requests to danbooru.donmai.us):
-    uv run python scripts/build_taxonomy.py --discover   # print pages and subsections
-    uv run python scripts/build_taxonomy.py              # write taxonomy.json
+When a section that PAGES names is gone from its page, nothing is written: its tags would lose their
+kind without a word. `discover` shows what the sections are called now.
 """
 from __future__ import annotations
 
 import json
 import re
-import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
-from collections import defaultdict
-from pathlib import Path
+from collections import Counter, defaultdict
+from collections.abc import Iterable
 
-ROOT = Path(__file__).resolve().parents[1]
-VOCAB = ROOT / "data" / "vocabulary" / "danbooru"
+from .errors import Wrong
+from .paths import VOCAB
+
 API = "https://danbooru.donmai.us/wiki_pages/{}.json"
 USER_AGENT = "tag-taxonomy-builder/1.0"
+TRIES = 4
 
 #: Accept every subsection of a page.
 ALL = "*"
@@ -48,14 +49,16 @@ PAGES: list[tuple[str, str, bool, list[str] | str]] = [
     ("backgrounds", "background", False, ALL),
     ("posture", "pose", False, ALL),
     ("gestures", "pose", False, ALL),
+    # Where a character looks. The posture page had some of these, and now sends to this one.
+    ("eyes_tags", "pose", False, ["gazes"]),
     ("hair_color", "appearance", False, ["specific colors", "multiple colors"]),
     # Not "head hair over the body" (hair used as cover) nor "misc" (alternate styles).
     ("hair_styles", "appearance", False, [
         "front of the head", "ponytails", "braids", "elaborately", "hair buns", "hair texture",
         "top of the head", "length and volume", "big hair", "traditional chinese",
         "short hair", "long hair", "medium hair", "back of the head"]),
-    # Iris, pupil and sclera only. Gazes, expressions and eye accessories are actions
-    # or objects, not what a character looks like.
+    # Iris, pupil and sclera only. Expressions and eye accessories are actions or objects, not what a
+    # character looks like.
     ("eyes_tags", "appearance", False, ["colors", "form of the pupils", "sclera"]),
     ("ears_tags", "appearance", False, ["animal ears", "other ears"]),
     ("skin_color", "appearance", False, ["natural colors", "unnatural colors", "quantity"]),
@@ -141,8 +144,14 @@ def fetch_page(title: str) -> str:
     """The text of a wiki page."""
     url = API.format(urllib.parse.quote(title.replace(" ", "_"), safe=":"))
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read())["body"]
+    for left in reversed(range(TRIES)):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read())["body"]
+        except OSError as exc:   # urllib's errors included
+            if not left or isinstance(exc, urllib.error.HTTPError) and exc.code != 429 and exc.code < 500:
+                raise Wrong(f"could not read the wiki page {title!r}: {exc}") from exc
+            time.sleep(5 * (TRIES - left))
 
 
 def clean_header(text: str) -> str:
@@ -237,53 +246,73 @@ def keep_renamed(taxonomy: dict[str, dict], before: dict[str, dict], known: set[
     return kept
 
 
-def discover(bodies: dict[str, str]) -> None:
-    for page, kind, is_explicit, rule in PAGES:
+def lost_sections(bodies: dict[str, str]) -> list[str]:
+    """The names of PAGES that no section of their page has any more. Their tags would lose their
+    kind without a word."""
+    lost = []
+    for page, _, _, rule in PAGES:
+        sections = {section for _, section in parse(bodies.get(page, ""))}
+        if rule == ALL:
+            lost += [] if sections else [f"{page}: no tags at all"]
+        else:
+            lost += [f"{page}: {name!r}" for name in rule if not any(accepted(section, [name]) for section in sections)]
+    return lost
+
+
+def read_pages(names: Iterable[str]) -> dict[str, str]:
+    bodies = {}
+    for name in dict.fromkeys(names):   # a page can be listed twice, for two kinds
+        if bodies:
+            time.sleep(1.0)  # polite to a public API
+        bodies[name] = fetch_page(f"tag_group:{name}")
+    return bodies
+
+
+def discover(extra: list[str]) -> str:
+    """The sections of each page and which ones are taken, to write PAGES from. The pages of `extra`
+    are shown whole."""
+    listed = [*PAGES, *((page, "?", False, ALL) for page in extra)]
+    bodies, lines = read_pages(page for page, *_ in listed), []
+    for page, kind, is_explicit, rule in listed:
         sections: dict[str, list[str]] = defaultdict(list)
-        for tag, section in parse(bodies.get(page, "")):
+        for tag, section in parse(bodies[page]):
             sections[section].append(tag)
         total = sum(len(tags) for tags in sections.values())
-        print(f"\n=== {page} -> {kind}{' (explicit)' if is_explicit else ''}: {total} tags")
-        for section, tags in sorted(sections.items(), key=lambda kv: -len(kv[1])):
-            mark = "  " if accepted(section, rule) else "x "
-            print(f"  {mark}[{section}] {len(tags)}: {', '.join(tags[:6])}")
+        lines.append(f"\n=== {page} -> {kind}{' (explicit)' if is_explicit else ''}: {total} tags")
+        lines += [f"  {'  ' if accepted(section, rule) else 'x '}[{section}] {len(tags)}: {', '.join(tags[:6])}"
+                  for section, tags in sorted(sections.items(), key=lambda kv: -len(kv[1]))]
+    return "\n".join(lines) + "\n"
 
 
-def main() -> None:
-    extra = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pages = [p for p, *_ in PAGES] + extra
-    bodies: dict[str, str] = {}
-    for page in dict.fromkeys(pages):  # a page can be listed twice, for two kinds
-        try:
-            bodies[page] = fetch_page(f"tag_group:{page}")
-        except Exception as exc:  # noqa: BLE001 - report and continue with the other pages
-            print(f"[{page}] fetch failed: {exc}", file=sys.stderr)
-        time.sleep(1.0)  # one request per second: polite to a public API
-    if "--discover" in sys.argv:
-        for page in extra:  # pages named on the command line are shown unfiltered
-            PAGES.append((page, "?", False, ALL))
-        discover(bodies)
-        return
-    missing = [page for page in dict.fromkeys(pages) if page not in bodies]
-    if missing:
-        sys.exit(f"nothing written: could not read {', '.join(missing)}")
-    taxonomy = build(bodies)
+def report(before: dict[str, dict], now: dict[str, dict], kept: list[str]) -> str:
+    counts = [Counter(entry["kind"] for entry in each.values()) for each in (before, now)]
+    lost = sorted(set(before) - set(now))
+    moved = [f"{tag} ({before[tag]['kind']} to {now[tag]['kind']})" for tag in sorted(set(before) & set(now))
+             if before[tag]["kind"] != now[tag]["kind"]]
+    flags = [sum(bool(entry.get("explicit")) for entry in each.values()) for each in (before, now)]
+    return "\n".join([
+        "## Kinds of tags", "", f"- Tags with a kind: {len(before)} -> {len(now)}",
+        *(f"- {kind}: {counts[0][kind]} -> {counts[1][kind]}" for kind in sorted(counts[0] | counts[1])),
+        f"- explicit: {flags[0]} -> {flags[1]}", "",
+        *(f"{what} ({len(which)}): {', '.join(which) or 'none'}" for what, which in (
+            ("Lost their kind", lost), ("New", sorted(set(now) - set(before))), ("Changed kind", moved),
+            ("Kept, though no page has them any more", kept)))]) + "\n"
+
+
+def run(dry_run: bool = False) -> str:
+    """Reads the pages again, and says which tags gained, lost or changed a kind."""
+    bodies = read_pages(page for page, *_ in PAGES)
+    if lost := lost_sections(bodies):
+        raise Wrong("the wiki has no such sections any more, so nothing was written:\n  " + "\n  ".join(lost)
+                    + "\nSee what they are called now with `tagbook tags --only taxonomy --discover`, and correct PAGES "
+                      "in taxonomy.py")
     out = VOCAB / "taxonomy.json"
     known = {tag.replace("_", " ") for tag, *_ in
              json.loads((VOCAB / "tags.json").read_text(encoding="utf-8"))["tags"]}
     before = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {}
+    taxonomy = build(bodies)
     kept = keep_renamed(taxonomy, before, known, bodies)
-    if kept:
-        print("kept, no longer on the wiki pages:", ", ".join(kept))
-    out.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=0, sort_keys=True) + "\n",
-                   encoding="utf-8")
-    kinds: dict[str, int] = defaultdict(int)
-    for entry in taxonomy.values():
-        kinds[entry["kind"]] += 1
-    print(f"{len(taxonomy)} tags -> {out}")
-    print("by kind:", dict(sorted(kinds.items(), key=lambda kv: -kv[1])))
-    print("explicit:", sum(1 for e in taxonomy.values() if e.get("explicit")))
-
-
-if __name__ == "__main__":
-    main()
+    if not dry_run:
+        out.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=0, sort_keys=True) + "\n",
+                       encoding="utf-8")
+    return report(before, taxonomy, kept)

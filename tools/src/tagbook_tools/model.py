@@ -1,15 +1,14 @@
 """Puts the files of tagbook/pictures.toml's model in a ComfyUI, the ones it does not have.
 
-    python scripts/comfyui_models.py <ComfyUI folder> --dry-run
-    python scripts/comfyui_models.py <ComfyUI folder>
-
 Each file is checked against its sha256. A file with the name of one of them that is anywhere in the
 folder of its kind is taken as it is. For what Civitai asks a login for, put an API key in
-CIVITAI_TOKEN. It needs nothing but Python: a rented machine runs it too.
+CIVITAI_TOKEN.
+
+Only the standard library here: a rented machine runs it too (pods.py), as
+`python -m tagbook_tools.model <ComfyUI folder> <settings>`.
 """
 from __future__ import annotations
 
-import argparse
 import hashlib
 import http.client
 import json
@@ -24,13 +23,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SETTINGS = Path(__file__).resolve().parents[1] / "tagbook" / "pictures.toml"
+from .errors import Wrong
 
 TRIES = 5
-
-
-class Wrong(Exception):
-    """Something the person has to solve."""
 
 
 class _SameHost(urllib.request.HTTPRedirectHandler):
@@ -112,20 +107,12 @@ def used_name(file: dict) -> str:
     return file.get("renumbered", file["name"])
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("comfyui", type=Path, help="the folder of ComfyUI, which has `models` in it")
-    parser.add_argument("--dry-run", action="store_true", help="only say what is missing")
-    args = parser.parse_args(argv)
-    models = args.comfyui / "models"
-    try:
-        if not models.is_dir():
-            raise Wrong(f"{args.comfyui} has no folder `models`")
-        for file in tomllib.loads(SETTINGS.read_text(encoding="utf-8"))["model"]["files"].values():
-            install(file, models / file["folder"], args.dry_run)
-    except (Wrong, OSError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
+def run(comfyui: Path, settings: Path, dry_run: bool = False) -> int:
+    models = comfyui / "models"
+    if not models.is_dir():
+        raise Wrong(f"{comfyui} has no folder `models`")
+    for file in tomllib.loads(settings.read_text(encoding="utf-8"))["model"]["files"].values():
+        install(file, models / file["folder"], dry_run)
     return 0
 
 
@@ -151,4 +138,7 @@ def install(file: dict, folder: Path, dry_run: bool) -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(run(*map(Path, sys.argv[1:])))
+    except (Wrong, OSError) as exc:
+        sys.exit(f"error: {exc}")

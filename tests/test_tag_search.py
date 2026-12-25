@@ -4,19 +4,12 @@ Loads the shipped data and the fastembed model once.
 """
 from __future__ import annotations
 
-import importlib.util
-from pathlib import Path
-
 import numpy as np
 import pytest
 
+import eval_tag_vocab as evaluation
 from mcp_danbooru import server, tag_search
 from mcp_danbooru.tag_search import lex_norm, lookup, search
-
-_SPEC = importlib.util.spec_from_file_location(
-    "eval_tag_vocab", Path(__file__).resolve().parents[1] / "scripts" / "eval_tag_vocab.py")
-evaluation = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(evaluation)
 
 # concept -> a tag that MUST appear in the top-k (high-confidence mappings).
 _MUST_HIT = [

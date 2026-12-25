@@ -1,22 +1,18 @@
 """Rents graphics cards on Runpod to draw the Tagbook's pictures. It costs money.
 
-    uv run python scripts/tagbook_pod.py price --cards 2 --hours 1
-    uv run python scripts/tagbook_pod.py start --cards 2 --hours 1 --up-to-dollars 2
-    uv run python scripts/tagbook_pod.py status
-    uv run --extra pictures python scripts/tagbook_pictures.py draw --pod
-    uv run python scripts/tagbook_pod.py stop
-
-Each card is a pod of its own, with ComfyUI and the model of tagbook/pictures.toml. `start`
-returns at once, and `status` says when they are ready, some minutes later. A pod deletes itself
-after --hours, or before when nobody uses it (scripts/pod_server.py). `stop` deletes them now. Pods
-with another name are never touched.
+Each card is a pod of its own, with ComfyUI and the model of tagbook/pictures.toml. `start` returns
+at once, and `status` says when they are ready, some minutes later; then `tagbook draw --pod` uses
+them. A pod deletes itself after --hours, or before when nobody uses it (pod_server.py). `stop`
+deletes them now. Pods with another name are never touched.
 
 The key of the account goes in RUNPOD_API_KEY, and CIVITAI_TOKEN is used when it is there. Neither
 goes to the pod.
+
+What a pod gets (`bundle`) is unpacked in /work/repo: pictures.toml, and the folder tagbook_tools with
+the modules of SENT. They have to work there alone, with nothing but Python.
 """
 from __future__ import annotations
 
-import argparse
 import base64
 import datetime as dt
 import io
@@ -31,12 +27,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import comfyui_models
-from comfyui_models import SETTINGS, Wrong
+from . import model
+from .errors import Wrong
+from .paths import BUILD, SETTINGS
 
-ROOT = Path(__file__).resolve().parents[1]
 #: The address and the token of the pods, for `draw --pod`. Not in git.
-KEPT = ROOT / "build" / "pod.json"
+KEPT = BUILD / "pod.json"
+#: The modules a pod runs.
+SENT = ("__init__", "errors", "model", "pod_server")
 NAME = "mcp-danbooru-pictures"
 API = "https://api.runpod.io/graphql"
 DISK = 40
@@ -100,13 +98,13 @@ def bundle() -> str:
     text = SETTINGS.read_text(encoding="utf-8")
     for file in tomllib.loads(text)["model"]["files"].values():
         if "civitai.com" in file["url"]:
-            with comfyui_models.opened(file["url"]) as answer:
+            with model.opened(file["url"]) as answer:
                 text = text.replace(file["url"], answer.url)
     held = io.BytesIO()
     with tarfile.open(fileobj=held, mode="w:gz") as tar:
-        for name, data in {"tagbook/pictures.toml": text.encode(),
-                           **{f"scripts/{name}": (ROOT / "scripts" / name).read_bytes()
-                              for name in ("comfyui_models.py", "pod_server.py")}}.items():
+        for name, data in {SETTINGS.name: text.encode(),
+                           **{f"{__package__}/{name}.py": Path(__file__).with_name(f"{name}.py").read_bytes()
+                              for name in SENT}}.items():
             entry = tarfile.TarInfo(name)
             entry.size = len(data)
             tar.addfile(entry, io.BytesIO(data))
@@ -127,8 +125,8 @@ def start(args) -> int:
         "name": NAME, "cloudType": "SECURE", "gpuTypeId": settings["card"], "gpuCount": 1, "imageName": settings["image"],
         "containerDiskInGb": DISK, "volumeInGb": 0, "ports": "8000/http", "startSsh": False,
         "allowedCudaVersions": settings["cuda"],
-        "dockerArgs": "bash -c 'mkdir -p /work/repo && echo $CODE | base64 -d | tar xz -C /work/repo && "
-                      "exec python3 -u /work/repo/scripts/pod_server.py'",
+        "dockerArgs": "bash -c 'mkdir -p /work/repo && cd /work/repo && echo $CODE | base64 -d | tar xz && "
+                      f"exec python3 -u -m {__package__}.pod_server'",
         "env": [{"key": key, "value": value} for key, value in {
             "CODE": bundle(), "TOKEN": token, "END": str(end.timestamp()), "COMFYUI": settings["comfyui"]}.items()],
         # The pod ends itself before; this is for when it cannot.
@@ -163,11 +161,11 @@ def keep(token: str, pods: list[str]) -> None:
 def addresses() -> tuple[list[str], str]:
     """(where the ready ones are, their token)."""
     if not KEPT.is_file():
-        raise Wrong("no pods were rented from this folder: tagbook_pod.py start")
+        raise Wrong("no pods were rented from this folder: `tagbook pods start`")
     kept = json.loads(KEPT.read_text(encoding="utf-8"))
     ready = [url for url in kept["urls"] if state(url, kept["token"])["is"] == "ready"]
     if not ready:
-        raise Wrong("no pod is ready: tagbook_pod.py status")
+        raise Wrong("no pod is ready: `tagbook pods status`")
     return ready, kept["token"]
 
 
@@ -190,6 +188,8 @@ def status(args) -> int:
         print(f"{pod}: {now['is']}")
         if now["is"] != "ready":
             print("\n".join(f"    {line}" for line in now["log"][-4:]))
+    if not there:
+        KEPT.unlink(missing_ok=True)
     print(f"{len(there)} pods. The account spends ${found['currentSpendPerHr']:.2f} an hour and has "
           f"${found['clientBalance']:.2f}")
     return 0
@@ -216,29 +216,14 @@ def stop(args) -> int:
     return int(bool(left))
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    what = parser.add_subparsers(dest="what", required=True)
-    for name, text in (("price", "what it would cost"), ("start", "rent them")):
-        one = what.add_parser(name, help=text)
-        one.add_argument("--cards", type=int, choices=range(1, 9), default=1)
-        one.add_argument("--hours", type=float, default=1, help="after this long they delete themselves")
-        if name == "start":
-            one.add_argument("--up-to-dollars", type=float, required=True, help="what the owner agreed to spend")
-    what.add_parser("status", help="which are there, and which are ready")
-    what.add_parser("stop", help="delete them")
-    args = parser.parse_args(argv)
+def run(args) -> int:
+    """`tagbook pods price|start|status|stop`"""
     try:
         if args.what == "price":
             price(args)
             return 0
         return {"start": start, "status": status, "stop": stop}[args.what](args)
     except (Wrong, OSError, ValueError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        if args.what in ("start", "stop"):
-            print("Run `status` to see whether any pod is there: each costs money until `stop`", file=sys.stderr)
-        return 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+        there = ("\nRun `tagbook pods status` to see whether any pod is there: each costs money until `tagbook pods stop`"
+                 if args.what in ("start", "stop") else "")
+        raise Wrong(f"{exc}{there}") from exc

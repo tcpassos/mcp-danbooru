@@ -21,7 +21,7 @@
 
 
 [[rule]]
-name = "used too little"       # keep it first; a lower number needs a run with --refresh
+name = "used too little"       # keep it first; a lower number needs `tagbook tags --only wiki`
 exclude = { grouped = false, posts_below = 50 }
 
 [[rule]]

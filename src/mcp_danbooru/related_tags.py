@@ -100,7 +100,7 @@ def unpack(blob: bytes) -> tuple[np.ndarray, np.ndarray]:
 
 
 class CooccurrenceIndex:
-    """Tags used together on Danbooru, from data/related.sqlite (scripts/build_related.py).
+    """Tags used together on Danbooru, from data/related.sqlite (tools/src/tagbook_tools/related.py).
 
     Reads one row per tag asked about and keeps it in memory; the file itself is never
     loaded. Defaults to the data/ directory bundled with this package — no env vars or

@@ -24,12 +24,9 @@ and keeps the counted posts in the cache folder (`posts_file`), a posts x tags m
 order of tags.json, for other tools that need other counts.
 
 It needs about 10 GB of memory and 5 GB of disk for the download, and takes a few minutes.
-
-    uv run --extra build python scripts/build_related.py
 """
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import os
@@ -46,11 +43,13 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import scipy.sparse as sp
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import refresh_snapshot as refresh  # noqa: E402
-from mcp_danbooru.related_tags import pack, unpack  # noqa: E402
+from mcp_danbooru.related_tags import pack, unpack
 
-RELATED_DB = refresh.DATA / "related.sqlite"
+from .errors import Wrong
+from .index import Snapshot, read_snapshot
+from .paths import DATA
+
+RELATED_DB = DATA / "related.sqlite"
 
 DUMP = "carterprince/danbooru-metadata"
 REVISION = "11216f79d3a627a50251bbc96d89a7aa461735d9"
@@ -68,7 +67,7 @@ def cache_dir() -> Path:
     return path
 
 
-def posts_file(snapshot: refresh.Snapshot) -> Path:
+def posts_file(snapshot: Snapshot) -> Path:
     """Where the posts x tags matrix is kept: another file for another index, other aliases or
     another posts file, which all change what is in it."""
     made_of = json.dumps([SHA256, [tag[0] for tag in snapshot.tags], snapshot.names()])
@@ -88,7 +87,7 @@ def download() -> Path:
         with path.open("rb") as f:
             found = hashlib.file_digest(f, "sha256").hexdigest()
         if found != SHA256:
-            raise refresh.RefreshError(f"{path} is not the expected file (sha256 {found})")
+            raise Wrong(f"{path} is not the expected file (sha256 {found})")
         checked.touch()
     return path
 
@@ -108,7 +107,7 @@ def dump_posts(path: Path) -> Iterator[tuple[np.ndarray, np.ndarray, list[str]]]
             yield from pool.map(read, range(start, min(start + step, parts)))
 
 
-def read_posts(snapshot: refresh.Snapshot, path: Path | None = None) -> sp.csr_matrix:
+def read_posts(snapshot: Snapshot, path: Path | None = None) -> sp.csr_matrix:
     """The posts x tags matrix, read again and kept in `posts_file`."""
     print("Reading the posts ...", file=sys.stderr)
     posts = matrix(dump_posts(path or download()), [tag[0] for tag in snapshot.tags], snapshot.names())
@@ -139,7 +138,7 @@ def matrix(parts, names: list[str], aliases: dict[str, str]) -> sp.csr_matrix:
         lengths.append(np.bincount(post, minlength=len(length)))
         columns.append(column[known])
     if not lengths:
-        raise refresh.RefreshError("the file has no posts")
+        raise Wrong("the file has no posts")
     starts = np.concatenate([[0], np.cumsum(np.concatenate(lengths))])
     columns = np.concatenate(columns)
     posts = sp.csr_matrix((np.ones(len(columns), np.int32), columns, starts),
@@ -232,19 +231,11 @@ def write(path: Path, names: list[str], rows) -> int:
 
 # --------------------------------------------------------------------------- main
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--posts", type=Path, help="the posts file, when it is already here")
-    args = parser.parse_args(argv)
-
-    snapshot = refresh.read_snapshot()
+def run() -> None:
+    """Counts the pairs of the posts again."""
+    snapshot = read_snapshot()
     names = [tag[0] for tag in snapshot.tags]
-    try:
-        posts = read_posts(snapshot, args.posts)
-    except refresh.RefreshError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-
+    posts = read_posts(snapshot)
     print(f"Counting the pairs of {posts.shape[0]} posts ...", file=sys.stderr)
     before = kept(RELATED_DB, names, np.bincount(posts.indices, minlength=len(names)), snapshot.names())
     category = np.array([tag[1] for tag in snapshot.tags])
@@ -253,8 +244,3 @@ def main(argv: list[str] | None = None) -> int:
     covered = write(RELATED_DB, names, rows)
     print(f"{covered} of {len(names)} tags have related tags, {len(before)} of them as they had before "
           f"losing their posts. {RELATED_DB.stat().st_size / 1e6:.0f} MB")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

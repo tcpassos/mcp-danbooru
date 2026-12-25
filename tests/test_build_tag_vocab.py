@@ -1,14 +1,9 @@
 """Reading a tag's meaning from its wiki page."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-
-import build_tag_vocab as build  # noqa: E402
+from tagbook_tools import meanings as build
 
 
 @pytest.mark.parametrize("body, text", [

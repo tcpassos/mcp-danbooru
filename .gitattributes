@@ -2,3 +2,5 @@
 *.jsonl binary
 # The scripts write these with the same line endings on every system
 tagbook/* text eol=lf
+# `tagbook publish` compares these with the published ones, byte by byte
+page/** text eol=lf

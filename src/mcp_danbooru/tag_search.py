@@ -16,8 +16,8 @@ Three signals are added up for every tag:
 A tag, or an alias of one, that the concept says word for word gets a lift, and one that
 is the whole concept comes first.
 
-Regenerate the data with scripts/build_tag_vocab.py, and measure a change with
-scripts/eval_tag_vocab.py.
+The data is made by `tagbook tags --only meanings`; measure a change with
+tests/eval_tag_vocab.py.
 """
 from __future__ import annotations
 
@@ -165,7 +165,7 @@ def _load_artifact() -> _Index:
         for path in (EMB_PATH, META_PATH, DESC_PATH):
             if not path.exists():
                 raise FileNotFoundError(f"{path.name} is missing under {_ART_DIR}. "
-                                        "Build it with: python scripts/build_tag_vocab.py")
+                                        "Build it with: uv run tagbook tags --only meanings")
         _index = _build(
             json.loads(META_PATH.read_text(encoding="utf-8")),
             _descriptions(),

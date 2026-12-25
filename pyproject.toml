@@ -16,27 +16,25 @@ dependencies = [
     "fastembed>=0.3",
 ]
 
-[project.optional-dependencies]
-dev = [
-    "pytest>=8.0",
-    "pytest-asyncio>=0.24",
-    "httpx>=0.27.0",
-]
-# Build-time only: regenerating the tag-vocabulary embeddings artifact.
-build = [
-    "pyarrow>=15",
-    "huggingface-hub>=0.20",
-    "scipy>=1.11",
-]
-# Drawing the Tagbook's pictures with ComfyUI.
-pictures = [
-    "huggingface-hub>=1.0",
-    "pillow>=11.3",
-    "scipy>=1.11",
-]
-
 [project.scripts]
 mcp-danbooru = "mcp_danbooru.server:run"
+
+# For working on the repository; `uv run` installs them by itself.
+[dependency-groups]
+dev = [
+    "tagbook-tools",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.uv.workspace]
+members = ["tools"]
+
+[tool.uv.sources]
+tagbook-tools = { workspace = true }
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/tools"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/mcp_danbooru"]

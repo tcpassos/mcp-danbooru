@@ -1,11 +1,7 @@
-"""The rules of scripts/build_groups.py that a rebuild depends on."""
+"""The rules of groups.py that a rebuild depends on."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import build_groups  # noqa: E402
+from tagbook_tools import groups as build_groups
 
 INDEX = """h4. Body
 * [[Tag group:Hands]]

@@ -1,21 +1,14 @@
 """Draws the Tagbook's pictures with ComfyUI, from the sentences and the people.
 
-    uv run --extra pictures python scripts/tagbook_pictures.py preflight
-    uv run --extra pictures python scripts/tagbook_pictures.py plan
-    uv run --extra pictures python scripts/tagbook_pictures.py draw
+It draws what is missing: a tag with no picture, or a sentence that changed. When a person or the
+model changed every picture is to be made again, and that needs --look. It asks nothing of the
+machine but ComfyUI, goes on from where it stopped, and leaves contact sheets of what it drew.
 
-`preflight` says whether this machine can draw. `plan` counts what is to be drawn and why: a tag with
-no picture, a sentence that changed, or a person or model that changed. `draw` draws the first two;
-the third is every picture again, and needs --look. It asks nothing of the machine but ComfyUI,
-goes on from where it stopped, and leaves contact sheets of what it drew.
-
-The pictures go to pictures/ (not in git). tagbook/pictures.json, which `draw` writes, says what
-each one was made of, and is how `plan` and scripts/build_tagbook.py know what exists.
-scripts/tagbook_publish.py sends them to the dataset on Hugging Face.
+The pictures go to pictures/ (not in git). tagbook/pictures.json says what each one was made of, and
+is how the other steps know what exists. `tagbook publish` sends them to the dataset on Hugging Face.
 """
 from __future__ import annotations
 
-import argparse
 import hashlib
 import http.client
 import io
@@ -35,11 +28,12 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-import comfyui_models
-import tagbook_pod
-import tagbook_sentences as sentences
-from tagbook_sentences import KEPT, ROOT, Wrong, settings
+from . import model, pods, sentences
+from .errors import Wrong
+from .paths import KEPT, ROOT
+from .sentences import settings
 
+FOLDER = ROOT / "pictures"
 MANIFEST = KEPT / "pictures.json"
 #: Whose pictures are the ones with nobody of ours in them: objects and crowds.
 ANYONE = "anyone"
@@ -228,14 +222,14 @@ class Comfy:
             takes = json.loads(self.ask(f"/object_info/{node}"))[node]["input"]["required"][field]
             # A list of names, or since the newer nodes, "COMBO" and the list under `options`.
             names = takes[0] if isinstance(takes[0], list) else takes[1]["options"]
-            wanted = comfyui_models.used_name(settings()["model"]["files"][what])
+            wanted = model.used_name(settings()["model"]["files"][what])
             match = sorted(name for name in names if name.replace("\\", "/").rsplit("/", 1)[-1] == wanted)
             if match:
                 found[what] = match[0]
             else:
                 lacking.append(wanted)
         if lacking:
-            raise Wrong(f"{self.url} does not have {', '.join(lacking)}: comfyui_models.py puts them there")
+            raise Wrong(f"{self.url} does not have {', '.join(lacking)}: `tagbook model <ComfyUI folder>` puts them there")
         return found
 
     def draw(self, prompt: str, seed: int, files: dict[str, str]) -> bytes:
@@ -283,8 +277,9 @@ class Comfy:
 
 def make(comfy: Comfy, files: dict[str, str], job: Job, folder: Path) -> dict[str, str]:
     """Draws a picture, cuts it, keeps it and gives its entry of the manifest."""
-    import cutout
     from PIL import Image
+
+    from . import cutout
 
     item, seed = job.line, settings()["people"][job.model_of]["seed"]
 
@@ -352,55 +347,31 @@ def sheets(done: list[Job], folder: Path) -> list[Path]:
 
 # --------------------------------------------------------------------------- commands
 
-def main(argv: list[str] | None = None) -> int:
-    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("what", choices=["preflight", "plan", "draw"])
-    parser.add_argument("--url", action="append", help="ComfyUI's address, http://127.0.0.1:8188 when none is given; "
-                                                      "can be repeated, to share the work")
-    parser.add_argument("--pod", action="store_true", help="use the pods of tagbook_pod.py")
-    parser.add_argument("--minutes", type=float, default=1e9, help="stop by itself after this long; run it again to go on")
-    parser.add_argument("--folder", type=Path, default=ROOT / "pictures", help="where the pictures are kept")
-    parser.add_argument("--only", action="append", metavar="TAG", help="only this tag; can be repeated")
-    parser.add_argument("--again", action="store_true", help="with --only: draw it again though nothing changed")
-    parser.add_argument("--look", action="store_true", help="also draw again for a changed person or model")
-    parser.add_argument("--up-to", type=int, default=300, metavar="N",
-                        help="stop before drawing when there are more than this (%(default)s): it is hours of the "
-                             "graphics card, so its owner decides")
-    args = parser.parse_args(argv)
-    if args.again and not args.only:
-        parser.error("--again needs --only")
-    if args.pod and args.url:
-        parser.error("--pod or --url, not both")
+def draw(args) -> int:
+    """`tagbook draw`"""
+    if args.dry_run:
+        return plan(args)
     try:
-        return {"preflight": preflight, "plan": plan, "draw": draw}[args.what](args)
-    except (Wrong, FileNotFoundError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        return _draw(args)
+    except FileNotFoundError:
+        raise
     except (OSError, http.client.HTTPException) as exc:
-        print(f"error: ComfyUI did not answer: {exc}", file=sys.stderr)
-    return 1
+        raise Wrong(f"ComfyUI did not answer: {exc}") from exc
 
 
 def machines(args) -> list[Comfy]:
     if args.pod:
-        urls, token = tagbook_pod.addresses()
+        urls, token = pods.addresses()
         return [Comfy(url, token) for url in urls]
     return [Comfy(url) for url in args.url or ["http://127.0.0.1:8188"]]
 
 
-def preflight(args) -> int:
-    import PIL
-    import scipy
-
-    print("libraries: pillow", PIL.__version__, "and scipy", scipy.__version__)
-    for comfy in machines(args):
-        system = json.loads(comfy.ask("/system_stats"))
-        print(f"{comfy.url}: ComfyUI", system["system"].get("comfyui_version", "?"), "on",
-              ", ".join(device["name"] for device in system["devices"]))
-        for what, name in comfy.files().items():
-            print(f"  {what}: {name}")
-    print(f"disk: {free(args.folder):.0f} GB free, and 1000 pictures take {MEGABYTES:.1f} GB")
-    return 0
+def ready(comfy: Comfy) -> dict[str, str]:
+    """How the machine calls each file of the model. It has to be there, with all of them."""
+    system = json.loads(comfy.ask("/system_stats"))
+    print(f"{comfy.url}: ComfyUI", system["system"].get("comfyui_version", "?"), "on",
+          ", ".join(device["name"] for device in system["devices"]))
+    return comfy.files()
 
 
 def free(folder: Path) -> float:
@@ -409,23 +380,23 @@ def free(folder: Path) -> float:
     return shutil.disk_usage(folder).free / 1e9
 
 
-def waiting(args) -> tuple[list[Job], list[Job]]:
+def waiting(only: list[str] | None = None, again: bool = False, look: bool = False) -> tuple[list[Job], list[Job]]:
     """(what `draw` takes, what waits for --look)."""
     wrong = sentences.problems(sentences.read())
     if wrong:
-        raise Wrong(f"{len(wrong)} wrong lines in {sentences.SENTENCES.name}: run tagbook_sentences.py check")
-    found = list(jobs(settings()["drawn"], manifest(), args.again))
-    if args.only:
-        unknown = set(args.only) - {item["tag"] for item in sentences.read()}
+        raise Wrong(f"{len(wrong)} wrong lines in {sentences.SENTENCES.name}: run `tagbook sentences check`")
+    found = list(jobs(settings()["drawn"], manifest(), again))
+    if only:
+        unknown = set(only) - {item["tag"] for item in sentences.read()}
         if unknown:
             raise Wrong(f"no line for {', '.join(sorted(unknown))}")
-        found = [job for job in found if job.tag in args.only]
-    return ([job for job in found if args.look or job.why != "look"],
-            [job for job in found if not args.look and job.why == "look"])
+        found = [job for job in found if job.tag in only]
+    return ([job for job in found if look or job.why != "look"],
+            [job for job in found if not look and job.why == "look"])
 
 
 def plan(args) -> int:
-    now, later = waiting(args)
+    now, later = waiting(args.only, args.again, args.look)
     drawn = manifest()
     print(f"people: {', '.join(settings()['drawn'])}")
     files = [args.folder / path(who, "", entry["file"]) for who, tags in drawn.items() for entry in tags.values()]
@@ -442,8 +413,8 @@ def plan(args) -> int:
     return 0
 
 
-def draw(args) -> int:
-    now, _ = waiting(args)
+def _draw(args) -> int:
+    now, _ = waiting(args.only, args.again, args.look)
     if len(now) > args.up_to:
         raise Wrong(f"{len(now)} pictures to draw, more than {args.up_to}. Ask the owner of the machine, "
                     f"then run it with --up-to {len(now)}")
@@ -460,7 +431,7 @@ def draw(args) -> int:
     if free(args.folder) < SPARE_GIGABYTES + len(now) * MEGABYTES / 1000:
         raise Wrong(f"only {free(args.folder):.1f} GB free in {args.folder}")
 
-    found = [(comfy, comfy.files()) for comfy in machines(args)]
+    found = [(comfy, ready(comfy)) for comfy in machines(args)]
     done, whole, failed = [], [], []
     try:
         for number, (job, entry, seconds) in enumerate(shared(now, found, args), 1):
@@ -542,7 +513,3 @@ def shared(now: list[Job], machines: list[tuple[Comfy, dict[str, str]]], args) -
                 yield one
     finally:
         stopped.set()
-
-
-if __name__ == "__main__":
-    sys.exit(main())
