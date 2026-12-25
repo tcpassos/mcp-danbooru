@@ -16,12 +16,12 @@
 <body>
 <header id="top">
   <button type="button" id="menu" aria-expanded="false" aria-controls="atlas"></button>
-  <button type="button" id="spot" aria-expanded="false" aria-controls="index"></button>
+  <div id="tabs" role="group" aria-label="Sections" data-label="page.sections"><div id="rail"><div id="line"></div></div><button type="button" id="spot" aria-expanded="false" aria-controls="index" aria-label="All sections" data-label="sections.all"></button></div>
   <label id="search"><input id="find" type="search" placeholder="Search tags" aria-label="Search tags" data-label="search.label" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
   <button type="button" id="lens" aria-expanded="false" aria-controls="search"></button>
 </header>
 <div id="barred" role="status" hidden></div>
-<nav id="atlas" aria-label="Groups" data-label="page.groups" hidden><div id="areas"></div><div id="pane" role="group" aria-label="Sections" data-label="page.sections"></div></nav>
+<nav id="atlas" aria-label="Groups" data-label="page.groups" hidden><div id="areas"></div></nav>
 <nav id="index" aria-label="Sections" data-label="page.sections" hidden></nav>
 <main>
   <section id="stage" aria-label="Open tag" data-label="page.open_tag"></section>

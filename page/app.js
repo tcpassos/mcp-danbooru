@@ -338,11 +338,48 @@ function spy() {
   // One just gone to stays current until the page moves, even when it is too near the end to reach the top.
   if (sent && !sent[2] && sent[1] !== Math.round(scrollY)) sent = null;
   const all = [...$('sheet').children].filter(x => x.of), edge = shade() + 60, s = sent?.[0] ?? (all.findLast(x => x.getBoundingClientRect().top < edge) ?? all[0])?.of;
-  if (s === here && s) return; here = s; $('spot').classList.toggle('lone', group.sections.length < 2);
-  $('spot').classList.toggle('long', s?.name.length > 36); $('spot').replaceChildren(el('span', {lang: s ? tongue(s) : LANG, textContent: s?.name ?? ''}), icon(DOWN));
-  mark();
+  if (s === here && s) return; here = s; tabs(); mark();
 }
-const mark = () => { for (const b of document.querySelectorAll('#index button,#pane li button')) b.setAttribute('aria-current', b.of === here); };
+// The sections of the group stand in a line beside its name, which slides to the one in view. The button after it lists them all, with what is inside each.
+let tabbed, centred;
+// A name in two lines is only as wide as its longer line, which CSS alone cannot do.
+function snug() {
+  const all = [...$('line').children], r = document.createRange(); for (const b of all) b.style.width = '';
+  const wide = all.map(b => { r.selectNodeContents(b.firstChild); return Math.ceil(r.getBoundingClientRect().width) + 1; }); all.forEach((b, i) => { b.style.width = `${wide[i] + 20}px`; });
+}
+function centre(b, behavior) { const l = $('line'); aim = null; l.scrollTo({left: b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : behavior}); }
+function tabs() {
+  if (tabbed !== group) {
+    tabbed = group; centred = null; $('tabs').hidden = group.sections.length < 2;
+    $('line').replaceChildren(...tops(group).map(([s, ...under]) => Object.assign(press({lang: tongue(s), onpointerenter: () => warm(group, s), onclick: () => visit(group, s)}, el('span', {textContent: s.name})), {all: [s, ...under]}))); snug();
+    $('line').scrollLeft = 0;
+  }
+  const line = $('line'), on = [...line.children].find(b => b.all.includes(here)); for (const b of line.children) b.setAttribute('aria-current', b === on);
+  $('spot').hidden = false; $('spot').hidden = group.sections.length === line.children.length && fits();
+  beyond(); if (on && centred !== here) { centre(on, centred ? 'smooth' : 'instant'); centred = here; }
+}
+// The line also slides by a mouse wheel over it and by the arrows at its ends, one screenful at a time and never past a name that was cut; a finger just drags it. The arrows are for a mouse only, as Tab goes through every section.
+let aim = null, turned = 0;
+const fits = () => $('line').scrollWidth <= $('line').clientWidth + $('rail').offsetWidth - $('line').offsetWidth; // the arrows would leave too
+const end = () => $('line').scrollWidth - $('line').clientWidth;
+function beyond() {
+  $('rail').classList.toggle('over', !fits()); const at = $('line').scrollLeft; $('rail').classList.toggle('before', at > 1); $('rail').classList.toggle('after', at < end() - 1);
+}
+function slide(way) {
+  const l = $('line'), at = aim ?? l.scrollLeft, wide = l.clientWidth, all = [...l.children], cut = way > 0 ? all.find(b => b.offsetLeft + b.offsetWidth > at + wide) : all.findLast(b => b.offsetLeft < at);
+  const to = !cut ? (way > 0 ? end() : 0) : way > 0 ? cut.offsetLeft - 12 : cut.offsetLeft + cut.offsetWidth + 12 - wide;
+  aim = Math.max(0, Math.min(end(), (to - at) * way > 0 ? to : at + way * wide)); l.scrollTo({left: aim, behavior: still.matches ? 'instant' : 'smooth'});
+}
+const arrow = (way, d) => { const b = press({tabIndex: -1, onclick: () => slide(way)}, icon(d)); b.setAttribute('aria-hidden', 'true'); return b; };
+$('line').before(arrow(-1, LEFT)); $('line').after(arrow(1, RIGHT)); $('spot').append(icon(DOWN)); $('spot').title = $('spot').ariaLabel;
+$('line').addEventListener('scroll', beyond, {passive: true}); for (const k of ['scrollend', 'pointerdown']) $('line').addEventListener(k, () => { aim = null; }, {passive: true}); new ResizeObserver(beyond).observe($('line'));
+$('line').addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) centre(e.target, 'instant'); });
+$('line').addEventListener('wheel', e => {
+  const l = $('line'), more = e.deltaY > 0 ? l.scrollLeft < end() - 1 : l.scrollLeft > 0; aim = null; if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || end() <= 0) return;
+  // At an end the page scrolls again, but not in the same spin that brought the line there.
+  if (!more && e.timeStamp - turned > 300) return; e.preventDefault(); e.stopPropagation(); turned = e.timeStamp; aim = null; l.scrollLeft += e.deltaY;
+}, {passive: false});
+const mark = () => { for (const b of document.querySelectorAll('#index button')) b.setAttribute('aria-current', b.of === here); };
 // On the way to a section, that one is already the current.
 addEventListener('scrollend', () => { if (sent && Math.abs(sent[1] - scrollY) < 2) sent[2] = false; spy(); });
 for (const k of ['wheel', 'touchmove']) addEventListener(k, () => { if (sent?.[2]) { sent[2] = false; scrollTo({top: scrollY, behavior: 'instant'}); } }, {passive: true});
@@ -354,10 +391,10 @@ function warm(g, s) {
   for (const src of new Set([...tags.map(a => file(a)), ...tags.slice(0, 4).map(a => file(a, true))])) fetched(src)?.catch(() => {});
 }
 // Every section in sight at once, each with its own subsections right below it.
+const tops = g => g.sections.reduce((found, s) => { if (!s.level || !found.length) found.push([s]); else found.at(-1).push(s); return found; }, []);
 function outline(g, go) {
-  const tops = []; for (const s of g.sections) if (!s.level || !tops.length) tops.push([s]); else tops.at(-1).push(s);
   const line = s => Object.assign(press({lang: tongue(s), onpointerenter: () => warm(g, s), onclick: () => go(s)}, el('span', {textContent: s.name}), el('small', {textContent: number(s.size ?? s.tags.length)})), {of: s});
-  return el('ul', {}, ...tops.map(([s, ...under]) => el('li', {}, line(s), under.length ? el('ul', {}, ...under.map(x => el('li', {}, line(x)))) : null)));
+  return el('ul', {}, ...tops(g).map(([s, ...under]) => el('li', {}, line(s), under.length ? el('ul', {}, ...under.map(x => el('li', {}, line(x)))) : null)));
 }
 function index(on) {
   if ($('index').hidden === !on) return; if (on) { atlas(false); ask(false); }
@@ -368,11 +405,11 @@ function index(on) {
 }
 $('spot').onclick = () => index($('index').hidden);
 
-/* ---- every group of the wiki in one sheet, under its area, with the sections of the one pressed beside them ---- */
+/* ---- every group of the wiki in one sheet, under its area ---- */
 const AREAS = [...Map.groupBy(GROUPS, g => g.area ?? g.group)].map(([name, groups], at) => ({name, groups, at, lone: !groups[0].area}));
 const total = g => g.size ?? new Set(g.sections.flatMap(s => s.tags.map(t => t[0]))).size;
 // The areas go to as many columns as fit, none broken in two, the longest placed first so that the columns end level.
-const room = () => narrow.matches ? 1 : innerWidth >= 1380 ? 5 : innerWidth >= 1140 ? 4 : 3;
+const room = () => narrow.matches ? 1 : innerWidth >= 1120 ? 5 : innerWidth >= 920 ? 4 : 3;
 function columns(n) {
   const cols = Array.from({length: n}, () => []), tall = c => c.reduce((sum, a) => sum + a.groups.length + (a.lone ? .6 : 1.6), 0);
   for (const a of n === 1 ? AREAS : AREAS.toSorted((a, b) => b.groups.length - a.groups.length)) cols.toSorted((a, b) => tall(a) - tall(b))[0].push(a);
@@ -381,7 +418,7 @@ function columns(n) {
 let drawnFor;
 function lay() {
   if (drawnFor === room()) return; drawnFor = room();
-  const entry = g => Object.assign(press({lang: tongue(g), onclick: () => enter(g)}, el('span', {textContent: g.group}), el('small', {textContent: number(total(g))})), {of: g});
+  const entry = g => Object.assign(press({lang: tongue(g), onpointerdown: () => warm(g, g.sections[0]), onclick: () => { atlas(false); pass(g); }}, el('span', {textContent: g.group}), el('small', {textContent: number(total(g))})), {of: g});
   $('areas').replaceChildren(...columns(drawnFor).map(c => el('div', {className: 'column'}, ...c.map(a => {
     if (a.lone) return el('div', {className: 'area lone'}, entry(a.groups[0]));
     const items = el('ul', {id: `area-${a.at}`, hidden: narrow.matches}, ...a.groups.map(g => el('li', {}, entry(g))));
@@ -393,28 +430,18 @@ function unfold(b, on) {
   const y = b.getBoundingClientRect().top; for (const x of $('areas').querySelectorAll('h2 button')) { const open = x === b && on; x.setAttribute('aria-expanded', open); $(x.getAttribute('aria-controls')).hidden = !open; }
   $('atlas').scrollTop += b.getBoundingClientRect().top - y;
 }
-let seen = null; // the group whose sections are listed
-const lists = g => !narrow.matches && g.sections.length > 1;
-function list(g, soft) {
-  if (seen === g) return; seen = g;
-  for (const b of $('areas').querySelectorAll('button')) if (b.of) { b.classList.toggle('seen', b.of === g); if (lists(b.of)) b.setAttribute('aria-expanded', b.of === g); b.tabIndex = b.of === g || narrow.matches ? 0 : -1; }
-  $('pane').replaceChildren(press({className: 'name', onclick: () => through(g)}, el('b', {lang: tongue(g), textContent: g.group}), el('small', {textContent: many(total(g))}), icon(RIGHT)), g.sections.length > 1 ? outline(g, s => { atlas(false); visit(g, s); $('menu').focus({preventScroll: true}); }) : ''); $('pane').scrollTop = 0; mark();
-  warm(g, g.sections[0]); if (soft && !still.matches) for (const e of $('pane').children) e.animate({opacity: [.4, 1]}, {duration: 120, easing: EASE});
-}
-const through = g => { atlas(false); pass(g); };
-// Pressing a group lists its sections and pressing it again opens it; one with nothing to list opens at once.
-function enter(g) { if (seen === g || !lists(g)) through(g); else list(g, true); }
 function atlas(on) {
   if ($('atlas').hidden === !on) return; if (on) { index(false); ask(false); lay(); }
   $('atlas').hidden = !on; $('menu').setAttribute('aria-expanded', on); document.documentElement.classList.toggle('mapping', on); if (!on) return;
-  const home = GROUPS.includes(group) ? group : HOME; seen = null; list(home);
+  const home = GROUPS.includes(group) ? group : HOME;
   const b = [...$('areas').querySelectorAll('button')].find(b => b.of === home); for (const x of $('areas').querySelectorAll('button')) if (x.of) x.setAttribute('aria-current', x === b);
   if (narrow.matches) { const h = b.closest('.area').querySelector('h2 button'); if (h) unfold(h, true); }
   b.scrollIntoView({block: 'nearest'}); b.focus({preventScroll: true});
 }
 $('menu').onclick = () => atlas($('atlas').hidden);
 matchMedia('(min-width:780px)').addEventListener('change', () => { index(false); atlas(false); });
-$('areas').addEventListener('focusin', e => { if (e.target.of && e.target.matches(':focus-visible')) list(e.target.of); });
+// Tab leaves the sheet from the group the arrows went to.
+$('areas').addEventListener('focusin', e => { if (e.target.of && !narrow.matches) for (const b of $('areas').querySelectorAll('button')) b.tabIndex = b === e.target ? 0 : -1; });
 $('atlas').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#atlas,#menu')) atlas(false); });
 $('index').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#index,#spot')) index(false); });
 addEventListener('pointerdown', e => { if (!e.target.closest('#index,#spot')) index(false); if (!e.target.closest('#atlas,#menu')) atlas(false); if (!e.target.closest('.who,.people')) ask(false); });
@@ -517,9 +544,9 @@ addEventListener('keydown', e => {
     return;
   }
   if (!$('atlas').hidden && $('atlas').contains(e.target) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const box = e.target.closest('#areas,#pane'), all = [...box.querySelectorAll('button')].filter(b => b.offsetParent), i = all.indexOf(e.target), cols = [...$('areas').children], c = cols.indexOf(e.target.closest('.column')), top = e.target.getBoundingClientRect().top;
-    // Sideways: the entry at the same height of the next column, and the sections after the last one.
-    const beside = d => box === $('pane') ? d < 0 && $('areas').querySelector('.seen') : cols[c + d] ? [...cols[c + d].querySelectorAll('button')].sort((a, b) => Math.abs(a.getBoundingClientRect().top - top) - Math.abs(b.getBoundingClientRect().top - top))[0] : d > 0 && ($('pane').querySelector('li button') ?? $('pane').querySelector('button'));
+    const all = [...$('areas').querySelectorAll('button')].filter(b => b.offsetParent), i = all.indexOf(e.target), cols = [...$('areas').children], c = cols.indexOf(e.target.closest('.column')), top = e.target.getBoundingClientRect().top;
+    // Sideways: the entry at the same height of the next column.
+    const beside = d => cols[c + d] && [...cols[c + d].querySelectorAll('button')].sort((a, b) => Math.abs(a.getBoundingClientRect().top - top) - Math.abs(b.getBoundingClientRect().top - top))[0];
     const to = {ArrowDown: () => all[i + 1], ArrowUp: () => all[i - 1], ArrowRight: () => !narrow.matches && beside(1), ArrowLeft: () => !narrow.matches && beside(-1), Home: () => all[0], End: () => all.at(-1)}[e.key]; if (!to) return;
     e.preventDefault(); const next = to(); if (next) next.focus(); return;
   }
@@ -542,8 +569,9 @@ new ResizeObserver(measure).observe($('stage'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('barred').hidden ? '0px' : `${$('barred').offsetHeight + 12}px`)).observe($('barred'));
 tight.addEventListener('change', () => stage());
 new ResizeObserver(() => document.documentElement.style.setProperty('--foot', `${$('tray').offsetHeight}px`)).observe($('tray'));
-narrow.addEventListener('change', () => { const on = !$('people').hidden, was = mates.open; mates.close(); stage(); ask(on); if (was) $('stage').querySelector('.parts [aria-pressed=true], .mates h2 button')?.focus({preventScroll: true}); lens(narrow.matches && $('find').value !== ''); });
-addEventListener('resize', () => { if (!$('atlas').hidden && drawnFor !== room()) atlas(false); fold(); ends(); here = null; spy(); });
+narrow.addEventListener('change', () => { const on = !$('people').hidden, was = mates.open; mates.close(); stage(); ask(on); if (was) $('stage').querySelector('.parts [aria-pressed=true], .mates h2 button')?.focus({preventScroll: true}); lens(narrow.matches && $('find').value !== '');  if (group) { snug(); centred = null; tabs(); } });
+let across = innerWidth; addEventListener('resize', () => { if (!$('atlas').hidden && drawnFor !== room()) atlas(false); fold(); ends(); if (across !== innerWidth) { across = innerWidth; centred = null; index(false); } here = null; spy(); });
+document.fonts?.addEventListener('loadingdone', () => { fold(); if (group) { snug(); tabs(); } });
 stage(); show(HOME); opening = false; if (named() !== group) pass(named(), true); else when([one], stage);
 if (waited) $('stage').querySelector('h1').focus({preventScroll: true});
 if ($('find').value.trim()) $('find').oninput();   // typed while this loaded
