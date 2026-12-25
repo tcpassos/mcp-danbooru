@@ -1,9 +1,11 @@
-"""What a machine rented by tagbook_pod.py runs: a ComfyUI with the model, behind a token, that
+"""What a machine rented by pods.py runs: a ComfyUI with the model, behind a token, that
 does not outlive its use.
 
 It ends its own pod when nobody asked it anything for IDLE minutes, when it could not be made
 ready, and when its time is over. Nothing has to stay awake for that: not the agent that rented it,
 nor the computer it did it from.
+
+Only the standard library here, and what pods.py sends with it.
 """
 from __future__ import annotations
 
@@ -77,12 +79,12 @@ class Door(http.server.BaseHTTPRequestHandler):
 
 def prepare(comfyui: Path) -> subprocess.Popen:
     """ComfyUI, running with its model."""
-    here = Path(__file__).resolve().parent
+    repo = Path(__file__).resolve().parents[1]
     run("git", "clone", "-q", "--depth", "1", "--branch", os.environ["COMFYUI"],
         "https://github.com/Comfy-Org/ComfyUI.git", str(comfyui))
     say("ComfyUI is here; installing what it uses, and the model")
-    models = subprocess.Popen([sys.executable, "-u", str(here / "comfyui_models.py"), str(comfyui)],
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    models = subprocess.Popen([sys.executable, "-u", "-m", f"{__package__}.model", str(comfyui),
+                               str(repo / "pictures.toml")], cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     # The image has the torch of its card: pip must not put another over it.
     kept = comfyui / "kept.txt"
     kept.write_text("".join(f"{each.name}=={each.version}\n" for each in metadata.distributions()

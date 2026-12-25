@@ -7,7 +7,7 @@ called before and until when. With that, `check_tags` answers for any date.
 It reads every tag of the indexed categories (general, series, character), every alias, also
 those that no longer hold, and when tags were retired. Then:
 
-- a tag in use is indexed with today's number of posts (`--min-posts`, default 1);
+- a tag in use is indexed with today's number of posts;
 - a tag that was renamed leaves the list and becomes a former name of the new one, with the day
   of the change and the posts it last had (`china_dress` became `qipao` on 2026-07-22);
 - a tag that Danbooru retired (`black_footwear`) stays, with the day it was retired and the
@@ -21,38 +21,21 @@ It rewrites:
                                         "aliases": {name: [tag, since, created, posts]},
                                         "past_aliases": [[name, tag, since, until], ...]}
                                        Days are YYYY-MM-DD. `retired` is there only for a retired
-                                       tag, and "" when its day is not known. The posts of an alias are the ones it had as a tag of
-                                       this index, or 0.
+                                       tag, and "" when its day is not known. The posts of an alias
+                                       are the ones it had as a tag of this index, or 0.
   data/danbooru_tags.csv               the same tags, with their aliases
-  data/vocabulary/danbooru/info.json   gains `snapshot` (date, source, min_posts)
 
-and then runs, in this order, what is built on that list:
+and the date in info.json, which comes after all that is built on the index (tags.py).
+characters.jsonl has no source to be read again: the report counts the new characters it does not
+describe.
 
-  scripts/build_groups.py     the wiki's tag groups
-  scripts/build_tag_vocab.py  the descriptions and the suggest_tags embeddings, which take
-                              the general tags with enough posts to be good suggestions
-  scripts/build_related.py    the tags used together
-
-Not refreshed here: taxonomy.json (scripts/build_taxonomy.py, run on its own and read its
-diff) and characters.jsonl, which has no source that can be refreshed this way. The report
-counts the new characters it does not describe.
-
-Run it from a home connection: Danbooru sits behind Cloudflare, which often turns away cloud
-servers. It reads the public API, one request per second (about 12 minutes); the steps after it
-read the wiki and download the posts (5 GB, once).
-
-    uv run --extra build python scripts/refresh_snapshot.py --dry-run --report report.md
-    uv run --extra build python scripts/refresh_snapshot.py --report report.md
-
-Read the report (it makes a good pull request description) and the diff before committing.
+It reads the public API, one request per second, about 12 minutes.
 """
 from __future__ import annotations
 
-import argparse
 import csv
 import datetime as dt
 import json
-import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -62,9 +45,9 @@ from pathlib import Path
 
 import httpx
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-VOCAB = DATA / "vocabulary" / "danbooru"
+from .errors import Wrong
+from .paths import DATA, VOCAB
+
 TAGS_JSON = VOCAB / "tags.json"
 INFO_JSON = VOCAB / "info.json"
 TAGS_CSV = DATA / "danbooru_tags.csv"
@@ -84,10 +67,6 @@ MIN_POSTS = 1
 CATEGORIES = {0: "general", 3: "series", 4: "character"}
 
 
-class RefreshError(RuntimeError):
-    """The API could not be read; the message says why and what to do."""
-
-
 # --------------------------------------------------------------------------- fetching
 
 def fetch_all(client: httpx.Client, path: str, params: dict[str, str],
@@ -102,14 +81,14 @@ def fetch_all(client: httpx.Client, path: str, params: dict[str, str],
         query = dict(params, limit=str(PAGE), page=f"b{before}")
         response = _get(client, path, query, delay)
         if response.status_code in (403, 503):
-            raise RefreshError(
+            raise Wrong(
                 f"Danbooru refused the request (HTTP {response.status_code}). It often turns "
                 "away cloud servers; run this from a home connection.")
         if response.status_code != 200:
-            raise RefreshError(f"{path} answered HTTP {response.status_code}: {response.text[:200]}")
+            raise Wrong(f"{path} answered HTTP {response.status_code}: {response.text[:200]}")
         page = response.json()
         if not isinstance(page, list):
-            raise RefreshError(f"{path} answered something that is not a list: {str(page)[:200]}")
+            raise Wrong(f"{path} answered something that is not a list: {str(page)[:200]}")
         records.extend(page)
         print(f"  {path}: {len(records)} records", file=sys.stderr)
         if len(page) < PAGE:
@@ -123,11 +102,11 @@ def _get(client: httpx.Client, path: str, query: dict[str, str], delay: float) -
         try:
             response = client.get(path, params=query)
         except httpx.HTTPError as exc:
-            raise RefreshError(f"could not reach {API}: {exc}") from None
+            raise Wrong(f"could not reach {API}: {exc}") from None
         if response.status_code != 429:
             return response
         time.sleep(delay * 5 * (attempt + 1))
-    raise RefreshError(f"{path}: Danbooru kept asking to slow down (HTTP 429); try again later")
+    raise Wrong(f"{path}: Danbooru kept asking to slow down (HTTP 429); try again later")
 
 
 NAMES_PER_REQUEST = 50   # names asked for at once by `search[name_comma]`
@@ -249,8 +228,10 @@ def read_snapshot(path: Path = TAGS_JSON) -> Snapshot:
     return Snapshot(tags=data["tags"], aliases=data["aliases"], past_aliases=data["past_aliases"])
 
 
-def write(snapshot: Snapshot, min_posts: int, today: dt.date) -> None:
-    TAGS_JSON.write_text(json.dumps(asdict(snapshot), ensure_ascii=False), encoding="utf-8")
+def write(snapshot: Snapshot) -> None:
+    part = TAGS_JSON.with_suffix(".part")   # a run cut short leaves the list before, which the next one needs
+    part.write_text(json.dumps(asdict(snapshot), ensure_ascii=False), encoding="utf-8")
+    part.replace(TAGS_JSON)
 
     by_tag: dict[str, list[str]] = defaultdict(list)
     for name, (tag, *_) in snapshot.aliases.items():
@@ -261,8 +242,11 @@ def write(snapshot: Snapshot, min_posts: int, today: dt.date) -> None:
         for name, category, posts, *_ in snapshot.tags:
             out.writerow([name, category, posts, ",".join(by_tag.get(name, []))])
 
+
+def write_date(today: dt.date) -> None:
+    """The day the index is of. Last, when everything built on it is there too."""
     info = json.loads(INFO_JSON.read_text(encoding="utf-8"))
-    info["snapshot"] = {"date": today.isoformat(), "source": API, "min_posts": min_posts}
+    info["snapshot"] = {"date": today.isoformat(), "source": API, "min_posts": MIN_POSTS}
     INFO_JSON.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -311,50 +295,15 @@ def report(old: Snapshot, new: Snapshot, today: dt.date, *, described: set[str],
     ]) + "\n"
 
 
-# --------------------------------------------------------------------------- main
-
-def rebuild() -> None:
-    """Everything built on the tag list. The descriptions cover the tags of the groups, so
-    the groups come first."""
-    for script in ("build_groups.py", "build_tag_vocab.py", "build_related.py"):
-        print(f"Running {script} ...", file=sys.stderr)
-        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, cwd=ROOT)
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--dry-run", action="store_true", help="fetch and report, write nothing")
-    parser.add_argument("--report", type=Path, help="also write the report (markdown) here")
-    parser.add_argument("--min-posts", type=int, default=MIN_POSTS,
-                        help=f"smallest post count a tag needs to be indexed (default {MIN_POSTS})")
-    args = parser.parse_args(argv)
-
-    today = dt.date.today()
+def run(dry_run: bool = False) -> str:
+    """Reads the tags and the aliases again, and says what changed."""
     old = read_snapshot()
     print(f"Reading {API} ...", file=sys.stderr)
-    try:
-        with httpx.Client(base_url=API, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
-            read = fetch(client, (tag[0] for tag in old.tags))
-    except RefreshError as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
+    with httpx.Client(base_url=API, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+        read = fetch(client, (tag[0] for tag in old.tags))
     if not read.tags or not read.aliases:
-        print("error: the API returned no tags or no aliases; nothing written", file=sys.stderr)
-        return 1
-
-    new = build(read, old, args.min_posts)
-    text = report(old, new, today, described=_character_entries())
-    print(text)
-    if args.report:
-        args.report.write_text(text, encoding="utf-8")
-    if args.dry_run:
-        return 0
-
-    write(new, args.min_posts, today)
-    rebuild()
-    print("Done. Read the report and `git diff --stat` before committing.", file=sys.stderr)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+        raise Wrong("the API returned no tags or no aliases; nothing was written")
+    new = build(read, old)
+    if not dry_run:
+        write(new)
+    return report(old, new, dt.date.today(), described=_character_entries())

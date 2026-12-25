@@ -1,22 +1,16 @@
-"""scripts/refresh_snapshot.py: paging, what the snapshot keeps, and the report.
+"""The index of the tags, index.py: paging, what the snapshot keeps, and the report.
 
 Offline: the Danbooru API is replaced by httpx.MockTransport.
 """
 from __future__ import annotations
 
 import datetime as dt
-import importlib.util
-import sys
-from pathlib import Path
 
 import httpx
 import pytest
 
-_PATH = Path(__file__).resolve().parents[1] / "scripts" / "refresh_snapshot.py"
-_spec = importlib.util.spec_from_file_location("refresh_snapshot", _PATH)
-refresh = importlib.util.module_from_spec(_spec)
-sys.modules[_spec.name] = refresh  # dataclasses look their module up here
-_spec.loader.exec_module(refresh)
+from tagbook_tools import index as refresh
+from tagbook_tools.errors import Wrong
 
 
 def _client(handler) -> httpx.Client:
@@ -68,7 +62,7 @@ def test_fetch_reads_every_tag_and_alias_whatever_its_state():
 @pytest.mark.parametrize("status", [403, 503])
 def test_a_refusal_says_to_run_from_home(status):
     with _client(lambda request: httpx.Response(status, text="cf")) as client:
-        with pytest.raises(refresh.RefreshError, match="home connection"):
+        with pytest.raises(Wrong, match="home connection"):
             refresh.fetch_all(client, "/tags.json", {}, delay=0)
 
 
@@ -148,7 +142,9 @@ def test_write_produces_files_the_server_loads(tmp_path, monkeypatch):
     monkeypatch.setattr(refresh, "TAGS_CSV", tmp_path / "danbooru_tags.csv")
     snap = refresh.Snapshot(tags=[["hatsune_miku", 4, 900, "2013-02-28"], ["solo", 0, 500, "2013-02-28"]],
                             aliases={"miku": ["hatsune_miku", "2014-01-01", "2013-02-28", 0]})
-    refresh.write(snap, 10, dt.date(2026, 12, 21))
+    refresh.write(snap)
+    assert '2026' not in (root / "info.json").read_text(encoding="utf-8")   # the date comes after all the rest
+    refresh.write_date(dt.date(2026, 12, 21))
     assert refresh.read_snapshot(root / "tags.json") == snap
 
     loaded = vocab.load(tmp_path, "danbooru")
@@ -157,4 +153,4 @@ def test_write_produces_files_the_server_loads(tmp_path, monkeypatch):
     assert (tmp_path / "danbooru_tags.csv").read_text(encoding="utf-8").splitlines() == [
         "tag,category,count,alias", "hatsune_miku,4,900,miku", "solo,0,500,"]
     info = (root / "info.json").read_text(encoding="utf-8")
-    assert '"date": "2026-12-21"' in info and '"min_posts": 10' in info
+    assert '"date": "2026-12-21"' in info and '"min_posts": 1' in info

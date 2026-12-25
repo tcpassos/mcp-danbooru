@@ -8,6 +8,12 @@ resolution-markers = [
     "python_full_version < '3.12'",
 ]
 
+[manifest]
+members = [
+    "mcp-danbooru",
+    "tagbook-tools",
+]
+
 [[package]]
 name = "annotated-doc"
 version = "0.0.4"
@@ -554,42 +560,27 @@ dependencies = [
     { name = "numpy" },
 ]
 
-[package.optional-dependencies]
-build = [
-    { name = "huggingface-hub" },
-    { name = "pyarrow" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
+[package.dev-dependencies]
 dev = [
-    { name = "httpx" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
-]
-pictures = [
-    { name = "huggingface-hub" },
-    { name = "pillow" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "tagbook-tools" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastembed", specifier = ">=0.3" },
     { name = "httpx", specifier = ">=0.27.0" },
-    { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27.0" },
-    { name = "huggingface-hub", marker = "extra == 'build'", specifier = ">=0.20" },
-    { name = "huggingface-hub", marker = "extra == 'pictures'", specifier = ">=1.0" },
     { name = "mcp", extras = ["cli"], specifier = ">=1.27,<2" },
     { name = "numpy", specifier = ">=1.24" },
-    { name = "pillow", marker = "extra == 'pictures'", specifier = ">=11.3" },
-    { name = "pyarrow", marker = "extra == 'build'", specifier = ">=15" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=0.24" },
-    { name = "scipy", marker = "extra == 'build'", specifier = ">=1.11" },
-    { name = "scipy", marker = "extra == 'pictures'", specifier = ">=1.11" },
 ]
-provides-extras = ["dev", "build", "pictures"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8.0" },
+    { name = "pytest-asyncio", specifier = ">=0.24" },
+    { name = "tagbook-tools", editable = "tools" },
+]
 
 [[package]]
 name = "mdurl"
@@ -1682,6 +1673,34 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/25/44/ec35f1b6e83094b997da438a02c8c9b0ade2b1e84cfc48bd4656780760a6/starlette-1.2.1.tar.gz", hash = "sha256:9b9b5ebb992e67d6093741e63c2f59e4f6fff986f81163c087867bd7b924b3f6", size = 2701854, upload-time = "2026-05-31T01:07:51.847Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1c/54/196d0c1db10af76baa4f64894448505d60d3cdf70ef92cbb35f46a4e4c71/starlette-1.2.1-py3-none-any.whl", hash = "sha256:4de0082d08c8f6764a85a54cf1120d6939507a19905c7768acad2a9f875d2b89", size = 73350, upload-time = "2026-05-31T01:07:50.09Z" },
+]
+
+[[package]]
+name = "tagbook-tools"
+version = "0"
+source = { editable = "tools" }
+dependencies = [
+    { name = "fastembed" },
+    { name = "httpx" },
+    { name = "huggingface-hub" },
+    { name = "mcp-danbooru" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pyarrow" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastembed", specifier = ">=0.3" },
+    { name = "httpx", specifier = ">=0.27.0" },
+    { name = "huggingface-hub", specifier = ">=1.0" },
+    { name = "mcp-danbooru", editable = "." },
+    { name = "numpy", specifier = ">=1.24" },
+    { name = "pillow", specifier = ">=11.3" },
+    { name = "pyarrow", specifier = ">=15" },
+    { name = "scipy", specifier = ">=1.11" },
 ]
 
 [[package]]

@@ -17,7 +17,7 @@ Character data comes from the [booru-characters](https://huggingface.co/datasets
 
 `suggest_tags` finds the Danbooru tags for an idea said in plain English ("holding back tears", "camera angled low looking up"), and says what each one means and how many posts have it. It adds up three signals: the words of the idea in a tag's name, its Danbooru aliases and its wiki description (BM25), the similarity of the idea to that description (embeddings), and how common the tag is. `kind` (such as `expression` or `pose`) puts the tags filed under it first and leaves out those filed under another; most tags are filed under none, and these stay.
 
-The embeddings and the shortened descriptions are precomputed into `data/tag_vocab/` (regenerate with `scripts/build_tag_vocab.py`); at runtime only the query is embedded. `scripts/eval_tag_vocab.py` measures the search on 98 ideas; run it before and after changing anything here.
+The embeddings and the shortened descriptions are precomputed into `data/tag_vocab/` (by `tagbook tags`, [below](#keeping-it-up-to-date)); at runtime only the query is embedded. `tests/eval_tag_vocab.py` measures the search on 98 ideas; run it before and after changing anything here.
 
 **Credits / attribution**
 
@@ -27,18 +27,13 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 ## Tag index (`check_tags`, `search_tags`)
 
-`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags, with their aliases and former names), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki dropped since the last build is kept while the index still has it.
+`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags, with their aliases and former names), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. The taxonomy comes from sections of the wiki's tag-group pages, chosen by hand in `PAGES` of `tools/src/tagbook_tools/taxonomy.py`. When one of those sections is gone from the wiki, the update stops before writing it, and `tagbook tags --only taxonomy --discover` shows what the sections are called now. A tag the wiki dropped is kept while the index still has it.
 
 ### Tag groups (`browse_tags`)
 
 `groups.json` holds the tag groups of the Danbooru wiki, in the areas its [index](https://danbooru.donmai.us/wiki_pages/tag_groups) files them under and with the levels of its pages: sections inside sections, and tags listed below another tag (`glaring` below `angry`), which can be kinds of it or details that go with it. A tag is in every group and section that lists it, unlike in the taxonomy, which gives each tag one kind. Asked about one tag, `browse_tags` also says what it means, from `data/tag_vocab/descriptions.json`, which covers the tags of the groups however rare they are.
 
-```bash
-uv run python scripts/build_groups.py --dry-run   # only the report
-uv run python scripts/build_groups.py
-```
-
-A group the wiki adds later comes in with the next run, and the report names it. Run `uv run --extra build python scripts/build_tag_vocab.py --descriptions` afterwards, so that its tags have their meanings. Only tags of the index are kept, so run it again after refreshing the snapshot.
+A group the wiki adds later comes in with the next update, and the report names it.
 
 ### Names and dates
 
@@ -54,37 +49,50 @@ The index follows Danbooru as it is today, and every tool answers with today's n
 
 The date belongs to the model, so it is for the model's guide to say, and for the agent to pass when it checks the tags of a prompt, as the last step. A model may follow the new name just as well, so compare a few pictures before asking for the date. Two limits: Danbooru records that a tag was renamed, not that it was split in two; and the post count is always today's.
 
-### Refreshing the tag snapshot
-
-`scripts/refresh_snapshot.py` reads the Danbooru API and brings the index up to today: tags that are new, renamed (the former name becomes an alias, with the day) or retired (the tag stays, with the day). No tag the index had is lost; an alias goes when Danbooru deletes it. The report lists the three.
-
-It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then runs what is built on them: `build_groups.py`, `build_tag_vocab.py` and `build_related.py`. Two files stay as they are: `taxonomy.json`, which is rebuilt on its own with `build_taxonomy.py`, and `characters.jsonl`, whose tags the server reads by the names of today, and whose missing characters the report counts.
-
-```bash
-uv run --extra build python scripts/refresh_snapshot.py --dry-run --report report.md
-uv run --extra build python scripts/refresh_snapshot.py --report report.md
-```
-
-Run it from a home connection: Danbooru's Cloudflare often turns away cloud servers. Use the report as the pull request description, and tag a release after the merge.
-
 ### Tags used together (`get_related_tags`)
 
-`related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post of the file below. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked); a tag newer than it has no related tags until the file is changed for a newer one. A tag Danbooru retired or emptied keeps the related tags it had.
+`related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post of the file below. Two tags need only 3 posts in common, so rare tags have related tags too. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked); a tag newer than it has no related tags until the file is changed for a newer one. A tag Danbooru retired or emptied keeps the related tags it had.
 
-### Tagbook page data
+## Keeping it up to date
 
-`scripts/build_tagbook.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `tagbook/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
+One command, `tagbook`, updates the tags, the page and the pictures. Run it from a clone of this repository, with [uv](https://docs.astral.sh/uv/). Start with:
 
 ```bash
-uv run --extra build python scripts/build_tagbook.py build/tagbook                               # the same data again
-uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh --report report.md  # with what is new on Danbooru
+uv run tagbook status
 ```
 
-It needs about 12 GB of memory. Read the report and the diff of `data/` and `tagbook/` before committing them.
+It changes nothing. It says what is out of date, and ends with the next step.
 
-A new tag shows its meaning and no picture, until one is drawn. A renamed one keeps its picture: `--refresh` also gives the sentences and the pictures the name of today.
+| Command | What it does | It needs | It takes |
+|---|---|---|---|
+| `tagbook status` | what is out of date, and the next step | nothing; online, it compares with what is published | seconds |
+| `tagbook tags` | reads Danbooru and updates all that comes from it | a home connection, 12 GB of memory | about 40 minutes |
+| `tagbook build` | applies the rules and makes the data of the page, without asking Danbooru anything | 9 GB of memory | 2 minutes |
+| `tagbook sentences` | lists the tags with no sentence; `add`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
+| `tagbook draw` | draws the missing pictures | ComfyUI | 9 s a picture on an RTX 3070 |
+| `tagbook publish` | shows what changes on Hugging Face, asks, and sends the pictures and the page | an account that can write there | minutes |
 
-The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook). `scripts/tagbook_publish.py page` sends the data and the page.
+Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook model` puts the model of the pictures in a ComfyUI. `--help` explains each one. In `tags`, `build`, `draw`, `publish` and `model`, `--dry-run` only says what would change.
+
+- **To update the tags:** `tags`, `build`, `publish`.
+- **To change a rule:** edit `tagbook/rules.toml`, look at who enters and leaves with `build --dry-run`, then `build`, `draw`, which also takes the pictures of the tags that left off the list, and `publish`.
+- **To draw new tags:** write their sentences, then `draw`, `build` and `publish`.
+
+`tags` and `build` use a file with the tags of every post (5 GB, downloaded once). The code is in [`tools/`](tools), a package of its own that installing the server does not bring.
+
+### What `tagbook tags` updates
+
+It brings the index up to today: tags that are new, renamed (the former name becomes an alias, with the day) or retired (the tag stays, with the day). No tag the index had is lost; an alias goes when Danbooru deletes it. Then come, in this order, the groups of the wiki, the kinds of the tags, what they mean, the tags used together and what only the Tagbook uses. `characters.jsonl` stays as it is: the server reads its tags by the names of today, and the report counts the characters it lacks.
+
+It starts only when `data/` and `tagbook/` have nothing uncommitted, so that a run that fails can be undone. If it stops halfway, `status` says how to go on or go back. `--only` runs one part (after `index`, all the others have to follow), and `--dry-run` reads the tags and only says what would change. The report stays in `build/tags.md`: read it and the diff before committing, use it as the pull request description, and tag a release after the merge. Run it from a home connection: Danbooru's Cloudflare often turns away cloud servers.
+
+### Tagbook page
+
+`tagbook build` makes the data of a page that shows the tags that involve people by group, with their meaning and what they go with. The same commit gives the same bytes, and the fingerprint it prints tells whether two builds agree.
+
+A new tag shows its meaning and no picture, until one is drawn. A renamed one keeps its picture: `tagbook tags` also gives the sentences and the pictures the name of today.
+
+The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook).
 
 **In a chat**, `open_tagbook` opens the same page as an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview): the package has `page/` inside, and `src/mcp_danbooru/tagbook_page.py` puts its files in one HTML document, with `page/chat.js`, which talks to the chat program. The page takes the chat's language and sends the choice to it. The data and the pictures come from the dataset, which the page's content policy names. Where the program does not let them load, the page gives the link to the public one.
 
@@ -98,23 +106,23 @@ include = { in = "people" }
 
 A tag goes down the list and the first rule it meets includes or excludes it; one that meets none is left out. The top of the file says what a rule can ask. As it is, a tag has to be used enough, not sexualize children and involve people: "holding laptop" enters, "laptop" does not. Which groups are about people is a list in the same file, with whole areas of the wiki (body, attire, sex) and single groups. A new group in another area stays out until it is added there; the report names the groups in no list.
 
-Change the file and run the script with `--dry-run` to see, in seconds, which tags enter and leave and by which rule. Three kinds of tags never get this far: characters and series in no group (`Tree` in `scripts/build_tagbook.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `scripts/refresh_snapshot.py`). None of this touches the search tools, which see every tag.
+After changing the file, `tagbook build --dry-run` says in seconds which tags enter and leave, and by which rule. Three kinds of tags never get this far: characters and series in no group (`Tree` in `page.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `index.py`). None of this touches the search tools, which see every tag.
 
 ### Tagbook pictures
 
 A tag is drawn from one sentence, which says what it looks like on anyone. The people, what they wear and the model are in [`tagbook/pictures.toml`](tagbook/pictures.toml); the sentences, one line a tag, in [`tagbook/sentences.txt`](tagbook/sentences.txt). A new person needs no new sentence.
 
 ```bash
-uv run python scripts/tagbook_sentences.py missing                  # the tags with no sentence, the most used first
-uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"  # what a tag looks like, in posts of Danbooru
-uv run python scripts/tagbook_sentences.py add lines.txt            # checks new lines and puts them in
-uv run --extra pictures python scripts/tagbook_pictures.py plan     # what is to be drawn, and why
-uv run --extra pictures python scripts/tagbook_pictures.py draw     # draws it with ComfyUI
+uv run tagbook sentences                    # the tags with no sentence, the most used first
+uv run tagbook sentences look "haramaki"    # what a tag looks like, in posts of Danbooru
+uv run tagbook sentences add lines.txt      # checks new lines and puts them in
+uv run tagbook draw --dry-run               # what is to be drawn, and why
+uv run tagbook draw                         # draws it with ComfyUI
 ```
 
-The model, with where each file comes from, is in `pictures.toml` too, and `scripts/comfyui_models.py <ComfyUI folder>` installs it. For many pictures, `scripts/tagbook_pod.py` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
+The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
 
-Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `scripts/tagbook_publish.py` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). Tags that Danbooru files as sexual get no sentence and no picture.
+Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `tagbook publish` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). Tags that Danbooru files as sexual get no sentence and no picture.
 
 **With an AI agent**, ask it to "update the tags and generate the new pictures". The steps, and the guide for writing a sentence, are the skill in [`.agents/skills/update-tagbook`](.agents/skills/update-tagbook/SKILL.md), which Claude Code, Codex, Cursor and others find by themselves.
 
@@ -159,6 +167,8 @@ cd mcp-danbooru
 pip install -e .
 mcp-danbooru
 ```
+
+With uv, `uv run --no-dev mcp-danbooru` runs it without installing what [keeps the data up to date](#keeping-it-up-to-date).
 
 ## MCP client configuration
 

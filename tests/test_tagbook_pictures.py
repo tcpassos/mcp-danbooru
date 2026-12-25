@@ -1,21 +1,19 @@
-"""The sentences of the Tagbook, and drawing them: scripts/tagbook_sentences.py and tagbook_pictures.py."""
+"""The sentences of the Tagbook, and drawing them: sentences.py and pictures.py."""
 from __future__ import annotations
 
 import io
 import json
 import re
-import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-import tagbook_pictures as pictures  # noqa: E402
-import tagbook_sentences as sentences  # noqa: E402
+from tagbook_tools import pictures, pods, sentences
+from tagbook_tools.cli import main
 
+ROOT = Path(__file__).resolve().parents[1]
 SKILL = "skills/update-tagbook/SKILL.md"
 
 
@@ -131,7 +129,7 @@ def test_missing_leaves_out_the_sexual_and_the_rare(kept):
 
 def add(kept, text: str) -> int:
     (kept / "new.txt").write_text(text, encoding="utf-8")
-    return sentences.main(["add", str(kept / "new.txt")])
+    return main(["sentences", "add", str(kept / "new.txt")])
 
 
 def test_add_puts_lines_in_order_or_adds_none(kept, capsys):
@@ -150,7 +148,7 @@ def test_add_puts_lines_in_order_or_adds_none(kept, capsys):
 @pytest.mark.parametrize("data, what", [("hat".encode("utf-16"), "not UTF-8"), (b"", "no lines")])
 def test_a_file_that_cannot_be_read_says_so(kept, capsys, data, what):
     (kept / "new.txt").write_bytes(data)
-    assert sentences.main(["add", str(kept / "new.txt")]) == 1
+    assert main(["sentences", "add", str(kept / "new.txt")]) == 1
     assert what in capsys.readouterr().err
 
 
@@ -239,22 +237,20 @@ class Fake(BaseHTTPRequestHandler):
 
 @pytest.fixture
 def run(kept, monkeypatch):
-    for library in ("PIL", "scipy"):
-        pytest.importorskip(library)
     Fake.asked, Fake.hole, Fake.says = [], False, []
     monkeypatch.setattr(pictures.time, "sleep", lambda seconds: None)
     monkeypatch.setattr(pictures, "AT_ONCE", 1)   # in order
     server = HTTPServer(("127.0.0.1", 0), Fake)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield lambda *args: pictures.main([*args, "--url", f"http://127.0.0.1:{server.server_port}",
-                                       "--folder", str(kept / "pictures")])
+    yield lambda *args: main(["draw", *args, "--url", f"http://127.0.0.1:{server.server_port}",
+                                "--folder", str(kept / "pictures")])
     server.shutdown()
     server.server_close()
 
 
 def test_draw_makes_what_is_missing_and_then_only_what_changed(run, kept, monkeypatch, capsys):
     from PIL import Image
-    assert run("draw") == 0   # not the beard: the young woman has none
+    assert run() == 0   # not the beard: the young woman has none
     found = pictures.manifest()
     assert {who: list(tags) for who, tags in found.items()} == {"anyone": ["sword"], "young-woman": ["hat"]}
     hat = found["young-woman"]["hat"]
@@ -265,26 +261,26 @@ def test_draw_makes_what_is_missing_and_then_only_what_changed(run, kept, monkey
     assert len(list((kept / "pictures" / "sheets").iterdir())) == 1
 
     drawn = len(Fake.asked)
-    assert run("draw") == 0 and len(Fake.asked) == drawn
+    assert run() == 0 and len(Fake.asked) == drawn
 
     add(kept, "hat | F | - | one | green | wears a blue hat.\n")
     capsys.readouterr()
-    assert run("plan") == 0 and "the sentence changed: 1 (hat)" in capsys.readouterr().out
-    assert run("draw") == 0 and len(Fake.asked) == drawn + 1
+    assert run("--dry-run") == 0 and "the sentence changed: 1 (hat)" in capsys.readouterr().out
+    assert run() == 0 and len(Fake.asked) == drawn + 1
 
     changed = json.loads(json.dumps(sentences.settings()))
     changed["people"]["young-woman"]["top"] = "a white shirt"
     changed["model"]["files"]["vae"]["name"] = "another"   # the name of a file does not make it another picture
     monkeypatch.setattr(sentences, "settings", lambda: changed)
-    assert run("plan") == 0 and "only with --look, the person or the model changed: 1" in capsys.readouterr().out
+    assert run("--dry-run") == 0 and "only with --look, the person or the model changed: 1" in capsys.readouterr().out
     changed["model"]["files"]["vae"]["name"] = "qwen_image_vae.safetensors"
-    assert run("draw") == 0 and len(Fake.asked) == drawn + 1
-    assert run("draw", "--look") == 0 and len(Fake.asked) == drawn + 2
+    assert run() == 0 and len(Fake.asked) == drawn + 1
+    assert run("--look") == 0 and len(Fake.asked) == drawn + 2
 
 
 def test_a_picture_the_cut_damages_is_drawn_on_the_other_color(run, capsys):
     Fake.hole = True
-    assert run("draw", "--only", "hat") == 0
+    assert run("--only", "hat") == 0
     assert [("green" if "green screen" in graph["prompt"]["inputs"]["text"] else "blue") for graph in Fake.asked] == [
         "green", "blue"]
     assert pictures.manifest()["young-woman"]["hat"]["side"] == ""
@@ -292,15 +288,15 @@ def test_a_picture_the_cut_damages_is_drawn_on_the_other_color(run, capsys):
 
 def test_what_fails_once_is_tried_again(run):
     Fake.says = ["lost", 500]
-    assert run("draw", "--only", "hat") == 0
+    assert run("--only", "hat") == 0
     Fake.says = ["error"]
-    assert run("draw", "--only", "sword") == 0
+    assert run("--only", "sword") == 0
     assert set(pictures.manifest()) == {"young-woman", "anyone"}
 
 
 def test_a_refused_workflow_stops_at_once(run, capsys):
     Fake.says = [400, "lost"]
-    assert run("draw") == 1
+    assert run() == 1
     assert "refused the workflow: no such node" in capsys.readouterr().err and Fake.says == ["lost"]
 
 
@@ -312,7 +308,7 @@ def test_three_failures_in_a_row_stop_the_run_and_what_was_drawn_has_its_sheet(r
     sentences.tags.cache_clear()
     add(kept, "".join(f"tie {i} | U | - | one | green | wears a red tie.\n" for i in range(6)))
     Fake.says = [None, None] + ["lost"] * 3
-    assert run("draw") == 1
+    assert run() == 1
     said = capsys.readouterr()
     assert "three failed in a row" in said.err and "6 left: run it again" in said.out and Fake.says == []
     assert sum(map(len, pictures.manifest().values())) == 2
@@ -324,28 +320,28 @@ def test_a_live_machine_draws_what_a_dead_one_could_not(run, kept, capsys, monke
     add(kept, "scarf | U | - | one | green | wears a red scarf.\nrare | F | - | one | green | wears a red mask.\n")
     dead = pictures.Comfy("http://127.0.0.1:9")
     kinds = ("diffusion_model", "lora", "text_encoder", "vae")
-    dead.files = lambda: dict.fromkeys(kinds, "x")   # it was there when the run began
-    machines = pictures.machines
+    machines, ready = pictures.machines, pictures.ready
+    monkeypatch.setattr(pictures, "ready", lambda comfy: dict.fromkeys(kinds, "x") if comfy is dead else ready(comfy))
     monkeypatch.setattr(pictures, "machines", lambda args: [dead, *machines(args)])
-    assert run("draw") == 0
+    assert run() == 0
     said = capsys.readouterr()
     assert "4 drawn, 0 failed" in said.out and "127.0.0.1:9" in said.err
 
 
 def test_what_comfyui_cannot_draw_is_left_behind(run, capsys):
     Fake.says = ["error", None, "error", "error"]   # the hat, the sword, and the hat again
-    assert run("draw") == 1
+    assert run() == 1
     assert "1 drawn, 1 failed: hat" in capsys.readouterr().out and Fake.says == []
 
 
 def test_drawing_with_no_pods_says_so(kept, monkeypatch, capsys):
-    monkeypatch.setattr(pictures.tagbook_pod, "KEPT", kept / "pod.json")
-    assert pictures.main(["preflight", "--pod"]) == 1
+    monkeypatch.setattr(pods, "KEPT", kept / "pod.json")
+    assert main(["draw", "--pod"]) == 1
     assert "no pods were rented" in capsys.readouterr().err
 
 
 def test_it_stops_by_itself(run, capsys):
-    assert run("draw", "--minutes", "0") == 1
+    assert run("--minutes", "0") == 1
     assert "2 left: run it again to go on" in capsys.readouterr().out and not Fake.asked
 
 
@@ -353,10 +349,9 @@ def test_a_model_that_is_not_there_is_named(run, monkeypatch, capsys):
     changed = json.loads(json.dumps(sentences.settings()))
     changed["model"]["files"]["vae"]["name"] = "another.safetensors"
     monkeypatch.setattr(sentences, "settings", lambda: changed)
-    assert run("preflight") == 0
     monkeypatch.setattr(pictures, "settings", lambda: changed)
-    assert run("preflight") == 1
-    assert "does not have another.safetensors: comfyui_models.py" in capsys.readouterr().err
+    assert run() == 1 and not Fake.asked
+    assert "does not have another.safetensors: `tagbook model" in capsys.readouterr().err
 
 
 def test_a_stopped_run_goes_on_from_there(run, kept, monkeypatch, capsys):
@@ -368,35 +363,35 @@ def test_a_stopped_run_goes_on_from_there(run, kept, monkeypatch, capsys):
         return make(comfy, files, job, folder)
 
     monkeypatch.setattr(pictures, "make", stopped)
-    assert run("draw") == 1
+    assert run() == 1
     assert "stopped" in capsys.readouterr().out and len(list((kept / "pictures" / "sheets").iterdir())) == 1
     monkeypatch.setattr(pictures, "make", make)
-    assert run("draw") == 0 and "1 drawn, 0 failed" in capsys.readouterr().out
+    assert run() == 0 and "1 drawn, 0 failed" in capsys.readouterr().out
 
 
 def test_a_picture_no_line_asks_for_leaves_the_list(run, kept, capsys):
-    assert run("draw") == 0
+    assert run() == 0
     add(kept, "hat | - | - | one | none | -\n")
     capsys.readouterr()
-    assert run("plan") == 0 and "takes them off the list: 1 (hat)" in capsys.readouterr().out
-    assert run("draw") == 0
+    assert run("--dry-run") == 0 and "takes them off the list: 1 (hat)" in capsys.readouterr().out
+    assert run() == 0
     assert pictures.manifest() == {"young-woman": {}, "anyone": pictures.manifest()["anyone"]}
 
 
 def test_again_draws_what_did_not_change(run):
-    assert run("draw") == 0
+    assert run() == 0
     drawn = len(Fake.asked)
-    assert run("draw", "--only", "hat", "--again") == 0 and len(Fake.asked) == drawn + 1
+    assert run("--only", "hat", "--again") == 0 and len(Fake.asked) == drawn + 1
 
 
 def test_no_disk_no_drawing(run, monkeypatch, capsys):
     monkeypatch.setattr(pictures, "free", lambda folder: 1.0)
-    assert run("draw") == 1
+    assert run() == 1
     assert "only 1.0 GB free" in capsys.readouterr().err and not Fake.asked
 
 
 def test_draw_refuses_more_than_was_agreed(run, capsys):
-    assert run("draw", "--up-to", "1") == 1
+    assert run("--up-to", "1") == 1
     assert "2 pictures to draw, more than 1" in capsys.readouterr().err and not Fake.asked
 
 
@@ -450,7 +445,7 @@ def test_look_leaves_a_sheet_of_posts_of_one_person_first(danbooru, capsys, tmp_
     hidden = {**a_post(5), "media_asset": {}}
     danbooru.found = [a_post(1, "2girls hat"), a_post(2, "solo hat"), a_post(3, "solo hat", artist="artist_2"),
                       a_post(4, "solo loli"), a_post(6, "2girls lolita_fashion hololive"), hidden]
-    assert sentences.main(["look", "shaka_sign"]) == 0
+    assert main(["sentences", "look", "shaka_sign"]) == 0
     said = capsys.readouterr().out
     assert sentences.meaning("shaka sign") in said and "often with: " in said
     assert re.findall(r"posts/(\d+)", said) == ["2", "1", "6"]
@@ -460,7 +455,7 @@ def test_look_leaves_a_sheet_of_posts_of_one_person_first(danbooru, capsys, tmp_
 def test_look_always_asks_for_general_posts(danbooru):
     """Also when there are too many to put in order, and it takes the newest."""
     danbooru.found, danbooru.too_many = [a_post(1)], True
-    assert sentences.main(["look", "smile"]) == 0
+    assert main(["sentences", "look", "smile"]) == 0
     assert danbooru.asked == ["smile rating:general order:score", "smile rating:general"]
 
 
@@ -468,15 +463,15 @@ def test_look_says_when_the_answer_is_broken(danbooru, monkeypatch, capsys):
     def broken(*_):
         raise ValueError("not JSON")
     monkeypatch.setattr(sentences, "posts_of", broken)
-    assert sentences.main(["look", "smile"]) == 1 and "could not get it from Danbooru" in capsys.readouterr().err
+    assert main(["sentences", "look", "smile"]) == 1 and "could not get it from Danbooru" in capsys.readouterr().err
 
 
 def test_look_without_posts_still_tells_the_meaning(danbooru, capsys):
-    assert sentences.main(["look", "haramaki"]) == 0
+    assert main(["sentences", "look", "haramaki"]) == 0
     assert "band of fabric" in (said := capsys.readouterr().out) and "sheet: none" in said
 
 
 @pytest.mark.parametrize("tag, why", [("no such tag here", "not a tag of the Tagbook"), ("sex", "filed as sexual")])
 def test_look_says_why_it_cannot(danbooru, capsys, tag, why):
-    assert sentences.main(["look", tag]) == 1
+    assert main(["sentences", "look", tag]) == 1
     assert why in capsys.readouterr().err

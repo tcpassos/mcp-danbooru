@@ -5,7 +5,7 @@
 # The people that `draw` draws. Adding one is a picture for almost every sentence.
 drawn = ["young-woman"]
 
-# Where scripts/tagbook_publish.py puts them, on Hugging Face, and the Space with the page.
+# Where `tagbook publish` puts them, on Hugging Face, and the Space with the page.
 dataset = "tcpassos/danbooru-tag-pictures"
 space = "tcpassos/tagbook"
 
@@ -26,7 +26,7 @@ cfg = 1.0
 sampler = "euler"
 scheduler = "simple"
 
-# The files. scripts/comfyui_models.py puts them in a ComfyUI, and checks that they are these.
+# The files. `tagbook model` puts them in a ComfyUI, and checks that they are these.
 [model.files.diffusion_model]
 name = "NovaAnimeAMV8029B.safetensors"         # https://civitai.com/models/3070047, v8.0:2.9B
 folder = "diffusion_models"
@@ -59,7 +59,7 @@ url = "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad
 sha256 = "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
 gigabytes = 0.25
 
-# The machine scripts/tagbook_pod.py rents on Runpod.
+# The machine `tagbook pods` rents on Runpod.
 [pod]
 card = "NVIDIA GeForce RTX 4090"
 image = "runpod/pytorch:3.1.1-cu1281-torch291-ubuntu2404"

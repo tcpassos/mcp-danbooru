@@ -9,24 +9,20 @@ the wiki's: titles inside titles, and tags listed below another tag.
 A page can still name a tag as it was before; it is kept under the name of the index, and one
 the index does not have is left out.
 
-    uv run python scripts/build_groups.py            write the file and print a report
-    uv run python scripts/build_groups.py --dry-run  only print the report
-
-One request per second, about two minutes. Read the diff before committing.
+One request per second, about two minutes.
 """
 from __future__ import annotations
 
 import json
 import re
-import sys
 import time
 from collections.abc import Callable
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_taxonomy import _NOT_TAGS, VOCAB, clean_header, fetch_page  # noqa: E402
+from mcp_danbooru import vocab
+from mcp_danbooru.vocab import tags_under, walk
 
-from mcp_danbooru.vocab import tags_under, walk  # noqa: E402
+from .paths import VOCAB
+from .taxonomy import _NOT_TAGS, clean_header, fetch_page
 
 INDEX = "tag_groups"
 
@@ -256,9 +252,8 @@ def build(bodies: dict[str, tuple[str, str]], tags: dict[str, str], aliases: dic
     return {"groups": groups, "explicit": sorted(explicit)}
 
 
-def main() -> None:
-    from mcp_danbooru import vocab
-
+def run(dry_run: bool = False) -> str:
+    """Reads the pages of the groups again, and says what they have."""
     known = vocab.default()
     listed, others = pages(fetch_page(INDEX))
     bodies = {}
@@ -271,22 +266,18 @@ def main() -> None:
     out = VOCAB / "groups.json"
     before = {g["name"] for g in json.loads(out.read_text(encoding="utf-8"))["groups"]} if out.is_file() else set()
     names = [g["name"] for g in groups]
-    for group in groups:
-        size = len(set(tags_under(group["under"])))
-        print(f"{group['area']}: {group['name']}, {size} tags in {sum(kind == 'name' for _, kind, _, _ in walk(group['under']))} sections")
-    print()
-    print("other lists of the index, not taken:", ", ".join(others) or "none")
     unlisted = {group for _, body in bodies.values() for group, page, _ in pages(body)[0]
                 if page.startswith("tag group:")} - {n for n, _, _ in listed}
-    print("linked from a group but not on the index:", ", ".join(sorted(unlisted)) or "none")
-    print("without any tag the index knows:", ", ".join(sorted(set(bodies) - set(names))) or "none")
-    if before:
-        print("new on the wiki:", ", ".join(n for n in names if n not in before) or "none")
-        print("gone from the wiki:", ", ".join(sorted(before - set(names))) or "none")
-    print("tags in a group:", len({t for g in groups for t in tags_under(g["under"])}))
-    if "--dry-run" not in sys.argv:
+    if not dry_run:
         out.write_text(json.dumps(built, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()
+    return "\n".join([
+        "## Tag groups", "",
+        *(f"- {g['area']}: {g['name']}, {len(set(tags_under(g['under'])))} tags in "
+          f"{sum(kind == 'name' for _, kind, _, _ in walk(g['under']))} sections" for g in groups), "",
+        *(f"{what}: {', '.join(which) or 'none'}" for what, which in (
+            ("Other lists of the index, not taken", others),
+            ("Linked from a group but not on the index", sorted(unlisted)),
+            ("Without any tag the index knows", sorted(set(bodies) - set(names))),
+            ("New on the wiki", [n for n in names if n not in before]),
+            ("Gone from the wiki", sorted(before - set(names))))),
+        f"Tags in a group: {len({t for g in groups for t in tags_under(g['under'])})}"]) + "\n"

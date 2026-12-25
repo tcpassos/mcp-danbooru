@@ -1,11 +1,5 @@
 """The sentences that draw the Tagbook's pictures: one line a tag, for every person.
 
-    uv run python scripts/tagbook_sentences.py missing --min-posts 1000 --limit 100
-    uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"
-    uv run python scripts/tagbook_sentences.py add block.txt
-    uv run python scripts/tagbook_sentences.py check
-    uv run python scripts/tagbook_sentences.py prompt "holding sword" --person young-man
-
 `missing` lists the tags of the Tagbook with no line yet, the most used first, with what they mean.
 `look` is for a tag whose meaning does not say what it looks like: it asks Danbooru for posts that
 have it, and leaves a sheet of them in build/look/. `add` checks a file of new or corrected lines
@@ -17,22 +11,19 @@ How to write a line: .agents/skills/update-tagbook/references/writing-sentences.
 """
 from __future__ import annotations
 
-import argparse
 import io
 import json
 import re
 import string
-import sys
 import time
 import tomllib
 from functools import cache
 from pathlib import Path
 
-from comfyui_models import Wrong
+from .errors import Wrong
+from .paths import BUILD, KEPT, SETTINGS
 
-ROOT = Path(__file__).resolve().parents[1]
-KEPT = ROOT / "tagbook"
-SENTENCES, SETTINGS, TAGS = KEPT / "sentences.txt", KEPT / "pictures.toml", KEPT / "tags.json"
+SENTENCES, TAGS = KEPT / "sentences.txt", KEPT / "tags.json"
 
 KEYS = ("tag", "frame", "gives", "who", "background", "sentence")
 FRAMES = {"F": "portrait", "U": "upper body", "C": "cowboy shot", "B": "full body", "L": "lower body",
@@ -231,7 +222,7 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
 
 @cache
 def tags() -> dict[str, dict]:
-    """The tags of the Tagbook, as scripts/build_tagbook.py left them."""
+    """The tags of the Tagbook, as `tagbook build` left them."""
     return json.loads(TAGS.read_text(encoding="utf-8"))
 
 
@@ -259,7 +250,7 @@ DANBOORU = "https://danbooru.donmai.us"
 #: Which posts `look` asks for, in the words of Danbooru's search. The only place that says it.
 WHICH_POSTS = "rating:general"
 AGENT = "mcp-danbooru-tagbook/1.0 (+https://github.com/tcpassos/mcp-danbooru)"
-LOOKED = ROOT / "build" / "look"
+LOOKED = BUILD / "look"
 DELAY = 1.0   # seconds between requests: polite to a public site
 
 
@@ -292,7 +283,7 @@ def posts_of(client, tag: str, count: int) -> list[dict]:
         raise Wrong(f"Danbooru answered HTTP {answer.status_code}"
                     + (": it often turns away cloud servers" if answer.status_code in (403, 503) else ""))
     words = tomllib.loads((KEPT / "rules.toml").read_text(encoding="utf-8"))["words"]["sexualized_children"]
-    never = re.compile(rf"\b({'|'.join(words)})\b", re.I)   # as build_tagbook.py reads them
+    never = re.compile(rf"\b({'|'.join(words)})\b", re.I)   # as page.py reads them
     found = [post for post in answer.json()
              if thumbnail(post) and not any(never.search(name.replace("_", " ")) for name in post["tag_string"].split())]
     found.sort(key=lambda post: "solo" not in post["tag_string"].split())
@@ -325,31 +316,9 @@ def look_sheet(client, tag: str, posts: list[dict]) -> Path:
     return file
 
 
-def main(argv: list[str] | None = None) -> int:
-    sys.stdout.reconfigure(encoding="utf-8")   # the console of Windows has another one
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    what = parser.add_subparsers(dest="what", required=True)
-    lack = what.add_parser("missing", help="the tags with no line yet")
-    lack.add_argument("--min-posts", type=int, default=1000)
-    lack.add_argument("--limit", type=int, default=100)
-    looking = what.add_parser("look", help="what a tag looks like, in posts of Danbooru")
-    looking.add_argument("tag")
-    looking.add_argument("--posts", type=int, default=6, choices=range(1, 13), metavar="1-12")
-    adding = what.add_parser("add", help="put the lines of a file in sentences.txt")
-    adding.add_argument("file", type=Path)
-    what.add_parser("check", help="what is wrong in sentences.txt")
-    show = what.add_parser("prompt", help="what is sent to the model")
-    show.add_argument("tag")
-    show.add_argument("--person", default="young-woman")
-    args = parser.parse_args(argv)
-    try:
-        return {"missing": _missing, "look": _look, "add": _add, "check": _check, "prompt": _prompt}[args.what](args)
-    except (Wrong, FileNotFoundError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
+# --------------------------------------------------------------------------- commands
 
-
-def _missing(args) -> int:
+def show_missing(args) -> int:
     found = missing(args.min_posts)
     print(f"# {len(found)} tags with {args.min_posts} posts or more have no line; here are {min(args.limit, len(found))}")
     print("# tag | posts | group | who has it (f, m or both) | what it means")
@@ -359,12 +328,8 @@ def _missing(args) -> int:
     return 0
 
 
-def _look(args) -> int:
+def look(args) -> int:
     import httpx
-    try:
-        import PIL  # noqa: F401  before anything is asked of the site
-    except ImportError as exc:
-        raise Wrong("this needs the pictures extra: uv run --extra pictures python ...") from exc
 
     tag = args.tag.replace("_", " ").strip().lower()
     if tag not in tags():
@@ -387,7 +352,7 @@ def _look(args) -> int:
     return 0
 
 
-def _add(args) -> int:
+def add(args) -> int:
     new = read(args.file)
     if not new:
         raise Wrong(f"{args.file} has no lines")
@@ -401,12 +366,13 @@ def _add(args) -> int:
         return 1
     kept = {item["tag"]: item for item in read()}
     changed = sum(item["tag"] in kept for item in new)
-    write(list((kept | {item["tag"]: item for item in new}).values()))
-    print(f"{len(new) - changed} lines added, {changed} replaced")
+    if not args.dry_run:
+        write(list((kept | {item["tag"]: item for item in new}).values()))
+    print(f"{len(new) - changed} lines {'to add' if args.dry_run else 'added'}, {changed} {'to replace' if args.dry_run else 'replaced'}")
     return 0
 
 
-def _check(args) -> int:
+def check(args) -> int:
     items = read()
     wrong = problems(items)
     if [item["tag"] for item in items] != sorted(item["tag"] for item in items):
@@ -416,13 +382,9 @@ def _check(args) -> int:
     return bool(wrong)
 
 
-def _prompt(args) -> int:
+def show_prompt(args) -> int:
     item = next((item for item in read() if item["tag"] == args.tag), None)
     if item is None or item["sentence"] == NONE:
         raise Wrong(f"{args.tag!r} has no sentence")
     print(prompt(item, args.person))
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

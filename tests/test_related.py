@@ -1,15 +1,10 @@
 """The tags-used-together table: how it is counted, written and read."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 import pytest
 
 from mcp_danbooru.related_tags import CooccurrenceIndex, pack, unpack
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 
 def test_pack_gives_back_the_same_numbers():
@@ -20,9 +15,7 @@ def test_pack_gives_back_the_same_numbers():
 
 @pytest.fixture
 def build():
-    pytest.importorskip("scipy")
-    pytest.importorskip("pyarrow")
-    import build_related
+    from tagbook_tools import related as build_related
     return build_related
 
 

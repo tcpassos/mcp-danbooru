@@ -1,11 +1,14 @@
-"""The model's files and the rented machines: scripts/comfyui_models.py, tagbook_pod.py and pod_server.py."""
+"""The model's files and the rented machines: model.py, pods.py and pod_server.py."""
 from __future__ import annotations
 
+import ast
 import base64
 import hashlib
 import io
 import json
+import os
 import struct
+import subprocess
 import sys
 import tarfile
 import threading
@@ -16,10 +19,10 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import comfyui_models  # noqa: E402
-import tagbook_pod as pod  # noqa: E402
-import pod_server  # noqa: E402
+from tagbook_tools import model, pod_server
+from tagbook_tools import pods as pod
+from tagbook_tools.cli import main
+from tagbook_tools.errors import Wrong
 
 # --------------------------------------------------------------------------- the files
 
@@ -63,31 +66,31 @@ def test_a_file_is_downloaded_checked_and_renumbered_once(served, capsys):
     file = {"name": "x.safetensors", "folder": "loras", "url": f"{url}/x", "sha256": hashlib.sha256(data).hexdigest(),
             "gigabytes": 0, "renumbered": "x-40.safetensors", "blocks": [0, 1, 3]}
     models = folder / "models"
-    comfyui_models.install(file, models, dry_run=True)
+    model.install(file, models, dry_run=True)
     assert not models.exists()
-    comfyui_models.install(file, models, dry_run=False)
+    model.install(file, models, dry_run=False)
     assert names_of((models / "x-40.safetensors").read_bytes()) == [
         "diffusion_model.blocks.0.a", "lora_unet_blocks_3_b", "final_layer.a"]
     (folder / "x").unlink()   # it is not asked for again, wherever the person keeps it
     (models / "mine").mkdir()
     (models / "x-40.safetensors").rename(models / "mine" / "x-40.safetensors")
-    comfyui_models.install(file, models, dry_run=False)
+    model.install(file, models, dry_run=False)
     assert "there: x-40.safetensors" in capsys.readouterr().out
 
 
 def test_another_file_under_that_address_is_not_kept(served):
     folder, url = served
     (folder / "x").write_bytes(b"other")
-    with pytest.raises(comfyui_models.Wrong, match="another sha256"):
-        comfyui_models.fetch(f"{url}/x", "0" * 64, folder / "models" / "x")
+    with pytest.raises(Wrong, match="another sha256"):
+        model.fetch(f"{url}/x", "0" * 64, folder / "models" / "x")
     assert list((folder / "models").iterdir()) == []
 
 
 def test_a_lost_connection_goes_on_from_there(served, monkeypatch, capsys):
     folder, url = served
-    monkeypatch.setattr(comfyui_models.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(model.time, "sleep", lambda seconds: None)
     (folder / "cut").write_bytes(b"0123456789")
-    comfyui_models.fetch(f"{url}/cut", hashlib.sha256(b"0123456789").hexdigest(), folder / "whole")
+    model.fetch(f"{url}/cut", hashlib.sha256(b"0123456789").hexdigest(), folder / "whole")
     assert (folder / "whole").read_bytes() == b"0123456789" and "trying again" in capsys.readouterr().out
 
 
@@ -135,7 +138,7 @@ def runpod(monkeypatch, tmp_path):
 
 
 def start(*more: str) -> int:
-    return pod.main(["start", "--cards", "2", "--hours", "1", "--up-to-dollars", "2", *more])
+    return main(["pods", "start", "--cards", "2", "--hours", "1", "--up-to-dollars", "2", *more])
 
 
 def test_start_rents_within_what_was_agreed_and_stop_leaves_the_others(runpod, capsys):
@@ -144,7 +147,7 @@ def test_start_rents_within_what_was_agreed_and_stop_leaves_the_others(runpod, c
     kept = json.loads(pod.KEPT.read_text(encoding="utf-8"))
     assert kept["urls"] == ["https://p1-8000.proxy.runpod.net", "https://p2-8000.proxy.runpod.net"]
     assert start() == 1 and len(runpod.pods) == 3   # never twice
-    assert pod.main(["stop"]) == 0 and [each["id"] for each in runpod.pods] == ["theirs"]
+    assert main(["pods", "stop"]) == 0 and [each["id"] for each in runpod.pods] == ["theirs"]
     assert not pod.KEPT.exists()
     said = capsys.readouterr()
     assert kept["token"] not in said.out + said.err
@@ -166,10 +169,10 @@ def test_a_pod_rented_with_no_answer_is_not_lost(runpod, capsys):
 def test_stop_tries_all_of_them_and_again(runpod, capsys):
     assert start() == 0
     runpod.stuck = 1
-    assert pod.main(["stop"]) == 0 and [each["id"] for each in runpod.pods] == ["theirs"]
+    assert main(["pods", "stop"]) == 0 and [each["id"] for each in runpod.pods] == ["theirs"]
     assert start() == 0
     runpod.stuck = 99
-    assert pod.main(["stop"]) == 1 and "STILL COSTING MONEY" in capsys.readouterr().err
+    assert main(["pods", "stop"]) == 1 and "STILL COSTING MONEY" in capsys.readouterr().err
     assert pod.KEPT.exists()
 
 
@@ -193,11 +196,29 @@ def test_the_pod_gets_the_files_and_no_address_of_civitai(monkeypatch):
     class Answer(io.BytesIO):
         url = "https://files.example/signed"
 
-    monkeypatch.setattr(comfyui_models, "opened", lambda url: Answer())
+    monkeypatch.setattr(model, "opened", lambda url: Answer())
     with tarfile.open(fileobj=io.BytesIO(base64.b64decode(pod.bundle()))) as tar:
-        assert set(tar.getnames()) == {"tagbook/pictures.toml", "scripts/comfyui_models.py", "scripts/pod_server.py"}
-        text = tar.extractfile("tagbook/pictures.toml").read().decode()
+        assert set(tar.getnames()) == {"pictures.toml", *(f"tagbook_tools/{name}.py" for name in pod.SENT)}
+        text = tar.extractfile("pictures.toml").read().decode()
     assert "civitai.com/api" not in text and text.count(Answer.url) == 2
+
+
+def test_what_the_pod_runs_needs_nothing_but_python(tmp_path):
+    """It gets these files alone, in a machine without the rest of the package."""
+    for name in pod.SENT:
+        source = Path(pod.__file__).with_name(f"{name}.py")
+        for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.ImportFrom) and node.level:
+                assert node.module in pod.SENT, f"{name}.py imports {node.module}"
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                names = [node.module] if isinstance(node, ast.ImportFrom) else [each.name for each in node.names]
+                assert {each.split(".")[0] for each in names} <= sys.stdlib_module_names, f"{name}.py imports {names}"
+        (tmp_path / "tagbook_tools").mkdir(exist_ok=True)
+        (tmp_path / "tagbook_tools" / source.name).write_bytes(source.read_bytes())
+    # And alone it runs: -I would not see the folder, so only the packages of this one are hidden.
+    done = subprocess.run([sys.executable, "-S", "-m", "tagbook_tools.model", str(tmp_path), str(pod.SETTINGS)],
+                          cwd=tmp_path, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": ""}, check=False)
+    assert "has no folder `models`" in done.stderr
 
 
 # --------------------------------------------------------------------------- on the pod

@@ -8,8 +8,8 @@ Three lists of ideas, each with the tags that would do (any one counts as a hit)
   list and SCENES.
 - HELD_OUT: 40 more, written before the weights were chosen and not used to choose them.
 
-    uv run python scripts/eval_tag_vocab.py            # misses only
-    uv run python scripts/eval_tag_vocab.py --all
+    uv run python tests/eval_tag_vocab.py            # misses only
+    uv run python tests/eval_tag_vocab.py --all
 """
 from __future__ import annotations
 
