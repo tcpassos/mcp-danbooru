@@ -1,9 +1,12 @@
-"""Tag vocabularies — what a tag-trained image model actually knows.
+"""Tag vocabularies: the tags of a site, by the names they have and the ones they had.
 
 Moved here from the easel plugin, which now leaves everything Danbooru to this server.
 A vocabulary is data in `data/vocabulary/<name>/`:
 
-  tags.json      {"tags": [[tag, category, post_count], ...], "aliases": {alias: tag}}
+  tags.json      {"tags": [[tag, category, posts, created, retired], ...],
+                  "aliases": {name: [tag, since, created, posts]},
+                  "past_aliases": [[name, tag, since, until], ...]}
+                 (scripts/refresh_snapshot.py explains them)
   taxonomy.json  {tag: {"kind", "slot", "group", "explicit"}}         (optional)
   groups.json    {"groups": [{"name", "area", "explicit", "under": [node, ...]}, ...],
                  "explicit": [tag, ...]}: the wiki's tag groups, to browse by, with its levels.
@@ -12,8 +15,10 @@ A vocabulary is data in `data/vocabulary/<name>/`:
   characters.json {tag: {"series", "count", "appearance", "outfit", "sample"}}  (optional)
   info.json      {"description", "search_kinds", "outside", "outside_reason"}  (optional)
 
-Everything here is offline and in memory. The index holds every tag that existed up
-to the model's training cutoff (a few hundred thousand), so nothing scans it whole: a
+Everything here is offline and in memory. The index follows the site as it is today. A model
+knows the names of the day its training data was made: `check` takes that day.
+
+The index holds a few hundred thousand tags, so nothing scans it whole: a
 word index answers searches, a sorted list answers prefixes, and close spellings are
 looked for among tags of about the same length that start with the same character.
 
@@ -32,6 +37,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+from typing import NamedTuple
 
 # Danbooru category ids, as stored in tags.json.
 _CATEGORIES = {0: "general", 1: "artist", 3: "series", 4: "character", 5: "meta"}
@@ -118,6 +124,19 @@ def tags_under(nodes: list) -> Iterator[str]:
     return (name for _, kind, name, _ in walk(nodes) if kind == "tag")
 
 
+_RARE = 50   # posts; below it a tag that holds every word of a search does not end it
+_STILL = "9999"   # after any day
+
+
+class Renamed(NamedTuple):
+    """A name that leads to a tag. Days are written YYYY-MM-DD, so they compare as text."""
+    tag: str
+    since: str
+    until: str = _STILL   # the day it stopped leading there
+    created: str = ""     # the day the name itself was made, when that is known
+    posts: int = 0        # how many it had as a tag, when it was one of the index
+
+
 @dataclass
 class Vocabulary:
     name: str
@@ -126,6 +145,12 @@ class Vocabulary:
     tags: dict[str, tuple[str, int]] = field(default_factory=dict)
     #: alias -> canonical tag
     aliases: dict[str, str] = field(default_factory=dict)
+    #: name -> everything it has led to, the aliases of today among them
+    history: dict[str, list[Renamed]] = field(default_factory=dict)
+    #: tag -> the day it was made
+    created: dict[str, str] = field(default_factory=dict)
+    #: tag -> the day it was retired, or "" when that is not known
+    retired: dict[str, str] = field(default_factory=dict)
     #: tag -> kind (appearance, garment, pose, framing, lighting, background, ...)
     kinds: dict[str, str] = field(default_factory=dict)
     #: The kinds a caller may filter a search by. Kinds left out still classify tags
@@ -143,6 +168,11 @@ class Vocabulary:
     def __post_init__(self) -> None:
         # Built once, here, so concurrent requests never race to build it.
         self._index = _Index(self.tags, self.aliases)
+        self._led_by: dict[str, list[str]] = defaultdict(list)
+        for name, steps in self.history.items():
+            for step in steps:
+                if name not in self._led_by[step.tag]:
+                    self._led_by[step.tag].append(name)
 
     def filters(self) -> list[str]:
         """Every value `search(kind=...)` accepts: the tag categories that occur, plus
@@ -161,6 +191,51 @@ class Vocabulary:
         return [(group["name"], *path) for group in self.groups
                 for path, kind, name, _ in walk(group["under"]) if kind == "tag" and name == tag]
 
+    def current(self, name: str) -> str:
+        """The name a tag has today."""
+        name = normalize(name)
+        return name if name in self.tags else self.aliases.get(name, name)
+
+    def former(self, tag: str) -> list[tuple[str, str]]:
+        """The names a tag had while it was in this index, and the day each was changed, the
+        latest first."""
+        found = [(step.since, name) for name in self._led_by.get(tag, ()) if self.aliases.get(name) == tag
+                 for step in self.history[name] if step.until == _STILL and step.posts]
+        return [(name, day) for day, name in sorted(found, reverse=True)]
+
+    def _made(self, name: str) -> str:
+        """The day a name was made, or "" when it is not known."""
+        return self.created.get(name) or max((step.created for step in self.history.get(name, ())), default="")
+
+    def _led_to(self, name: str, day: str) -> str | None:
+        """The tag that `name` was an alias of on a day."""
+        return next((step.tag for step in self.history.get(name, ()) if step.since <= day < step.until), None)
+
+    def _led_through(self, name: str, day: str) -> str:
+        """The end of the aliases of a day, starting at `name`."""
+        seen = {name}
+        while (tag := self._led_to(name, day)) and tag not in seen:
+            seen.add(name := tag)
+        return name
+
+    def names_on(self, name: str, day: str) -> list[str]:
+        """What the tag of this name was called on a day: usually one name; several when they
+        were joined since, the most used first; none when it did not exist."""
+        if self._led_to(name, day):
+            return [self._led_through(name, day)]
+        made, now = self._made(name), self.current(name)
+        if made and made <= day or not made and name in self.tags:
+            return [name]
+        if now != name and (self._led_to(now, day) or self._made(now) <= day):
+            return [self._led_through(now, day)]   # only the name asked for is newer
+        tags, found = {name, now}, {}
+        for tag in tags:
+            for old in self._led_by.get(tag, ()):
+                for step in self.history[old]:
+                    if step.tag == tag and step.since > day and "" < self._made(old) <= day and not self._led_to(old, day):
+                        found[old] = max(found.get(old, 0), step.posts)
+        return sorted(found, key=lambda old: (-found[old], old))
+
     def _entry(self, tag: str) -> dict:
         category, count = self.tags[tag]
         entry = {"tag": tag, "category": category, "posts": count}
@@ -168,19 +243,34 @@ class Vocabulary:
             entry["kind"] = self.kinds[tag]
         return entry
 
-    def check(self, raw: str) -> dict:
-        """Look one tag up. `status` is one of:
+    def check(self, raw: str, day: str | None = None) -> dict:
+        """Look one tag up, as Danbooru is today or as it was on a day (YYYY-MM-DD). `status`
+        is one of:
 
         ok           a tag in the index (with category and post count)
-        alias        a known alias; `use` is the tag to write instead
+        alias        another name; `use` is the tag to write instead
+        retired      Danbooru stopped using it, on the day in `since` when that is known
+        too_new      it did not exist on that day; `suggestions` are the tags it was made from,
+                     when there were several
         not_checked  a kind of tag this index does not cover (quality, rating, artist)
         not_found    not in the index; `suggestions` are the nearest real tags
         """
         tag = normalize(raw)
         if not tag:
             return {"input": raw, "status": "not_found", "suggestions": []}
+        if day and (tag in self.tags or tag in self.aliases or self._led_to(tag, day)):
+            names, now = self.names_on(tag, day), self.current(tag)
+            if len(names) != 1:
+                return {"input": raw, "status": "too_new", "suggestions": names[:6]}
+            if names[0] != tag:
+                return {"input": raw, "status": "alias", "use": names[0]}
+            if now != tag and now in self.tags:
+                return {"input": raw, "status": "ok", **self._entry(now), "tag": tag}
         if tag in self.tags:
             result = {"input": raw, "status": "ok", **self._entry(tag)}
+            gone = self.retired.get(tag)
+            if gone is not None and (day is None or gone and gone <= day):
+                result |= {"status": "retired", **({"since": gone} if gone else {})}
             if tag in self.characters:
                 result["character"] = self.characters[tag]
             # `fern` is a plant; the character is `fern (sousou no frieren)`. Point at
@@ -191,7 +281,8 @@ class Vocabulary:
                 result["see_also"] = qualified
             return result
         if tag in self.aliases:
-            return {"input": raw, "status": "alias", "use": self.aliases[tag]}
+            since = next((step.since for step in self.history.get(tag, ()) if step.tag == self.aliases[tag]), None)
+            return {"input": raw, "status": "alias", "use": self.aliases[tag], **({"since": since} if since else {})}
         if any(pattern.match(tag) for pattern in self.outside):
             return {"input": raw, "status": "not_checked", "reason": self.outside_reason}
         suggestions = [hit["tag"] for hit in self.search(tag, limit=5)]
@@ -205,10 +296,10 @@ class Vocabulary:
 
         A tag matches when every query word starts one of its words ("hug behind" finds
         `hug from behind`); failing that, when most of them do. Popular tags rank higher,
-        because a tag the model saw often is a tag it draws reliably. `kind` narrows the
+        because a model draws reliably the tags it saw often. `kind` narrows the
         results to a category (character, series, general) or a taxonomy kind (pose,
-        garment, framing, lighting, background). When no tag holds every word, the most
-        common tags holding any one of them are returned instead."""
+        garment, framing, lighting, background). When no tag in use holds every word, the
+        most common tags holding any one of them follow."""
         words = normalize(query).split()
         if not words or max(len(w) for w in words) < 2:
             return []
@@ -253,10 +344,12 @@ class Vocabulary:
                 if name != phrase and tag in self.tags and allowed(tag):
                     offer(tag, 3.0)
 
-        if not scored:
-            # Nothing holds every word ("reading book"): fall back to the most common
-            # short tags that hold any one of them, so the caller still gets real tags.
-            scored = partial
+        if phrase not in self.tags and phrase not in self.aliases \
+                and all(self.tags[tag][1] < _RARE for tag in scored):
+            # Nothing in use holds every word ("reading book" is only in the name of a rare
+            # character): the most common short tags that hold any one of them follow.
+            for tag, score in partial.items():
+                scored.setdefault(tag, score - 100)
         # Equal scores: the more used tag first, then by name, so results never depend on order.
         ranked = sorted(scored, key=lambda t: (-scored[t], -self.tags[t][1], t))[:max(1, min(limit, 30))]
         return [self._entry(tag) for tag in ranked]
@@ -281,19 +374,28 @@ def load(vocab_dir: Path, name: str) -> Vocabulary:
     root = vocab_dir / name
     data = _read(root / "tags.json", required=True)
     try:
-        tags = {normalize(tag): (_CATEGORIES.get(category, "general"), int(count))
-                for tag, category, count in data["tags"]}
-        aliases = {normalize(alias): normalize(tag)
-                   for alias, tag in (data.get("aliases") or {}).items()}
+        tags, created, retired, history = {}, {}, {}, defaultdict(list)
+        for written, category, posts, made, *gone in data["tags"]:
+            tag = normalize(written)
+            tags[tag] = (_CATEGORIES.get(category, "general"), int(posts))
+            created[tag] = made
+            if gone:
+                retired[tag] = gone[0]
+        aliases = {}
+        for alias, (tag, since, made, posts) in data["aliases"].items():
+            alias, tag = normalize(alias), normalize(tag)
+            if alias not in tags:   # an alias that is also a real tag must not shadow it
+                aliases[alias] = tag
+                history[alias].append(Renamed(tag, since, created=made, posts=posts))
+        for alias, tag, since, until in data["past_aliases"]:
+            history[normalize(alias)].append(Renamed(normalize(tag), since, until))
     except (KeyError, TypeError, ValueError) as exc:
         raise VocabularyError(f"{root / 'tags.json'} has an unexpected shape: {exc!r}") from None
     taxonomy = _read(root / "taxonomy.json", required=False) or {}
     info = _read(root / "info.json", required=False) or {}
     characters = _read(root / "characters.json", required=False) or {}
-    # An alias that is also a real tag must not shadow it.
-    aliases = {a: t for a, t in aliases.items() if a not in tags}
-    # The taxonomy follows the live wiki, so it can name a tag by a spelling newer than
-    # the index: that kind belongs to the tag the index knows. A tag's own entry wins.
+    # The taxonomy is made on its own, so it can name a tag as it was before the last refresh:
+    # that kind belongs to the tag of today. A tag's own entry wins.
     kinds: dict[str, str] = {}
     for raw, meta in taxonomy.items():
         if not isinstance(meta, dict) or not meta.get("kind"):
@@ -306,7 +408,7 @@ def load(vocab_dir: Path, name: str) -> Vocabulary:
     grouped = _read(root / "groups.json", required=False) or {}
     return Vocabulary(
         name=name, description=info.get("description", ""), tags=tags,
-        aliases=aliases, kinds=kinds,
+        aliases=aliases, history=dict(history), created=created, retired=retired, kinds=kinds,
         search_kinds=list(info.get("search_kinds", [])),
         characters={normalize(tag): data for tag, data in characters.items()
                     if isinstance(data, dict) and normalize(tag) in tags},

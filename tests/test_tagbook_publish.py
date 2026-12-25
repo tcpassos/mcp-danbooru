@@ -91,6 +91,15 @@ def test_only_what_changed_is_sent_and_what_left_is_taken_away(dataset, tmp_path
     assert json.loads(dataset.files["pictures.json"]) == pictures.manifest()
 
 
+def test_a_renamed_tag_is_sent_without_its_picture(dataset, tmp_path):
+    draw(tmp_path, {"hat": b"1"})
+    assert publish.main(["send", "--folder", str(tmp_path / "pictures")]) == 0
+    before = set(dataset.files)
+    pictures.write_manifest({"anyone": {"cap": pictures.manifest()["anyone"]["hat"]}})
+    assert publish.main(["send", "--folder", str(tmp_path / "elsewhere")]) == 0
+    assert set(dataset.files) == before and list(json.loads(dataset.files["pictures.json"])["anyone"]) == ["cap"]
+
+
 def test_nothing_is_sent_when_a_picture_is_not_here_or_they_are_too_many(dataset, tmp_path, capsys):
     folder = tmp_path / "pictures"
     draw(tmp_path, {"hat": b"1", "sword": b"2"})

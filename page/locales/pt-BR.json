@@ -50,6 +50,8 @@
   "tag.pick": "Escolher",
   "tag.pick_both": "Escolher as duas",
   "tag.unpick": "Tirar",
+  "tag.former": "Até {day}: {name}",
+  "tag.retired": "O Danbooru deixou de usar esta tag em {day}.",
   "tag.failed": "O significado e as combinações não carregaram.",
   "tag.matches": "Combina com",
   "tag.match_groups": "Grupos que combinam",

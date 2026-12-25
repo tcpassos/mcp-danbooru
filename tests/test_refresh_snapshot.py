@@ -46,21 +46,23 @@ def test_a_request_asked_to_slow_down_is_retried():
         assert refresh.fetch_all(client, "/tags.json", {}, delay=0) == [{"id": 3}]
 
 
-def test_fetch_sends_the_filters(monkeypatch):
-    params = {}
+def test_fetch_reads_every_tag_and_alias_whatever_its_state():
+    asked = []
 
     def handler(request: httpx.Request) -> httpx.Response:
-        params[request.url.path] = dict(request.url.params)
+        asked.append((request.url.path, dict(request.url.params)))
         return httpx.Response(200, json=[])
 
     with _client(handler) as client:
-        refresh.fetch(client, 10, dt.date(2025, 9, 30), set(), delay=0)
-    assert params["/tags.json"]["search[post_count]"] == ">=10"
-    assert params["/tags.json"]["search[created_at]"] == "..2025-09-30"
-    assert "created_at" in params["/tag_aliases.json"]["only"]   # all of them, with the date
-    assert params["/tags.json"]["search[category]"] == "0,3,4"
-    assert params["/tags.json"]["search[is_deprecated]"] == "false"
-    assert params["/tag_aliases.json"]["search[status]"] == "active"
+        refresh.fetch(client, ["emptied"], delay=0)
+    aliases, versions, *tags = asked
+    used, empty, before = [params for _, params in tags]
+    assert (used["search[post_count]"], empty["search[post_count]"]) == (">=1", "0")
+    assert empty["search[is_deprecated]"] == "true" and before["search[name_comma]"] == "emptied"
+    assert {params["search[category]"] for _, params in tags} == {"0,3,4"}
+    assert "search[is_deprecated]" not in used and "is_deprecated" in used["only"] and "created_at" in used["only"]
+    assert aliases[0] == "/tag_aliases.json" and "search[status]" not in aliases[1]
+    assert versions[1]["search[is_deprecated]"] == "true"
 
 
 @pytest.mark.parametrize("status", [403, 503])
@@ -70,68 +72,64 @@ def test_a_refusal_says_to_run_from_home(status):
             refresh.fetch_all(client, "/tags.json", {}, delay=0)
 
 
-def test_build_grows_the_previous_snapshot_and_never_drops():
-    previous = refresh.Snapshot(
-        tags=[["china_dress", 0, 50954], ["solo", 0, 400]],
-        aliases={"girl": "solo", "miku": "vocaloid", "gone": "rare_tag"})
-    tags = [
-        {"name": "solo", "category": 0, "post_count": 500},          # indexed: keeps its count
-        {"name": "hatsune_miku", "category": 4, "post_count": 900},
-        {"name": "vocaloid", "category": 3, "post_count": 900},
-        {"name": "qipao", "category": 0, "post_count": 80982},       # existed by the cutoff
-        {"name": "some_artist", "category": 1, "post_count": 5000},   # artist: left out
-        {"name": "rare_tag", "category": 0, "post_count": 9},         # too few posts
-    ]
-    before, after = "2025-01-01T00:00:00.000-05:00", "2026-07-22T16:11:02.656-04:00"
-    aliases = [
-        {"antecedent_name": "miku", "consequent_name": "hatsune_miku", "created_at": before},
-        {"antecedent_name": "solo", "consequent_name": "hatsune_miku", "created_at": before},
-        {"antecedent_name": "old_name", "consequent_name": "rare_tag", "created_at": before},
-        # merged later into a tag that existed: still leads there
-        {"antecedent_name": "three-tone_hair", "consequent_name": "solo", "created_at": after},
-        # renamed later, both names existed by the cutoff: both indexed, no alias
-        {"antecedent_name": "china_dress", "consequent_name": "qipao", "created_at": after},
-        # renamed later into a name born after the cutoff: indexed under the old name
-        {"antecedent_name": "pokemon_swsh", "consequent_name": "pokemon_sword_and_shield",
-         "created_at": after},
-        {"antecedent_name": "swsh", "consequent_name": "pokemon_sword_and_shield",
-         "created_at": before},
-        # two old names became one new name: both indexed, the new name leads to neither
-        {"antecedent_name": "tokyo_a", "consequent_name": "tokyo_new", "created_at": after},
-        {"antecedent_name": "tokyo_b", "consequent_name": "tokyo_new", "created_at": after},
-    ]
-    renamed = [{"name": "pokemon_swsh", "category": 3}, {"name": "tokyo_a", "category": 0},
-               {"name": "tokyo_b", "category": 0}]
-    targets = [{"name": "pokemon_sword_and_shield", "category": 3, "post_count": 35664},
-               {"name": "tokyo_new", "category": 0, "post_count": 700}]
-    snap = refresh.build(tags, aliases, dt.date(2025, 9, 30), min_posts=10, previous=previous,
-                         renamed_records=renamed, target_records=targets)
-    assert snap.tags == [["qipao", 0, 80982], ["china_dress", 0, 50954],
-                         ["pokemon_swsh", 3, 35664],
-                         ["hatsune_miku", 4, 900], ["vocaloid", 3, 900],
-                         ["tokyo_a", 0, 700], ["tokyo_b", 0, 700], ["solo", 0, 400]]
-    assert snap.aliases == {
-        "girl": "solo",                                  # kept from before
-        "miku": "hatsune_miku",                          # Danbooru's wins over the old one
-        "three-tone_hair": "solo",
-        "pokemon_sword_and_shield": "pokemon_swsh",      # the new name leads to the old
-        "swsh": "pokemon_swsh",                          # and so does an alias into it
-    }
+def a_tag(name, posts=100, category=0, made="2013-02-28", retired=False):
+    return {"name": name, "category": category, "post_count": posts, "created_at": f"{made}T10:00:00.000-05:00",
+            "is_deprecated": retired}
 
 
-def test_report_counts_what_is_added():
-    old = refresh.Snapshot(tags=[["a", 0, 300], ["c", 4, 150]], aliases={"x": "a"})
-    new = refresh.Snapshot(tags=[["a", 0, 320], ["c", 3, 150], ["d", 4, 120], ["e", 4, 90]],
-                           aliases={"x": "c", "y": "d"})
-    text = refresh.report(old, new, dt.date(2026, 12, 21), dt.date(2025, 9, 30),
-                          described={"e"})
-    assert "up to 2025-09-30" in text
-    assert "Tags: 2 -> 4, +2 (2 character); none removed" in text
-    assert "Tags that changed category: 1" in text
-    assert "Aliases: 1 -> 2 (+1, 1 now lead elsewhere)" in text
-    assert "characters.jsonl does not describe: 1" in text
-    assert "`d` (character, 120 posts)" in text
-    assert "`c`: character -> series" in text
+def an_alias(name, tag, since, until=None):
+    return {"antecedent_name": name, "consequent_name": tag, "status": "deleted" if until else "active",
+            "created_at": f"{since}T10:00:00.000-05:00", "updated_at": f"{until or since}T10:00:00.000-05:00",
+            "antecedent_tag": {"created_at": "2013-02-28T10:00:00.000-05:00"}}
+
+
+BEFORE = refresh.Snapshot(
+    tags=[["black_footwear", 0, 231413, "2019-08-27"], ["china_dress", 0, 50954, "2013-02-28"],
+          ["solo", 0, 400, "2013-02-28"], ["emptied", 0, 30, "2014-01-01"], ["now_meta", 0, 20, "2014-01-01"]],
+    aliases={"girl": ["solo", "2014-01-01", "2013-02-28", 0]})
+READ = refresh.Read(
+    tags=[a_tag("solo", 500), a_tag("qipao", 81119), a_tag("very_long_braid", 16736, made="2026-05-23"),
+          a_tag("night_sky", 9, retired=True), a_tag("now_meta", 20, category=5),
+          a_tag("black_footwear", 0, retired=True), a_tag("emptied", 0), a_tag("never_used", 0, retired=True)],
+    aliases=[an_alias("china_dress", "qipao", "2026-07-22"), an_alias("qipao", "china_dress", "2013-02-16", "2026-07-22"),
+             an_alias("long_braid", "very_long_braid", "2026-05-23"),
+             an_alias("cheongsam", "china_dress", "2015-01-01"),   # through a name that was changed again
+             an_alias("girl", "solo", "2014-01-01"), an_alias("an_artist", "another", "2014-01-01"),
+             an_alias("solo", "qipao", "2020-01-01", "2020-01-01")],   # undone on the same day
+    retired=[{"name": "black_footwear", "version": 2, "created_at": "2025-02-10T19:30:15.767-05:00"}])
+
+
+def test_the_index_has_the_tags_of_today_and_what_they_were_called():
+    new = refresh.build(READ, BEFORE)
+    assert new.tags == [
+        ["black_footwear", 0, 231413, "2013-02-28", "2025-02-10"],   # retired: the posts it had
+        ["qipao", 0, 81119, "2013-02-28"], ["very_long_braid", 0, 16736, "2026-05-23"], ["solo", 0, 500, "2013-02-28"],
+        ["emptied", 0, 30, "2013-02-28", ""], ["now_meta", 0, 20, "2014-01-01"],
+        ["night_sky", 0, 9, "2013-02-28", ""]]
+    assert new.aliases == {
+        "cheongsam": ["qipao", "2015-01-01", "2013-02-28", 0], "china_dress": ["qipao", "2026-07-22", "2013-02-28", 50954],
+        "girl": ["solo", "2014-01-01", "2013-02-28", 0], "long_braid": ["very_long_braid", "2026-05-23", "2013-02-28", 0]}
+    assert new.past_aliases == [["qipao", "china_dress", "2013-02-16", "2026-07-22"]]
+
+
+def test_a_second_run_changes_nothing():
+    new = refresh.build(READ, BEFORE)
+    assert refresh.build(READ, new) == new
+
+
+def test_a_tag_counts_as_retired_from_the_last_time():
+    versions = [{"name": "a", "version": v, "created_at": f"20{v:02}-01-01T00:00:00"} for v in (2, 5, 6, 9, 10)]
+    assert refresh.retired_on(versions) == {"a": "2009-01-01"}
+
+
+def test_report_tells_what_was_added_renamed_and_retired():
+    new = refresh.build(READ, BEFORE)
+    text = refresh.report(BEFORE, new, dt.date(2026, 12, 25), described=set())
+    assert "Danbooru tags on 2026-12-25" in text
+    assert "### Renamed (1)\n- `china_dress` is now `qipao`, since 2026-07-22" in text
+    assert "- `black_footwear` (general, 231413 posts), on 2025-02-10" in text
+    assert "### Added, the most used first (2)\n- `very_long_braid` (general, 16736 posts)" in text
+    assert "`qipao` (" not in text   # it is the renamed one
 
 
 def test_the_bundled_snapshot_reads_back():
@@ -148,9 +146,10 @@ def test_write_produces_files_the_server_loads(tmp_path, monkeypatch):
     monkeypatch.setattr(refresh, "TAGS_JSON", root / "tags.json")
     monkeypatch.setattr(refresh, "INFO_JSON", root / "info.json")
     monkeypatch.setattr(refresh, "TAGS_CSV", tmp_path / "danbooru_tags.csv")
-    snap = refresh.Snapshot(tags=[["hatsune_miku", 4, 900], ["solo", 0, 500]],
-                            aliases={"miku": "hatsune_miku"})
-    refresh.write(snap, 10, dt.date(2026, 12, 21), dt.date(2025, 9, 30))
+    snap = refresh.Snapshot(tags=[["hatsune_miku", 4, 900, "2013-02-28"], ["solo", 0, 500, "2013-02-28"]],
+                            aliases={"miku": ["hatsune_miku", "2014-01-01", "2013-02-28", 0]})
+    refresh.write(snap, 10, dt.date(2026, 12, 21))
+    assert refresh.read_snapshot(root / "tags.json") == snap
 
     loaded = vocab.load(tmp_path, "danbooru")
     assert loaded.check("miku")["status"] == "alias"
@@ -158,4 +157,4 @@ def test_write_produces_files_the_server_loads(tmp_path, monkeypatch):
     assert (tmp_path / "danbooru_tags.csv").read_text(encoding="utf-8").splitlines() == [
         "tag,category,count,alias", "hatsune_miku,4,900,miku", "solo,0,500,"]
     info = (root / "info.json").read_text(encoding="utf-8")
-    assert '"until": "2025-09-30"' in info and '"min_posts": 10' in info
+    assert '"date": "2026-12-21"' in info and '"min_posts": 10' in info

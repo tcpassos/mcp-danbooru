@@ -1,5 +1,5 @@
 {
-  "description": "Danbooru tags in use by the snapshot's date (`until`): general, character and series (copyright) tags. Artist and meta tags are not included.",
+  "description": "Danbooru tags on the snapshot's date, with their former names: general, character and series (copyright) tags. Artist and meta tags are not included.",
   "search_kinds": [
     "appearance",
     "garment",
@@ -22,8 +22,7 @@
   ],
   "outside_reason": "quality, rating, year, meta and artist tags are not in this index; they are fixed by the model guide, not looked up",
   "snapshot": {
-    "date": "2026-12-21",
-    "until": "2025-09-30",
+    "date": "2026-12-25",
     "source": "https://danbooru.donmai.us",
     "min_posts": 1
   }

@@ -92,11 +92,15 @@ def digest(what) -> str:
     return hashlib.sha256(what.encode() if isinstance(what, str) else what).hexdigest()[:12]
 
 
+def line_of(item: dict[str, str]) -> str:
+    return digest(" | ".join(item[key] for key in sentences.KEYS))
+
+
 def made_of(item: dict[str, str], person: str) -> dict[str, str]:
     """What a picture depends on: the line alone, and the line with the person and the model. The
     files' names are not in it: they change from machine to machine."""
     model = {key: value for key, value in settings()["model"].items() if key != "files"}
-    return {"line": digest(" | ".join(item[key] for key in sentences.KEYS)),
+    return {"line": line_of(item),
             "made_of": digest([sentences.prompt(item, person), settings()["people"][person]["seed"], model])}
 
 
@@ -120,6 +124,41 @@ def write_whole(path: Path, data: bytes) -> None:
     part = path.with_name(path.name + ".part")
     part.write_bytes(data)
     os.replace(part, path)
+
+
+def follow_names() -> list[tuple[str, str]]:
+    """Gives the lines and the pictures of tags that were renamed the name of today, and returns the
+    (former, new) names. Of several that are one tag now, the one that stays has a picture, or else is
+    called as today, or was used the most. A picture keeps its file, and is not drawn again."""
+    from mcp_danbooru import vocab
+    index, drawn = vocab.default(), manifest()
+    of: dict[str, list[dict[str, str]]] = {}
+    for item in sentences.read():
+        of.setdefault(index.current(item["tag"]), []).append(item)
+    changed = {tag: items for tag, items in of.items() if [item["tag"] for item in items] != [tag]}
+
+    def first(item: dict[str, str]) -> tuple:
+        tag, now = item["tag"], index.current(item["tag"])
+        posts = max((step.posts for step in index.history.get(tag, ())), default=0)
+        return (not any(tag in tags for tags in drawn.values()), tag != now, -posts, tag)
+
+    lines, moved, people = [], [], settings()["drawn"]
+    for tag, items in of.items():
+        item = min(items, key=first)
+        lines.append({**item, "tag": tag})
+        if tag not in changed:
+            continue
+        moved += [(other["tag"], tag) for other in items if other["tag"] != tag]
+        for person, tags in drawn.items():
+            entries = {other["tag"]: tags.pop(other["tag"]) for other in items if other["tag"] in tags}
+            if entry := entries.get(item["tag"]):
+                model = people[0] if person == ANYONE else person
+                was, now = made_of(item, model), made_of(lines[-1], model)
+                tags[tag] = {key: now[key] if value == was.get(key) else value for key, value in entry.items()}
+    if moved:
+        sentences.write(lines)
+        write_manifest(drawn)
+    return sorted(moved)
 
 
 def asked(people: list[str]) -> Iterator[tuple[str, str, dict[str, str]]]:

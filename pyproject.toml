@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mcp-danbooru"
 version = "0.4.0"
-description = "MCP server for Danbooru tags and characters, for booru-trained image models such as Anima"
+description = "MCP server for Danbooru tags and characters, for writing prompts for image models"
 readme = "README.md"
 license = { text = "MIT AND CC-BY-SA-4.0" }  # the latter: data/tag_vocab/descriptions.json
 requires-python = ">=3.11"

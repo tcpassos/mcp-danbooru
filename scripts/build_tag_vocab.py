@@ -68,7 +68,11 @@ def load_descriptions() -> dict[str, str]:
     table = pq.read_table(path, columns=["tag", "embed_text"])
     tags = table.column("tag").to_pylist()
     texts = table.column("embed_text").to_pylist()
-    return {str(t).strip().lower(): str(x) for t, x in zip(tags, texts) if t and x}
+    found = {str(t).strip().lower(): str(x) for t, x in zip(tags, texts) if t and x}
+    # The dataset has the names of its time: a renamed tag keeps its text under the one of today.
+    for name in list(found):
+        found.setdefault(vocab.default().current(name).replace(" ", "_"), found[name])
+    return found
 
 
 #: The dataset opens each text with the tag's name and its names in other languages.
@@ -158,15 +162,9 @@ def group_tags() -> list[str]:
 
 
 def fill_from_wiki(tags: list[str], descriptions: dict[str, str]) -> None:
-    """Add the wiki's text for the tags without a usable description. A tag the wiki renamed
-    after the index's cutoff is looked up under its new name, an alias here."""
+    """Add the wiki's text for the tags without a usable description."""
     missing = [t for t in tags if not says_something(shorten(descriptions.get(t, "")))]
     found = fetch_wiki(missing)
-    newer: dict[str, str] = {alias.replace(" ", "_"): tag.replace(" ", "_") for alias, tag in vocab.default().aliases.items()}
-    left = set(missing) - set(found)
-    renamed = {alias: tag for alias, tag in newer.items() if tag in left}
-    for alias, text in fetch_wiki(sorted(renamed)).items():
-        found.setdefault(renamed[alias], text)
     # A pointer to another tag is better than nothing, but not than what is there.
     found = {t: text for t, text in found.items() if says_something(shorten(text))
              or shorten(text) and not shorten(descriptions.get(t, ""))}

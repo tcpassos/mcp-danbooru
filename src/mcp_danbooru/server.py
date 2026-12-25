@@ -7,6 +7,7 @@ import re
 import sys
 import asyncio
 from collections.abc import Iterable
+from datetime import date
 from typing import Annotated
 
 try:
@@ -50,10 +51,11 @@ mcp = FastMCP(
     "Danbooru",
     instructions=(
         "This server knows Danbooru's tag vocabulary and 21,000+ Danbooru anime characters. "
-        "Use it to write prompts for booru-trained image models such as Anima.\n"
+        "Use it to write prompts for image models that take Danbooru tags.\n"
         "\n"
         "TAGS:\n"
-        "- check_tags(tags) — check that each tag exists; aliases come back with the canonical tag.\n"
+        "- check_tags(tags) — check that each tag exists; another name comes back with the tag to write. "
+        "With as_of, the names of that date, for a model trained up to then.\n"
         "- search_tags(query, kind) — find tags by the words in their names.\n"
         "- suggest_tags(concept, kind) — tags for a plain-language idea ('holding back tears'), with what each means.\n"
         "- browse_tags(group, section, tag) — Danbooru's own tag groups (posture, hands, food...), to see what exists.\n"
@@ -72,10 +74,10 @@ mcp = FastMCP(
         "\n"
         "OUTPUT FORMAT:\n"
         "  character_tag: <exact danbooru tag to use in the prompt>\n"
-        "  prompt_tags:   <full comma-separated tag string ready for Anima>\n"
+        "  prompt_tags:   <full comma-separated tag string ready for the prompt>\n"
         "\n"
-        "ANIMA PROMPT TIPS:\n"
-        "- Always include the character_tag in your prompt so Anima recognises the character.\n"
+        "PROMPT TIPS:\n"
+        "- Always include the character_tag in your prompt so the model recognises the character.\n"
         "- Prepend quality boosters before the character tags:\n"
         "  masterpiece, best quality, absurdres, <character tags here>\n"
         "- To depict a specific outfit, append or override the clothing tags from get_character_outfit().\n"
@@ -103,7 +105,7 @@ def _format_entry(record: dict) -> str:
     """Format a single result with clearly separated character_tag and prompt_tags.
     character_tag is the exact tag to reference the character in a prompt.
     franchise_tag is the first copyright tag (underscore format, e.g. sono_bisque_doll_wa_koi_wo_suru).
-    prompt_tags is the full comma-separated list ready for Anima."""
+    prompt_tags is the full comma-separated list ready for a prompt."""
     char_tag = _character_tag(record)
     copyrights = record.get("copyright") or []
     franchise_line = f"\nfranchise_tag: {copyrights[0]}" if copyrights else ""
@@ -155,6 +157,24 @@ def _build_indexes(by_id):
 
     return name_index, series_index, trait_index
 
+def _renamed(name: str, category: str) -> str:
+    """The name of today of a tag of this category, or the words as they came: `zelda` alone is
+    another name of a character, not of the series."""
+    now = vocab.default().current(name)
+    return now if vocab.default().tags.get(now, ("",))[0] == category else name
+
+
+def _with_current_names(record: dict) -> dict:
+    """The record with the names its tags have today: the dataset keeps those of its time."""
+    def now(name: str) -> str:
+        current = vocab.default().current(name)
+        return name if current == vocab.normalize(name) else current.replace(" ", "_")
+
+    return record | {"name": now(record["name"])} | {
+        part: list(dict.fromkeys(map(now, record.get(part) or [])))
+        for part in ("copyright", "characteristics", "clothing")}
+
+
 def _load():
     here = os.path.dirname(os.path.abspath(__file__))
     # Inside the package when installed from a wheel; the repository's data/ otherwise.
@@ -167,8 +187,11 @@ def _load():
     with open(path, encoding="utf-8") as f:
         for line in f:
             record = json.loads(line)
+            record = _with_current_names(record)
             by_id[record["id"]] = record
-            by_name[_display_name(record["name"])] = record
+            name = _display_name(record["name"])   # two that became one tag: the one with more posts
+            if record.get("post_count", 0) >= by_name.get(name, {}).get("post_count", 0):
+                by_name[name] = record
 
     name_idx, series_idx, trait_idx = _build_indexes(by_id)
     return by_id, by_name, name_idx, series_idx, trait_idx
@@ -217,8 +240,7 @@ def get_character_tags(tag: str) -> str:
     """Look up a character's visual tags by their exact Danbooru tag name.
     Accepts either underscored ('hatsune_miku') or spaced ('hatsune miku') format.
     Returns a prompt-ready tag string with name, series, gender, characteristics and clothing."""
-    norm = tag.strip().lower().replace("_", " ")
-    record = _BY_NAME.get(norm)
+    record = _BY_NAME.get(vocab.default().current(tag))
     if not record:
         return (
             f"Tag '{tag}' not found. "
@@ -254,7 +276,7 @@ def list_series_characters(series_name: str, max_results: int = 20) -> str:
     """List characters from a given series/franchise (e.g. 'touhou', 'fate grand order').
     Results are sorted by post count (most popular first).
     max_results: how many unique character names to return (default 20)."""
-    query_words = _normalize(series_name.replace("_", " ")).split()
+    query_words = _normalize(_renamed(series_name, "series")).split()
     if not query_words:
         return "No series name provided."
 
@@ -287,7 +309,7 @@ def get_character_variants(character_name: str, max_results: int = 20) -> str:
     """Return all costume/form variants of a character using the relationship graph.
     For example, 'hatsune miku' returns all its children entries (outfit-specific variants).
     max_results: how many variants to return (default 20)."""
-    norm = character_name.strip().lower().replace("_", " ")
+    norm = vocab.default().current(character_name)
     record = _BY_NAME.get(norm)
     if not record:
         return (
@@ -326,7 +348,7 @@ def find_characters_by_trait(traits: str, max_results: int = 10) -> str:
     unmatched: list[tuple[str, list[str]]] = []
 
     for trait in raw_traits:
-        trait_norm = _normalize(trait.replace("_", " "))
+        trait_norm = _normalize(_renamed(trait, "general"))
         hits = set(_TRAIT_INDEX.get(trait_norm, []))
         if not hits:
             words = trait_norm.split()
@@ -364,8 +386,7 @@ def find_characters_by_trait(traits: str, max_results: int = 10) -> str:
 
 def _resolve(name_or_tag: str) -> dict | None:
     """Look up a record by display name or underscored tag, return None if not found."""
-    norm = name_or_tag.strip().lower().replace("_", " ")
-    return _BY_NAME.get(norm)
+    return _BY_NAME.get(vocab.default().current(name_or_tag))
 
 
 @mcp.tool()
@@ -407,30 +428,47 @@ def get_character_outfit(character_name: str) -> str:
 
 
 @mcp.tool()
-def check_tags(tags: list[str]) -> str:
-    """Check tags against what a Danbooru-trained image model knows, before using them.
+def check_tags(tags: list[str], as_of: str | None = None) -> str:
+    """Check tags against Danbooru before using them.
 
     Check the tags that carry meaning: character names, series, poses, interactions,
     clothing, setting. Skip quality and rating tags; they come from the model's guide.
 
+    Danbooru renames tags, and an image model knows the names of when it was trained. The other
+    tools give today's names. When the model's guide says a date, pass it here, last, with all
+    the tags of the prompt, and write the names that come back.
+
     Each result has a `status`:
-      ok           a real tag. `posts` says how common it is: under about 500 the model
+      ok           a real tag. `posts` says how common it is today: under about 500 a model
                    knows it weakly, so also say the same thing in a sentence
-      alias        not the canonical spelling; write the tag in `use` instead
-      not_found    not a tag the model learned. Pick one of `suggestions`, or drop the
-                   tag and describe it in plain language
+      alias        not the name to use; write the tag in `use` instead. `since` is the day
+                   the name changed
+      retired      Danbooru stopped using it, on the day in `since` if it says one. A model trained before
+                   that may still know it; otherwise say it in plain language
+      too_new      it did not exist on the date in as_of. Pick one of `suggestions`, if there
+                   are any, or describe it in plain language
+      not_found    not a tag. Pick one of `suggestions`, or drop the tag and describe it in
+                   plain language
       not_checked  a kind of tag the index does not cover (quality, rating, artist)
 
     Args:
         tags: The tags to check, with or without underscores or weight syntax.
+        as_of: The date the model's training data ends, as YYYY-MM-DD. Leave it out for the
+            tags of today.
     """
+    if as_of:
+        try:
+            as_of = date.fromisoformat(as_of.strip()).isoformat()
+        except ValueError:
+            return json.dumps({"status": "error", "error": f"as_of is a date such as 2025-09-30, not '{as_of}'"},
+                              ensure_ascii=False)
     vocabulary = vocab.default()
-    results = [vocabulary.check(tag) for tag in tags[:60]]
+    results = [vocabulary.check(tag, as_of or None) for tag in tags[:60]]
     counts: dict[str, int] = {}
     for result in results:
         counts[result["status"]] = counts.get(result["status"], 0) + 1
-    return json.dumps({"vocabulary": vocabulary.name, "summary": counts, "results": results},
-                      ensure_ascii=False, indent=2)
+    return json.dumps({"vocabulary": vocabulary.name, **({"as_of": as_of} if as_of else {}),
+                       "summary": counts, "results": results}, ensure_ascii=False, indent=2)
 
 
 @mcp.tool()
@@ -438,7 +476,7 @@ def search_tags(query: str, kind: str | None = None, limit: int = 10) -> str:
     """Find the Danbooru tags for an idea by the words in their names, most common first.
 
     Search with one to three plain words ("hug behind", "umbrella", "sailor"), not a
-    sentence. A common tag is one the model draws reliably. For a free-text concept
+    sentence. A common tag is one a model draws reliably. For a free-text concept
     ("camera angled low looking up"), suggest_tags searches by meaning instead.
 
     Args:
@@ -797,12 +835,12 @@ async def get_related_tags(
 
 @mcp.prompt()
 def generate_image_prompt(character_name: str, extra_tags: str = "") -> str:
-    """Build a ready-to-use Anima image-generation prompt for a character.
+    """Build a ready-to-use image-generation prompt for a character.
     character_name: the character's name (can be underscored or spaced).
     extra_tags: optional extra tags to append (e.g. scene, style, pose).
     Returns a structured step-by-step guide that leads to a finished prompt."""
     return (
-        f"Build an Anima image-generation prompt for the character '{character_name}'.\n"
+        f"Build an image-generation prompt for the character '{character_name}'.\n"
         "\n"
         "Steps:\n"
         f"1. Call get_character_tags('{character_name}').\n"

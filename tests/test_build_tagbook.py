@@ -1,7 +1,6 @@
 """The rules of scripts/build_tagbook.py that a rebuild depends on."""
 from __future__ import annotations
 
-import datetime as dt
 import json
 import os
 import re
@@ -66,7 +65,7 @@ def test_a_tag_in_no_group_goes_where_its_kinds_are(tree):
     assert "ponytail" not in tree.loose
     assert tree.home["ponytail"] == "hair styles"
     # Tags the wiki files nowhere stay out of the groups: nothing is added by hand.
-    assert "dogeza" not in tree.groups["posture"].listed
+    assert "pillow hug" not in tree.groups["posture"].listed
 
 
 def test_every_drawn_tag_is_shown(page):
@@ -149,9 +148,28 @@ def test_nothing_sexual_beside_a_child_or_a_school(safety, young, lewd):
     assert not safety.fit(young, lewd) and not safety.fit(lewd, young)
 
 
+def test_a_tag_is_judged_by_its_former_names_too(tree, monkeypatch):
+    monkeypatch.setattr(tree.index, "aliases", tree.index.aliases | {"loli": "smile", "sex": "smile"})
+    meanings = json.loads(tagbook.MEANINGS.read_text(encoding="utf-8"))
+    close = tagbook.closest_groups(tree)
+    assert "smile" not in tagbook.Rules(tree, meanings, close).included
+    assert "smile" in tagbook.Safety(tree, meanings, close).lewd
+
+
+def test_a_refresh_reads_the_new_index(monkeypatch, tmp_path):
+    seen = []
+    monkeypatch.setattr(tagbook.subprocess, "run", lambda *a, **k: seen.append(tagbook.vocab.default()))
+    def read_wiki():
+        assert tagbook.vocab.default() is not seen[0]
+        raise tagbook.refresh.RefreshError("enough")
+    monkeypatch.setattr(tagbook, "read_wiki", read_wiki)
+    assert tagbook.main([str(tmp_path), "--refresh"]) == 1
+
+
 def test_tags_that_make_children_sexual_are_left_out(page):
     out = {tag for tag, rule in page.rules.decided.items() if rule and ("children" in rule or "young" in rule)}
-    assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)", "mesugaki"} <= out <= page.out
+    assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)", "mesugaki",
+            "oyoufuku akachan"} <= out <= page.out
     assert not {"gothic lolita", "lollipop", "school uniform", "child"} & out
 
 
@@ -174,9 +192,9 @@ def test_a_rare_tag_without_its_groups_stops_the_build(tree, monkeypatch, tmp_pa
 
 
 def test_the_kept_posts_depend_on_the_aliases():
-    day, tags = dt.date(2025, 9, 30), [["smile", 0, 5]]
-    plain, renamed = Snapshot(tags, {}), Snapshot(tags, {"grin": "smile"})
-    assert build_related.posts_file(day, plain) != build_related.posts_file(day, renamed)
+    tags = [["smile", 0, 5, "2013-02-28"]]
+    plain, renamed = Snapshot(tags, {}), Snapshot(tags, {"grin": ["smile", "2014-01-01", "", 0]})
+    assert build_related.posts_file(plain) != build_related.posts_file(renamed)
 
 
 def test_a_refresh_that_fails_changes_no_file(monkeypatch, tmp_path):

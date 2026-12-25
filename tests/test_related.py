@@ -51,65 +51,35 @@ def test_each_tag_keeps_what_it_shares_most_posts_with(build):
     assert rows[0] == [1, 2]
 
 
-def test_renamed_and_retired_tags_keep_related_tags(build, tmp_path):
+def test_a_retired_tag_keeps_the_related_tags_it_had(build, tmp_path):
     db = tmp_path / "related.sqlite"
-    build.write(db, NAMES, [(5, np.array([0, 1]), np.array([9, 4]))], {})  # the table before
+    before = [*NAMES[:4], "grin", *NAMES[5:]]   # the table before, where one had another name
+    build.write(db, before, [(5, np.array([0, 4, 1]), np.array([9, 6, 4]))])
 
-    posts = posts_of(build, *["qipao smile"] * 3)
+    posts = posts_of(build, *["qipao smile"] * 3, "black_footwear")
     used = np.bincount(posts.indices, minlength=len(NAMES))
-    chain = [{"antecedent_name": "china_dress", "consequent_name": "cheongsam"},
-             {"antecedent_name": "cheongsam", "consequent_name": "qipao"},
-             {"antecedent_name": "black_footwear", "consequent_name": "crying"}]  # no posts either
-    same_as = build.renamed(NAMES, chain, used)
-    assert same_as == {4: 3}
-    before = build.kept(db, NAMES, used + np.array([0, 0, 0, 0, 0, 1]))  # a post is left over
-    assert list(before) == [5]
+    kept = build.kept(db, NAMES, used, {"grin": "smile"})
+    assert {tag: [row.tolist() for row in rows] for tag, rows in kept.items()} == {5: [[0, 1], [9, 6]]}
     assert not build.kept(db, NAMES, used + 9)
-    rows = [*build.related(posts, np.zeros(6)), *((tag, *row) for tag, row in before.items())]
-    build.write(db, NAMES, rows, same_as)
+    rows = [*build.related(posts, np.zeros(6)), *((tag, *row) for tag, row in kept.items())]
+    build.write(db, NAMES, rows)
 
     index = CooccurrenceIndex(related_db=db)
-    assert index.related("china_dress") == index.related("qipao") == [("smile", 3)]
-    assert index.related("smile") == [("qipao", 3)]
-    assert index.related("black_footwear") == [("solo", 9), ("smile", 4)]
+    assert index.related("smile") == [("qipao", 3)] and index.related("qipao") == [("smile", 3)]
+    assert index.related("black_footwear") == [("solo", 9), ("smile", 6)]
     assert index.related("no_such_tag") == []
     written = db.read_bytes()
-    build.write(db, NAMES, rows, same_as)
+    build.write(db, NAMES, rows)
     assert db.read_bytes() == written
 
 
-def test_posts_come_from_the_file_then_from_the_api(build, tmp_path, monkeypatch):
-    import datetime as dt
-
-    import httpx
+def test_every_post_of_the_file_is_read(build, tmp_path):
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    def made(day, hour=23):
-        return dt.datetime(2026, 12, day, hour, 59, tzinfo=dt.timezone.utc)
-
     path = tmp_path / "posts.parquet"
-    pq.write_table(pa.table({"id": [1, 2, 3], "created_at": [made(1), made(2), made(3)],
-                             "tag_string": ["solo", "smile", "crying"]}), path)
-    count = lambda parts: sum(len(length) for length, *_ in parts)
-    assert count(build.dump_posts(path, dt.date(2026, 12, 2))) == 2
-    assert build.newest(path) == (3, made(3))
-
-    monkeypatch.setattr(build, "POSTS_PER_PAGE", 2)
-    online = [{"id": i, "created_at": made(day).isoformat(), "tag_string": "solo"}
-              for i, day in ((4, 4), (5, 4), (6, 5), (7, 6), (8, 7))]
-    asked = []
-
-    def answer(request):
-        after = int(request.url.params["page"][1:])
-        asked.append(after)
-        return httpx.Response(200, json=[p for p in online if p["id"] > after][:2][::-1])
-
-    with httpx.Client(base_url="https://x", transport=httpx.MockTransport(answer)) as client:
-        read = lambda day: count(build.api_posts(client, 3, dt.date(2026, 12, day), tmp_path / "c", 0))
-        assert read(5) == 3 and asked == [3, 5]
-        assert read(7) == 5 and asked == [3, 5, 7]   # the full pages are not asked for again
-        assert read(7) == 5 and asked == [3, 5, 7, 7]  # the last one is
+    pq.write_table(pa.table({"id": [1, 2, 3], "tag_string": ["solo", "smile", "crying"]}), path, row_group_size=2)
+    assert sum(len(length) for length, *_ in build.dump_posts(path)) == 3
 
 
 def test_the_bundled_table_covers_rare_and_common_tags():

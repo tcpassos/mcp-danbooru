@@ -5,6 +5,7 @@ Moved from the easel plugin together with the vocabulary data.
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -37,7 +38,9 @@ def test_known_tags_report_category_and_popularity(danbooru):
 
 def test_alias_points_at_the_canonical_tag(danbooru):
     alias, target = next(iter(danbooru.aliases.items()))
-    assert danbooru.check(alias) == {"input": alias, "status": "alias", "use": target}
+    said = danbooru.check(alias)
+    assert {"input": alias, "status": "alias", "use": target}.items() <= said.items()
+    assert re.fullmatch(r"\d{4}-\d\d-\d\d", said["since"])
     assert target in danbooru.tags
 
 
@@ -66,7 +69,7 @@ def test_search_matches_every_word_by_prefix(danbooru):
 
 @pytest.mark.parametrize("query, kind, expected", [
     ("sitting", "pose", "sitting"),
-    ("from", "framing", "from behind"),
+    ("from behi", "framing", "from behind"),
     ("fern", "character", "fern (sousou no frieren)"),
     ("frieren", "series", "sousou no frieren"),
 ])
@@ -113,9 +116,84 @@ def test_expressions_are_a_kind():
     assert "smug" in [hit["tag"] for hit in danbooru.search("smug", kind="expression")]
 
 
-def test_a_kind_reaches_a_tag_the_wiki_renamed():
-    # The wiki moved on to "hugging another's arm"; the model learned "arm hug".
-    assert vocab.default().kinds["arm hug"] == "pose"
+@pytest.fixture
+def names():
+    """A small index with the kinds of change that Danbooru makes."""
+    step = vocab.Renamed
+    tags = {"qipao": 81119, "hairclip": 541489, "very long braid": 16736, "colorful clouds": 2184, "born later": 60,
+            "night sky": 43476, "no day": 70, "thong panties": 23700, "thong": 90000}
+    created = {"qipao": "2013-02-28", "hairclip": "2013-02-28", "very long braid": "2026-05-23",
+               "colorful clouds": "2026-05-03", "born later": "2026-01-01", "night sky": "2013-02-28",
+               "thong panties": "2013-02-28", "thong": "2013-02-28"}
+    old = {"created": "2013-02-28"}
+    history = {
+        "china dress": [step("qipao", "2026-07-22", **old, posts=50954)],
+        "qipao": [step("china dress", "2013-02-16", "2026-07-22")],
+        "cheongsam": [step("qipao", "2026-07-22", **old), step("china dress", "2015-01-01", "2026-07-22")],
+        "hairpin": [step("hairclip", "2026-05-30", **old, posts=24276)],
+        "long braid": [step("very long braid", "2026-05-23", **old, posts=8765)],
+        "pink clouds": [step("colorful clouds", "2026-05-03", **old, posts=10)],
+        "blue clouds": [step("colorful clouds", "2026-05-03", **old, posts=90)],
+        "thong panties": [step("thong", "2020-01-01", "2026-05-01")],
+        "four clips": [step("hairclip", "2026-06-01", created="2026-05-31")],
+        "long ago": [step("hairclip", "2015-01-01", "2016-01-01")],
+        "unlisted": [step("born later", "2026-02-01", created="2013-02-28"), step("elsewhere", "2015-01-01", "2026-02-01")],
+    }
+    return vocab.Vocabulary(
+        name="x", tags={tag: ("general", posts) for tag, posts in tags.items()}, created=created, history=history,
+        aliases={name: steps[0].tag for name, steps in history.items() if name not in tags and steps[0].until > "9"},
+        retired={"night sky": "2025-12-30"})
+
+
+@pytest.mark.parametrize("tag, today, then", [
+    ("qipao", "ok", "china dress"),                 # the two names changed places
+    ("china_dress", "qipao", "ok"),
+    ("cheongsam", "qipao", "china dress"),          # an alias then as now, of another name
+    ("hairclip", "ok", "ok"),                       # it took in another tag since
+    ("hairpin", "hairclip", "ok"),
+    ("very long braid", "ok", "long braid"),        # the new name was made for it
+    ("thong panties", "ok", "thong"),               # an alias then, a tag of its own now
+    ("night sky", "retired", "ok"),
+    ("born later", "ok", "too_new"),
+    ("colorful clouds", "ok", "too_new"),
+    ("four clips", "hairclip", "hairclip"),         # only the name is newer than the day
+    ("unlisted", "born later", "elsewhere"),        # an alias then of a tag the index never had
+    ("no day", "ok", "ok"),
+    ("long ago", "not_found", "not_found"),
+    ("no such tag", "not_found", "not_found"),
+])
+def test_a_tag_is_checked_as_of_today_or_of_a_day(names, tag, today, then):
+    for day, expected in ((None, today), ("2025-09-30", then)):
+        found = names.check(tag, day)
+        assert (found["use"] if found["status"] == "alias" else found["status"]) == expected, day
+
+
+def test_what_was_several_tags_then_suggests_them_the_most_used_first(names):
+    assert names.check("colorful clouds", "2025-09-30")["suggestions"] == ["blue clouds", "pink clouds"]
+
+
+def test_a_former_name_answers_with_the_tag_of_today(names):
+    assert names.check("china dress") == {"input": "china dress", "status": "alias", "use": "qipao", "since": "2026-07-22"}
+    assert names.check("china dress", "2025-09-30")["posts"] == 81119
+    assert names.former("qipao") == [("china dress", "2026-07-22")]   # cheongsam was not a tag of the index
+    assert names.current("China_Dress") == "qipao" and names.current("nothing") == "nothing"
+
+
+def test_check_tags_tool_takes_a_date_and_refuses_what_is_not_one():
+    answer = json.loads(server.check_tags(["qipao"], as_of="2025-09-30"))
+    assert answer["as_of"] == "2025-09-30" and answer["results"][0]["use"] == "china dress"
+    assert "2025-09-30" in json.loads(server.check_tags(["qipao"], as_of="last year"))["error"]
+
+
+def test_the_tools_take_former_names_and_answer_with_todays():
+    assert server._cooc_index.query("china dress") == server._cooc_index.query("qipao") != []
+    assert "china dress" not in " ".join(server._TRAIT_INDEX)
+    now, before = (server.find_characters_by_trait(name).splitlines() for name in ("china dress", "qipao"))
+    assert now[1:] == before[1:] != []
+
+
+def test_a_word_that_names_a_series_and_a_character_is_the_series():
+    assert "Characters in 'zelda' (4 total" not in server.list_series_characters("zelda")
 
 
 def test_every_grouped_tag_is_in_the_index(danbooru):
@@ -146,7 +224,7 @@ def test_browse_tags_keeps_the_levels_of_the_wiki():
     tags = server.browse_tags("face tags", "emotions").splitlines()
     angry = next(i for i, line in enumerate(tags) if line.startswith("angry, "))
     assert tags[angry + 1].startswith("  clenched teeth, ")
-    assert "posture > basic positions > sitting > indian style" in server.browse_tags(tag="lotus position").splitlines()
+    assert "symbols > geometric shapes > two-dimensional shapes > star (symbol)" in server.browse_tags(tag="pentagram").splitlines()
     below = server.browse_tags(tag="angry").splitlines()[-1]
     assert below.startswith("below it: ") and "scowl" in below
 
@@ -158,10 +236,10 @@ def test_browse_tags_asks_which_section_when_two_have_the_name():
 
 
 def test_browse_tags_takes_the_paths_it_prints():
-    sitting = server.browse_tags("posture", "basic positions > sitting")
-    assert "  lotus position, " in sitting
-    assert server.browse_tags("posture", "posture > basic positions > sitting") == sitting
-    assert server.browse_tags("posture", "sitting") == sitting
+    shapes = server.browse_tags("symbols", "geometric shapes > two-dimensional shapes")
+    assert "  pentagram, " in shapes
+    assert server.browse_tags("symbols", "symbols > geometric shapes > two-dimensional shapes") == shapes
+    assert server.browse_tags("symbols", "two-dimensional shapes") == shapes
     assert "body parts > torso > upper torso > nipples (explicit)" in server.browse_tags(tag="covered nipples")
     assert not server.browse_tags("body parts", "upper torso > nipples (explicit)").startswith("Error")
 
@@ -192,5 +270,5 @@ def test_browse_tags_marks_what_is_explicit_and_goes_on_with_a_long_section():
     first = server.browse_tags("real world locations", "countries")
     assert first.endswith("offset=80")
     more = server.browse_tags("real world locations", "countries", offset=80)
-    assert set(first.splitlines()) & set(more.splitlines()) == {"japan, 665 posts"}  # the country it goes on with
+    assert set(first.splitlines()) & set(more.splitlines()) == {f"japan, {vocab.default().tags['japan'][1]} posts"}  # the country it goes on with
     assert server.browse_tags("hands", tag="waving").startswith("Error")

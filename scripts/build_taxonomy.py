@@ -226,8 +226,7 @@ def build(bodies: dict[str, str]) -> dict[str, dict]:
 def keep_renamed(taxonomy: dict[str, dict], before: dict[str, dict], known: set[str],
                  bodies: dict[str, str]) -> list[str]:
     """Put back the tags of the previous taxonomy that no page mentions any more but the
-    index still has, and return them. The wiki moves on and renames tags (`arm hug`); the
-    index stops at the model's cutoff and keeps the name the model learned. A tag a page
+    index still has, such as the retired ones, and return them. A tag a page
     still lists, or a CURATED one, is out because of the rules above, and stays out."""
     listed = {tag for body in bodies.values() for tag, _ in parse(body)}
     kept = sorted(tag for tag, entry in before.items()
