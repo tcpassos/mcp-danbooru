@@ -425,11 +425,11 @@ def test_look_leaves_a_sheet_of_posts_of_one_person_first(danbooru, capsys, tmp_
     assert Image.open(tmp_path / "shaka-sign-2.jpg").size == (1080, 384)
 
 
-def test_look_always_asks_for_general_posts(danbooru):
+def test_look_does_not_restrict_posts_by_rating(danbooru):
     """Also when there are too many to put in order, and it takes the newest."""
     danbooru.found, danbooru.too_many = [a_post(1)], True
     assert sentences.main(["look", "smile"]) == 0
-    assert danbooru.asked == ["smile rating:general order:score", "smile rating:general"]
+    assert danbooru.asked == ["smile order:score", "smile"]
 
 
 def test_look_says_when_the_answer_is_broken(danbooru, monkeypatch, capsys):
