@@ -378,3 +378,73 @@ def test_both_places_of_the_skill_say_the_same():
     """Agents look for skills in one or the other: the second only points to the first."""
     heads = [(ROOT / place / SKILL).read_text(encoding="utf-8").split("---")[1] for place in (".agents", ".claude")]
     assert heads[0] == heads[1]
+
+
+# --------------------------------------------------------------------------- looking a tag up
+
+def a_post(number: int, tags: str = "1girl hat", artist: str | None = None) -> dict:
+    url = f"https://cdn.test/{number}.jpg"
+    return {"id": number, "tag_string": tags, "tag_string_artist": f"artist_{number}" if artist is None else artist,
+            "media_asset": {"variants": [{"type": "180x180", "url": "small"}, {"type": "360x360", "url": url}]}}
+
+
+@pytest.fixture
+def danbooru(monkeypatch, tmp_path):
+    """Stands in for the site: `found` are its posts, `asked` what was asked of it."""
+    from types import SimpleNamespace
+
+    import httpx
+    from PIL import Image
+    site, held = SimpleNamespace(found=[], asked=[], too_many=False), io.BytesIO()
+    Image.new("RGB", (300, 200), "red").save(held, "jpeg")
+
+    def answer(request):
+        if request.url.host == "cdn.test":
+            return httpx.Response(200, content=held.getvalue())
+        site.asked.append(request.url.params["tags"])
+        if site.too_many and "order:" in site.asked[-1]:
+            return httpx.Response(500)
+        return httpx.Response(200, json=site.found)
+
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(**kw, transport=httpx.MockTransport(answer)))
+    monkeypatch.setattr(sentences, "DELAY", 0)
+    monkeypatch.setattr(sentences, "LOOKED", tmp_path)
+    return site
+
+
+def test_look_leaves_a_sheet_of_posts_of_one_person_first(danbooru, capsys, tmp_path):
+    from PIL import Image
+    hidden = {**a_post(5), "media_asset": {}}
+    danbooru.found = [a_post(1, "2girls hat"), a_post(2, "solo hat"), a_post(3, "solo hat", artist="artist_2"),
+                      a_post(4, "solo loli"), a_post(6, "2girls lolita_fashion hololive"), hidden]
+    assert sentences.main(["look", "shaka_sign"]) == 0
+    said = capsys.readouterr().out
+    assert sentences.meaning("shaka sign") in said and "often with: " in said
+    assert re.findall(r"posts/(\d+)", said) == ["2", "1", "6"]
+    assert Image.open(tmp_path / "shaka-sign-2.jpg").size == (1080, 384)
+
+
+def test_look_always_asks_for_general_posts(danbooru):
+    """Also when there are too many to put in order, and it takes the newest."""
+    danbooru.found, danbooru.too_many = [a_post(1)], True
+    assert sentences.main(["look", "smile"]) == 0
+    assert danbooru.asked == ["smile rating:general order:score", "smile rating:general"]
+
+
+def test_look_says_when_the_answer_is_broken(danbooru, monkeypatch, capsys):
+    def broken(*_):
+        raise ValueError("not JSON")
+    monkeypatch.setattr(sentences, "posts_of", broken)
+    assert sentences.main(["look", "smile"]) == 1 and "could not get it from Danbooru" in capsys.readouterr().err
+
+
+def test_look_without_posts_still_tells_the_meaning(danbooru, capsys):
+    assert sentences.main(["look", "haramaki"]) == 0
+    assert "band of fabric" in (said := capsys.readouterr().out) and "sheet: none" in said
+
+
+@pytest.mark.parametrize("tag, why", [("no such tag here", "not a tag of the Tagbook"), ("sex", "filed as sexual")])
+def test_look_says_why_it_cannot(danbooru, capsys, tag, why):
+    assert sentences.main(["look", tag]) == 1
+    assert why in capsys.readouterr().err

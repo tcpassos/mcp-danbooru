@@ -100,6 +100,7 @@ A tag is drawn from one sentence, which says what it looks like on anyone. The p
 
 ```bash
 uv run python scripts/tagbook_sentences.py missing                  # the tags with no sentence, the most used first
+uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"  # what a tag looks like, in posts of Danbooru
 uv run python scripts/tagbook_sentences.py add lines.txt            # checks new lines and puts them in
 uv run --extra pictures python scripts/tagbook_pictures.py plan     # what is to be drawn, and why
 uv run --extra pictures python scripts/tagbook_pictures.py draw     # draws it with ComfyUI

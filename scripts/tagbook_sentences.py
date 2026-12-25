@@ -1,13 +1,16 @@
 """The sentences that draw the Tagbook's pictures: one line a tag, for every person.
 
     uv run python scripts/tagbook_sentences.py missing --min-posts 1000 --limit 100
+    uv run --extra pictures python scripts/tagbook_sentences.py look "haramaki"
     uv run python scripts/tagbook_sentences.py add block.txt
     uv run python scripts/tagbook_sentences.py check
     uv run python scripts/tagbook_sentences.py prompt "holding sword" --person young-man
 
-`missing` lists the tags of the Tagbook with no line yet, the most used first, with what they
-mean. `add` checks a file of new or corrected lines and, when none is wrong, puts them in
-tagbook/sentences.txt, which stays in alphabetical order. `prompt` shows what is sent to the model.
+`missing` lists the tags of the Tagbook with no line yet, the most used first, with what they mean.
+`look` is for a tag whose meaning does not say what it looks like: it asks Danbooru for posts that
+have it, and leaves a sheet of them in build/look/. `add` checks a file of new or corrected lines
+and, when none is wrong, puts them in tagbook/sentences.txt, which stays in alphabetical order.
+`prompt` shows what is sent to the model.
 
 The people, their clothes and the words that ask for other clothes are in tagbook/pictures.toml.
 How to write a line: .agents/skills/update-tagbook/references/writing-sentences.md
@@ -15,10 +18,12 @@ How to write a line: .agents/skills/update-tagbook/references/writing-sentences.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import string
 import sys
+import time
 import tomllib
 from functools import cache
 from pathlib import Path
@@ -248,6 +253,78 @@ def missing(min_posts: int) -> list[str]:
                   key=lambda tag: (-known[tag]["posts"], tag))
 
 
+# --------------------------------------------------------------------------- what a tag looks like
+
+DANBOORU = "https://danbooru.donmai.us"
+#: Which posts `look` asks for, in the words of Danbooru's search. The only place that says it.
+WHICH_POSTS = "rating:general"
+AGENT = "mcp-danbooru-tagbook/1.0 (+https://github.com/tcpassos/mcp-danbooru)"
+LOOKED = ROOT / "build" / "look"
+DELAY = 1.0   # seconds between requests: polite to a public site
+
+
+def beside(tag: str, limit: int = 12) -> list[str]:
+    """The tags that go with this one more than with others."""
+    from mcp_danbooru.related_tags import CooccurrenceIndex
+    known = tags()
+    found = [(name.replace("_", " "), posts) for name, posts in CooccurrenceIndex().related(tag.replace(" ", "_"))]
+    found = [(name, posts) for name, posts in found if name in known]
+    enough = max((posts for _, posts in found), default=0) * .05
+    found = [(posts / max(known[name]["posts"], 1), name) for name, posts in found if posts >= enough]
+    return [name for _, name in sorted(found, reverse=True)[:limit]]
+
+
+def thumbnail(post: dict) -> str | None:
+    """The address of its small picture; a deleted or hidden post has none."""
+    return next((one["url"] for one in (post.get("media_asset") or {}).get("variants") or []
+                 if one["type"] == "360x360"), None)
+
+
+def posts_of(client, tag: str, count: int) -> list[dict]:
+    """The best liked posts that have it, one of each artist, those of a single person first."""
+    query = {"limit": "100", "only": "id,tag_string,tag_string_artist,media_asset"}
+    search = f"{tag.replace(' ', '_')} {WHICH_POSTS}"
+    answer = client.get("/posts.json", params=query | {"tags": f"{search} order:score"})
+    if answer.status_code == 500:   # too many posts to put in order: the newest ones
+        time.sleep(DELAY)
+        answer = client.get("/posts.json", params=query | {"tags": search})
+    if answer.status_code != 200:
+        raise Wrong(f"Danbooru answered HTTP {answer.status_code}"
+                    + (": it often turns away cloud servers" if answer.status_code in (403, 503) else ""))
+    words = tomllib.loads((KEPT / "rules.toml").read_text(encoding="utf-8"))["words"]["sexualized_children"]
+    never = re.compile(rf"\b({'|'.join(words)})\b", re.I)   # as build_tagbook.py reads them
+    found = [post for post in answer.json()
+             if thumbnail(post) and not any(never.search(name.replace("_", " ")) for name in post["tag_string"].split())]
+    found.sort(key=lambda post: "solo" not in post["tag_string"].split())
+    artists, chosen = set(), []
+    for post in found:
+        if (artist := post["tag_string_artist"] or post["id"]) not in artists:
+            artists.add(artist)
+            chosen.append(post)
+    return chosen[:count]
+
+
+def look_sheet(client, tag: str, posts: list[dict]) -> Path:
+    from PIL import Image, ImageDraw, ImageFont
+
+    side, across = 360, 3
+    sheet = Image.new("RGB", (side * across, (side + 24) * -(-len(posts) // across)), "#e9e6df")
+    write, font = ImageDraw.Draw(sheet), ImageFont.load_default(14)
+    for i, post in enumerate(posts):
+        time.sleep(DELAY)
+        answer = client.get(thumbnail(post))
+        answer.raise_for_status()
+        picture = Image.open(io.BytesIO(answer.content)).convert("RGB")
+        picture.thumbnail((side - 8, side - 8))
+        x, y = i % across * side, i // across * (side + 24)
+        sheet.paste(picture, (x + (side - picture.width) // 2, y + (side - picture.height) // 2))
+        write.text((x + 6, y + side + 2), f"post {post['id']}", "#222", font)
+    LOOKED.mkdir(parents=True, exist_ok=True)
+    file = LOOKED / f"{re.sub(r'[^a-z0-9]+', '-', tag.lower()).strip('-') or 'tag'}-{posts[0]['id']}.jpg"
+    sheet.save(file, quality=88)
+    return file
+
+
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")   # the console of Windows has another one
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -255,6 +332,9 @@ def main(argv: list[str] | None = None) -> int:
     lack = what.add_parser("missing", help="the tags with no line yet")
     lack.add_argument("--min-posts", type=int, default=1000)
     lack.add_argument("--limit", type=int, default=100)
+    looking = what.add_parser("look", help="what a tag looks like, in posts of Danbooru")
+    looking.add_argument("tag")
+    looking.add_argument("--posts", type=int, default=6, choices=range(1, 13), metavar="1-12")
     adding = what.add_parser("add", help="put the lines of a file in sentences.txt")
     adding.add_argument("file", type=Path)
     what.add_parser("check", help="what is wrong in sentences.txt")
@@ -263,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
     show.add_argument("--person", default="young-woman")
     args = parser.parse_args(argv)
     try:
-        return {"missing": _missing, "add": _add, "check": _check, "prompt": _prompt}[args.what](args)
+        return {"missing": _missing, "look": _look, "add": _add, "check": _check, "prompt": _prompt}[args.what](args)
     except (Wrong, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -276,6 +356,34 @@ def _missing(args) -> int:
     for tag in found[:args.limit]:
         facts = tags()[tag]
         print(" | ".join([tag, str(facts["posts"]), facts["group"], facts.get("who", "both"), meaning(tag)[:300]]))
+    return 0
+
+
+def _look(args) -> int:
+    import httpx
+    try:
+        import PIL  # noqa: F401  before anything is asked of the site
+    except ImportError as exc:
+        raise Wrong("this needs the pictures extra: uv run --extra pictures python ...") from exc
+
+    tag = args.tag.replace("_", " ").strip().lower()
+    if tag not in tags():
+        raise Wrong(f"{tag!r} is not a tag of the Tagbook")
+    if tags()[tag].get("sexual"):
+        raise Wrong(f"{tag!r} is filed as sexual, so it gets no picture and needs no line")
+    print(f"meaning: {meaning(tag) or 'none'}")
+    print(f"often with: {', '.join(beside(tag)) or 'nothing known'}")
+    try:
+        with httpx.Client(base_url=DANBOORU, headers={"User-Agent": AGENT}, timeout=30) as client:
+            posts = posts_of(client, tag, args.posts)
+            if not posts:
+                print("sheet: none, there is no post of it to show")
+                return 0
+            for post in posts:
+                print(f"post: {DANBOORU}/posts/{post['id']}")
+            print(f"sheet: {look_sheet(client, tag, posts)}")
+    except (httpx.HTTPError, OSError, ValueError) as exc:   # the last two: a broken picture or answer
+        raise Wrong(f"could not get it from Danbooru: {exc}") from exc
     return 0
 
 
