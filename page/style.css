@@ -69,6 +69,7 @@ img.loan{filter:grayscale(1)}.half img.loan{filter:grayscale(1) drop-shadow(3px 
 .path{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:13px;line-height:1.25}.path button{min-height:28px;color:#55555e}.back{display:flex;align-items:center;gap:4px;font-weight:800}.path .back{color:var(--ink)}.back svg{width:16px;height:16px}
 h1{font:400 clamp(28px,3vw,46px)/1.04 var(--head);letter-spacing:-.02em;overflow-wrap:break-word}.pair h1{font-size:clamp(22px,2.2vw,34px)}h1 button{display:inline}h1 i{font-style:normal;color:var(--red);margin-inline:.2em}
 .about{grid-column:1/-1;margin-top:2px;text-wrap:pretty}
+.past{grid-column:1/-1;display:grid;gap:2px;margin-top:2px;font-size:13px;line-height:1.35;color:#55555e;text-wrap:balance}.past b{font-weight:800}
 .mates{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px;align-items:center}.mates h2{grid-area:1/1;margin-bottom:2px;min-height:36px;align-content:center;font:400 20px/1.2 var(--head)}
 .parts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;font-weight:800}.parts button{min-height:38px;white-space:nowrap}.parts [aria-pressed=true]{color:var(--red);box-shadow:inset 0 -4px var(--red)}
 .mates .whole{grid-auto-flow:row;grid-template:none/repeat(4,minmax(0,1fr))!important}.mates .low{grid-template-rows:repeat(3,minmax(44px,auto));grid-auto-columns:calc((100% - 18px)/4)}.mates .low li button{height:100%;min-height:44px;display:grid}.mates .low span{position:static;padding:4px 6px}

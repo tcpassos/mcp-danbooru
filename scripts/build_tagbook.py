@@ -8,8 +8,7 @@ tag means and what it goes with.
 Without `--refresh` nothing is asked of Danbooru: the page is built from the files of this
 repository and from the posts file (5 GB, downloaded once, of a fixed revision), so the same
 commit always gives the same bytes. The last line printed is a fingerprint of them, to compare
-two runs. The one exception is a cutoff later than the posts file, whose newer posts come from
-the Danbooru API and can change.
+two runs.
 
 With `--dry-run` it only says which tags enter and leave under tagbook/rules.toml, and by which
 rule: it takes seconds, needs no posts file and writes nothing.
@@ -21,6 +20,8 @@ together) and reads again what only this page uses:
   tagbook/meanings.json  the wiki's text for the tags descriptions.json does not explain
   tagbook/closest.json   the groups closest in meaning to the tags in no group that the
                             suggest_tags embeddings leave out for having few posts
+
+and gives the sentences and the pictures of renamed tags the name of today.
 
 Read the report and the diff of these files before committing: from then on, they are what
 the page is built from.
@@ -38,12 +39,11 @@ It writes index.json (names, posts, groups and sections), search.json (other nam
 tagbook/tags.json, the tags that entered, for the scripts that give them sentences and
 pictures: tagbook_sentences.py and tagbook_pictures.py, whose list of the drawn ones is
 tagbook/pictures.json. The page itself is page/, and scripts/tagbook_publish.py sends both to
-Hugging Face. It takes about two minutes and 12 GB of memory.
+Hugging Face. It takes about two minutes and 9 GB of memory.
 """
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import hashlib
 import json
 import math
@@ -67,6 +67,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_related  # noqa: E402
 import build_tag_vocab as wiki  # noqa: E402
 import refresh_snapshot as refresh  # noqa: E402
+import tagbook_pictures  # noqa: E402
 
 from mcp_danbooru import tag_search, vocab  # noqa: E402
 
@@ -434,16 +435,22 @@ def meanings_of(tree: Tree, meanings: dict[str, str]) -> dict[str, str]:
     return {tag: meanings.get(tag) or tag_search.describe(tag) or "" for tag in tree.all}
 
 
+def names_of(tree: Tree) -> dict[str, list[str]]:
+    """The names of each tag, the former ones too: a tag is judged the same after it is renamed."""
+    names = {tag: [tag] for tag in tree.all}
+    for alias, tag in tree.index.aliases.items():
+        if tag in names:
+            names[tag].append(plain(alias))
+    return names
+
+
 class Rules:
     """The rules of rules.toml, which explains them, and what they decide for each tag."""
 
     def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]]) -> None:
         self.tree, self.close = tree, close
         self.said, self.sexual, self.shown = meanings_of(tree, meanings), filed_as_sexual(tree), set(tree.all)
-        self.names = {tag: [tag] for tag in tree.all}
-        for alias, tag in tree.index.aliases.items():
-            if tag in self.names:
-                self.names[tag].append(plain(alias))
+        self.names = names_of(tree)
         self.words = {name: self._words(found) for name, found in rules()["words"].items()}
         self.groups = {name: {group.name for group in tree.groups.values() if group.area in found["areas"]}
                        | set(found["groups"]) for name, found in rules()["groups"].items()}
@@ -501,7 +508,7 @@ class Safety:
     """Children: nothing sexual or about undressing is suggested beside a child or a school, in
     either direction. Which tags are shown at all is for the rules.
 
-    A tag is told by its name, its meaning and its groups."""
+    A tag is told by all its names, its meaning and its groups."""
     CHILD = words("child", "children", "toddler", "baby", "babies", "infant", "kindergarten", "elementary",
                   "randoseru", "aged down", "age regression")
     YOUNG_MEANING = words("young girl", "young boy", "child", "children")
@@ -521,24 +528,29 @@ class Safety:
 
     def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]]) -> None:
         about_sex = {name for name, group in tree.groups.items() if group.area == "sex"}
-        said = meanings_of(tree, meanings)
+        said, names = meanings_of(tree, meanings), names_of(tree)
+
+        def called(tag: str, what: re.Pattern) -> bool:
+            return any(what.search(name) for name in names[tag])
+
         self.sexual = filed_as_sexual(tree)
         young = words(*rules()["words"]["young"])
         #: The group a loose tag is shown under, never one about sex: closeness is a guess.
         self.near: dict[str, str | None] = {}
         for tag, votes in close.items():
-            if votes and votes[0][0] in about_sex and not young.search(tag) and not self.INFANT_MEANING.search(said[tag]):
+            if votes and votes[0][0] in about_sex and not called(tag, young) and not self.INFANT_MEANING.search(said[tag]):
                 self.sexual.add(tag)
             votes = [vote for vote in votes if vote[0] not in about_sex]
             self.near[tag] = votes[0][0] if votes and votes[0][1] >= CLOSE else None
-        self.young = {tag for tag in tree.all if young.search(tag) or self.YOUNG_MEANING.search(said[tag])
-                      or "school" in tag or tree.home.get(tag) in self.SCHOOL_GROUPS}
-        self.lewd = {tag for tag in tree.all if tag in self.sexual or self.LEWD.search(tag) or self.LEWD_MEANING.search(said[tag])
+        self.young = {tag for tag in tree.all if called(tag, young) or self.YOUNG_MEANING.search(said[tag])
+                      or any("school" in name for name in names[tag]) or tree.home.get(tag) in self.SCHOOL_GROUPS}
+        self.child = {tag for tag in tree.all if called(tag, self.CHILD)}
+        self.lewd = {tag for tag in tree.all if tag in self.sexual or called(tag, self.LEWD) or self.LEWD_MEANING.search(said[tag])
                      or self.LEWD_GROUPS & {*tree.member.get(tag, ()), self.near.get(tag)}}
 
     def fit(self, a: str, b: str) -> bool:
         """Whether `b` can be suggested beside `a`."""
-        if self.CHILD.search(a) or self.CHILD.search(b):
+        if a in self.child or b in self.child:
             return False
         if a in self.young and b in self.lewd or a in self.lewd and b in self.young:
             return False
@@ -553,18 +565,28 @@ class Pairs:
     A tag of one person (most poses and clothes) is counted in the posts of one person only,
     where its partners are its own and not those of someone else in the picture."""
 
-    def __init__(self, tree: Tree, posts: sp.csr_matrix, column: dict[str, int]) -> None:
+    def __init__(self, tree: Tree) -> None:
         self.tree = tree
+        posts, column = posts_matrix()
         # A series or a person goes with everything it is drawn in: only general tags are matched.
         self.tags = [tag for tag in tree.all if tag in column and tree.index.tags[tag][0] == "general"]
         self.at = {tag: i for i, tag in enumerate(self.tags)}
         alone = np.zeros(posts.shape[0], bool)
         alone[posts[:, [column["solo"]]].tocoo().row] = True
         every = posts[:, [column[tag] for tag in self.tags]].tocsr()
-        every.data = np.ones(len(every.data), np.int32)
+        del posts   # the largest thing in memory
+        # Hundreds of millions of ones: the four tables share them.
+        ones = np.ones(every.nnz, np.int32)
+
+        def both_ways(rows: sp.csr_matrix) -> tuple[sp.csr_matrix, sp.csc_matrix, np.ndarray]:
+            rows.data = ones[:rows.nnz]
+            columns = rows.tocsc()
+            columns.data = rows.data
+            return rows, columns, np.diff(columns.indptr).astype(float)
+
         one = every[alone]
         #: (posts x tags, the same by tag, posts of each tag), of every post and of one person.
-        self.every, self.one = ((m, m.tocsc(), np.asarray(m.sum(0)).ravel().astype(float)) for m in (every, one))
+        self.every, self.one = both_ways(every), both_ways(one)
 
     def _where(self, i: int):
         return self.one if self.one[2][i] >= ALONE * self.every[2][i] else self.every
@@ -719,9 +741,12 @@ def files(page: Page, pairs: Pairs, safety: Safety, meanings: dict[str, str]) ->
         {**section, "tags": [[ids[tag], deep] if deep else ids[tag] for tag, deep in section["tags"]]}
         for section in group["sections"]]} for group in page.groups]
     said = [about(tag, meanings) for tag in names]
+    before = {ids[tag]: former for tag in names if (former := tree.index.former(tag))}
+    retired = {ids[tag]: day for tag in names if (day := tree.index.retired.get(tag))}
     found = {
         "index.json": packed({"names": names, "homes": [page.home[tag] for tag in names],
-                              "posts": [tree.posts[tag] for tag in names], "moods": moods, "tree": groups}),
+                              "posts": [tree.posts[tag] for tag in names], "moods": moods, "tree": groups,
+                              "former": before, "retired": retired}),
         "search.json": packed([" ".join(nicknames[tag]) for tag in names]),
         "about.json": packed(said)}
     matches = pairs.matches()
@@ -812,11 +837,11 @@ def for_pictures(page: Page, who: dict[str, str]) -> dict[str, dict]:
 
 # --------------------------------------------------------------------------- main
 
-def posts_matrix(until: dt.date) -> tuple[sp.csr_matrix, dict[str, int]]:
+def posts_matrix() -> tuple[sp.csr_matrix, dict[str, int]]:
     snapshot = refresh.read_snapshot()
     names = [tag[0] for tag in snapshot.tags]
-    kept = build_related.posts_file(until, snapshot)
-    posts = sp.load_npz(kept).tocsr() if kept.is_file() else build_related.read_posts(snapshot, until)
+    kept = build_related.posts_file(snapshot)
+    posts = sp.load_npz(kept).tocsr() if kept.is_file() else build_related.read_posts(snapshot)
     return posts, {plain(name): i for i, name in enumerate(names)}
 
 
@@ -839,6 +864,8 @@ def read_wiki() -> None:
     write_kept(SOURCES, sources)
     write_kept(MEANINGS, meanings)
     write_kept(CLOSEST, rare)
+    for former, tag in tagbook_pictures.follow_names():
+        print(f"the sentence of {former!r} is of {tag!r} now", file=sys.stderr)
 
 
 def arranged() -> tuple[Page, Safety, dict[str, str]]:
@@ -853,9 +880,8 @@ def arranged() -> tuple[Page, Safety, dict[str, str]]:
 def build() -> tuple[Page, dict[str, str], dict[str, dict]]:
     page, safety, meanings = arranged()
     print("Counting what goes with what ...", file=sys.stderr)
-    posts, column = posts_matrix(refresh.last_until())
-    facts = for_pictures(page, one_sex(page.ids, posts, column))
-    return page, files(page, Pairs(page.tree, posts, column), safety, meanings), facts
+    facts = for_pictures(page, one_sex(page.ids, *posts_matrix()))
+    return page, files(page, Pairs(page.tree), safety, meanings), facts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -863,7 +889,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("folder", type=Path, nargs="?", help="where to write the data of the page")
     parser.add_argument("--dry-run", action="store_true",
                         help="only say which tags the rules let in and leave out, in seconds, and write nothing")
-    parser.add_argument("--refresh", action="store_true", help="read Danbooru again first (about half an hour)")
+    parser.add_argument("--refresh", action="store_true", help="read Danbooru again first (about 40 minutes)")
     parser.add_argument("--report", type=Path, help="also write the report here")
     args = parser.parse_args(argv)
     if args.dry_run and args.refresh or not args.dry_run and not args.folder:
@@ -879,13 +905,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.refresh:
             subprocess.run([sys.executable, str(refresh.ROOT / "scripts" / "refresh_snapshot.py")], check=True)
+            for read in (vocab.load, tag_search._descriptions, rules):   # what was read before the refresh
+                read.cache_clear()
             read_wiki()
         page, made, facts = build()
     except (refresh.RefreshError, httpx.HTTPError, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         if args.refresh:
             print("The page was not touched. Run it again, or go back with `git restore data tagbook/sources.json "
-                  "tagbook/meanings.json tagbook/closest.json`.",
+                  "tagbook/meanings.json tagbook/closest.json tagbook/sentences.txt tagbook/pictures.json`.",
                   file=sys.stderr)
         return 1
 

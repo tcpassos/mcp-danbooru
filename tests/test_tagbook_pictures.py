@@ -72,6 +72,38 @@ def test_a_right_line_passes(text):
     assert sentences.problem(line(text)) is None
 
 
+def test_lines_and_pictures_follow_a_renamed_tag_and_nothing_is_drawn_again(monkeypatch, tmp_path):
+    from mcp_danbooru import vocab
+
+    step = vocab.Renamed
+    index = vocab.Vocabulary(
+        name="x", tags={"qipao": ("general", 9), "hairclip": ("general", 9), "hat": ("general", 9)},
+        created=dict.fromkeys(("qipao", "hairclip", "hat"), "2013-02-28"),
+        aliases={"china dress": "qipao", "hairpin": "hairclip"},
+        history={"china dress": [step("qipao", "2026-07-22", created="2013-02-28", posts=5)],
+                 "qipao": [step("china dress", "2013-02-16", "2026-07-22")],
+                 "hairpin": [step("hairclip", "2026-05-30", created="2013-02-28", posts=5)]})
+    monkeypatch.setattr(vocab, "default", lambda: index)
+    monkeypatch.setattr(sentences, "SENTENCES", tmp_path / "sentences.txt")
+    monkeypatch.setattr(pictures, "MANIFEST", tmp_path / "pictures.json")
+    monkeypatch.setattr(sentences, "tags", lambda: dict.fromkeys(index.tags, {"posts": 9}))
+    lines = [line(f"{tag} | F | - | one | green | wears a {tag}.") for tag in
+             ("china dress", "hairclip", "hairpin", "hat")]
+    (tmp_path / "sentences.txt").write_text("# head\n")
+    sentences.write(lines)
+    pictures.write_manifest({"young-woman": {
+        item["tag"]: {"file": f"{item['tag']}-1", **pictures.made_of(item, "young-woman")} for item in lines}})
+
+    assert pictures.follow_names() == [("china dress", "qipao"), ("hairpin", "hairclip")]
+    assert {item["tag"]: item["sentence"] for item in sentences.read()} == {
+        "qipao": "wears a china dress.", "hairclip": "wears a hairclip.", "hat": "wears a hat."}
+    drawn = pictures.manifest()
+    assert {tag: entry["file"] for tag, entry in drawn["young-woman"].items()} == {
+        "qipao": "china dress-1", "hairclip": "hairclip-1", "hat": "hat-1"}
+    assert not list(pictures.jobs(["young-woman"], drawn))
+    assert pictures.follow_names() == []
+
+
 @pytest.fixture
 def kept(tmp_path, monkeypatch):
     """A Tagbook of a few tags, in place of the real one."""

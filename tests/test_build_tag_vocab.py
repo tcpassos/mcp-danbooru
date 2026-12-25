@@ -63,17 +63,16 @@ def test_a_pointer_to_other_tags_is_no_meaning():
     assert build.says_something("Seen from behind.") and build.says_something("See-through clothes.")
 
 
-def test_the_wiki_fills_only_what_is_missing_and_follows_a_rename(monkeypatch):
+def test_the_wiki_fills_only_what_is_missing(monkeypatch):
     asked = []
 
     def fetch(tags):
         asked.append(tags)
-        return {t: f"Text of {t}." for t in tags if t in ("lotus_position", "qipao")}
+        return {t: f"Text of {t}." for t in tags if t == "lotus_position"}
 
     monkeypatch.setattr(build, "fetch_wiki", fetch)
-    monkeypatch.setattr(build.vocab, "default", lambda: type("V", (), {"aliases": {"qipao": "china dress"}})())
     descriptions = {"hug": "Two people hug."}
-    build.fill_from_wiki(["hug", "lotus_position", "china_dress", "guilt"], descriptions)
-    assert asked == [["lotus_position", "china_dress", "guilt"], ["qipao"]]
+    build.fill_from_wiki(["hug", "lotus_position", "guilt"], descriptions)
+    assert asked == [["lotus_position", "guilt"]]
     assert descriptions["lotus_position"].startswith("Danbooru tag 'lotus position'. ")
-    assert {t: build.shorten(d) for t, d in descriptions.items()} == {"hug": "Two people hug.", "lotus_position": "Text of lotus_position.", "china_dress": "Text of qipao."}
+    assert {t: build.shorten(d) for t, d in descriptions.items()} == {"hug": "Two people hug.", "lotus_position": "Text of lotus_position."}

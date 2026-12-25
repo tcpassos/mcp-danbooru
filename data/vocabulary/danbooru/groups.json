@@ -13,11 +13,23 @@
 "splatoonification"
 ]
 },
-"animalization",
+{
+"tag": "animalization",
+"under": [
+"pokefication",
+"ponification"
+]
+},
 "foodification",
 "furrification",
 "humanization",
-"kemonomimi mode",
+{
+"tag": "kemonomimi mode",
+"under": [
+"umafication"
+]
+},
+"mahouification",
 "mechanization",
 "monsterification",
 "objectification",
@@ -39,7 +51,8 @@
 "casual",
 "contemporary",
 "enmaided",
-"costume combination"
+"costume combination",
+"mahouification"
 ]
 },
 "cosplay"
@@ -53,8 +66,8 @@
 "bespectacled",
 "headwear switch",
 "no eyewear",
-"no headwear",
-"no legwear",
+"missing headwear",
+"missing legwear",
 "no mask",
 "no earrings"
 ]
@@ -64,6 +77,9 @@
 "under": [
 "alternate breast size (larger)",
 "alternate breast size (smaller)",
+"alternate ass size (larger)",
+"alternate ass size (smaller)",
+"alternate penis size (larger)",
 "alternate wings",
 {
 "tag": "alternate skin color",
@@ -73,13 +89,18 @@
 "humanized skin color"
 ]
 },
+"fatter than canon",
+"more muscular than canon",
 "no animal ears",
 "no facial mark",
 "no fire",
 "no horns",
 "missing tail",
 "no tattoo",
-"no wings"
+"missing wings",
+"shorter than canon",
+"taller than canon",
+"thinner than canon"
 ]
 },
 {
@@ -97,7 +118,9 @@
 "hair down",
 "hair up"
 ]
-}
+},
+"alternate hair length (shorter)",
+"alternate hair length (longer)"
 ]
 },
 {
@@ -258,9 +281,11 @@
 "lineup",
 "column lineup",
 "column lineup background",
+"grid lineup",
 "mosaic art",
 "opposing sides",
 "symmetry",
+"complete symmetry",
 "rotational symmetry",
 "polar opposites",
 "recurring image",
@@ -277,6 +302,7 @@
 "fading border",
 "inset border",
 "ornate border",
+"partial border",
 "outside border",
 "rounded corners",
 "viewfinder",
@@ -360,6 +386,7 @@
 ]
 },
 "oekaki",
+"phonecard (medium)",
 {
 "name": "photo (medium)",
 "under": [
@@ -375,6 +402,7 @@
 "pixel art",
 "postcard",
 "poster (medium)",
+"shitajiki (medium)",
 "tegaki",
 "transparent background",
 "triptych (art)",
@@ -509,7 +537,7 @@
 },
 "high contrast",
 "hue shifting",
-"jpeg artifacts on purpose",
+"intentional jpeg artifacts",
 {
 "tag": "lens flare",
 "under": [
@@ -566,6 +594,7 @@
 "kikkoumon",
 "kojitsunagi (pattern)",
 "matsu symbol",
+"ryuusuimon",
 "sakuramon",
 "sayagata",
 "seigaiha",
@@ -574,7 +603,8 @@
 "uchiwa (medium)",
 "uroko (pattern)",
 "tatewaku",
-"yagasuri"
+"yagasuri",
+"yukiwa (pattern)"
 ]
 },
 {
@@ -771,6 +801,7 @@
 "playing card",
 "cherry background",
 "cherry",
+"circuit board background",
 "circuit board",
 "cloud background",
 "cloud",
@@ -1152,7 +1183,8 @@
 "monochrome",
 "greyscale",
 "lineart",
-"negative"
+"negative",
+"bitonal"
 ]
 },
 {
@@ -1195,9 +1227,10 @@
 {
 "name": "color theory",
 "under": [
-"cool colored",
+"cool colors",
 "warm colors",
 "analogous colors",
+"complementary colors",
 "hue shifting",
 "triadic colors",
 "primary colors",
@@ -1225,16 +1258,19 @@
 "blending",
 "anime coloring",
 "watercolor effect",
-"ligne claire"
+"ligne claire",
+"posterized"
 ]
 },
 {
 "name": "character colors",
 "under": [
 "alternate color",
+"borrowed color",
 "color coordination",
 "color-coded",
 "color connection",
+"color-adjusted cosplay",
 "color switch",
 "palette swap",
 "rainbow order",
@@ -1244,8 +1280,10 @@
 {
 "name": "miscellaneous",
 "under": [
+"saturated background",
 "split theme",
 "gradient theme",
+"rainbow theme",
 "ultraviolet light",
 "multiple theme colors",
 "overexposure",
@@ -1297,6 +1335,12 @@
 ]
 },
 {
+"name": "august friedrich schenck",
+"under": [
+"anguish (schenck)"
+]
+},
+{
 "name": "caravaggio",
 "under": [
 "david with the head of goliath"
@@ -1331,7 +1375,14 @@
 {
 "name": "edward hopper",
 "under": [
-"nighthawks"
+"nighthawks",
+"automat (edward hopper)"
+]
+},
+{
+"name": "frederic william burton",
+"under": [
+"the meeting on the turret stairs"
 ]
 },
 {
@@ -1378,6 +1429,7 @@
 "under": [
 "kanagawa oki nami ura",
 "gaifu kaisei",
+"koshu misaka suimen",
 "tokaido shinagawa gotenyama no fuji"
 ]
 },
@@ -1459,6 +1511,12 @@
 ]
 },
 {
+"name": "m.c. escher",
+"under": [
+"relativity (m.c. escher)"
+]
+},
+{
 "name": "michelangelo",
 "under": [
 "pieta",
@@ -1470,6 +1528,18 @@
 "under": [
 "triple self-portrait (norman rockwell)",
 "freedom of speech"
+]
+},
+{
+"name": "odilon redon",
+"under": [
+"the cyclops (redon)"
+]
+},
+{
+"name": "paul cézanne",
+"under": [
+"still life with apples and oranges"
 ]
 },
 {
@@ -1487,6 +1557,7 @@
 {
 "name": "piet mondrain",
 "under": [
+"composition with large red plane yellow black grey and blue",
 "composition c (no.iii) with red yellow and blue"
 ]
 },
@@ -1501,7 +1572,9 @@
 "under": [
 "la trahison des images",
 "the pilgrim (magritte)",
-"the son of man (magritte)"
+"the son of man (magritte)",
+"the empire of light (magritte)",
+"le blanc-seing"
 ]
 },
 {
@@ -1597,6 +1670,7 @@
 "plant focus",
 "reflection focus",
 "sky focus",
+"tree focus",
 "vehicle focus",
 "weapon focus",
 "wind chime focus"
@@ -1613,6 +1687,7 @@
 "mecha focus",
 "pokemon focus",
 "solo focus",
+"steppee focus",
 "text focus"
 ]
 },
@@ -1737,6 +1812,7 @@
 {
 "name": "color",
 "under": [
+"aqua light",
 "blue light",
 "green light",
 "orange light",
@@ -2083,6 +2159,7 @@
 "jiji (aardvark) (style)",
 "jim davis (style)",
 "jiroo (style)",
+"joel g (style)",
 "justin roiland (style)",
 "jynx (style)"
 ]
@@ -2174,6 +2251,7 @@
 "obata takeshi (style)",
 "oda eiichirou (style)",
 "oda non (style)",
+"ogipote (style)",
 "ogura eisuke (style)",
 "oku hiroya (style)",
 "omocat (style)",
@@ -2228,6 +2306,7 @@
 "shimada fumikane (style)",
 "shimogasa miho (style)",
 "shinkawa youji (style)",
+"shinkiro (style)",
 "shintani naohiro (style)",
 "shnva (style)",
 "shirow masamune (style)",
@@ -2272,6 +2351,7 @@
 "tony taka (style)",
 "toriyama akira (style)",
 "tsukioka tsukiho (style)",
+"tsunako (style)",
 "tsunamayo (style)",
 "tukiwani (style)"
 ]
@@ -2296,6 +2376,7 @@
 "name": "v",
 "under": [
 "vanripper (style)",
+"vivinos (style)",
 "vincent van gogh (style)",
 "vivziepop (style)"
 ]
@@ -2331,6 +2412,7 @@
 {
 "name": "z",
 "under": [
+"zankuro (style)",
 "zun (style)"
 ]
 }
@@ -2352,11 +2434,13 @@
 "name": "general aesthetics",
 "under": [
 "acid graphics",
+"afrofuturism",
 "art deco",
 "biopunk",
 "choco girl",
 "cyberpunk",
 "dieselpunk",
+"dorfic",
 "dunhuang style",
 "frutiger aero",
 "frutiger metro",
@@ -2364,7 +2448,9 @@
 "grind fiction",
 "heisei retro",
 "memphis design",
+"populuxe",
 "psychedelic",
+"rave flyer (style)",
 "retrofuturism",
 "shoe diva",
 "silkpunk",
@@ -2374,8 +2460,10 @@
 "synthwave",
 "tenshi kaiwai",
 "tropical",
+"uchuu kei",
 "vaporwave",
 "weirdcore",
+"whimsy twee",
 "yami kawaii",
 "yume kawaii"
 ]
@@ -2400,6 +2488,7 @@
 "cubism",
 "cyber sigilism",
 "emo art",
+"glitch art",
 "graffiti",
 "impressionism",
 "ligne claire",
@@ -2411,6 +2500,7 @@
 "painterly",
 "pop art",
 "surreal",
+"suprematism",
 "toon (style)",
 "western comics (style)"
 ]
@@ -2431,6 +2521,7 @@
 "film grain",
 "flourish (design)",
 "halftone",
+"halftone shape",
 "lens flare",
 "meandros",
 "paisley",
@@ -2443,6 +2534,7 @@
 "silhouette",
 "sunburst",
 "tattoo",
+"vector circles",
 "window (computing)",
 "wireframe",
 "xiangyun"
@@ -2474,6 +2566,7 @@
 },
 "kojitsunagi (pattern)",
 "matsu symbol",
+"ryuusuimon",
 "sakuramon",
 "sayagata",
 "seigaiha",
@@ -2482,7 +2575,8 @@
 "tatewaku",
 "uchiwa (medium)",
 "uroko (pattern)",
-"yagasuri"
+"yagasuri",
+"yukiwa (pattern)"
 ]
 },
 {
@@ -2936,7 +3030,7 @@
 "spoken x"
 ]
 },
-"o mark",
+"o (symbol)",
 "yin yang",
 "zodiac"
 ]
@@ -3030,7 +3124,8 @@
 "lungmen logo",
 "penguin logistics logo",
 "rhine lab logo",
-"rhodes island logo (arknights)"
+"rhodes island logo (arknights)",
+"ursus logo"
 ]
 },
 {
@@ -3122,7 +3217,7 @@
 {
 "name": "one piece",
 "under": [
-"straw hats jolly roger"
+"straw hats jolly roger (one piece)"
 ]
 },
 {
@@ -3137,7 +3232,7 @@
 {
 "name": "suite precure",
 "under": [
-"g-clef (suite precure)"
+"g-clef (precure)"
 ]
 },
 {
@@ -3229,7 +3324,8 @@
 },
 "profanity",
 "pun",
-"rhyme"
+"rhyme",
+"yojijukugo"
 ]
 },
 {
@@ -3251,7 +3347,8 @@
 "sword writing",
 "text background",
 "text in eyes",
-"towel writing"
+"towel writing",
+"video game dialogue box"
 ]
 },
 {
@@ -3348,7 +3445,7 @@
 {
 "tag": "romaji text",
 "under": [
-"kunreishiki",
+"kunrei-shiki",
 "nihon-shiki"
 ]
 },
@@ -3370,6 +3467,7 @@
 },
 "lao text",
 "malay text",
+"okinawan text",
 {
 "tag": "tagalog text",
 "under": [
@@ -3541,23 +3639,27 @@
 "name": "fictional languages",
 "under": [
 "aurebesh",
+"cirth text",
 "digimoji",
-"gerudo alphabet",
+"gerudo text",
 {
-"tag": "hylian (language)",
+"tag": "hylian text",
 "under": [
-"hylian (a link between worlds)",
-"hylian (twilight princess)"
+"hylian text (a link between worlds)",
+"hylian text (ocarina of time)",
+"hylian text (the wind waker)",
+"hylian text (twilight princess)"
 ]
 },
 "hymmnos",
-"inkling (language)",
+"inkling text",
 "madoka runes",
-"matoran language",
+"matoran text",
 "melnics",
-"namekian language",
+"namekian text",
+"new world text",
 "r'lyehian text",
-"sheikah alphabet",
+"sheikah text",
 "sindarin",
 {
 "tag": "tengwar text",
@@ -3795,10 +3897,12 @@
 "1961",
 "1960",
 "1958",
+"1957",
 "1956",
 "1955",
 "1954",
 "1951",
+"1948",
 "1947",
 "1946",
 "1945",
@@ -3819,6 +3923,7 @@
 "1917",
 "1915",
 "1911",
+"1906",
 "1895",
 "1886",
 "1870"
@@ -3834,6 +3939,7 @@
 "name": "head",
 "under": [
 "ear focus",
+"eyebrows",
 "eyelashes",
 {
 "tag": "forehead",
@@ -3867,7 +3973,7 @@
 "name": "upper torso",
 "under": [
 {
-"name": "areolae",
+"tag": "areolae",
 "under": [
 "large areolae",
 "glands of montgomery"
@@ -4092,6 +4198,8 @@
 {
 "tag": "ass",
 "under": [
+"alternate ass size (larger)",
+"alternate ass size (smaller)",
 "ass expansion",
 "bad ass",
 "flat ass",
@@ -4237,13 +4345,14 @@
 "name": "visible parts of breasts",
 "under": [
 {
-"name": "areolae",
+"tag": "areolae",
 "under": [
 "areola slip",
 "dark areolae",
 "glands of montgomery",
 "large areolae",
-"light areolae"
+"light areolae",
+"speckled areolae"
 ]
 },
 "backboob",
@@ -4321,7 +4430,7 @@
 ]
 },
 "breastless clothes",
-"breast curtain",
+"single breast curtain",
 "bustier",
 "center opening",
 "chest binder",
@@ -4481,6 +4590,7 @@
 "under": [
 "asymmetrical docking",
 "symmetrical docking",
+"breast-to-pectoral docking",
 "nipple-to-nipple"
 ]
 }
@@ -4860,7 +4970,7 @@
 "name": "drawing styles",
 "under": [
 {
-"name": "eyebrows",
+"tag": "eyebrows",
 "under": [
 "eyebrows hidden by hair",
 "mismatched eyebrows"
@@ -4910,7 +5020,8 @@
 "under": [
 "faceless",
 "hole in face",
-"mob face"
+"mob face",
+"void face"
 ]
 }
 ]
@@ -4957,6 +5068,7 @@
 {
 "name": "see also",
 "under": [
+"eyebrows",
 "makeup",
 "nose",
 "expression 35",
@@ -5164,7 +5276,7 @@
 "bone-shaped pupils",
 "butterfly-shaped pupils",
 "cat-shaped pupils",
-"clock eyes",
+"clock-shaped pupils",
 "clover-shaped pupils",
 "crescent-shaped pupils",
 "cross-shaped pupils",
@@ -5177,7 +5289,7 @@
 "gear-shaped pupils",
 "heart-shaped pupils",
 "horizontal pupils",
-"keyhole pupils",
+"keyhole-shaped pupils",
 "lightning bolt-shaped pupils",
 "money-shaped pupils",
 "moon-shaped pupils",
@@ -5261,6 +5373,7 @@
 "crazy eyes",
 "empty eyes",
 "dashed eyes",
+"flashing eyes",
 "heart-shaped eyes",
 "jitome",
 "sanpaku",
@@ -5446,7 +5559,7 @@
 ]
 },
 "cross-eyed",
-"drawn on eyes",
+"drawn eyes",
 "eyeball",
 "eye beam",
 "eye focus",
@@ -5510,6 +5623,8 @@
 "huge eyebrows",
 "unibrow",
 "forked eyebrows",
+"double-stroke eyebrows",
+"triple-stroke eyebrows",
 "curly eyebrows",
 "eyebrow cut",
 "scar across eyebrow",
@@ -5618,13 +5733,18 @@
 "rubbing nose",
 "blowing nose",
 "wiping nose",
+"wiping another's nose",
 "kissing nose",
 "noses touching",
+"pinching own nose",
 "pinching another's nose",
+"grabbing another's nose",
 "nose pinch",
 "holding nose",
 "licking nose",
+"licking own nose",
 "licking another's nose",
+"holding detached nose",
 "covering nose",
 "nasal irrigation"
 ]
@@ -5633,6 +5753,8 @@
 "name": "object's",
 "under": [
 "balancing on nose",
+"mini person on nose",
+"animal on nose",
 {
 "tag": "insect on nose",
 "under": [
@@ -5646,7 +5768,10 @@
 "petal on nose"
 ]
 },
-"cigarette in nose"
+"soap on nose",
+"stick in nose",
+"cigarette in nose",
+"drinking straw in nose"
 ]
 },
 {
@@ -5679,6 +5804,7 @@
 {
 "tag": "hairdressing",
 "under": [
+"multiple hairdressing",
 "braiding hair",
 {
 "tag": "cutting hair",
@@ -5708,7 +5834,13 @@
 {
 "tag": "grabbing another's hair",
 "under": [
-"grabbing another's twintails"
+{
+"tag": "grabbing another's twintails",
+"under": [
+"grabbing both twintails",
+"grabbing one of another's twintails"
+]
+}
 ]
 },
 "playing with another's hair",
@@ -5723,7 +5855,7 @@
 "grabbing own hair",
 "playing with own hair",
 "adjusting hair",
-"bunching hair",
+"bunching own hair",
 "hair flip",
 "hair lift",
 "tucking hair",
@@ -5868,6 +6000,7 @@
 ]
 },
 "ribbon hair",
+"sand hair",
 "slime hair",
 "starry hair"
 ]
@@ -5890,6 +6023,7 @@
 },
 "expressive hair",
 "floating hair",
+"hair around arms",
 "hair around ear",
 {
 "tag": "hair around horn",
@@ -5902,9 +6036,11 @@
 "hair bondage",
 "hair in own mouth",
 "hair spread out",
+"hair hanging down",
 "heart-shaped hair",
 "lone nape hair",
 "loose hair strand",
+"naturally detached hair",
 "symbol-shaped hair",
 "wet hair"
 ]
@@ -6067,7 +6203,8 @@
 "nihongami",
 "single hair ring",
 "tri hair rings",
-"quad hair rings"
+"quad hair rings",
+"triangle hair bun with corners toward head"
 ]
 },
 {
@@ -6087,7 +6224,8 @@
 "side ponytail",
 "high side ponytail",
 "low side ponytail",
-"short sidetail",
+"short side ponytail",
+"side ponytail with braided base",
 "split ponytail",
 "topknot",
 "chonmage",
@@ -6109,6 +6247,7 @@
 "bow shimada",
 "nihongami",
 "shuangyaji",
+"danyaji",
 "four-leaf clover hairstyle",
 "rabbit hairstyle",
 "flower-shaped hair",
@@ -6222,12 +6361,16 @@
 "under": [
 "feixianji (hairstyle)",
 "shuangyaji",
+"danyaji",
 "braided hair rings",
 "double bun",
 "luo ji (hairstyle)",
 "double luo ji",
+"double luo ji corners toward head",
 "yuanbao ji (hairstyle)",
-"jinggu ji (hairstyle)"
+"jinggu ji (hairstyle)",
+"duomaji",
+"coin bangs"
 ]
 },
 {
@@ -6362,7 +6505,8 @@
 "hand on own knee",
 "hand on another's knee",
 "hands on own knees",
-"hands on another's knees"
+"hands on another's knees",
+"hand between own legs"
 ]
 },
 {
@@ -6628,6 +6772,7 @@
 "under": [
 "air guitar",
 "bowing",
+"bunny ears prank",
 "curtsey",
 "distress hand signal",
 "heart tail",
@@ -6763,6 +6908,7 @@
 },
 "tickling feet",
 "trampling",
+"surrounded by feet",
 {
 "name": "sexual",
 "under": [
@@ -7331,99 +7477,97 @@
 {
 "name": "basic positions",
 "under": [
-{
-"tag": "kneeling",
-"under": [
-"on one knee"
-]
-},
-{
-"tag": "lying",
-"under": [
+"kneeling",
+"on one knee",
+"lying",
 "crossed legs",
 "fetal position",
 "on back",
 "on side",
-"on stomach"
-]
-},
-{
-"tag": "sitting",
-"under": [
+"on stomach",
+"lying upside-down",
+"the pose",
+"sitting",
 "butterfly sitting",
-{
-"tag": "crossed legs",
-"under": [
-"figure four sitting"
-]
-},
-{
-"tag": "indian style",
-"under": [
-"lotus position"
-]
-},
+"figure four sitting",
+"indian style",
+"lotus position",
+"half lotus position",
+"royal ease",
 "hugging own legs",
 "reclining",
 "seiza",
-{
-"tag": "sitting on person",
-"under": [
-"sitting on head",
-"sitting on lap",
-"shoulder carry",
-"human chair"
-]
-},
-{
-"tag": "straddling",
-"under": [
-"thigh straddling",
-"upright straddle"
-]
-},
+"sitting backwards",
+"sitting sideways",
 "wariza",
-"yokozuwari"
-]
-},
-{
-"tag": "standing",
-"under": [
-"balancing",
-"crossed legs",
+"yokozuwari",
+"standing",
 "legs apart",
-"standing on one leg"
-]
-}
+"standing on one leg",
+"figure four standing"
 ]
 },
 {
 "name": "movement of the body",
 "under": [
 "balancing",
+"bowing",
+"bowing and scraping",
+"butler bowing",
+"ojigi (bowing)",
+"zarei",
 "crawling",
+"curtsey",
 "idle animation",
-{
-"tag": "midair",
-"under": [
+"midair",
 "falling",
 "floating",
 "flying",
-{
-"tag": "jumping",
-"under": [
+"jumping",
 "hopping",
-"pouncing"
-]
-}
-]
-},
+"pouncing",
 "running",
-{
-"tag": "walking",
-"under": [
+"walking",
 "walk cycle",
-"wallwalking"
+"walking on wall",
+{
+"name": "combat",
+"under": [
+"blade catching",
+"blade grab",
+"blocking",
+"parrying",
+"center axis relock stance",
+"crane stance",
+"dodging",
+"drawing sword",
+"iaidou",
+"fighting stance",
+"battoujutsu stance",
+"gatotsu stance",
+"ox guard",
+"gangsta hold",
+"half-swording",
+"hand on hilt",
+"hands on hilt",
+"hand to blade",
+"kicking",
+"axe kick",
+"dropkick",
+"flying kick",
+"high kick",
+"rider kick",
+"roundhouse kick",
+"sokuto kick",
+"kneeing",
+"punching",
+"ready to draw",
+"slashing",
+"sunrise stance",
+"swinging weapon",
+"sword fingers",
+"sword in front of face",
+"uppercut"
 ]
 }
 ]
@@ -7431,50 +7575,64 @@
 {
 "name": "other postures potentially involving the whole body",
 "under": [
-{
-"tag": "all fours",
-"under": [
+"all fours",
 "top-down bottom-up",
+"dogeza",
 "prostration",
-"bear position"
-]
-},
+"batting stance",
 "bowlegged pose",
-"chest stand",
-"chest stand handstand",
-"triplefold",
-"ruppelbend",
-"quadfold",
+"catcher stance",
 "cowering",
 "crucifixion",
-{
-"tag": "faceplant",
-"under": [
-"full scorpion"
-]
-},
-{
-"tag": "fighting stance",
-"under": [
-"battoujutsu stance"
-]
-},
-"forward fold",
+"faceplant",
+"full scorpion",
 "spread eagle position",
 "squatting",
+"slav squatting",
+"partial squatting",
 "stretching",
+"cross-body stretch",
 "superhero landing",
+"upside-down",
 {
-"tag": "upside-down",
+"name": "gymnastics & contortion",
 "under": [
+"arabesque (pose)",
+"attitude derriere",
+"body bridge",
+"chest stand",
+"chest stand handstand",
+"folded",
+"forward fold",
+"full dancer pose",
 "handstand",
-"headstand"
+"one arm handstand",
+"standing on finger",
+"headstand",
+"pretzel pose",
+"shoulderstand",
+"front sitting split",
+"side sitting split",
+"standing split",
+"standing front split",
+"heel drop split",
+"heel stretch",
+"oversplit",
+"triplefold",
+"victory pose (gymnastics)",
+"y-pose"
 ]
 },
 {
-"tag": "yoga",
+"name": "yoga",
 "under": [
-"scorpion pose"
+"yoga",
+"bear position",
+"bound puppy pose",
+"downward dog",
+"pigeon pose",
+"scorpion pose",
+"upward dog"
 ]
 }
 ]
@@ -7482,6 +7640,7 @@
 {
 "name": "other rest points of the body",
 "under": [
+"arm rest",
 "arm support",
 "head rest"
 ]
@@ -7500,8 +7659,11 @@
 "arched back",
 "bent back",
 "bent over",
+"contrapposto",
+"hunched over",
 "leaning back",
 "leaning forward",
+"shoulder tilt",
 "slouching",
 "sway back",
 "twisted torso"
@@ -7513,68 +7675,52 @@
 {
 "name": "basic arm position",
 "under": [
+"arm above head",
+"arms across body",
+"arm across chest",
+"arm across neck",
+"arm across waist",
+"arm at side",
+"arms at sides",
 "arm behind back",
 "arms behind back",
-{
-"tag": "arm up",
-"under": [
+"arm between breasts",
+"arm on own head",
+"arm on knee",
+"arms under breasts",
+"arm up",
 "arm behind head",
-"victory pose"
-]
-},
-{
-"tag": "arms up",
-"under": [
+"arms up",
 "\\o/",
-"arms behind head"
-]
-},
+"arms behind head",
+"elbow on arm",
+"hand on own arm",
+"hand on own opposite hip",
 "outstretched arm",
 "outstretched arms",
-"spread arms",
-"arm at side",
-"arms at sides"
+"spread arms"
 ]
 },
 {
 "name": "more specific arm position",
 "under": [
 "airplane arms",
+"a-pose",
 "crossed arms",
+"self hug",
 "flexing",
+"side chest pose",
+"o arms",
 "praise the sun",
 "reaching",
+"reaching towards viewer",
 "shrugging",
 "t-pose",
-"a-pose",
 "v arms",
-"w arms"
-]
-},
-{
-"name": "hand position",
-"under": [
-"stroking own chin",
-"outstretched hand",
-"v"
-]
-},
-{
-"name": "hands touching each other (one or more characters)",
-"under": [
-"interlocked fingers",
-"own hands clasped",
-"own hands together",
-"star hands"
+"w arms",
+"x arms"
 ]
 }
-]
-},
-{
-"name": "hips",
-"under": [
-"contrapposto",
-"sway back"
 ]
 },
 {
@@ -7584,24 +7730,18 @@
 "name": "leg location",
 "under": [
 "crossed ankles",
-"folded",
+"feet up heels up",
+"foot up heel up",
 "leg up",
-{
-"tag": "legs up",
-"under": [
+"legs up",
 "knees to chest",
-"legs over head"
-]
-},
+"legs over head",
 "leg lift",
+"legs apart",
+"legs folded",
+"legs together",
 "outstretched leg",
-{
-"tag": "split",
-"under": [
-"pigeon pose",
-"standing split"
-]
-},
+"outstretched legs",
 "spread legs",
 "watson cross",
 "uneven footing"
@@ -7620,15 +7760,13 @@
 "name": "foot position",
 "under": [
 "dorsiflexion",
+"feet up",
+"heel up",
 "pigeon-toed",
 "plantar flexion",
+"stomping",
 "toe scrunch",
-{
-"tag": "tiptoes",
-"under": [
-"tiptoe kiss"
-]
-}
+"tiptoes"
 ]
 }
 ]
@@ -7641,19 +7779,31 @@
 "belly-to-belly",
 "cheek-to-breast",
 "cheek-to-cheek",
-"eye contact",
 "face-to-face",
+"figure four leglock",
 "forehead-to-forehead",
 "head on chest",
 "heads together",
 "holding hands",
+"interlocked fingers",
 "leg lock",
+"standing leg lock",
 "locked arms",
 "over the knee",
-"nipple-to-nipple",
 "noses touching",
+"rotational symmetry",
+"saboten pose",
 "shoulder-to-shoulder",
-"tail lock"
+"scissorhold",
+"sitting on person",
+"human chair",
+"sitting on lap",
+"straddling",
+"thigh straddling",
+"upright straddle",
+"symmetrical pose",
+"symmetrical hand pose",
+"triangle choke"
 ]
 },
 {
@@ -7667,20 +7817,24 @@
 "name": "hugging",
 "under": [
 "hug",
+"forced hug",
+"glomp",
+"mutual hug",
+"surprise hug",
 {
-"name": "hugging doable by one or more characters",
+"name": "hugging doable by one character",
 "under": [
-"hugging own legs",
 "hugging object",
-"hugging tail",
-"wing hug"
+"hugging own tail"
 ]
 },
 {
 "name": "hugging doable by two or more characters",
 "under": [
+"hugging another's arm",
 "hug from behind",
-"waist hug"
+"waist hug",
+"wing hug"
 ]
 }
 ]
@@ -7689,10 +7843,6 @@
 "name": "carrying someone",
 "under": [
 "baby carry",
-{
-"tag": "carrying",
-"under": [
-"carried breast rest",
 "carrying over shoulder",
 "carrying under arm",
 "child carry",
@@ -7703,55 +7853,39 @@
 "sitting on shoulder",
 "standing on shoulder"
 ]
-}
-]
 },
 {
 "name": "poses",
 "under": [
-{
-"name": "animal pose",
-"under": [
-"rabbit pose",
-"horns pose",
-"paw pose",
-"claw pose"
-]
-},
 "archer pose",
 "bras d'honneur",
-"body bridge",
-"contrapposto",
+"cat stretch",
+"claw pose",
+"single claw pose",
+"colombia pose (meme)",
 "dojikko pose",
+"ganbaru pose",
 "ghost pose",
+"girly pose",
+"gunbuster pose",
+"head and hip pose",
+"henshin pose",
+"horns pose",
+"horse pose",
 "inugami-ke no ichizoku pose",
 "letter pose",
+"mesugaki pose",
 "ojou-sama pose",
-"saboten pose",
-"symmetrical hand pose",
+"paw pose",
+"single paw pose",
+"rabbit pose",
+"sprint start pose",
+"subarashii pose",
+"tehepero",
+"tengu pose",
 "victory pose",
 "villain pose",
-"zombie pose",
-{
-"name": "signature poses",
-"under": [
-"charizard pose",
-"gendou pose",
-"henshin pose",
-{
-"tag": "jojo pose",
-"under": [
-"dio brando's pose (jojo)",
-"giorno giovanna's pose (jojo)",
-"jonathan joestar's pose (jojo)",
-"kujo jotaro's pose (jojo)"
-]
-},
-"kongou pose",
-"kujou karen pose",
-"z-move trainer pose"
-]
-}
+"zombie pose"
 ]
 }
 ]
@@ -7798,7 +7932,7 @@
 "tag": "animal pussy",
 "under": [
 "horse pussy",
-"canine pussy"
+"dog pussy"
 ]
 }
 ]
@@ -7816,6 +7950,7 @@
 "under": [
 "clitoris tweak",
 "covering crotch",
+"hand between own legs",
 {
 "tag": "spread pussy",
 "under": [
@@ -8145,7 +8280,7 @@
 "wings",
 "alternate wings",
 "alternate wing color",
-"no wings"
+"missing wings"
 ]
 },
 {
@@ -8275,6 +8410,7 @@
 "under": [
 "light hawk wings",
 "rito",
+"wind glider (genshin impact)",
 {
 "name": "color variations",
 "under": [
@@ -8336,6 +8472,7 @@
 },
 "cuts",
 "deep wound",
+"exposed teeth",
 "head bump",
 "missing eye",
 "nosebleed",
@@ -8411,6 +8548,7 @@
 ]
 },
 "guro",
+"major injury underreaction",
 "organs"
 ]
 }
@@ -8731,7 +8869,8 @@
 "tag": "blouse",
 "under": [
 "frilled shirt",
-"sleeveless shirt"
+"sleeveless shirt",
+"shirtwaist"
 ]
 },
 "bustier",
@@ -9397,10 +9536,12 @@
 },
 "german clothes",
 "french clothes",
+"scottish clothes",
 "greco-roman clothes",
 "ancient egyptian clothes",
 "iranian clothes",
 "arabian clothes",
+"asian indian clothes",
 "bangladeshi clothes",
 "pakistani clothes",
 "punjabi clothes",
@@ -10037,6 +10178,7 @@
 "roningasa",
 "sandogasa",
 "torioigasa",
+"ba tam",
 "rice hat"
 ]
 },
@@ -10310,7 +10452,7 @@
 "hat tip",
 "holding unworn hat",
 "holding unworn helmet",
-"no headwear",
+"missing headwear",
 "putting on headwear",
 "removing helmet",
 "tilted headwear",
@@ -10388,7 +10530,12 @@
 "tag": "headdress",
 "under": [
 "maid headdress",
-"native american headdress"
+{
+"tag": "native american headdress",
+"under": [
+"war bonnet"
+]
+}
 ]
 },
 "veil"
@@ -10567,6 +10714,7 @@
 {
 "name": "removing legwear",
 "under": [
+"removing pantyhose",
 "removing sock",
 "removing thighhigh"
 ]
@@ -10583,7 +10731,7 @@
 "layered legwear",
 "pantyhose under shorts",
 "mismatched legwear",
-"no legwear",
+"missing legwear",
 {
 "name": "torn legwear",
 "under": [
@@ -10804,6 +10952,7 @@
 "gold mask",
 "leather mask",
 "metal mask",
+"paper bag mask",
 "stone mask"
 ]
 },
@@ -10832,6 +10981,7 @@
 "under": [
 "animegao",
 "covered face",
+"menpu",
 "paper on head",
 "rina-chan board"
 ]
@@ -10932,7 +11082,7 @@
 ]
 },
 {
-"tag": "breast cutout",
+"tag": "breast cutouts",
 "under": [
 "breastless clothes",
 "cupless bikini",
@@ -10965,7 +11115,9 @@
 {
 "name": "more / miscellaneous",
 "under": [
+"anally anchored clothes",
 "maebari",
+"nipple ring dress",
 "pasties"
 ]
 }
@@ -11445,10 +11597,13 @@
 {
 "name": "general",
 "under": [
+"ballet class clothes",
 "biker clothes",
 "casual",
 "contemporary traditional clothes",
 "formal clothes",
+"preppy fashion",
+"runway fashion",
 "sportswear",
 "winter clothes"
 ]
@@ -11456,7 +11611,10 @@
 {
 "name": "decades",
 "under": [
+"1910s fashion",
+"1920s fashion",
 "1930s fashion",
+"1940s fashion",
 "1950s fashion",
 "1960s fashion",
 "1970s fashion",
@@ -11486,6 +11644,7 @@
 "shinora",
 "subcul jirai",
 "tenshi kaiwai",
+"uchuu kei",
 "visual kei",
 "yami kawaii",
 "yume kawaii",
@@ -11502,13 +11661,15 @@
 "kogal",
 "manba gyaru",
 "onee gyaru",
-"rokku gyaru"
+"rokku gyaru",
+"tsuyome gyaru"
 ]
 },
 {
 "name": "lolita fashion",
 "under": [
 "lolita fashion",
+"accurate lolita coord",
 "classic lolita",
 "country lolita",
 "gothic lolita",
@@ -11530,7 +11691,10 @@
 "acubi",
 "bodycon",
 "idol clothes",
-"yabi fashion"
+"minguo feng",
+"wishcore",
+"yabi fashion",
+"xinzhongshi"
 ]
 },
 {
@@ -11541,8 +11705,10 @@
 "under": [
 "goth fashion",
 "cybergoth",
+"e-kid fashion",
 "emo fashion",
 "grunge (fashion)",
+"military goth",
 "pastel goth",
 "perky goth",
 "punk",
@@ -11555,6 +11721,7 @@
 "under": [
 "balletcore",
 "beatnik",
+"boho-chic",
 "burlesque",
 "flapper girl",
 "greaser fashion",
@@ -11568,7 +11735,9 @@
 "rockabilly",
 "steampunk",
 "streetwear",
-"techwear"
+"techwear",
+"twee fashion",
+"whimsy twee"
 ]
 }
 ]
@@ -11591,10 +11760,12 @@
 "aristocratic clothes",
 "edwardian",
 "elizabethan",
+"georgian era",
 "neo-classical clothes",
 "regency era",
 "renaissance clothes",
 "rococo movement",
+"romantic period",
 "tudor",
 "victorian"
 ]
@@ -11603,7 +11774,9 @@
 "name": "non-european",
 "under": [
 "ancient egyptian clothes",
+"aztec clothes",
 "dunhuang style",
+"incan clothes",
 "jurchen clothes",
 "mayan clothes",
 "sumerian clothes"
@@ -11643,6 +11816,7 @@
 "japanese clothes",
 "korean clothes",
 "ryuusou",
+"taiwanese clothes",
 "tibetan clothes",
 "vietnamese clothes"
 ]
@@ -11650,6 +11824,7 @@
 {
 "name": "south asian styles",
 "under": [
+"asian indian clothes",
 "bangladeshi clothes",
 "pakistani clothes",
 "punjabi clothes"
@@ -11658,6 +11833,7 @@
 {
 "name": "southeast asian styles",
 "under": [
+"balinese clothes",
 "filipino clothes",
 "indonesian clothes",
 "javanese clothes",
@@ -11669,6 +11845,7 @@
 {
 "name": "middle eastern styles",
 "under": [
+"afghan clothes",
 "arabian clothes",
 "armenian clothes",
 "iranian clothes",
@@ -11695,10 +11872,13 @@
 "name": "chinese ethnic minorities",
 "under": [
 "bai clothes",
+"blang clothes",
 "bouyei clothes",
 "dai clothes",
+"de'ang clothes",
 "derung clothes",
 "gelao clothes",
+"hani clothes",
 "jing clothes",
 "jino clothes",
 "lahu clothes",
@@ -11706,6 +11886,7 @@
 "manchu clothes",
 "maonan clothes",
 "miao clothes",
+"monpa clothes",
 "mulao clothes",
 "nanai clothes",
 "naxi clothes",
@@ -11728,6 +11909,7 @@
 "name": "europe",
 "under": [
 "alsatian clothes",
+"belgian clothes",
 "danish clothes",
 "dutch clothes",
 "finnish clothes",
@@ -11738,6 +11920,7 @@
 "norwegian clothes",
 "portuguese clothes",
 "sami clothes",
+"scottish clothes",
 "spanish clothes",
 "swedish clothes",
 "swiss clothes",
@@ -11753,6 +11936,7 @@
 "hungarian clothes",
 "latvian clothes",
 "lithuanian clothes",
+"moldovan clothes",
 "polish clothes",
 "romanian clothes",
 "russian clothes",
@@ -11768,7 +11952,9 @@
 {
 "name": "north & central america",
 "under": [
+"guatemalan clothes",
 "hawaiian clothes",
+"jamaican clothes",
 "mexican clothes",
 "native american clothes",
 "panamanian clothes"
@@ -11779,6 +11965,7 @@
 "under": [
 "chilean clothes",
 "colombian clothes",
+"french guianese clothes",
 "peruvian clothes",
 "venezuelan clothes"
 ]
@@ -11821,7 +12008,7 @@
 "applying another's makeup",
 "lesbians doing makeup (meme)",
 "applying lipstick",
-"applying blush",
+"applying rouge",
 "powder puff",
 "applying lipgloss",
 "applying eyeliner",
@@ -11888,6 +12075,7 @@
 "name": "objects and scenery",
 "under": [
 "lipstick tube",
+"doe-foot applicator",
 "makeup brush",
 "makeup sponge",
 "powder puff",
@@ -11901,6 +12089,7 @@
 "mirror",
 "dressing room",
 "marquee lights",
+"exploded cosmetics",
 {
 "name": "object actions",
 "under": [
@@ -12357,7 +12546,8 @@
 "under": [
 "apron grab",
 "collar grab",
-"necktie grab"
+"necktie grab",
+"grabbing another's skirt"
 ]
 },
 "collar tug",
@@ -12389,7 +12579,7 @@
 "name": "before sex",
 "under": [
 {
-"name": "presenting own body",
+"tag": "presenting own body",
 "under": [
 "take your pick"
 ]
@@ -12408,9 +12598,9 @@
 {
 "tag": "footjob with footwear",
 "under": [
-"shoejob",
-"bootjob",
-"sandaljob"
+"footjob with shoes",
+"footjob with boots",
+"footjob with sandals"
 ]
 },
 "footjob with legwear",
@@ -12439,7 +12629,8 @@
 "tag": "pussyjob",
 "under": [
 "backjob",
-"buttjob"
+"buttjob",
+"cooperative pussyjob"
 ]
 },
 "kneepit sex",
@@ -12458,7 +12649,8 @@
 "pecjob",
 "perpendicular paizuri",
 "stealth paizuri",
-"straddling paizuri"
+"straddling paizuri",
+"sideways perpendicular paizuri"
 ]
 },
 "thigh sex"
@@ -12532,6 +12724,7 @@
 "implied masturbation",
 "male masturbation",
 "masturbation through clothes",
+"masturbation under clothes",
 "mutual masturbation",
 "stealth masturbation",
 "tail masturbation"
@@ -12637,6 +12830,7 @@
 "mmc threesome",
 "ffc threesome",
 "mcc threesome",
+"ccc threesome",
 "mmo threesome",
 "ffo threesome",
 "oof threesome",
@@ -12653,7 +12847,7 @@
 {
 "name": "penetration and insertion",
 "under": [
-"animal insertion",
+"sexual animal insertion",
 "cervical penetration",
 "covered penetration",
 "deep penetration",
@@ -12982,6 +13176,7 @@
 {
 "name": "temperature play",
 "under": [
+"fire play",
 "ice play",
 "wax play"
 ]
@@ -13348,6 +13543,7 @@
 "pussy tentacle",
 "tentacle clothes",
 "tentacle gagged",
+"tentacle on penis",
 {
 "tag": "tentacle pit",
 "under": [
@@ -13361,6 +13557,7 @@
 "too many tentacles"
 ]
 },
+"versatile slime penetration",
 "vore"
 ]
 },
@@ -13430,6 +13627,7 @@
 "simulated fingering",
 "simulated footjob",
 "simulated handjob",
+"simulated masturbation",
 "simulated paizuri",
 "simulated testicle stimulation",
 "simulated thigh sex"
@@ -13478,7 +13676,12 @@
 "squatting cowgirl position"
 ]
 },
-"reverse cowgirl position",
+{
+"tag": "reverse cowgirl position",
+"under": [
+"reverse squatting cowgirl position"
+]
+},
 "reverse upright straddle",
 "upright straddle"
 ]
@@ -13545,9 +13748,9 @@
 "reverse prayer",
 "frogtie",
 "hogtie",
-"separated arms",
-"separated legs",
-"separated wrists",
+"arms bound apart",
+"legs bound apart",
+"wrists bound apart",
 "shrimp tie",
 "strappado",
 "suspension",
@@ -13591,6 +13794,7 @@
 "sex slave",
 "sensory deprivation",
 "stepped on",
+"fire play",
 "ice play",
 "wax play"
 ]
@@ -13615,7 +13819,12 @@
 "under": [
 "box tie",
 "frogtie",
-"hogtie",
+{
+"tag": "hogtie",
+"under": [
+"hogtie carry"
+]
+},
 "reverse prayer",
 "shrimp tie"
 ]
@@ -13628,7 +13837,10 @@
 {
 "tag": "cage",
 "under": [
-"in cage"
+"behind bars",
+"cage interior",
+"in cage",
+"through bars"
 ]
 },
 "dungeon",
@@ -13656,6 +13868,7 @@
 "clitoris torture",
 "guro",
 "heropin",
+"imminent torture",
 "nipple torture",
 "post orgasm torture",
 "predicament bondage",
@@ -13672,13 +13885,17 @@
 "anal hook",
 "brazen bull",
 "cheek retractor",
+"eyelid speculum",
 "garrote (torture instrument)",
+"harmful spikes",
 "humbler",
 "ishidaki",
 "iron maiden",
 "nose hook",
+"testicle crusher",
 "testicle weights",
 "torture instruments",
+"trampling table",
 "wooden horse",
 "x-cross (bdsm)"
 ]
@@ -13688,7 +13905,8 @@
 "under": [
 "empty eyes",
 "mind break",
-"pain"
+"pain",
+"regression (psychology)"
 ]
 },
 {
@@ -13697,7 +13915,8 @@
 "clamps",
 "clitoris clamp",
 "labia clamps",
-"nipple clamps"
+"nipple clamps",
+"testicle clamps"
 ]
 },
 {
@@ -13722,6 +13941,7 @@
 "forced to watch",
 "frozen",
 "electrocution",
+"goat's tongue",
 "impaled",
 "mutilation",
 "spanking",
@@ -13733,6 +13953,7 @@
 {
 "name": "beating",
 "under": [
+"hitting with elbow",
 "kicking",
 "kneeing",
 {
@@ -13791,6 +14012,12 @@
 },
 "server",
 "tablet pc"
+]
+},
+{
+"name": "operating systems",
+"under": [
+"macintosh"
 ]
 },
 {
@@ -14100,7 +14327,17 @@
 "blackburn roc",
 "bolton-paul defiant",
 "bristol beaufighter",
-"de havilland mosquito",
+{
+"tag": "de havilland mosquito",
+"under": [
+{
+"tag": "de havilland hornet",
+"under": [
+"de havilland sea hornet"
+]
+}
+]
+},
 "de havilland sea vixen",
 "de havilland tiger moth",
 "de havilland vampire",
@@ -14345,7 +14582,7 @@
 {
 "name": "anti-aircraft weapons",
 "under": [
-"88 flak",
+"8.8 cm flak",
 "anti-aircraft gun",
 "bofors 40 mm gun",
 "flak",
@@ -14447,7 +14684,9 @@
 "under": [
 "armored twintails",
 "forehead protector",
+"faceplate",
 "face shield",
+"mail coif",
 "visor (armor)",
 {
 "name": "helmet",
@@ -14516,6 +14755,7 @@
 "arm guards",
 "bracer",
 "jack chains",
+"haute plate",
 "vambraces",
 "rerebrace",
 {
@@ -14580,6 +14820,7 @@
 "leg armor",
 "armored boots",
 "cuisses",
+"mail chausses",
 "knee guards",
 "knee pads",
 "poleyn",
@@ -14597,6 +14838,7 @@
 "riot shield",
 "energy shield",
 "beam shield",
+"round shield",
 "buckler",
 "pavise",
 "tower shield",
@@ -14704,6 +14946,7 @@
 "corinthian helmet",
 "attic helmet",
 "phrygian helmet",
+"sutton hoo helmet",
 "cervelliere",
 "armet",
 "bascinet",
@@ -14713,6 +14956,7 @@
 "great helm",
 "frog-mouth helm",
 "enclosed helm",
+"barbute",
 "spiked helmet",
 "winged helmet",
 "nasal helmet",
@@ -14727,6 +14971,7 @@
 "breastplate",
 "gauntlets",
 "faulds",
+"haute plate",
 "vambraces",
 "greaves",
 "buckler"
@@ -14782,7 +15027,8 @@
 "fur-trimmed armor",
 "leather armor",
 "naked armor",
-"ornate armor"
+"ornate armor",
+"wooden armor"
 ]
 },
 {
@@ -15398,7 +15644,7 @@
 {
 "name": "medium tank",
 "under": [
-"m3 grant",
+"m3 lee/grant",
 {
 "tag": "m4 sherman",
 "under": [
@@ -15674,7 +15920,7 @@
 "leman russ (tank)",
 "scorpion (halo)",
 "shamrock (senjou no valkyria)",
-"sv001 (metal slug)",
+"sv-001 (metal slug)",
 "t-100 varsuk",
 "warthog (halo)",
 "wraith (halo)"
@@ -15886,10 +16132,98 @@
 "area": "objects",
 "under": [
 {
+"name": "akg",
+"under": [
+"akg c-series microphones"
+]
+},
+{
+"name": "audio-technica",
+"under": [
+{
+"tag": "audio-technica at-series microphones",
+"under": [
+"audio-technica at2020",
+"audio-technica at3035",
+"audio-technica at4040"
+]
+}
+]
+},
+{
+"name": "avermedia",
+"under": [
+"avermedia live streamer mic 330"
+]
+},
+{
+"name": "blue microphones",
+"under": [
+"blue ball (microphone)",
+"blue yeti (microphone)"
+]
+},
+{
+"name": "electro-voice",
+"under": [
+"electro-voice re-series microphones"
+]
+},
+{
+"name": "hyperx",
+"under": [
+"hyperx quadcast"
+]
+},
+{
+"name": "logitech",
+"under": [
+{
+"tag": "logitech yeti-series microphones",
+"under": [
+"logitech yeti gx",
+"logitech yeti studio"
+]
+}
+]
+},
+{
+"name": "mxl",
+"under": [
+"mxl 2006"
+]
+},
+{
 "name": "neumann",
 "under": [
 "neumann ku 100",
-"neumann tlm 107"
+"neumann tlm 102",
+"neumann tlm 107",
+"neumann tlm 49",
+"neumann u47",
+"neumann u87"
+]
+},
+{
+"name": "rode",
+"under": [
+{
+"tag": "rode nt-series microphones",
+"under": [
+"rode nt1000",
+"rode nt1"
+]
+},
+"rode procaster",
+"rode videomic"
+]
+},
+{
+"name": "se electronics",
+"under": [
+"se electronics x1",
+"se electronics x1a",
+"se electronics x1s"
 ]
 },
 {
@@ -15897,7 +16231,20 @@
 "under": [
 "shure 55sh",
 "shure sm57",
-"shure sm58"
+"shure sm58",
+"shure sm7b"
+]
+},
+{
+"name": "telefunken",
+"under": [
+"telefunken ela m 251e"
+]
+},
+{
+"name": "yamaha",
+"under": [
+"yamaha ycm705"
 ]
 }
 ]
@@ -15911,7 +16258,10 @@
 "under": [
 "azure flute",
 "berry pots (pokemon)",
+"canari plush (pokemon)",
 "celestica flute",
+"clear bell (pokemon)",
+"tidal bell",
 "dna splicers (pokemon)",
 "dowsing machine",
 "dynamax band",
@@ -15933,12 +16283,15 @@
 "lunar feather",
 "mark charm (pokemon)",
 "mega ring",
+"old sea map (pokemon)",
 "poffin case",
 "pokeblock case",
 "poke flute",
+"poke radar",
 "prison bottle",
 "rainbow feather (pokemon)",
 "silver feather (pokemon)",
+"rainbow flower (pokemon)",
 "rainbow pass",
 "red chain (pokemon)",
 "red scale (pokemon)",
@@ -16000,6 +16353,8 @@
 "clear amulet",
 "covert cloak (pokemon)",
 "destiny knot (pokemon)",
+"dragon scale (pokemon)",
+"dubious disc",
 "eject pack (pokemon)",
 "everstone",
 "eviolite",
@@ -16016,12 +16371,14 @@
 "name": "incense",
 "under": [
 "full incense",
+"lax incense",
 "luck incense",
 "odd incense",
 "rose incense",
 "sea incense"
 ]
 },
+"iron ball (pokemon)",
 "lagging tail (pokemon)",
 "leftovers (pokemon)",
 "life orb",
@@ -16033,10 +16390,12 @@
 "memory (pokemon)",
 "metal coat",
 "miracle seed",
+"mirror herb",
 "muscle band (pokemon)",
 "mystic water",
 "plate (pokemon)",
 "poison barb (pokemon)",
+"power bracer",
 "prism scale",
 "psychic gem (pokemon)",
 "psychic seed",
@@ -16045,8 +16404,10 @@
 "red orb (pokemon)",
 "blue orb (pokemon)",
 "rocky helmet (pokemon)",
+"room service (pokemon)",
 "rusted sword (pokemon)",
 "rusted shield (pokemon)",
+"sachet (pokemon)",
 "safety goggles (pokemon)",
 "scope lens",
 "sharp beak (pokemon)",
@@ -16060,6 +16421,7 @@
 "toxic orb",
 "upgrade (pokemon)",
 "utility umbrella (pokemon)",
+"whipped dream (pokemon)",
 "white herb (pokemon)",
 "wide lens (pokemon)",
 "wise glasses",
@@ -16071,8 +16433,10 @@
 "under": [
 "antidote (pokemon)",
 "awakening (pokemon)",
+"berry juice (pokemon)",
 "big malasada",
 "burn heal",
+"canari bread (pokemon)",
 "casteliacone",
 "energy root",
 "ether (pokemon)",
@@ -16080,7 +16444,8 @@
 "name": "feathers (formerly wings)",
 "under": [
 "clever feather (pokemon)",
-"muscle feather"
+"muscle feather",
+"swift feather"
 ]
 },
 "fresh water (pokemon)",
@@ -16093,6 +16458,8 @@
 "max elixir",
 "moomoo milk",
 "old gateau",
+"paralyze heal",
+"pewter crunchies",
 {
 "tag": "potion (pokemon)",
 "under": [
@@ -16110,6 +16477,7 @@
 },
 "shalour sable",
 "soda pop (pokemon)",
+"sweet heart (pokemon)",
 {
 "name": "vitamins",
 "under": [
@@ -16136,6 +16504,7 @@
 "x speed"
 ]
 },
+"big mushroom (pokemon)",
 "black augurite",
 {
 "tag": "bottle cap (pokemon)",
@@ -16144,15 +16513,20 @@
 ]
 },
 "bugwort",
+"caster fern",
+"colorful screw (pokemon)",
 "comet shard (pokemon)",
 "crunchy salt (pokemon)",
 "dazzling honey (pokemon)",
 "evolution stone",
+"exp. candy",
 "fancy apple (pokemon)",
 "fluffy tail (pokemon)",
 {
 "name": "flutes",
 "under": [
+"black flute (pokemon)",
+"red flute (pokemon)",
 "white flute (pokemon)"
 ]
 },
@@ -16163,6 +16537,10 @@
 "claw fossil",
 "cover fossil",
 "dome fossil",
+"fossilized bird (pokemon)",
+"fossilized dino (pokemon)",
+"fossilized drake (pokemon)",
+"fossilized fish (pokemon)",
 "helix fossil",
 "jaw fossil",
 "old amber",
@@ -16173,9 +16551,16 @@
 ]
 },
 "galarica wreath",
+"gigantamix",
+"grit pebble",
+"grit rock",
 "heart scale",
 "herba mystica",
+"linking cord (pokemon)",
+"max mushrooms (pokemon)",
 "medicinal leek (pokemon)",
+"metal alloy (pokemon)",
+"mint (pokemon item)",
 {
 "tag": "nugget (pokemon)",
 "under": [
@@ -16184,6 +16569,7 @@
 },
 "odd keystone",
 "pearl string (pokemon)",
+"peat block (pokemon)",
 "plump beans (pokemon)",
 "poke ball",
 {
@@ -16193,9 +16579,12 @@
 ]
 },
 "poke toy",
+"pop pod (pokemon)",
+"pretty feather (pokemon)",
 "rare candy",
+"rare pokemetal",
 {
-"name": "repel (pokemon)",
+"tag": "repel (pokemon)",
 "under": [
 "max repel"
 ]
@@ -16203,10 +16592,14 @@
 "relic band (pokemon)",
 "relic crown (pokemon)",
 "rich mulch (pokemon)",
+"sand radish",
+"seed of mastery",
 {
 "name": "shards",
 "under": [
-"green shard (pokemon)"
+"blue shard (pokemon)",
+"green shard (pokemon)",
+"red shard (pokemon)"
 ]
 },
 "slowpoke tail",
@@ -16216,6 +16609,7 @@
 "sweet apple (pokemon)",
 "tart apple (pokemon)",
 "syrupy apple (pokemon)",
+"tera shard",
 "tm (pokemon)",
 "tr (pokemon)",
 "tumblestone"
@@ -16227,10 +16621,12 @@
 "arc phone",
 "badge (pokemon)",
 "battle frontier symbol",
+"brave olivine",
 "capture styler",
 "c-gear",
 "cram-o-matic",
 "exploration team badge",
+"flying taxi (pokemon)",
 "honey tree (pokemon)",
 "ice rock (pokemon)",
 "item printer",
@@ -16271,7 +16667,8 @@
 "snag machine",
 "tapu cocoa",
 "time gear",
-"totem sticker"
+"totem sticker",
+"ultimate weapon (pokemon)"
 ]
 }
 ]
@@ -16723,7 +17120,7 @@
 {
 "tag": "anti-aircraft gun",
 "under": [
-"88 flak",
+"8.8 cm flak",
 "bofors 40 mm gun",
 "oerlikon 20mm gun",
 "type 96 aa gun",
@@ -16851,7 +17248,8 @@
 "rpg-7",
 "rpg-29"
 ]
-}
+},
+"9k115 metis"
 ]
 },
 {
@@ -16915,6 +17313,7 @@
 "pepperbox revolver",
 "remington new model",
 "rsh-12",
+"smith & wesson model 2",
 "smith & wesson model 29",
 "smith & wesson model 500",
 "snubnosed revolver",
@@ -16962,6 +17361,7 @@
 "h&k vp9",
 "hs2000",
 "iwi jericho 941",
+"korth nxr",
 "luger p08",
 "mab pa-15",
 {
@@ -17057,12 +17457,13 @@
 "madsen machine gun",
 "mg08/18",
 "type 88 lmg",
+"rpd (machine gun)",
 "rpk",
 "rpk-74",
 "rpk-16",
 "stoner 63",
 "type 11 lmg",
-"type 96 light machine gun",
+"type 96 lmg",
 "type 99 lmg",
 "valmet m78/83",
 "zb-26"
@@ -17139,6 +17540,8 @@
 "mauser tankgewehr m1918",
 "mcmillan tac-50",
 "osv-96",
+"panzerbuesche 39",
+"panzerbuchse mss 41",
 "pgm hecate ii",
 "ptrd-41",
 "ptrs-41",
@@ -17371,7 +17774,7 @@
 {
 "name": "conventional (break action, lever and pump action)",
 "under": [
-"fabarm sdass",
+"fabarm fp6/sdass",
 "ithaca m37",
 "ks-23",
 "m26-mass",
@@ -17437,7 +17840,7 @@
 "ots-02 kiparis",
 "fn p90",
 "pm-63 rak",
-"pm-84 glauberyt",
+"fb glauberyt",
 "pp-19-01 vityaz",
 "pp-19 bizon",
 "pp-90",
@@ -17452,6 +17855,7 @@
 "skorpion vz. 61",
 "sr-2 veresk",
 "sterling smg",
+"standschutze hellriegel m1915",
 "star model z62",
 "steyr aug para",
 "sten gun",
@@ -17814,6 +18218,7 @@
 "electroshock arm (kid icarus)",
 "ember celica (rwby)",
 "ensis exorcizans",
+"eternal sword (tales)",
 "eternal tiare",
 "excalibur (fate/stay night)",
 "excalibur galatine (fate)",
@@ -17823,6 +18228,7 @@
 "fireworks cannon (kid icarus)",
 "first blade (kid icarus)",
 "first ken",
+"flamberge (tales)",
 "fliegerhammer",
 "flintlock staff (kid icarus)",
 "flower tact",
@@ -17874,6 +18280,7 @@
 "m1901 mastiff",
 "m1904 mastiff",
 "ma5",
+"magical musket (madoka magica)",
 "master sword",
 "mateba 2008m",
 "mateba m-m2007",
@@ -17961,6 +18368,7 @@
 "violet palm (kid icarus)",
 "viridi claws (kid icarus)",
 "viridi palm (kid icarus)",
+"vorpal sword (tales)",
 "vk-47 flatline",
 "vk-78 commando",
 "volt smg",
@@ -18008,7 +18416,7 @@
 "under": [
 "belt pouch",
 "chest rig",
-"load bearing equipment",
+"load-bearing equipment",
 "load-bearing vest"
 ]
 },
@@ -18017,7 +18425,7 @@
 "bipod",
 "clip (weapon)",
 "compensator",
-"folding stock",
+"folded stock",
 {
 "tag": "foregrip",
 "under": [
@@ -18503,6 +18911,7 @@
 "under": [
 "jew's harp",
 "kazoo",
+"laser harp",
 "otamatone",
 "theremin"
 ]
@@ -18514,6 +18923,7 @@
 "under": [
 "enka",
 "eurobeat",
+"eurodance",
 "hip hop",
 {
 "tag": "heavy metal",
@@ -18674,16 +19084,17 @@
 "holding mask",
 "holding unworn hat",
 "holding unworn helmet",
+"holding unworn necktie",
 "holding unworn scarf"
 ]
 },
 {
 "name": "legwear and footwear",
 "under": [
-"holding boots",
+"holding unworn boots",
 "holding legwear",
-"holding sandals",
-"holding shoes",
+"holding unworn sandals",
+"holding unworn shoes",
 "holding sock"
 ]
 },
@@ -18756,6 +19167,7 @@
 "holding another's hair",
 "holding another's leg",
 "holding another's tail",
+"grabbing another's tongue",
 "holding another's wrist",
 "holding hands"
 ]
@@ -18790,6 +19202,7 @@
 "holding basket",
 "holding box",
 "holding cage",
+"holding halloween bucket",
 "holding sack"
 ]
 },
@@ -18804,6 +19217,7 @@
 "holding megaphone",
 "holding microphone stand",
 "holding microphone",
+"holding mp3 player",
 "holding phone",
 "holding walkie-talkie"
 ]
@@ -18890,7 +19304,7 @@
 "holding can",
 "holding cup",
 {
-"name": "holding drink carton",
+"tag": "holding drink carton",
 "under": [
 "holding juice box",
 "holding milk carton"
@@ -19068,7 +19482,8 @@
 "name": "other",
 "under": [
 "holding feather",
-"holding seashell"
+"holding seashell",
+"holding turtle shell"
 ]
 }
 ]
@@ -19349,7 +19764,7 @@
 "holding bow (weapon)",
 "holding cannon",
 "holding crossbow",
-"holding ray gun",
+"holding energy gun",
 "holding flamethrower",
 "holding gun",
 "holding rocket launcher",
@@ -19360,6 +19775,7 @@
 {
 "name": "thrown",
 "under": [
+"holding chakram",
 "holding grenade",
 "holding kunai"
 ]
@@ -19402,6 +19818,7 @@
 "under": [
 "between fingers",
 "between toes",
+"grabbing",
 "holding behind back",
 "holding with feet",
 "holding with tail"
@@ -19417,6 +19834,7 @@
 "name": "main",
 "under": [
 "card",
+"playing card game",
 "playing games"
 ]
 },
@@ -19479,7 +19897,8 @@
 "black credit card"
 ]
 },
-"gift card"
+"gift card",
+"phonecard (medium)"
 ]
 },
 "penalty card",
@@ -19734,7 +20153,8 @@
 "door breaching",
 "knocking",
 "holding glass door",
-"through door"
+"through door",
+"through portal"
 ]
 },
 {
@@ -19775,8 +20195,7 @@
 {
 "tag": "onahole",
 "under": [
-"artificial ass",
-"tenga"
+"ass onahole"
 ]
 },
 {
@@ -19839,9 +20258,15 @@
 {
 "tag": "sex machine",
 "under": [
+"breeding machine",
 "bead sex machine",
 "milking machine",
-"spanking machine",
+{
+"tag": "spanking machine",
+"under": [
+"whipping machine"
+]
+},
 {
 "tag": "riding machine",
 "under": [
@@ -19858,9 +20283,10 @@
 ]
 },
 {
-"name": "sexual power tool",
+"tag": "sexual power tool",
 "under": [
-"clitoral circular saw"
+"clitoral circular saw",
+"silicone chainsaw (sex tool)"
 ]
 },
 {
@@ -19967,6 +20393,7 @@
 },
 "sounding",
 "spreader bar",
+"trampling table",
 {
 "tag": "whip",
 "under": [
@@ -20112,6 +20539,7 @@
 "tag": "lizard",
 "under": [
 "frill-necked lizard",
+"gila monster",
 {
 "tag": "monitor lizard",
 "under": [
@@ -20445,6 +20873,7 @@
 ]
 },
 "cuckoo",
+"drongo",
 {
 "tag": "duck",
 "under": [
@@ -20639,6 +21068,7 @@
 "under": [
 "golden parakeet",
 "jandaya parakeet",
+"red-breasted parakeet",
 "rose-ringed parakeet"
 ]
 },
@@ -20652,6 +21082,7 @@
 "tag": "cockatoo",
 "under": [
 "blue-eyed cockatoo",
+"citron-crested cockatoo",
 "major mitchell's cockatoo",
 "palm cockatoo",
 "sulphur-crested cockatoo",
@@ -20672,6 +21103,7 @@
 ]
 },
 "pacific parrotlet",
+"superb parrot",
 "yellow-headed amazon"
 ]
 },
@@ -20954,17 +21386,20 @@
 {
 "name": "cats do",
 "under": [
+"airplane ears",
 "bag over head",
+"cat bun",
 "cat loaf",
 "cats are liquid",
 "cats are scared of cucumbers",
 "cats love being spanked",
 {
-"name": "cats love boxes",
+"tag": "cats love boxes",
 "under": [
 "in box"
 ]
 },
+"cats pushing things off surfaces",
 "hissing",
 "kneading (behavior)",
 "noses touching",
@@ -21086,7 +21521,7 @@
 "animal nose",
 "cat ornament",
 "cat pajamas",
-"cat panties",
+"cat print panties",
 "cat pasties",
 "cat paw",
 "cat pendant",
@@ -21099,6 +21534,7 @@
 "barbed tongue",
 "cat zipper",
 "feral instincts",
+"nyan clan of gensokyo (touhou)",
 "whiskers"
 ]
 },
@@ -21139,9 +21575,10 @@
 {
 "name": "cat-like characters and named cats",
 "under": [
+"felyne",
 "longcat (meme)",
 "schrodinger's cat",
-"shinjuku cat",
+"cross shinjuku vision",
 "slugcat"
 ]
 }
@@ -21286,7 +21723,7 @@
 },
 "anubis (mythology)",
 {
-"name": "bakeneko (mythology)",
+"tag": "bakeneko (mythology)",
 "under": [
 "nekomata"
 ]
@@ -21404,6 +21841,7 @@
 "kage-nashi dog",
 "kitsune",
 "kraken",
+"krampus (mythology)",
 {
 "tag": "lamia",
 "under": [
@@ -21426,6 +21864,7 @@
 "under": [
 "flatwoods monster",
 "jackalope",
+"mothman (mythology)",
 "wendigo"
 ]
 },
@@ -21446,7 +21885,7 @@
 "tag": "spirit",
 "under": [
 "banshee",
-"chochin-obake",
+"chouchin-obake",
 "genie",
 "harpy",
 "kalavinka",
@@ -21541,16 +21980,9 @@
 ]
 },
 {
-"name": "ancient near eastern",
-"under": [
-"astarte (surio)"
-]
-},
-{
 "name": "arabic (islamic)",
 "under": [
-"genie",
-"taiwan"
+"genie"
 ]
 },
 {
@@ -21578,9 +22010,14 @@
 {
 "name": "chinese",
 "under": [
+"byakko (mythology)",
 "fenghuang",
+"genbu (mythology)",
+"hinezumi",
 "jiangshi",
-"longma"
+"longma",
+"seiryuu (mythology)",
+"suzaku (mythology)"
 ]
 },
 {
@@ -21641,6 +22078,7 @@
 },
 "cerberus",
 "chimera",
+"cronus (mythology)",
 "cupid",
 "cyclops",
 "demeter (mythology)",
@@ -21688,12 +22126,12 @@
 "under": [
 "aku bouzu",
 {
-"name": "bakeneko (mythology)",
+"tag": "bakeneko (mythology)",
 "under": [
 "nekomata"
 ]
 },
-"chochin-obake",
+"chouchin-obake",
 "hitodama",
 "hakutaku",
 "karakasa obake",
@@ -21792,6 +22230,7 @@
 "rose bush"
 ]
 },
+"caladium",
 {
 "tag": "carnivorous plant",
 "under": [
@@ -22020,10 +22459,11 @@
 "alstroemeria (flower)",
 "amaryllis (flower)",
 "anemone (flower)",
-"datura",
+"angel's trumpet (flower)",
 "anthurium",
 "apricot blossom",
 "apple blossoms",
+"arisaema (flower)",
 "azalea (flower)",
 "baby's-breath",
 "begonia (flower)",
@@ -22058,6 +22498,7 @@
 "crocus (flower)",
 "cyclamen",
 "cymbidium",
+"cypress vine",
 "daffodil",
 "dahlia",
 "daisy (flower)",
@@ -22097,6 +22538,7 @@
 "hemerocallis",
 "hepatica (flower)",
 "hibiscus",
+"hibiscus mutabilis",
 "hollyhock",
 "hyacinth",
 "hydrangea",
@@ -22150,6 +22592,7 @@
 "potentilla",
 "primrose (flower)",
 "protea (flower)",
+"quince blossoms",
 "rafflesia (flower)",
 "ranunculus",
 "rapeseed blossoms",
@@ -22197,6 +22640,7 @@
 "qingxin flower",
 "silent princess",
 "silk flower (genshin impact)",
+"sweet flower (genshin impact)",
 "windwheel aster (genshin impact)",
 "wither rose"
 ]
@@ -22270,6 +22714,7 @@
 {
 "name": "card games / misc",
 "under": [
+"playing card game",
 "hanafuda",
 "playing card",
 "solitaire",
@@ -22317,6 +22762,8 @@
 "mahjong",
 "reversi",
 "shogi",
+"playing tabletop game",
+"playing tabletop wargame",
 "tic-tac-toe"
 ]
 },
@@ -22345,7 +22792,8 @@
 "playing sports",
 "racing",
 "scavenger hunt",
-"tug of war"
+"tug of war",
+"twister (game)"
 ]
 },
 {
@@ -22400,13 +22848,17 @@
 {
 "name": "sports",
 "under": [
+"american football (sport)",
 "australian rules football",
 "badminton",
+"baseball (sport)",
+"basketball (sport)",
 "billiards",
 "bowling",
 "boxing",
 "croquet",
 "curling",
+"dodgeball (sport)",
 "fencing",
 "field hockey",
 "gateball",
@@ -22434,7 +22886,7 @@
 "tennis",
 "track and field",
 {
-"tag": "volleyball",
+"tag": "volleyball (sport)",
 "under": [
 "beach volleyball",
 "water volleyball"
@@ -22601,7 +23053,7 @@
 "nintendo switch pro controller",
 "playstation controller",
 "playstation move",
-"super famicom gamepad",
+"super famicom controller",
 "wii balance board",
 "wii racing wheel",
 "wii remote",
@@ -23277,6 +23729,7 @@
 "qantas",
 "ratp",
 "russian railways",
+"sapporo city transportation bureau",
 "seibu railway",
 "tobu railway",
 "tokyo metro",
@@ -23358,7 +23811,7 @@
 "pocky day",
 "remembrance day",
 "shichi-go-san",
-"ii fuufu no hi",
+"good couple day",
 "hanukkah",
 "christmas"
 ]
@@ -23375,7 +23828,7 @@
 "good meat day"
 ]
 },
-"nice knee socks day"
+"good thighhighs day"
 ]
 },
 {
@@ -23550,7 +24003,8 @@
 "name": "halloween",
 "under": [
 "happy halloween",
-"jack-o'-lantern"
+"jack-o'-lantern",
+"trick or treat (phrase)"
 ]
 },
 {
@@ -23674,6 +24128,7 @@
 "alchemist",
 "bard",
 "blacksmith",
+"druid (celtic)",
 "cowboy western",
 "cowgirl (western)",
 "knight",
@@ -23732,7 +24187,7 @@
 "arson",
 "bandit",
 "burglar",
-"croupier",
+"dealer (gambling)",
 "gangster",
 "hacker",
 {
@@ -23826,6 +24281,7 @@
 {
 "name": "gym",
 "under": [
+"fitness gym",
 "gym storeroom",
 "locker room",
 "school gym"
@@ -24013,6 +24469,7 @@
 ]
 },
 "marina",
+"maritime port",
 {
 "tag": "park",
 "under": [
@@ -24295,6 +24752,12 @@
 ]
 },
 {
+"name": "tales series",
+"under": [
+"tower of salvation (tales)"
+]
+},
+{
 "name": "touhou",
 "under": [
 "chireiden",
@@ -24375,12 +24838,21 @@
 "name": "voice actors",
 "under": [
 "voice actor",
+"abby trott",
 "aimee-ffion edwards",
+"aj beckles",
 "akabane kenji",
 "akasaki chinatsu",
+"alejandro saab",
+"alice himora",
 "allegra clark",
 "amanda lee",
+"amanda winn-lee",
 "amamiya sora",
+"anairis quinones",
+"analesa fisher",
+"anne yatco",
+"anya floris",
 "anzai chika",
 "aoki hina",
 "aoki ruriko",
@@ -24389,6 +24861,7 @@
 "asaba harumasa",
 "asakawa yuu",
 "asano masumi",
+"ashely biski",
 "asumi kana",
 "ben starr",
 "beng spies",
@@ -24396,6 +24869,7 @@
 "briana white",
 "brianna knickerbocker",
 "bridcutt sarah emi",
+"britt baron",
 "bryce papenbrook",
 "caitlin myers",
 "caleb yen",
@@ -24407,15 +24881,25 @@
 "chiba chiemi",
 "chiba saeko",
 "chiba shigeru",
+"christian banas",
+"christie cate",
+"christina assaf-costello",
 "christine marie cabanos",
 "cody christian",
+"colleen o'shaughnessey",
 "crispin freeman",
 "cristina hernandez",
 "cristina vee",
 "david hayter",
 "daman mills",
+"dani chambers",
+"eden riegel",
 "elizabeth maxwell",
+"elsie lovelock",
+"emi lo",
+"emily sun",
 "endou aya",
+"eric bauza",
 "erica lindbeck",
 "erica mendez",
 "erika harlacher",
@@ -24455,6 +24939,7 @@
 "hashi takaya",
 "hayami saori",
 "hayami shou",
+"hayden daviau",
 "hayashibara megumi",
 "hidaka noriko",
 "hidaka rina",
@@ -24495,13 +24980,17 @@
 "itou kanae",
 "itou shizuka",
 "iwao junko",
+"jackie lastra",
 "jamie marchi",
 "jamieson price",
 "jennifer hale",
 "jenny yokobori",
 "jenya davidyuk",
+"jock blaney",
 "joe zieja",
 "johnny yong bosch",
+"jordan paul haro",
+"joshua waters",
 "kadowaki mai",
 "kaitlyn robrock",
 "kaiji tang",
@@ -24521,7 +25010,9 @@
 "kawasumi ayako",
 "kayli mills",
 "kayumi iemasa",
+"kelsey jaffer",
 "kenn (voice actor)",
+"khoi dao",
 "kido ibuki",
 "kiefer sutherland",
 "kimberley anne campbell",
@@ -24612,7 +25103,10 @@
 "namikawa daisuke",
 "nanjou yoshino",
 "naya gorou",
+"nazeeh tarsha",
 "nazuka kaori",
+"nic olsen",
+"nicholas leung",
 "nirei nozomi",
 "noda maria",
 "nogami shou",
@@ -24650,6 +25144,7 @@
 "ratana therakulsathit",
 "ray chase",
 "rick may",
+"risa mei",
 "roger craig smith",
 "rosie day",
 "saiga mitsuki",
@@ -24691,6 +25186,7 @@
 "shinohara emi",
 "shintani mayumi",
 "shintani ryouko",
+"shioya kouzou",
 "shiraishi minoru",
 "shiraishi ryouko",
 "shiratori yuri",
@@ -24752,6 +25248,7 @@
 "ueda kana",
 "uesaka sumire",
 "utsumi kenji",
+"valeria rodriguez",
 "wakamoto norio",
 "watanabe akeno",
 "watanabe kumiko",
@@ -24778,6 +25275,7 @@
 "yuzuki ryouka",
 "zach aguilar",
 "zachary gordon",
+"zeno robinson",
 "zhao lu"
 ]
 },
@@ -24801,12 +25299,17 @@
 "name": "authors/directors",
 "under": [
 "akutagawa ryuunosuke",
+"albert camus",
 "anno hideaki (person)",
 "araki hirohiko (person)",
 "arthur conan doyle",
+"chiba tetsuya (mangaka)",
+"christopher nolan",
 "david lynch",
 "derrick j. wyatt",
 "du fu",
+"eddie murphy",
+"franz kafka (real life)",
 "fujiko f fujio (character)",
 "fujiwara cocoa (mangaka)",
 "georg hegel",
@@ -24820,11 +25323,13 @@
 "itou bungaku",
 "jacques lacan",
 "jin yong",
+"j.k. rowling",
 "jordan peele",
 "justin roiland (person)",
 "kon satoshi (director)",
 "kumeta kouji (character)",
 "lafcadio hearn",
+"lin-manuel miranda",
 "matsumoto leiji (mangaka)",
 "max stirner",
 "michael bay",
@@ -24834,14 +25339,17 @@
 "oshii mamoru",
 "quentin tarantino",
 "ray bradbury",
+"sei shounagon (real life)",
 "stan lee",
 "stephen hillenburg",
 "steven spielberg",
+"suzuki koji",
 "taguchi kiyotaka",
 "takahashi kazuki (person)",
 "takahashi ryousuke (director)",
 "terry pratchett",
 "togashi yoshihiro (character)",
+"tom kane",
 "tomino yoshiyuki",
 "toriyama akira (character)",
 "tsuburaya eiji",
@@ -24850,6 +25358,7 @@
 "umezu kazuo",
 "walt disney",
 "werner herzog",
+"william shakespeare (real life)",
 "willis o'brien",
 "yamaguchi noboru (author)"
 ]
@@ -24861,6 +25370,7 @@
 "h.r. giger",
 "hirai hisashi (person)",
 "michelangelo (sculptor)",
+"leonardo da vinci (real life)",
 "vincent van gogh (person)"
 ]
 },
@@ -24876,10 +25386,13 @@
 "anthony hopkins",
 "antonio banderas",
 "anya taylor-joy",
+"arden cho",
 "arnold schwarzenegger",
+"ben whishaw",
 "benedict cumberbatch",
 "bill murray",
 "billy herrington",
+"brie larson",
 "bob hoskins",
 "bob odenkirk",
 "bruce lee",
@@ -24902,17 +25415,20 @@
 "danny lee",
 "danny trejo",
 "danny wells",
+"daveigh chase",
 "david hasselhoff",
 "deforest kelley",
 "diego luna",
 "edward furlong",
 "elijah wood",
+"elle fanning",
 "emma stone",
 "emma watson",
 "emmy rossum",
 "ewan mcgregor",
 "harrison ford",
 "hailee steinfeld",
+"hayden panettiere",
 "heath ledger",
 "henry cavill",
 "hisamoto masami",
@@ -24952,6 +25468,7 @@
 "kikuchi mika",
 "kimiko glenn",
 "kitamura kazuki",
+"kristen bell",
 "kristin kreuk",
 "kurihara rui",
 "leonard nimoy",
@@ -24971,6 +25488,7 @@
 "nichelle nichols",
 "nicolas cage",
 "odagiri joe",
+"ohba kenji",
 "oomura kon",
 "oscar isaac",
 "pam grier",
@@ -24985,6 +25503,7 @@
 "rowan atkinson",
 "ryan gosling",
 "ryan reynolds",
+"sam neill",
 "samuel l. jackson",
 "sasaki rico",
 "scarlett johannson",
@@ -24997,6 +25516,7 @@
 "steve carell",
 "steven seagal",
 "sylvester stallone",
+"takano hassei",
 "terry crews",
 "tim curry",
 "tobey maguire",
@@ -25008,6 +25528,7 @@
 "van darkholme",
 "vin diesel",
 "vincent price",
+"walter koenig",
 "will smith",
 "willem dafoe",
 "william shatner",
@@ -25021,17 +25542,21 @@
 "50 cent",
 "abbath",
 "adam young",
+"adele (singer)",
 "ado (utaite)",
 "aizome karen",
 "alizee",
+"amano tsuki",
 "andrew wk",
 "ariana grande",
+"audrey nuna",
 "avril lavigne",
 "axl rose",
 "bad bunny",
 "beyonce",
 "billie eilish",
 "billie joe armstrong",
+"bo burnham",
 "bob dylan",
 "bob marley",
 "bono (u2)",
@@ -25048,6 +25573,7 @@
 "chris rorland",
 "christina grimmie",
 "cliff burton",
+"chuck berry",
 "dababy (rapper)",
 "daesung (bigbang)",
 "david bowie",
@@ -25059,6 +25585,8 @@
 "drake (rapper)",
 "dua lipa",
 "eddie van halen",
+"eden golan",
+"ejae",
 "elena sergeevna katina",
 "elvis presley",
 "emily armstrong",
@@ -25081,8 +25609,9 @@
 "heize (singer)",
 "herman li",
 "hirasawa susumu",
-"huh yun-jin",
+"huh yunjin",
 "hyuna (singer)",
+"imakuni tomoaki",
 "irene (red velvet)",
 "iu (singer)",
 "james hetfield",
@@ -25142,8 +25671,10 @@
 "mike mangini",
 "mizuki ichirou (singer)",
 "moriguchi hiroko",
+"mylene farmer",
 "nishidera gouta",
 "nicki minaj",
+"noa kirel",
 "ogasawara yuuta",
 "ohara megumi",
 "okazaki ritsuko",
@@ -25155,6 +25686,7 @@
 "psy",
 "pyotr illyich tchaikovsky",
 "ray manzarek",
+"rei ami (singer)",
 "reol",
 "richard wagner",
 "rick astley",
@@ -25181,6 +25713,7 @@
 "taeyang",
 "takayuki miyauchi",
 "takeuchi mariya",
+"theodora (singer)",
 "thomas bangalter",
 "till lindemann",
 "tommy johansson",
@@ -25188,6 +25721,8 @@
 "tzuyu (twice)",
 "wada akiko",
 "wada kouji",
+"weird al yankovic",
+"wolfgang amadeus mozart (real life)",
 "xxxtentacion",
 "yagami kumi",
 "yamagata yukio",
@@ -25203,6 +25738,7 @@
 "name": "television figures",
 "under": [
 "alex jones",
+"aoshima tatsuya",
 "arino shin'ya",
 "bill cosby",
 "bob ross",
@@ -25236,12 +25772,14 @@
 {
 "name": "american",
 "under": [
+"abraham lincoln (real life)",
 "alexander hamilton",
 "barack obama",
 "benjamin franklin",
 "bernie sanders",
 "bill clinton",
 "brian thompson",
+"candace owens",
 "condoleezza rice",
 "donald rumsfeld",
 "donald trump",
@@ -25258,14 +25796,18 @@
 "jimmy carter",
 "joe biden",
 "john mccain",
+"john f. kennedy (real life)",
 "kamala harris",
 "malcolm x",
+"martin luther king jr.",
 "melania trump",
 "mike pence",
+"nick fuentes",
 "richard nixon",
 "theodore roosevelt",
 "thomas jefferson",
-"tim kaine"
+"tim kaine",
+"zohran mamdani"
 ]
 },
 {
@@ -25281,6 +25823,7 @@
 "name": "british",
 "under": [
 "boris johnson",
+"count binface",
 "elizabeth i",
 "elizabeth ii",
 "keir starmer",
@@ -25292,14 +25835,19 @@
 "name": "chinese",
 "under": [
 "aisin-gioro puyi",
+"cao cao (real life)",
 "chen qimei",
 "chiang kai-shek",
 "hu jintao",
 "huang xing",
 "jiang zemin",
+"liu bei (real life)",
 "mao zedong",
+"qin shi huang (real life)",
+"sun quan (real life)",
 "sun yat-sen",
 "tsai ing-wen",
+"wu zetian (real life)",
 "xi jinping",
 "yuan shikai",
 "zhou enlai"
@@ -25312,6 +25860,8 @@
 "charles de gaulle",
 "edouard daladier",
 "emmanuel macron",
+"marie antoinette (real life)",
+"napoleon bonaparte (real life)",
 "philippe petain"
 ]
 },
@@ -25360,9 +25910,13 @@
 "koizumi jun'ichirou",
 "mori yoshirou",
 "nonomura ryuutarou",
+"oda nobunaga (real life)",
 "ozawa ichirou",
+"sakamoto ryouma (real life)",
 "abe shinzou",
+"takaichi sanae",
 "tokugawa ieyasu (real life)",
+"toyotomi hideyoshi (real life)",
 "suga yoshihide"
 ]
 },
@@ -25392,6 +25946,8 @@
 "catherine the great",
 "dmitry medvedev",
 "georgy malenkov",
+"grigori rasputin (real life)",
+"ivan the terrible (real life)",
 "joseph stalin",
 "lavrentiy beria",
 "leon trotsky",
@@ -25428,6 +25984,12 @@
 ]
 },
 {
+"name": "burkinabe",
+"under": [
+"thomas sankara"
+]
+},
+{
 "name": "cambodian",
 "under": [
 "pol pot"
@@ -25443,6 +26005,7 @@
 "name": "chilean",
 "under": [
 "augusto jose ramon pinochet ugarte",
+"salvador allende",
 "sebastian pinera"
 ]
 },
@@ -25467,6 +26030,7 @@
 {
 "name": "filipino",
 "under": [
+"alan peter cayetano",
 "benigno aquino jr",
 "ferdinand marcos",
 "miriam defensor santiago",
@@ -25670,6 +26234,7 @@
 "name": "venezuelan",
 "under": [
 "hugo chavez",
+"maria corina machado",
 "nicolas maduro"
 ]
 },
@@ -25700,14 +26265,18 @@
 {
 "name": "businesspeople",
 "under": [
+"ajit pai",
 "bill gates",
 "colonel sanders",
 "eric schmidt",
 "jeffrey epstein",
+"jensen huang",
 "mark zuckerberg",
+"sam altman",
 "scott k oelkers",
 "scott richards",
 "steve jobs",
+"tai lopez",
 "tazumi riku",
 "toto wolff",
 "yagoo"
@@ -25730,6 +26299,8 @@
 "josef mengele",
 "jordan peterson",
 "julius robert oppenheimer",
+"leonardo da vinci (real life)",
+"nikola tesla (real life)",
 "rene descartes",
 "sigmund freud",
 "stephen hawking"
@@ -25751,22 +26322,27 @@
 {
 "name": "american football (sport)",
 "under": [
+"american football (sport)",
 "ahmad bradshaw",
 "andy reid",
 "baker mayfield",
 "ben roethlisberger",
 "bijan robinson",
+"bo nix",
 "brock purdy",
 "deebo samuel",
 "drew brees",
 "eli manning",
+"jaxon smith-njigba",
 "jayden daniels",
 "jj watt",
 "joe montana",
 "julian edelman",
 "khalil mack",
 "lamar jackson",
+"lavonte david",
 "micah parsons",
+"mike evans",
 "thurman thomas",
 "tom brady",
 "travis kelce",
@@ -25777,11 +26353,15 @@
 "name": "association football (soccer)",
 "under": [
 "alejandro sabella",
+"alexis vega",
 "andre schurrle",
 "andreas kopke",
+"andreas schjelderup",
 "arne friedrich",
 "bastian schweinsteiger",
 "benedikt howedes",
+"bradley barcola",
+"brahim diaz",
 "cacau",
 "carlos tevez",
 "cesare prandelli",
@@ -25789,17 +26369,23 @@
 "christian pulisic",
 "cristiano ronaldo",
 "cristoph kramer",
+"declan rice",
 "dennis aogo",
 "diego maradona",
 "emiliano martinez",
 "erik durm",
 "erling haaland",
 "ezequiel lavezzi",
+"ferran torres",
 "gabriel heinze",
+"gabriel magalhaes",
+"gabriel martinelli",
 "gianluigi donnarumma",
 "gonzalo higuain",
+"guillermo ochoa",
 "hans-dieter flick",
 "hans-jorg butt",
+"harry kane",
 "holger badstuber",
 "james rodriguez",
 "jerome boateng",
@@ -25807,14 +26393,22 @@
 "john terry",
 "jonas gutierrez",
 "jose mourinho",
+"jude bellingham",
 "julian draxler",
 "julian loki",
+"julian quinones",
 "kevin grosskreutz",
+"konstantinos mavropanos",
+"kubo takefusa",
 "kylian mbappe",
+"lamine yamal",
+"leandro paredes",
 "lionel messi",
 "luis suarez",
+"luiz henrique",
 "lukas podolski",
 "manuel neuer",
+"marc cucurella",
 "marcell jansen",
 "mario gomez",
 "mario gotze",
@@ -25824,18 +26418,27 @@
 "matthias ginter",
 "mesut ozil",
 "michael ballack",
+"michael olise",
+"mikel oyarzabal",
 "miroslav klose",
+"mohamed toure",
 "nakanishi tetsuo",
 "naomoto hikaru",
 "neymar",
+"nico williams",
 "oliver bierhoff",
 "olivier giroud",
+"oscar bobb",
+"ousmane dembele",
 "paulo dybala",
 "per mertesacker",
 "philipp lahm",
 "piotr trochowski",
 "richarlison",
+"rodrigo de paul",
+"rodrygo silva de goes",
 "roman weidenfeller",
+"romelu lukaku",
 "ron-robert zieler",
 "sami khedira",
 "sawa homare",
@@ -25847,7 +26450,10 @@
 "thomas muller",
 "tim wiese",
 "toni kroos",
-"vinicius jr"
+"unai simon",
+"viktor gyokeres",
+"vinicius jr",
+"vozinha"
 ]
 },
 {
@@ -25860,25 +26466,35 @@
 {
 "name": "baseball (sport)",
 "under": [
+"baseball (sport)",
 "albert pujols",
 "aubrey huff",
 "babe ruth",
 "brian wilson",
 "buster posey",
+"enrique hernandez",
 "francisco lindor",
+"freddie freeman",
 "kaga shigeru",
 "matsui hideki",
 "matt cain",
 "mike trout",
+"mookie betts",
+"ohtani shohei",
+"orel hershiser",
 "sasaki kazuhiro",
+"sasaki roki",
 "suzuki ichirou",
 "tanaka kensuke",
-"tim lincecum"
+"tim lincecum",
+"will smith (baseball)",
+"yamamoto yoshinobu"
 ]
 },
 {
 "name": "basketball (sport)",
 "under": [
+"basketball (sport)",
 "allen iverson",
 "amar'e stoudemire",
 "anthony davis",
@@ -25974,6 +26590,7 @@
 "name": "figure skating",
 "under": [
 "figure skating",
+"alysa liu",
 "andou miki",
 "asada mao",
 "elena radionova",
@@ -25998,18 +26615,22 @@
 "christophe lemaire",
 "danno taisei",
 "ebina masayoshi",
+"frankie dettori",
 "fujioka kouta",
 "fukunaga yuuichi",
 "hosoe junko",
 "kawachi hiroshi",
 "kawada yuuga",
 "kitamura yuuichi (jockey)",
+"kumazawa shigefumi",
+"ikee yasutoshi",
 "ikezoe ken'ichi",
 "imamura seina",
 "imanami takatoshi",
 "ishigami shin'ichi",
 "iwata mirai",
 "iwata yasunari",
+"maekawa kazuya",
 "matoba hitoshi",
 "matsuyama kouhei",
 "mirco demuro",
@@ -26017,19 +26638,26 @@
 "nakanowatari seiichi",
 "nishiura katsuichi",
 "okabe yukio",
+"oono takuya",
 "olivier peslier",
+"sakai ryusei",
 "satou tetsuzou",
 "shii hirofumi",
+"christophe soumillon",
 "sugai naosuke",
 "tabara seiki",
 "take yutaka",
 "tanabe hironobu",
+"tomomichi yasuo",
 "tosaki keita",
+"tsumura akihide",
 "tsunoda kouichi",
 "uchida hiroyuki",
 "wada ryuji",
 "watanabe kunihiko",
+"yahagi yoshito",
 "yano takayuki",
+"yasuda shogo",
 "yokoyama kazuo",
 "yokoyama norihiro",
 "yokoyama takeshi",
@@ -26040,7 +26668,11 @@
 "name": "ice hockey",
 "under": [
 "ice hockey",
-"logan couture"
+"logan couture",
+"macklin celebrini",
+"quinn hughes",
+"sidney crosby",
+"wayne gretzky"
 ]
 },
 {
@@ -26064,6 +26696,7 @@
 "antonio fuoco",
 "antonio giovinazzi",
 "ari vatanen",
+"arvid lindblad",
 "austin dillon",
 "ayrton senna",
 "brad binder",
@@ -26076,7 +26709,9 @@
 "dale earnhardt jr.",
 "daniel ricciardo",
 "doriane pin",
+"esteban ocon",
 "fernando alonso",
+"franco colapinto",
 "francois delecour",
 "frederik vesti",
 "gabriel bortoleto",
@@ -26085,6 +26720,7 @@
 "greg moore",
 "hibino tetsuya",
 "isack hadjar",
+"jack doohan",
 "jackie oliver",
 "james calado",
 "james hunt",
@@ -26105,8 +26741,10 @@
 "kobayashi kamui (racecar driver)",
 "kyle busch",
 "kyle larson",
+"lance stroll",
 "lando norris",
 "lewis hamilton",
+"liam lawson",
 "marc marquez",
 "mark webber (racer)",
 "martin brundle",
@@ -26178,7 +26816,7 @@
 {
 "name": "volleyball (sport)",
 "under": [
-"volleyball",
+"volleyball (sport)",
 "aleksander sliwka",
 "kimura saori",
 "minamoto asuka",
@@ -26214,16 +26852,22 @@
 "george s patton",
 "gerhard barkhorn",
 "georgy zhukov",
+"gilles de rais (real life)",
 "hannibal barca",
 "hans-ulrich rudel",
 "hermann wilhelm goering",
+"hijikata toshizou (real life)",
 "horatio nelson",
+"jeanne d'arc (real life)",
 "jimmy doolittle",
 "katou tateo",
+"leonidas i (real life)",
 "lin biao",
+"lu bu (real life)",
 "lydia v litvyak",
 "manfred von richthofen",
 "manuel xavier rodriguez erdoiza",
+"commodore matthew perry",
 "michael wittmann",
 "mike vining",
 "miguel hidalgo",
@@ -26253,6 +26897,7 @@
 "william halsey jr",
 "william tecumseh sherman",
 "wolf-dietrich wilcke",
+"yamaguchi tamon (real life)",
 "yamamoto isoroku",
 "yevgeny prigozhin"
 ]
@@ -26316,17 +26961,22 @@
 "moistcr1tikal",
 "dan avidan",
 "game grumps",
+"darksydephil",
+"destiny (streamer)",
 "dream (youtuber)",
 "el rubius",
 "ethan klein",
+"hila klein",
 "h3h3productions",
 "etika",
-"faker (gamer)",
+"faker (person)",
+"fernanfloo",
 "forsen",
 "fuudo",
 "gamerbee",
 "hai du lam",
 "haitani (gamer)",
+"hasan piker",
 "hungrybox",
 "ian mccollum",
 "impact (gamer)",
@@ -26375,9 +27025,11 @@
 "swordart (gamer)",
 "tokido (gamer)",
 "john bain",
+"tim pool",
 "toyz (gamer)",
 "travis styles",
 "umehara daigo",
+"vaush",
 "vegetta777",
 "vinny (vinesauce)",
 "vinesauce",
@@ -26394,15 +27046,19 @@
 "name": "internet-related",
 "under": [
 "albert yi",
+"amazing atheist",
 "andrew dobson (character)",
 "andrew tate",
 "angry german kid",
 "anita sarkeesian",
 "belle delphine",
+"brianna wu",
 "caleb city",
+"chibi reviews",
 "chris-chan",
 "chris voros",
 "patrick voros",
+"clavicular",
 "count dankula",
 "doug walker",
 "edp445",
@@ -26415,6 +27071,8 @@
 "jimmy wales",
 "katya lischina",
 "keemstar",
+"khaby lame",
+"lindsay ellis",
 "linus sebastian",
 "luisito comunica",
 "luo xiang",
@@ -26424,14 +27082,18 @@
 "monty oum (creator)",
 "moot",
 "mrbeast",
+"mundanematt",
 "nikocado avocado",
 "nusret gokce",
 "nyannyancosplay",
 "qinni (artist)",
 "rich evans",
 "sam hyde",
+"shoe0nhead",
+"the critical drinker",
 "verbalase (youtuber)",
-"yulia nova"
+"yulia nova",
+"zoe quinn"
 ]
 },
 {
@@ -26440,24 +27102,40 @@
 "kako-hime",
 "mako-hime",
 "abigail shapiro",
+"adam lanza",
 "ako (gravure model)",
+"aleida guevara",
+"aleksandr ulyanov",
 "anbitaso",
 "artyom anoufriev",
+"anton lundin",
+"anders breivik",
 "anne frank",
 "araki saori",
+"alyssa bustamante",
+"arthur achleitner",
 "ben shapiro",
 "big man tyrone",
+"blackbeard (real life)",
 "brenton tarrant",
+"brian draper",
 "choi seol-hwa",
 "derek chauvin",
 "domoarigathanks",
 "dylan klebold",
+"dylann roof",
+"devon erickson",
 "elian gonzalez",
 "eric harris",
 "elliot rodger",
+"furuta junko",
 "george floyd",
+"ilya ulyanov",
+"ilnaz galyaviev",
 "inessa armand",
+"iyoku akio",
 "jake angeli",
+"jason thomas nichols",
 "joe rogan",
 "justinius builds",
 "jeffrey dahmer",
@@ -26468,19 +27146,40 @@
 "la malinche",
 "lim feng",
 "luigi mangione",
+"lyndon mcleod",
+"maria ulyanova",
 "mitarai satomi",
+"micah johnson",
+"miyamoto musashi (real life)",
+"nadezhda krupskaya",
 "nishida kouji",
 "nevada-tan",
 "nikita lytkin",
 "nikolas cruz",
+"natalie rupnow",
+"nolan wells",
 "okabe isaku",
 "orita hikoichi (statue)",
+"patrick crusius",
+"payton gendron",
+"pekka-eric auvinen",
+"randy stair",
 "ricardo milos",
+"richard ramirez",
+"robert hawkins",
+"salvador ramos",
+"seung-hui cho",
+"stephan balliet",
+"stephen paddock",
 "tatiana nikolaevna romanova",
 "ted kaczynski",
 "terry a. davis",
+"torey adamcik",
 "thomas crooks",
-"william brooke joyce"
+"vladislav roslyakov",
+"viktor sayenko",
+"william brooke joyce",
+"william atchison"
 ]
 },
 {
@@ -26694,14 +27393,14 @@
 {
 "tag": "hiroshima prefecture",
 "under": [
-"hiroshima",
+"hiroshima (city)",
 "kure (city)",
 "onomichi (city)",
 "takehara (hiroshima)"
 ]
 },
 {
-"tag": "hokkaido",
+"tag": "hokkaido prefecture",
 "under": [
 "hakodate (city)",
 "otaru (hokkaido)",
@@ -26750,7 +27449,7 @@
 {
 "tag": "kyoto prefecture",
 "under": [
-"kyoto",
+"kyoto (city)",
 "maizuru (city)"
 ]
 },
@@ -26772,7 +27471,7 @@
 {
 "tag": "nagasaki prefecture",
 "under": [
-"nagasaki",
+"nagasaki (city)",
 "sasebo"
 ]
 },
@@ -26786,7 +27485,7 @@
 "oita prefecture",
 "okayama prefecture",
 {
-"tag": "okinawa",
+"tag": "okinawa prefecture",
 "under": [
 "naha city"
 ]
@@ -26826,9 +27525,9 @@
 "tag": "tokyo",
 "under": [
 "arakawa (tokyo)",
-"bunkyou (tokyo)",
+"bunkyo (tokyo)",
 "chiyoda (tokyo)",
-"chuuou (tokyo)",
+"chuo (tokyo)",
 "fuchu (tokyo)",
 "itabashi (tokyo)",
 "kita (tokyo)",
@@ -27159,6 +27858,7 @@
 "area 51",
 "hollywood sign",
 "lombard street",
+"lumen field",
 "mount rushmore",
 "niagara falls",
 {
@@ -27477,7 +28177,9 @@
 "israel-hamas war",
 "2024 attempted assassination of donald trump",
 "2024 crowdstrike incident",
-"2024 south korea martial law crisis"
+"2024 south korea martial law crisis",
+"2026 iran war",
+"2026 united states strikes in venezuela"
 ]
 }
 ]
@@ -27506,6 +28208,7 @@
 "griddy (dance)",
 "moonwalk",
 "nae nae (dance)",
+"the monkey (dance)",
 "twerking",
 "whip (dance)",
 "worm (dance)"
@@ -27582,12 +28285,13 @@
 "under": [
 "anglerfish dance",
 "aris dance (meme)",
+"avgn dancing dot mov (meme)",
 "basilisk time",
 "brazil dog dance (meme)",
-"buri hamachi",
+"buri hamachi (meme)",
 "caipirinha (meme)",
 "caipirinha dears dance (meme)",
-"caramelldansen",
+"caramelldansen (meme)",
 "carson shearer's dance (meme)",
 "cat breakdancing (meme)",
 "chads dancing to california gurls (meme)",
@@ -27627,7 +28331,7 @@
 "shikairo days dance (meme)",
 "shiroko oddloop dance",
 "shoot dance (meme)",
-"soda shake (meme)",
+"cola shake (meme)",
 "spooky dance",
 "toca toca toca dance (meme)",
 "torture dance",
@@ -27693,12 +28397,17 @@
 "aunt and niece",
 "aunt and nephew",
 "uncle and niece",
-"uncle and nephew"
+"uncle and nephew",
+"great-grandfather and great-granddaughter",
+"great-grandfather and great-grandson"
 ]
 },
 {
 "name": "in-laws",
 "under": [
+"brothers-in-law",
+"sisters-in-law",
+"brother-in-law and sister-in-law",
 "father-in-law and daughter-in-law",
 "father-in-law and son-in-law",
 "mother-in-law and daughter-in-law",
@@ -27782,6 +28491,7 @@
 "dragon fruit",
 "fig",
 "fruit bowl",
+"fruit as cup",
 "gooseberry",
 "grapefruit",
 {
@@ -27920,7 +28630,12 @@
 },
 "bitter melon",
 "broccoli",
-"burdock root",
+{
+"tag": "burdock root",
+"under": [
+"kinpira gobo"
+]
+},
 {
 "tag": "cabbage",
 "under": [
@@ -28041,7 +28756,8 @@
 ]
 },
 "turnip",
-"warabi"
+"warabi",
+"water caltrop"
 ]
 },
 {
@@ -28057,6 +28773,7 @@
 "chicken nuggets",
 "chicken wing",
 "fried chicken",
+"roast chicken",
 "yakitori"
 ]
 },
@@ -28143,8 +28860,14 @@
 ]
 },
 "lobster",
+"meat floss",
 "meatball",
-"oyster",
+{
+"tag": "oyster",
+"under": [
+"fried oyster"
+]
+},
 {
 "tag": "pork",
 "under": [
@@ -28469,7 +29192,7 @@
 "under": [
 "candy cane",
 "chitose ame",
-"chocolate cigarette",
+"candy cigarette",
 {
 "tag": "chewing gum",
 "under": [
@@ -28595,6 +29318,7 @@
 "glazed donut",
 "honey cake donut",
 "jelly donut (food)",
+"luqaimat",
 {
 "tag": "old-fashioned donut",
 "under": [
@@ -28676,6 +29400,8 @@
 "tag": "pie",
 "under": [
 "apple pie",
+"banana cream pie",
+"banoffee pie",
 "cherry pie",
 "chocolate pie",
 "lemon meringue pie",
@@ -28769,7 +29495,8 @@
 "under": [
 "bugles (food)",
 "doritos",
-"potato chips"
+"potato chips",
+"tortilla chips"
 ]
 },
 {
@@ -29029,6 +29756,7 @@
 {
 "tag": "cocktail",
 "under": [
+"blue hawaii (drink)",
 "caesar (drink)",
 "cocktail umbrella",
 "margarita",
@@ -29080,6 +29808,8 @@
 {
 "tag": "soda",
 "under": [
+"dr pepper",
+"fanta",
 "melon soda",
 {
 "name": "pepsi",
@@ -29466,7 +30196,7 @@
 ]
 },
 {
-"name": "pot",
+"tag": "pot",
 "under": [
 "honeypot",
 "cauldron"
@@ -29520,7 +30250,6 @@
 {
 "name": "food-related companies, brands, & mascots",
 "under": [
-"7-eleven",
 "a&w",
 "black star burger",
 "budweiser",
@@ -29533,6 +30262,7 @@
 "monster energy",
 "nestle",
 "pocari sweat",
+"red bull",
 "smirnoff (vodka)",
 "snickers (brand)",
 "subway (company)",
@@ -29587,7 +30317,7 @@
 "bad food",
 "character-themed food",
 "creature as food",
-"pica",
+"eating non-food",
 "food",
 "food focus",
 "food-themed clothes",
@@ -29644,7 +30374,8 @@
 "flaming weapon",
 "flaming sword",
 "fiery clothing",
-"fiery headphones"
+"fiery headphones",
+"fiery skirt"
 ]
 },
 {
@@ -29680,6 +30411,7 @@
 "explosion",
 "firemaking",
 "flaring",
+"lighting match",
 "pyrokinesis",
 "smoking",
 "wildfire"
@@ -29847,6 +30579,7 @@
 "name": "other common phrases",
 "under": [
 "tewoarao-!",
+"trick or treat (phrase)",
 "urameshiya"
 ]
 },
@@ -29863,12 +30596,13 @@
 "auu",
 "black lives matter",
 "born to die world is a fuck (meme)",
+"born to kill (phrase)",
 "cool your head",
 "criminal scum! (meme)",
 "daga kotowaru",
 "desu",
 "dondake",
-"don't you have a heart? (meme)",
+"don't you have a human heart? (meme)",
 "eat sleep x repeat (meme)",
 "ecchi nano wa ikenai to omoimasu",
 "h (letter)",
@@ -29885,9 +30619,11 @@
 "i heart...",
 "i just don't get it (madoka magica)",
 "i reject my humanity (meme)",
+"i require context (meme)",
 "if lost return to (meme)",
 "ippen shinde miru?",
 "is that so",
+"it's been 3000 years... (meme)",
 "it's not you. sit down",
 "it's embarrassing to be gossiped",
 "it's just not right!",
@@ -29917,8 +30653,10 @@
 "ryaku",
 "shitty admiral (phrase)",
 "snap my choker (phrase)",
+"thank you chainsaw man (meme)",
 "they're not panties",
 "this is sparta (meme)",
+"this is what an amazing mom looks like (meme)",
 "too bad! it was just me! (meme)",
 "tsuki ni kawatte oshioki yo",
 "uguu~",
@@ -29929,6 +30667,7 @@
 "va (phrase)",
 "woomy",
 "women want me fish fear me (meme)",
+"world's best...",
 "yaranaika",
 "you are already dead",
 "your next line is",
@@ -30056,7 +30795,7 @@
 "name": "prosthetics, cybernetics, robotics, bionics, and orthotics",
 "under": [
 "automail",
-"cyborg skin",
+"skin seams",
 "doll joints",
 "mechanical foot",
 "mechabare",
@@ -30167,7 +30906,8 @@
 "under": [
 "iphone"
 ]
-}
+},
+"phonecard (medium)"
 ]
 },
 {
@@ -30357,7 +31097,7 @@
 "mechabare",
 "nut (hardware)",
 "piston",
-"rotary switch",
+"control knob",
 "screw",
 "tube"
 ]
@@ -30478,6 +31218,7 @@
 "under": [
 "clockwork",
 "glowing",
+"mechanical",
 "neon trim",
 "radioactive",
 "transformation"
@@ -30495,7 +31236,7 @@
 {
 "name": "robots & artificial life characters",
 "under": [
-"cyber elf (mega man)",
+"cyber-elf (mega man)",
 {
 "name": "transformers",
 "under": [
@@ -30572,13 +31313,23 @@
 {
 "name": "main",
 "under": [
+"a world underneath",
+"can't choose your own family",
+"chain of perversion",
+"disproportionate retribution",
 "family bonding",
 "grand scale",
 "scenery",
+"major injury underreaction",
 "mixed signals",
 "morning after",
 "mundane made awesome",
-"perversion of powers"
+"one man army",
+"perverted excuse",
+"perverted utility",
+"reflected worlds",
+"ruining the glorious moment",
+"stuck in the past"
 ]
 }
 ]
@@ -30643,7 +31394,7 @@
 "breaking",
 "breastfeeding",
 {
-"name": "breathing (animated)",
+"tag": "breathing (animated)",
 "under": [
 "heavy breathing"
 ]
@@ -30738,6 +31489,7 @@
 ]
 },
 "eavesdropping",
+"hitting with elbow",
 "drawing on another's face",
 "facepaint",
 "fainting",
@@ -30785,7 +31537,13 @@
 "giving",
 "glaring",
 "glowing",
-"pussyjob",
+"grabbing",
+{
+"tag": "pussyjob",
+"under": [
+"cooperative pussyjob"
+]
+},
 "groping",
 {
 "tag": "hairdressing",
@@ -30852,6 +31610,7 @@
 "licking thigh"
 ]
 },
+"lifting",
 {
 "name": "looking",
 "under": [
@@ -30927,6 +31686,7 @@
 ]
 },
 "praying",
+"presenting own body",
 "programming",
 "protecting",
 "pulling",
@@ -31074,6 +31834,7 @@
 "tickling feet"
 ]
 },
+"touching",
 "training",
 "trembling",
 "trolling",
@@ -31107,7 +31868,7 @@
 "under": [
 "pet walking",
 "rope walking",
-"wallwalking"
+"walking on wall"
 ]
 },
 "warming",
@@ -31221,6 +31982,7 @@
 ]
 },
 "panicking",
+"pose",
 "pout",
 "racing",
 "recording",
@@ -31473,7 +32235,12 @@
 {
 "tag": "gender transitioning",
 "under": [
-"gender transition timeline"
+"gender transitioning (mtf)",
+"gender transitioning (ftm)",
+"gender transitioning (mto)",
+"gender transitioning (fto)",
+"gender transition timeline",
+"genderswapped through transition"
 ]
 },
 {
@@ -31502,7 +32269,13 @@
 {
 "tag": "sex reassignment surgery",
 "under": [
-"phalloplasty",
+{
+"tag": "phalloplasty",
+"under": [
+"scrotoplasty",
+"glansplasty"
+]
+},
 {
 "tag": "vaginoplasty",
 "under": [
@@ -31549,6 +32322,12 @@
 ]
 },
 {
+"name": "other",
+"under": [
+"transphobia"
+]
+},
+{
 "name": "see also",
 "under": [
 "non-binary flag",
@@ -31592,6 +32371,7 @@
 {
 "tag": "crossdressing (mtf)",
 "under": [
+"crossdressing under clothes (mtf)",
 "male maid"
 ]
 },
@@ -31603,8 +32383,18 @@
 }
 ]
 },
-"trap",
-"reverse trap",
+{
+"tag": "trap",
+"under": [
+"multiple traps"
+]
+},
+{
+"tag": "reverse trap",
+"under": [
+"multiple reverse traps"
+]
+},
 "androgynous",
 "bishounen"
 ]
@@ -31632,6 +32422,7 @@
 {
 "tag": "feminization",
 "under": [
+"before feminization",
 "forced feminization"
 ]
 },
@@ -31930,13 +32721,20 @@
 "under night in-birth",
 "vanguard princess",
 "variable geo",
-"virtua fighter",
+{
+"tag": "virtua fighter",
+"under": [
+"virtua fighter 5 (series)",
+"virtua fighter crossroads"
+]
+},
 {
 "name": "vs. series",
 "under": [
 "capcom vs. snk",
 "capcom vs. snk 2",
 "marvel super heroes vs. street fighter",
+"marvel vs. capcom 1",
 "marvel vs. capcom 2",
 "marvel vs. capcom 3",
 "marvel vs. capcom infinite",
@@ -32014,6 +32812,7 @@
 "prince of persia",
 "rayman (series)",
 "shantae (series)",
+"shinobi (series)",
 {
 "tag": "sonic (series)",
 "under": [
@@ -32046,10 +32845,12 @@
 "dungeons & dragons",
 "emo-klore trpg",
 "grancrest",
+"konflikt '47",
 "lancer rpg",
 "meikyuu kingdom",
 "nagai gojitsudan no nechronica",
 "night wizard",
+"paranoia (ttrpg)",
 "pathfinder",
 "runequest",
 "sword world",
@@ -32057,7 +32858,8 @@
 "warhammer 40k",
 "warhammer fantasy",
 "world of darkness",
-"yuuyake koyake"
+"yuuyake koyake",
+"zettai reido (ttrpg)"
 ]
 },
 {
@@ -32117,6 +32919,7 @@
 "atelier lise",
 "atelier annie",
 "atelier elkrone",
+"atelier ryza (series)",
 "atelier ryza 2",
 "atelier sophie 2",
 "atelier ryza 3"
@@ -32270,7 +33073,14 @@
 "umi no oriuta"
 ]
 },
-"sora no kiseki",
+{
+"tag": "sora no kiseki (series)",
+"under": [
+"sora no kiseki fc",
+"sora no kiseki sc",
+"sora no kiseki the 3rd"
+]
+},
 {
 "name": "crossbell arc duology",
 "under": [
@@ -32347,11 +33157,12 @@
 {
 "tag": "final fantasy vii",
 "under": [
-"before crisis final fantasy vii",
-"crisis core final fantasy vii",
-"dirge of cerberus final fantasy vii",
+"before crisis: final fantasy vii",
+"crisis core: final fantasy vii",
+"dirge of cerberus: final fantasy vii",
 "final fantasy vii remake",
-"final fantasy vii rebirth"
+"final fantasy vii rebirth",
+"final fantasy vii revelation"
 ]
 },
 "final fantasy viii",
@@ -32507,7 +33318,7 @@
 ]
 },
 {
-"tag": "lunar",
+"tag": "lunar (series)",
 "under": [
 "lunar: the silver star",
 "lunar 2: eternal blue"
@@ -32665,24 +33476,25 @@
 {
 "tag": "pokemon",
 "under": [
-"pokemon rgby",
+"pokemon red/green/blue/yellow",
 "pokemon firered and leafgreen",
-"pokemon lgpe",
-"pokemon gsc",
+"pokemon: let's go pikachu! and let's go eevee!",
+"pokemon gold/silver/crystal",
 "pokemon heartgold and soulsilver",
-"pokemon rse",
+"pokemon ruby/sapphire/emerald",
 "pokemon omega ruby and alpha sapphire",
-"pokemon dppt",
+"pokemon diamond/pearl/platinum",
 "pokemon black and white",
 "pokemon black 2 and white 2",
 "pokemon x and y",
 "pokemon sun and moon",
-"pokemon usum",
-"pokemon swsh",
-"pokemon bdsp",
+"pokemon ultra sun and ultra moon",
+"pokemon sword and shield",
+"pokemon brilliant diamond and shining pearl",
 "pokemon legends: arceus",
-"pokemon sv",
+"pokemon scarlet and violet",
 "pokemon legends: z-a",
+"pokemon winds and waves",
 "pokemon ranger (series)",
 "pokemon mystery dungeon",
 "pokemon colosseum",
@@ -32839,7 +33651,7 @@
 "tag": "super mario rpg",
 "under": [
 "mario & luigi rpg",
-"paper mario"
+"paper mario (series)"
 ]
 },
 {
@@ -32876,6 +33688,7 @@
 {
 "tag": "the elder scrolls",
 "under": [
+"the elder scrolls: arena",
 "the elder scrolls ii: daggerfall",
 "the elder scrolls iii: morrowind",
 "the elder scrolls iv: oblivion",
@@ -33007,7 +33820,7 @@
 "under": [
 "borderlands 1",
 "borderlands 2",
-"borderlands the presequel",
+"borderlands: the pre-sequel",
 "borderlands 3"
 ]
 },
@@ -33015,7 +33828,9 @@
 "the citadel",
 "counter-strike",
 "crysis",
+"ctesiphon",
 "cyberpunk 2077",
+"delta force (game)",
 {
 "tag": "doom (series)",
 "under": [
@@ -33040,6 +33855,12 @@
 },
 "killzone",
 "left 4 dead",
+{
+"tag": "marathon (series)",
+"under": [
+"marathon (2026)"
+]
+},
 {
 "name": "metroid prime",
 "under": [
@@ -33099,11 +33920,15 @@
 "asteroids (game)",
 "axelay",
 "battle garegga",
+"birdcage (game)",
 "blue revolver",
 "cotton (game)",
 "darius (series)",
 "deathsmiles",
+"defender (game)",
+"donpachi (series)",
 "einhander",
+"esp ra.de.",
 "espgaluda",
 "galaga",
 "galaxian",
@@ -33117,6 +33942,7 @@
 },
 "gunbird",
 "guwange",
+"hellfire (game)",
 "hellsinker",
 "ibara",
 "ikaruga",
@@ -33214,6 +34040,7 @@
 ]
 },
 "jesus kyofu no bio monster",
+"kanetsuki no monogatari",
 "kita e",
 "koi ni ochita kaizokuou",
 {
@@ -33240,6 +34067,7 @@
 "umineko no naku koro ni",
 "uta no prince-sama",
 "va-11 hall-a",
+"wholesome monster girl academia",
 {
 "name": "eroge",
 "under": [
@@ -33368,8 +34196,9 @@
 "megachu!",
 "minna de nyan nyan",
 {
-"name": "mirage (discovery)",
+"tag": "mirage (discovery)",
 "under": [
+"mirage 1",
 "mirage 2"
 ]
 },
@@ -33384,6 +34213,12 @@
 "nekopara",
 "no thank you!!! (visual novel)",
 "noble works",
+{
+"tag": "nooch (series)",
+"under": [
+"nooch - abakareta inbou"
+]
+},
 "nurse ni omakase",
 "okusama no kaifuku-jutsu",
 "onna kyoushi",
@@ -33427,6 +34262,7 @@
 "shunki gentei poco a poco!",
 "shuusaku",
 "silvery white",
+"snoot game",
 "soshite ashita no sekai yori",
 "soukou akki muramasa",
 "starless",
@@ -33469,7 +34305,7 @@
 ]
 },
 "tsujidou-san no jun'ai road",
-"utawarerumono",
+"utawarerumono (series)",
 "walkure romanze",
 "wanko to kurasou",
 "wind a breath of heart",
@@ -33735,6 +34571,7 @@
 "bundespolizei",
 "gign",
 "indonesian national police",
+"national police agency of japan",
 "los angeles police department",
 "new york city police department",
 "philippine national police",
@@ -33869,6 +34706,12 @@
 ]
 },
 {
+"name": "asobi asobase",
+"under": [
+"asobi asobase's school uniform"
+]
+},
+{
 "name": "assault lily",
 "under": [
 "kanba girls high school uniform",
@@ -33901,7 +34744,9 @@
 "under": [
 "hanasakigawa school uniform",
 "haneoka school uniform",
-"tsukinomori school uniform"
+"tsukinomori school uniform",
+"akiha school uniform",
+"minase school uniform"
 ]
 },
 {
@@ -33946,7 +34791,9 @@
 "under": [
 "abydos high school swimsuit",
 "trinity general school swimsuit",
+"trinity general school sportswear",
 "millennium cheerleader outfit (blue archive)",
+"tea party militant outfit (blue archive)",
 "angel's 24 uniform (blue archive)",
 "mischievous straight uniform (blue archive)",
 "utnapishtim operator uniform (blue archive)"
@@ -34092,6 +34939,12 @@
 ]
 },
 {
+"name": "eddsworld",
+"under": [
+"red army uniform (eddsworld)"
+]
+},
+{
 "name": "eiyuu densetsu",
 "under": [
 "thors military academy class vii uniform",
@@ -34113,6 +34966,8 @@
 "name": "fate series",
 "under": [
 "atlas academy uniform",
+"chaldea master uniform",
+"chaldea staff uniform",
 "homurabara academy school uniform",
 "tsukumihara academy uniform (fate/extra)",
 "tsukumihara academy uniform (fate/extra ccc)",
@@ -34123,6 +34978,8 @@
 "name": "final fantasy",
 "under": [
 "akademeia uniform",
+"balamb garden uniform (ff8)",
+"galbadian military uniform (ff8)",
 "kingsglaive garb",
 "seed uniform (ff8)"
 ]
@@ -34260,6 +35117,13 @@
 ]
 },
 {
+"name": "go-toubun no hanayome",
+"under": [
+"asahiyama high school uniform",
+"kurobara girls high school uniform"
+]
+},
+{
 "name": "granblue fantasy",
 "under": [
 "order of the white dragon uniform"
@@ -34390,7 +35254,7 @@
 {
 "name": "jujutsu kaisen",
 "under": [
-"jujutsu tech uniform"
+"jujutsu high school uniform"
 ]
 },
 {
@@ -34548,6 +35412,12 @@
 "uranohoshi school uniform",
 "utx school uniform",
 "yuigaoka school uniform"
+]
+},
+{
+"name": "love plus",
+"under": [
+"towano high school uniform"
 ]
 },
 {
@@ -34763,6 +35633,7 @@
 "konohagakure shinobi uniform",
 "kirigakure shinobi uniform",
 "kumogakure shinobi uniform",
+"otogakure shinobi uniform",
 "sunagakure shinobi uniform"
 ]
 },
@@ -34808,6 +35679,8 @@
 "under": [
 "gekkoukan high school uniform",
 "kasugayama high school uniform",
+"kiga high school uniform",
+"kokatsu academy school uniform",
 "kosei high school uniform",
 "seven sisters high school uniform",
 "shuujin academy school uniform",
@@ -34826,11 +35699,11 @@
 "under": [
 "aether foundation uniform",
 "blueberry academy school uniform",
-"champion uniform",
+"champion uniform (pokemon)",
 "diamond clan outfit",
 "eevee uniform",
 "expedition uniform",
-"galaxy expedition team survey corps uniform",
+"galaxy team survey corps uniform",
 "ginkgo guild uniform",
 "gym challenge uniform",
 "indigo academy school uniform",
@@ -34876,6 +35749,9 @@
 "kirakira patisserie uniform",
 "l'avenir academy school uniform",
 "l'ecole des cinq lumieres school uniform",
+"magic school uniform (precure)",
+"makoto mirai academy middle school uniform",
+"makoto mirai academy high school uniform",
 "mihoshi middle school uniform",
 "myoudou gakuen high school uniform",
 "myoudou gakuen middle school uniform",
@@ -34941,6 +35817,19 @@
 "under": [
 "kazamatsuri institute high school uniform",
 {
+"name": "idol uniforms",
+"under": [
+"archouchou idol uniform",
+"aster reve idol uniform",
+"kirare idol uniform",
+"ortensia idol uniform",
+"stellamaris idol uniform",
+"tetrarkhia idol uniform",
+"trium tone idol uniform",
+"trois anges idol uniform"
+]
+},
+{
 "name": "school uniforms",
 "under": [
 "marehoshi academy school uniform"
@@ -34992,6 +35881,12 @@
 ]
 },
 {
+"name": "sakura trick",
+"under": [
+"misato west high school uniform"
+]
+},
+{
 "name": "seiken tsukai no world break",
 "under": [
 "akane academy school uniform"
@@ -35037,7 +35932,7 @@
 "name": "shoujo kageki revue starlight",
 "under": [
 "rinmeikan girls school uniform",
-"seishou music academy uniform"
+"seisho music academy school uniform"
 ]
 },
 {
@@ -35056,6 +35951,12 @@
 "name": "signalis",
 "under": [
 "mandelbrot polytechnische oberschule uniform"
+]
+},
+{
+"name": "sketchbook full colors",
+"under": [
+"sketchbook full colors's school uniform"
 ]
 },
 {
@@ -35188,7 +36089,7 @@
 "name": "toji no miko",
 "under": [
 "heijou institute school uniform",
-"minoseki gakuin uniform",
+"minoseki academy school uniform",
 "osafune girls academy school uniform",
 "renpu girls school uniform"
 ]
@@ -35432,6 +36333,7 @@
 "after vaginal",
 "afterglow",
 "ahegao",
+"alternate penis size (larger)",
 "amazon position",
 "amputee",
 "anal",
@@ -35445,7 +36347,6 @@
 "anatomy",
 "aneros",
 "anilingus",
-"animal insertion",
 "animal penis",
 "animal pussy",
 "anus",
@@ -35453,8 +36354,11 @@
 "anvil position",
 "areola piercing",
 "areola slip",
+"areolae",
 "armpit sex",
+"arms bound apart",
 "asphyxiation",
+"ass onahole",
 "assertive female",
 "assisted fellatio",
 "assisted paizuri",
@@ -35487,7 +36391,6 @@
 "bondage mask",
 "bondage mittens",
 "bondage outfit",
-"bootjob",
 "bottomless",
 "bound arms",
 "bound breasts",
@@ -35521,10 +36424,10 @@
 "butterfly vibrator",
 "buttjob",
 "cameltoe",
-"canine pussy",
 "caning",
 "caressing testicles",
 "caught",
+"ccc threesome",
 "censored anus",
 "censored clitoris",
 "censored nipples",
@@ -35575,6 +36478,7 @@
 "cooperative footjob",
 "cooperative handjob",
 "cooperative paizuri",
+"cooperative pussyjob",
 "covered nipples",
 "covered penetration",
 "covered penis",
@@ -35655,6 +36559,7 @@
 "dirty talk",
 "disembodied penis",
 "dog penis",
+"dog pussy",
 "doggystyle",
 "dolphin penis",
 "dominator (bdsm)",
@@ -35703,6 +36608,7 @@
 "fingering",
 "fingering through clothes",
 "fingering through panties",
+"fire play",
 "fisting",
 "fivesome",
 "flat chastity cage",
@@ -35713,8 +36619,11 @@
 "footjob",
 "footjob from behind",
 "footjob under table",
+"footjob with boots",
 "footjob with footwear",
 "footjob with legwear",
+"footjob with sandals",
+"footjob with shoes",
 "forced lactation",
 "foreskin",
 "forniphilia",
@@ -35825,6 +36734,7 @@
 "leash on penis",
 "leash pull",
 "legjob",
+"legs bound apart",
 "legs over head",
 "legs up",
 "licking armpit",
@@ -35853,6 +36763,7 @@
 "masochism",
 "masturbation",
 "masturbation through clothes",
+"masturbation under clothes",
 "mating (animal)",
 "mating press",
 "mature female",
@@ -35932,6 +36843,7 @@
 "nipple pull",
 "nipple push",
 "nipple ribbon",
+"nipple ring dress",
 "nipple rings",
 "nipple rub",
 "nipple sleeves",
@@ -36002,6 +36914,7 @@
 "power bottom",
 "predicament bondage",
 "pregnant",
+"presenting own body",
 "projectile lactation",
 "prone bone",
 "prostate milking",
@@ -36041,6 +36954,7 @@
 "reverse paizuri",
 "reverse prayer",
 "reverse spitroast",
+"reverse squatting cowgirl position",
 "reverse suspended congress",
 "reverse trap",
 "reverse upright straddle",
@@ -36049,14 +36963,10 @@
 "rough sex",
 "rusty trombone",
 "sadism",
-"sandaljob",
 "scat",
 "self bondage",
 "self fisting",
 "selfcest",
-"separated arms",
-"separated legs",
-"separated wrists",
 "sex",
 "sex doll",
 "sex from behind",
@@ -36065,17 +36975,21 @@
 "sex shop",
 "sex slave",
 "sex toy",
+"sexual animal insertion",
+"sexual power tool",
 "shibari",
 "shibari over clothes",
 "shibari under clothes",
-"shoejob",
 "shota",
 "shrimp tie",
+"sideways perpendicular paizuri",
+"silicone chainsaw (sex tool)",
 "simulated armpit sex",
 "simulated cunnilingus",
 "simulated fellatio",
 "simulated fingering",
 "simulated footjob",
+"simulated masturbation",
 "simulated paizuri",
 "simulated testicle stimulation",
 "simulated thigh sex",
@@ -36098,6 +37012,7 @@
 "sounding",
 "spanked",
 "spanking",
+"speckled areolae",
 "spiked dildo",
 "spiked penis",
 "spitroast",
@@ -36134,15 +37049,17 @@
 "tape gag",
 "teamwork (sexual)",
 "teddy bear sex",
-"tenga",
 "tentacle clothes",
 "tentacle gagged",
+"tentacle on penis",
 "tentacle pit",
 "tentacle sex",
 "tentacles",
 "tentacles in thighhighs",
 "tentacles on male",
 "tentacles under clothes",
+"testicle clamps",
+"testicle crusher",
 "testicle sucking",
 "testicle weights",
 "testicles",
@@ -36180,6 +37097,7 @@
 "vaginal",
 "vaginal object insertion",
 "veiny penis",
+"versatile slime penetration",
 "vibrator",
 "vibrator in anus",
 "vibrator in thigh strap",
@@ -36196,6 +37114,7 @@
 "wax play",
 "whip marks",
 "whipping",
+"wrists bound apart",
 "x anus",
 "x-cross (bdsm)",
 "x-ray",

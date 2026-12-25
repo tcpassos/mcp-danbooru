@@ -23,7 +23,7 @@ Run everything from the root of the repository, with `uv run`. Each script expla
 uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh --report build/report.md
 ```
 
-This takes about half an hour. It reads the tags, groups and meanings again, and leaves the list of the Tagbook in `tagbook/tags.json`. It keeps the cutoff date of the index, which is the one of the image model's training data. Move it only when the owner asks, or changes the model: run `scripts/refresh_snapshot.py --until <date>` first.
+This takes about 40 minutes. It brings the tags, groups and meanings up to today, gives the sentences and pictures of renamed tags their new name, and leaves the list of the Tagbook in `tagbook/tags.json`.
 
 To see what Danbooru has that the index does not, without changing anything, run `uv run --extra build python scripts/refresh_snapshot.py --dry-run --report build/index.md` before.
 

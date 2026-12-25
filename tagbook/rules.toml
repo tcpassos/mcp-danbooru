@@ -73,10 +73,11 @@ missed = ["^sweatdrop$", "^nervous sweating$"]   # these names alone, not the on
 persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
 sexualized_children = [
     "lolis?", "shotas?", "lolishota", "lolicon", "shotacon", "lolidom", "shotadom", "shotajiji",
-    "toddlercon", "lolibaba", "cunny", "osugaki",
+    "toddlercon", "lolibaba", "cunny", "osugaki", "kodomo doushi",
+    "nipple tag", "sexual relief officer",
 ]
 sexualized_children_meaning = [
-    'prepubescent\w*', 'underaged?', 'about little girls', 'young (girl|boy)\b.*\b(sexual|panties)\w*',
+    'usually a (loli|shota)', 'prepubescent\w*', 'underaged?', 'about little girls', 'young (girl|boy)\b.*\b(sexual|panties)\w*',
 ]
 # Also never suggested beside something sexual.
 young = [

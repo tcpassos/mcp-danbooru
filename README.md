@@ -1,6 +1,6 @@
 # mcp-danbooru
 
-An MCP server that gives AI models Danbooru's tag vocabulary and its anime characters, for writing prompts for booru-trained image models such as Anima.
+An MCP server that gives AI models Danbooru's tag vocabulary and its anime characters, for writing prompts for any image model that takes Danbooru tags.
 
 ## What it does
 
@@ -15,7 +15,7 @@ Character data comes from the [booru-characters](https://huggingface.co/datasets
 
 ## Tag vocabulary search (`suggest_tags`)
 
-`suggest_tags` finds the tags the image model was trained on for an idea said in plain English ("holding back tears", "camera angled low looking up"), and says what each one means and how many posts have it. It adds up three signals: the words of the idea in a tag's name, its Danbooru aliases and its wiki description (BM25), the similarity of the idea to that description (embeddings), and how common the tag is. `kind` (such as `expression` or `pose`) puts the tags filed under it first and leaves out those filed under another; most tags are filed under none, and these stay.
+`suggest_tags` finds the Danbooru tags for an idea said in plain English ("holding back tears", "camera angled low looking up"), and says what each one means and how many posts have it. It adds up three signals: the words of the idea in a tag's name, its Danbooru aliases and its wiki description (BM25), the similarity of the idea to that description (embeddings), and how common the tag is. `kind` (such as `expression` or `pose`) puts the tags filed under it first and leaves out those filed under another; most tags are filed under none, and these stay.
 
 The embeddings and the shortened descriptions are precomputed into `data/tag_vocab/` (regenerate with `scripts/build_tag_vocab.py`); at runtime only the query is embedded. `scripts/eval_tag_vocab.py` measures the search on 98 ideas; run it before and after changing anything here.
 
@@ -27,7 +27,7 @@ The embeddings and the shortened descriptions are precomputed into `data/tag_voc
 
 ## Tag index (`check_tags`, `search_tags`)
 
-`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags in use by the model's cutoff, and aliases), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki renamed or dropped since the last build is kept while the index still has it.
+`data/vocabulary/danbooru/` holds the Danbooru tag index (`tags.json`: general, character and series tags, with their aliases and former names), a taxonomy that files each tag under a kind (`taxonomy.json`), and the index description (`info.json`). They came from the easel plugin, which now leaves everything Danbooru to this server. `scripts/build_taxonomy.py` rebuilds `taxonomy.json` from the Danbooru wiki tag-group pages, one request per second (`--discover` prints the pages and subsections); read the diff before committing a rebuild. A tag the wiki dropped since the last build is kept while the index still has it.
 
 ### Tag groups (`browse_tags`)
 
@@ -40,34 +40,40 @@ uv run python scripts/build_groups.py
 
 A group the wiki adds later comes in with the next run, and the report names it. Run `uv run --extra build python scripts/build_tag_vocab.py --descriptions` afterwards, so that its tags have their meanings. Only tags of the index are kept, so run it again after refreshing the snapshot.
 
+### Names and dates
+
+The index follows Danbooru as it is today, and every tool answers with today's names. Danbooru renames tags, though, and an image model knows the names of when its training data was made: `china_dress` became `qipao` on 2026-07-22. So the index also has what each tag was called before, with the days, and `check_tags` takes a date:
+
+| | today | `as_of="2025-09-30"` |
+|---|---|---|
+| `qipao` | `ok` | `alias`, use `china dress` |
+| `china dress` | `alias`, use `qipao` | `ok` |
+| `very long braid`, made in 2026 | `ok` | `alias`, use `long braid` |
+| a tag made later, with no former name | `ok` | `too_new` |
+| `night sky`, retired on 2025-12-30 | `retired` | `ok` |
+
+The date belongs to the model, so it is for the model's guide to say, and for the agent to pass when it checks the tags of a prompt, as the last step. A model may follow the new name just as well, so compare a few pictures before asking for the date. Two limits: Danbooru records that a tag was renamed, not that it was split in two; and the post count is always today's.
+
 ### Refreshing the tag snapshot
 
-The index is there to match the tags the image model learned, so it is brought up to the model's training-data cutoff, not to today. `scripts/refresh_snapshot.py --until <cutoff>` reads the Danbooru API and:
+`scripts/refresh_snapshot.py` reads the Danbooru API and brings the index up to today: tags that are new, renamed (the former name becomes an alias, with the day) or retired (the tag stays, with the day). No tag the index had is lost; an alias goes when Danbooru deletes it. The report lists the three.
 
-- adds every general, series and character tag that existed by the cutoff and is still in use (`--min-posts`, default 1);
-- adds the active tag aliases that lead to an indexed tag (an alias made later can only lead to a tag that existed by the cutoff, as `three-tone_hair` to `multicolored_hair`);
-- indexes a tag renamed after the cutoff into a name born after it under its old name, the one the model learned, with the new name as its alias (`pokemon_sword_and_shield` leads to `pokemon_swsh`). When both names existed by the cutoff (`china_dress` and `qipao`), both are indexed;
-- never removes a tag or an alias. Danbooru keeps renaming and retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before the change knows the old name.
-
-It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then runs what is built on them: `build_groups.py`, `build_tag_vocab.py` and `build_related.py`. Two files stay as they are: `taxonomy.json`, which is rebuilt on its own with `build_taxonomy.py`, and `characters.jsonl`, whose missing characters the report counts.
+It rewrites `tags.json`, `danbooru_tags.csv` and the `snapshot` entry of `info.json`, then runs what is built on them: `build_groups.py`, `build_tag_vocab.py` and `build_related.py`. Two files stay as they are: `taxonomy.json`, which is rebuilt on its own with `build_taxonomy.py`, and `characters.jsonl`, whose tags the server reads by the names of today, and whose missing characters the report counts.
 
 ```bash
-# Anima's anime training data has a September 2025 cutoff
-uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --dry-run --report report.md
-uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --report report.md
-# the same cutoff again, to pick up what changed on the wiki
-uv run --extra build python scripts/refresh_snapshot.py
+uv run --extra build python scripts/refresh_snapshot.py --dry-run --report report.md
+uv run --extra build python scripts/refresh_snapshot.py --report report.md
 ```
 
-Run it when the model it serves changes, with that model's cutoff, and from a home connection: Danbooru's Cloudflare often turns away cloud servers. Use the report as the pull request description, and tag a release after the merge.
+Run it from a home connection: Danbooru's Cloudflare often turns away cloud servers. Use the report as the pull request description, and tag a release after the merge.
 
 ### Tags used together (`get_related_tags`)
 
-`related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post up to the cutoff. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py --until <cutoff>` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked), and from the Danbooru API for posts newer than it. A renamed tag answers with the posts of the tag that replaced it; a tag Danbooru retired or emptied keeps the related tags it had.
+`related.sqlite` holds, for each tag, the tags it shares the most posts with (200 general ones, 40 series and 40 characters), counted over every Danbooru post of the file below. Two tags need only 3 posts in common, so rare tags have related tags too. `scripts/build_related.py` rebuilds it in a few minutes, with about 10 GB of memory. The posts come from [one file of post metadata](https://huggingface.co/datasets/carterprince/danbooru-metadata) (CC0, 5 GB, downloaded once, pinned and checked); a tag newer than it has no related tags until the file is changed for a newer one. A tag Danbooru retired or emptied keeps the related tags it had.
 
 ### Tagbook page data
 
-`scripts/build_tagbook.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. Only a cutoff later than the posts file makes it ask Danbooru for the newer posts. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `tagbook/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
+`scripts/build_tagbook.py` builds the data of a page that shows the tags that involve people by group, with their meaning and what they go with. It uses the files of this repository and the posts file above (5 GB, downloaded once), so the same commit gives the same bytes, and the fingerprint it prints tells whether two runs agree. With `--refresh` it first runs `refresh_snapshot.py` (above) and reads again what only the page uses, kept in `tagbook/`: the kinds of each tag, the wiki pages that point to each group, the meanings that `descriptions.json` lacks and the groups closest to the rare tags that are in none.
 
 ```bash
 uv run --extra build python scripts/build_tagbook.py build/tagbook                               # the same data again
@@ -76,7 +82,7 @@ uv run --extra build python scripts/build_tagbook.py build/tagbook --refresh --r
 
 It needs about 12 GB of memory. Read the report and the diff of `data/` and `tagbook/` before committing them.
 
-`--refresh` keeps the snapshot's cutoff, so tags created on Danbooru after it do not come in. To add them, move the cutoff first with `refresh_snapshot.py --until <cutoff>`. A new tag shows its meaning and no picture, until one is drawn.
+A new tag shows its meaning and no picture, until one is drawn. A renamed one keeps its picture: `--refresh` also gives the sentences and the pictures the name of today.
 
 The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook). `scripts/tagbook_publish.py page` sends the data and the page.
 
@@ -123,7 +129,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 | `get_character_outfit(name)` | Returns clothing tags only. |
 | `get_character_variants(name, max_results)` | Lists costume/form variants of a character. |
 | `list_series_characters(series, max_results)` | Lists all characters from a franchise, sorted by popularity. |
-| `check_tags(tags)` | Checks a list of tags against the Danbooru index: `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
+| `check_tags(tags, as_of)` | Checks a list of tags against Danbooru as it is today, or [as it was on a date](#names-and-dates): `ok` with category, kind and post count, `alias` with the tag to write, `retired`, `too_new`, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
 | `open_tagbook(idea, tags)` | Opens the [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook) in the conversation, at the tags for an idea, for the person to see a picture of each and choose. The choice comes back as a message. Without MCP Apps, it gives the link. |
@@ -134,7 +140,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 
 | Prompt | Description |
 |---|---|
-| `generate_image_prompt(character_name, extra_tags)` | Guided workflow to build a finished Anima prompt for a character. |
+| `generate_image_prompt(character_name, extra_tags)` | Guided workflow to build a finished prompt for a character. |
 | `find_character_for_scene(scene_description, preferred_series, max_results)` | Guided workflow to find a character matching a scene description. |
 
 ## Installation
@@ -212,7 +218,7 @@ characters is refused. Generate one with
 
 Ask your AI assistant:
 
-> "Generate an Anima prompt for Hatsune Miku"
+> "Generate a prompt for Hatsune Miku"
 
 The model will call `generate_image_prompt("hatsune miku")`, follow the workflow steps, and return:
 

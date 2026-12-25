@@ -6,8 +6,8 @@ named in the report. A tag stays in every group and section
 that lists it, unlike in taxonomy.json, which gives each tag a single kind. The levels are
 the wiki's: titles inside titles, and tags listed below another tag.
 
-The wiki uses today's names and the index stops at the model's cutoff, so a tag is kept
-under the name the index knows; one the index does not have is left out.
+A page can still name a tag as it was before; it is kept under the name of the index, and one
+the index does not have is left out.
 
     uv run python scripts/build_groups.py            write the file and print a report
     uv run python scripts/build_groups.py --dry-run  only print the report

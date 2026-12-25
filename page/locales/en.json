@@ -50,6 +50,8 @@
   "tag.pick": "Pick",
   "tag.pick_both": "Pick both",
   "tag.unpick": "Unpick",
+  "tag.former": "Until {day}: {name}",
+  "tag.retired": "Danbooru stopped using this tag in {day}.",
   "tag.failed": "The meaning and the matches did not load.",
   "tag.matches": "Goes with",
   "tag.match_groups": "Groups it goes with",

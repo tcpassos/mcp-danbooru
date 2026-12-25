@@ -73,7 +73,7 @@ load('tagbook/index.json').catch(() => {});
 const query = new URLSearchParams(location.search);
 ({tags: wanted = [], idea} = await chat?.wanted ?? {tags: query.get('tags')?.split(','), idea: query.get('for')});
 const start = async () => { const index = await load('tagbook/index.json'); return [index, await load('pictures.json')]; };
-const [{names: NAMES, homes: HOMES, posts: POSTS, moods: MOODS, tree: TREE}, LOOKS] = await insist(start, () => T('page.failed'), () => T('page.again'));
+const [{names: NAMES, homes: HOMES, posts: POSTS, moods: MOODS, tree: TREE, former: FORMER = {}, retired: RETIRED = {}}, LOOKS] = await insist(start, () => T('page.failed'), () => T('page.again'));
 for (const [whose, tags] of Object.entries(LOOKS)) for (const a of Object.values(tags)) a.whose = whose;
 
 /* ---- the wiki's outline, with the tags of the chat in front, or the ones of the address: ?tags=smirk,pout&for=an+idea ---- */
@@ -82,7 +82,9 @@ const TAGS = Object.fromEntries(NAMES.map((tag, id) => [tag, {tag, id, posts: PO
 // The names that are not of the wiki are the page's own, in its language.
 for (const g of TREE) { g.slug = g.own ?? g.group; if (g.own) g.group = T(`group.${g.own}`); for (const s of g.sections) if (s.own) s.name = T(`group.${s.own}`); }
 for (const g of TREE) for (const s of g.sections) s.tags = s.tags.map(x => x.length ? [NAMES[x[0]], x[1]] : [NAMES[x], 0]);
-wanted = [...new Set(wanted.map(t => t.trim().toLowerCase().replace(/_/g, ' ')))].filter(t => Object.hasOwn(TAGS, t));
+// Danbooru renames tags: an address made before still opens them.
+const TODAY = Object.fromEntries(Object.entries(FORMER).flatMap(([id, names]) => names.map(([name]) => [name, NAMES[id]])));
+wanted = [...new Set(wanted.map(t => t.trim().toLowerCase().replace(/_/g, ' ')).map(t => TODAY[t] ?? t))].filter(t => Object.hasOwn(TAGS, t));
 const GROUPS = [...wanted.length ? [{group: T('group.suggestions'), slug: 'suggestions', own: true, sections: [{name: idea ? `“${idea}”` : T('group.from_chat'), own: true, level: 0, tags: wanted.map(t => [t, 0])}]}] : [], ...TREE];
 // Where the page opens when its address says nothing.
 const HOME = wanted.length ? GROUPS[0] : TREE.find(g => g.group === 'Face tags') ?? TREE[0];
@@ -164,6 +166,13 @@ const people = () => el('div', {className: 'people', id: 'people', hidden: true}
 let group, here, sent, one = (HOME.sections.flatMap(s => s.tags).find(t => art(t[0])) ?? HOME.sections.find(s => s.tags.length).tags[0])[0], two = null, part = null, wish = null, trail = [], more = false, added = [];
 const picked = [];
 const has = t => picked.includes(t);
+const month = day => new Date(`${day}T12:00`).toLocaleDateString(LANG, {month: 'long', year: 'numeric'});
+// What the tag was called before, for the models that learned it then, and whether Danbooru stopped using it.
+function past(t) {
+  const said = (FORMER[t.id] ?? []).map(([name, day]) => { const [a, z] = T('tag.former', {day: month(day), name: '\n'}).split('\n'); return el('p', {}, a, el('b', {lang: 'en', textContent: name}), z); });
+  if (RETIRED[t.id]) said.push(el('p', {textContent: T('tag.retired', {day: month(RETIRED[t.id])})}));
+  return said.length ? el('div', {className: 'past'}, ...said) : null;
+}
 function stage() {
   const t = TAGS[one], b = two && TAGS[two], both = [one, two].filter(Boolean), on = both.every(has), parts = Object.entries(t.goes ?? {});
   const where = group?.sections.find(s => s.of && s.tags.some(x => x[0] === one)) ?? t.where, own = parts.findIndex(([p]) => p === where.of.group); if (own > 0) parts.unshift(...parts.splice(own, 1));
@@ -192,7 +201,8 @@ function stage() {
         !both.some(lent) ? null : el('span', {className: 'lender'}, ...lenders(both))),
       el('h1', {lang: 'en', tabIndex: -1}, ...(b ? [press({onclick: () => step(one)}, one), el('i', {textContent: '+'}), press({onclick: () => step(two)}, two)] : [one])),
       press({className: `slab pick ${on ? 'on' : ''}`, onclick: () => { pick(both, !on, b); $('stage').querySelector('.pick').focus({preventScroll: true}); }}, T(on ? 'tag.unpick' : b ? 'tag.pick_both' : 'tag.pick')),
-      el('div', {className: 'about', lang: 'en'}, ...(slim && more ? [b] : [t, b]).filter(x => x?.about).map(x => el('p', {textContent: b ? first(x.about) : x.about})))),
+      el('div', {className: 'about', lang: 'en'}, ...(slim && more ? [b] : [t, b]).filter(x => x?.about).map(x => el('p', {textContent: b ? first(x.about) : x.about}))),
+      b || slim && more || !(t.goes || t.lost) ? null : past(t)),
     ...t.lost ? [el('div', {className: 'mates lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); }))]
     : !t.goes ? [el('div', {className: 'mates wait', ariaBusy: 'true'}, el('h2', {textContent: T('tag.matches')}))] : parts.length ? [el('div', {className: 'mates'}, el('h2', {}, narrow.matches ? folds() : T('tag.matches')), ...!shown ? [] : [
       el('div', {className: 'parts', role: 'group', ariaLabel: T('tag.matches')}, ...parts.map(([p]) => press({lang: tongue(TREE.find(g => g.group === p)), ariaPressed: p === part, onclick: () => { part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); }}, p)), press({className: 'rest', ariaHasPopup: 'dialog', onclick: () => groups(parts.map(([p]) => p))})),

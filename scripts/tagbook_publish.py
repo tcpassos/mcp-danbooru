@@ -153,7 +153,11 @@ def run(args) -> int:
     if there and not args.undo_others and pictures.digest(sent) != last():
         raise Wrong("the dataset has pictures sent from another branch, and these changes would undo them. "
                     "Merge that branch into this one first")
-    if lacking := not_here(new + again, args.folder):
+    # The picture of a renamed tag is there already, under the same file.
+    held = {(name, entry["picture"]) for who, tags in there.items() for entry in tags.values() for name in files(who, entry)}
+    drawn = [(who, tag, entry) for who, tag, entry in new + again
+             if not all((name, entry["picture"]) in held for name in files(who, entry))]
+    if lacking := not_here(drawn, args.folder):
         raise Wrong(f"{len(lacking)} of them are not in {args.folder} as the list says: {', '.join(lacking[:8])}. "
                     "Send from the machine that drew them, or draw them again here: "
                     "tagbook_pictures.py draw --only <tag> --again")
@@ -163,7 +167,7 @@ def run(args) -> int:
         raise Wrong(f"{count} pictures change, more than {args.up_to}. Ask the owner, then run it with --up-to {count}")
 
     kept = {name for who, tags in here.items() for entry in tags.values() for name in files(who, entry)}
-    added = [name for who, _, entry in new + again for name in files(who, entry)]
+    added = [name for who, _, entry in drawn for name in files(who, entry)]
     left = [name for who, _, entry in gone for name in files(who, entry) if name not in kept]
     message = ", ".join(f"{len(which)} {what}" for what, which in (("new", new), ("drawn again", again), ("gone", gone))
                         if which)

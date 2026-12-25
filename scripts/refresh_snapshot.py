@@ -1,30 +1,30 @@
-"""Bring the Danbooru tag index up to an image model's training cutoff.
+"""Bring the Danbooru tag index up to today.
 
-The index is there to match the tags the model learned. So a refresh is aimed at one
-date, the model's training-data cutoff (`--until`), and follows three rules:
+The index follows Danbooru: the tags it uses now, under the names they have now. Models know
+the names of the day their training data was made, so the index also keeps what each tag was
+called before and until when. With that, `check_tags` answers for any date.
 
-- it adds every tag of the indexed categories (general, series, character) that existed
-  on Danbooru by that date and is still in use (`--min-posts`, default 1);
-- it adds the active tag aliases that lead to an indexed tag (a later one can only lead
-  to a tag that existed by then: `three-tone_hair` -> `multicolored_hair`);
-- a tag renamed after that date into a name born after it (`pokemon_swsh` became
-  `pokemon_sword_and_shield` in April 2026) is indexed under the old name, the one the
-  model learned, and the new name becomes its alias. When both names existed by then
-  (`china_dress` and `qipao`), both are indexed;
-- it never removes a tag or an alias already in the index. Danbooru keeps renaming and
-  retiring tags (in July 2026 `china_dress` became `qipao`), and a model trained before
-  the change knows the old name. Changes made after `--until` are left out.
+It reads every tag of the indexed categories (general, series, character), every alias, also
+those that no longer hold, and when tags were retired. Then:
 
-Post counts only rank results. A tag already indexed keeps its count; an added one gets
-today's, which includes posts added after the cutoff.
+- a tag in use is indexed with today's number of posts (`--min-posts`, default 1);
+- a tag that was renamed leaves the list and becomes a former name of the new one, with the day
+  of the change and the posts it last had (`china_dress` became `qipao` on 2026-07-22);
+- a tag that Danbooru retired (`black_footwear`) stays, with the day it was retired and the
+  posts it last had;
+- an indexed tag whose posts were all given other tags (`black_serafuku`) stays too, as retired
+  on a day not known.
 
 It rewrites:
 
-  data/vocabulary/danbooru/tags.json   the tags and the aliases
-  data/danbooru_tags.csv               the same tags; the alias column holds the aliases
-                                       (what used to be other names is gone: nothing reads
-                                       that column)
-  data/vocabulary/danbooru/info.json   gains `snapshot` (date, until, source, min_posts)
+  data/vocabulary/danbooru/tags.json   {"tags": [[name, category, posts, created, retired], ...],
+                                        "aliases": {name: [tag, since, created, posts]},
+                                        "past_aliases": [[name, tag, since, until], ...]}
+                                       Days are YYYY-MM-DD. `retired` is there only for a retired
+                                       tag, and "" when its day is not known. The posts of an alias are the ones it had as a tag of
+                                       this index, or 0.
+  data/danbooru_tags.csv               the same tags, with their aliases
+  data/vocabulary/danbooru/info.json   gains `snapshot` (date, source, min_posts)
 
 and then runs, in this order, what is built on that list:
 
@@ -37,14 +37,12 @@ Not refreshed here: taxonomy.json (scripts/build_taxonomy.py, run on its own and
 diff) and characters.jsonl, which has no source that can be refreshed this way. The report
 counts the new characters it does not describe.
 
-When to run it: when the image model the server feeds changes, with that model's cutoff.
-Without `--until` it keeps the cutoff of the last run, and picks up what changed on the wiki.
-Run it from a home connection: Danbooru sits behind Cloudflare, which often turns away
-cloud servers. It reads the public API (about 500 requests, one per second); the steps after it read the wiki and download
-the posts (5 GB, once).
+Run it from a home connection: Danbooru sits behind Cloudflare, which often turns away cloud
+servers. It reads the public API, one request per second (about 12 minutes); the steps after it
+read the wiki and download the posts (5 GB, once).
 
-    uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --dry-run --report report.md
-    uv run --extra build python scripts/refresh_snapshot.py --until 2025-09-30 --report report.md
+    uv run --extra build python scripts/refresh_snapshot.py --dry-run --report report.md
+    uv run --extra build python scripts/refresh_snapshot.py --report report.md
 
 Read the report (it makes a good pull request description) and the diff before committing.
 """
@@ -58,7 +56,8 @@ import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import httpx
@@ -131,148 +130,139 @@ def _get(client: httpx.Client, path: str, query: dict[str, str], delay: float) -
     raise RefreshError(f"{path}: Danbooru kept asking to slow down (HTTP 429); try again later")
 
 
-def fetch_aliases(client: httpx.Client, delay: float = DELAY) -> list[dict]:
-    """Every active tag alias."""
-    return fetch_all(client, "/tag_aliases.json", {
-        "search[status]": "active",
-        "only": "id,antecedent_name,consequent_name,created_at",
-    }, delay)
-
-
 NAMES_PER_REQUEST = 50   # names asked for at once by `search[name_comma]`
 
 
-def fetch(client: httpx.Client, min_posts: int, until: dt.date, indexed: set[str],
-          delay: float = DELAY) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
-    """Tags created on or before `until` (that whole day included); every active alias,
-    with its creation time; for the tags renamed after `until` into a name born after it,
-    the old names that existed by then, and the new names (for their post counts).
-    `indexed`: names already in the index, not asked for again."""
-    tags = fetch_all(client, "/tags.json", {
-        "search[created_at]": f"..{until.isoformat()}",
-        "search[post_count]": f">={min_posts}",
-        "search[category]": ",".join(str(c) for c in CATEGORIES),
-        "search[is_deprecated]": "false",
-        "only": "id,name,category,post_count",
-    }, delay)
-    time.sleep(delay)
-    aliases = fetch_aliases(client, delay)
-    # Renamed after `until` into a name born after it: the old name is what the model
-    # learned. It has no posts left, so the tag list above misses it.
-    existed = indexed | {t["name"] for t in tags}
-    late = [a for a in aliases if not _created_by(a, until) and a.get("consequent_name") not in existed]
-    old_names = sorted({a["antecedent_name"] for a in late} - indexed)
-    new_names = sorted({a["consequent_name"] for a in late})
-    renamed = _fetch_names(client, old_names, {"search[created_at]": f"..{until.isoformat()}"}, delay)
-    targets = _fetch_names(client, new_names, {}, delay)
-    return tags, aliases, renamed, targets
+@dataclass
+class Read:
+    """What Danbooru answered."""
+    tags: list[dict]       # those with posts, the retired ones and those of the index before
+    aliases: list[dict]    # of any status, each with the day its name was made
+    retired: list[dict]    # the versions of tags in which they were retired
 
 
-def _fetch_names(client: httpx.Client, names: list[str], extra: dict[str, str],
-                 delay: float) -> list[dict]:
-    records: list[dict] = []
-    for start in range(0, len(names), NAMES_PER_REQUEST):
+def fetch(client: httpx.Client, indexed: Iterable[str], delay: float = DELAY) -> Read:
+    """`indexed`: the tags of the index before. Of the tags without posts, about as many as those
+    with them, only these and the retired ones are asked for."""
+    def ask(path: str, params: dict[str, str]) -> list[dict]:
+        found = fetch_all(client, path, params, delay)
         time.sleep(delay)
-        records += fetch_all(client, "/tags.json", {
-            "search[name_comma]": ",".join(names[start:start + NAMES_PER_REQUEST]),
-            "search[category]": ",".join(str(c) for c in CATEGORIES),
-            "only": "id,name,category,post_count",
-            **extra,
-        }, delay)
-    return records
+        return found
+
+    kept = {"search[category]": ",".join(str(c) for c in CATEGORIES),
+            "only": "id,name,category,post_count,created_at,is_deprecated"}
+    aliases = ask("/tag_aliases.json", {
+        "only": "id,antecedent_name,consequent_name,status,created_at,updated_at,antecedent_tag[created_at]"})
+    versions = ask("/tag_versions.json", {"search[is_deprecated]": "true", "only": "id,name,version,created_at"})
+    tags = ask("/tags.json", {**kept, "search[post_count]": ">=1"})
+    tags += ask("/tags.json", {**kept, "search[post_count]": "0", "search[is_deprecated]": "true"})
+    found = {t["name"] for t in tags} | {a["antecedent_name"] for a in aliases if a["status"] == "active"}
+    left = sorted(set(indexed) - found)
+    for start in range(0, len(left), NAMES_PER_REQUEST):
+        tags += ask("/tags.json", {**kept, "search[name_comma]": ",".join(left[start:start + NAMES_PER_REQUEST])})
+    return Read(tags, aliases, versions)
 
 
 # --------------------------------------------------------------------------- building
 
 @dataclass
 class Snapshot:
-    tags: list[list]                 # [name, category, post_count], most posts first
-    aliases: dict[str, str]          # antecedent -> canonical tag, sorted by antecedent
+    tags: list[list]                    # [name, category, posts, created, retired if it was], most posts first
+    aliases: dict[str, list]            # name -> [tag, since, created, posts], by name
+    past_aliases: list[list] = field(default_factory=list)   # [name, tag, since, until], by name
+
+    def names(self) -> dict[str, str]:
+        """The tag that each alias leads to."""
+        return {name: tag for name, (tag, *_) in self.aliases.items()}
 
 
-def _created_by(record: dict, until: dt.date) -> bool:
-    created = str(record.get("created_at") or "")[:10]
-    return bool(created) and created <= until.isoformat()
+def _day(record: dict, key: str = "created_at") -> str:
+    return str(record.get(key) or "")[:10]
 
 
-def build(tag_records: list[dict], alias_records: list[dict], until: dt.date,
-          min_posts: int = MIN_POSTS, previous: Snapshot | None = None,
-          renamed_records: list[dict] | None = None,
-          target_records: list[dict] | None = None) -> Snapshot:
-    """The snapshot the server reads: the previous one, grown by the API records.
+def retired_on(versions: list[dict]) -> dict[str, str]:
+    """The day each tag was retired. One retired, brought back and retired again counts from the
+    last time: between the two there is a version that is not among these."""
+    of: dict[str, list[dict]] = defaultdict(list)
+    for record in versions:
+        of[record["name"]].append(record)
+    found = {}
+    for name, records in of.items():
+        records.sort(key=lambda r: -r["version"])
+        first = records[0]
+        for record in records[1:]:
+            if record["version"] != first["version"] - 1:
+                break
+            first = record
+        found[name] = _day(first)
+    return found
 
-    Indexed: every previous tag, with its post count (today's counts hold years of posts
-    the model never saw, so the older count is the closer one); every tag of the indexed
-    categories created by `until` with at least `min_posts` posts, with today's count; and
-    a tag renamed after `until` into a name born after it (`pokemon_swsh` ->
-    `pokemon_sword_and_shield`), under the old name the model learned
-    (`renamed_records`), with the new name's count (`target_records`), which is mostly
-    the old name's posts.
 
-    Aliases lead to an indexed tag from a name that is not itself one (an indexed tag is
-    answered as itself, never as an alias): the previous ones, then Danbooru's (a later
-    one can only lead to a tag that existed by `until`: `three-tone_hair` ->
-    `multicolored_hair`), which win a conflict. A renamed tag's new name, and any alias
-    into it, lead to the old name, when only one old name became it."""
-    tags: dict[str, list] = {t[0]: list(t) for t in previous.tags} if previous else {}
-    for record in tag_records:
-        name, category, posts = record.get("name"), record.get("category"), record.get("post_count")
-        if (name and name not in tags and category in CATEGORIES and isinstance(posts, int)
-                and posts >= min_posts):
-            tags[name] = [name, category, posts]
+def build(read: Read, previous: Snapshot | None = None, min_posts: int = MIN_POSTS) -> Snapshot:
+    """The snapshot the server reads. The previous one only gives what Danbooru no longer says:
+    how many posts a tag had before it was renamed, retired or emptied, and that it existed."""
+    before = {tag[0]: tag for tag in previous.tags} if previous else {}
+    had = {name: tag[2] for name, tag in before.items()}
+    if previous:
+        had |= {name: alias[3] for name, alias in previous.aliases.items() if alias[3]}
+    known = {record["name"]: record for record in read.tags if record["category"] in CATEGORIES}
+    retired = retired_on(read.retired)
 
-    late = [r for r in alias_records
-            if not _created_by(r, until) and r.get("consequent_name") not in tags]
-    old_names_of: dict[str, list[str]] = defaultdict(list)
-    for record in late:
-        old_names_of[record["consequent_name"]].append(record["antecedent_name"])
-    target_counts = {r.get("name"): r.get("post_count") or 0 for r in target_records or []}
-    existed = {r.get("name"): r.get("category") for r in renamed_records or []}
-    for new, olds in old_names_of.items():
-        for old in olds:
-            if old not in tags and existed.get(old) in CATEGORIES:
-                tags[old] = [old, existed[old], int(target_counts.get(new, 0))]
-    # the new name -> the old one, where one indexed old name became it
-    renamed = {new: olds[0] for new, olds in old_names_of.items()
-               if len(olds) == 1 and olds[0] in tags}
+    now = {r["antecedent_name"]: r for r in read.aliases if r["status"] == "active"}
 
-    aliases: dict[str, str] = {}
-    for antecedent, consequent in (previous.aliases if previous else {}).items():
-        if consequent in tags and antecedent not in tags:
-            aliases[antecedent] = consequent
-    for record in alias_records:
-        antecedent = record.get("antecedent_name")
-        consequent = renamed.get(record.get("consequent_name"), record.get("consequent_name"))
-        if antecedent and consequent in tags and antecedent not in tags and antecedent != consequent:
-            aliases[antecedent] = consequent
-    for new, old in renamed.items():
-        aliases[new] = old
-    return Snapshot(tags=sorted(tags.values(), key=lambda t: (-t[2], t[0])),
-                    aliases={a: aliases[a] for a in sorted(aliases)})
+    def today(name: str) -> str:
+        seen = {name}
+        while name in now and now[name]["consequent_name"] not in seen:
+            name = now[name]["consequent_name"]
+            seen.add(name)
+        return name
+
+    tags: dict[str, list] = {}
+    for name, record in known.items():
+        posts = record["post_count"]
+        gone = record["is_deprecated"] or not posts
+        if today(name) == name and (posts >= min_posts or name in before or name in had):
+            # Of a tag that is retired or emptied Danbooru only counts what is left to clean up.
+            posts = max(posts, had.get(name, 0)) if gone else posts
+            tags[name] = [name, record["category"], posts, _day(record), *([retired.get(name, "")] if gone else [])]
+    # Danbooru moved these to a category the index does not have, or lost them.
+    tags |= {name: tag for name, tag in before.items()
+             if name not in tags and (name not in now or today(name) not in tags)}
+
+    aliases = {}
+    for name, record in now.items():
+        tag = today(name)
+        if tag in tags and name not in tags:
+            aliases[name] = [tag, _day(record), _day(record.get("antecedent_tag") or {}), had.get(name, 0)]
+    past = {(r["antecedent_name"], r["consequent_name"], _day(r), _day(r, "updated_at"))
+            for r in read.aliases if r["status"] != "active"}
+    indexed = tags.keys() | aliases.keys()
+    return Snapshot(
+        tags=sorted(tags.values(), key=lambda t: (-t[2], t[0])),
+        aliases=dict(sorted(aliases.items())),
+        # One that held for no whole day never named anything.
+        past_aliases=sorted(list(p) for p in past if p[2] < p[3] and (p[0] in indexed or p[1] in indexed)))
 
 
 def read_snapshot(path: Path = TAGS_JSON) -> Snapshot:
     data = json.loads(path.read_text(encoding="utf-8"))
-    return Snapshot(tags=[list(t) for t in data["tags"]], aliases=dict(data["aliases"]))
+    return Snapshot(tags=data["tags"], aliases=data["aliases"], past_aliases=data["past_aliases"])
 
 
-def write(snapshot: Snapshot, min_posts: int, today: dt.date, until: dt.date) -> None:
-    TAGS_JSON.write_text(
-        json.dumps({"tags": snapshot.tags, "aliases": snapshot.aliases}, ensure_ascii=False),
-        encoding="utf-8")
+def write(snapshot: Snapshot, min_posts: int, today: dt.date) -> None:
+    TAGS_JSON.write_text(json.dumps(asdict(snapshot), ensure_ascii=False), encoding="utf-8")
 
     by_tag: dict[str, list[str]] = defaultdict(list)
-    for antecedent, tag in snapshot.aliases.items():
-        by_tag[tag].append(antecedent)
+    for name, (tag, *_) in snapshot.aliases.items():
+        by_tag[tag].append(name)
     with TAGS_CSV.open("w", encoding="utf-8", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(["tag", "category", "count", "alias"])
-        for name, category, posts in snapshot.tags:
+        for name, category, posts, *_ in snapshot.tags:
             out.writerow([name, category, posts, ",".join(by_tag.get(name, []))])
 
     info = json.loads(INFO_JSON.read_text(encoding="utf-8"))
-    info["snapshot"] = {"date": today.isoformat(), "until": until.isoformat(), "source": API,
-                        "min_posts": min_posts}
+    info["snapshot"] = {"date": today.isoformat(), "source": API, "min_posts": min_posts}
     INFO_JSON.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -286,97 +276,82 @@ def _character_entries() -> set[str]:
         return {json.loads(line).get("name") for line in f if line.strip()}
 
 
-def report(old: Snapshot, new: Snapshot, today: dt.date, until: dt.date, *,
-           described: set[str], show: int = 40) -> str:
-    """What the refresh adds, in markdown. `described`: the character tags that
-    characters.jsonl covers."""
+def report(old: Snapshot, new: Snapshot, today: dt.date, *, described: set[str], show: int = 40) -> str:
+    """What the refresh changes, in markdown. `described`: the character tags that
+    characters.jsonl covers, by any name."""
     old_tags = {t[0]: t for t in old.tags}
     new_tags = {t[0]: t for t in new.tags}
-    added = sorted(set(new_tags) - set(old_tags), key=lambda n: (-new_tags[n][2], n))
-    moved = sorted(n for n in set(old_tags) & set(new_tags) if old_tags[n][1] != new_tags[n][1])
-    undescribed = [n for n in added if new_tags[n][1] == 4 and n not in described]
-    alias_added = set(new.aliases) - set(old.aliases)
-    alias_changed = [a for a in set(old.aliases) & set(new.aliases) if old.aliases[a] != new.aliases[a]]
+    described = described | {new.aliases[name][0] for name in described if name in new.aliases}
+    by_posts = lambda names: sorted(names, key=lambda n: (-new_tags[n][2], n))
+    renamed = sorted((n for n in old_tags if n in new.aliases), key=lambda n: (-new.aliases[n][3], n))
+    became = {new.aliases[name][0] for name in renamed}
+    added = by_posts(n for n in new_tags if n not in old_tags and n not in became)
+    retired = by_posts(n for n, t in new_tags.items() if len(t) > 4 and len(old_tags.get(n, ())) < 5)
+    moved = by_posts(n for n in set(old_tags) & set(new_tags) if old_tags[n][1] != new_tags[n][1])
+    undescribed = sum(new_tags[n][1] == 4 and n not in described for n in added)
     counts = Counter(CATEGORIES[new_tags[n][1]] for n in added)
 
-    lines = [
-        f"## Danbooru tags up to {until.isoformat()} (read {today.isoformat()})",
+    def part(title: str, names: list[str], line) -> list[str]:
+        rest = [f"- ... and {len(names) - show} more"] if len(names) > show else []
+        return ["", f"### {title} ({len(names)})", *(map(line, names[:show]) if names else ["none"]), *rest]
+
+    about = lambda n: f"{CATEGORIES[new_tags[n][1]]}, {new_tags[n][2]} posts"
+    return "\n".join([
+        f"## Danbooru tags on {today.isoformat()}",
         "",
-        f"- Tags: {len(old.tags)} -> {len(new.tags)}, +{len(added)} "
-        f"({', '.join(f'{counts[c]} {c}' for c in sorted(counts)) or 'none'}); none removed",
-        f"- Tags that changed category: {len(moved)}",
-        f"- Aliases: {len(old.aliases)} -> {len(new.aliases)} "
-        f"(+{len(alias_added)}, {len(alias_changed)} now lead elsewhere)",
-        f"- New character tags that characters.jsonl does not describe: {len(undescribed)}",
-        "",
-        "### Most used of the added tags",
-        *[f"- `{n}` ({CATEGORIES[new_tags[n][1]]}, {new_tags[n][2]} posts)" for n in added[:show]],
-    ]
-    if len(added) > show:
-        lines.append(f"- ... and {len(added) - show} more")
-    if not added:
-        lines.append("none")
-    if moved:
-        lines += ["", "### Changed category",
-                  *[f"- `{n}`: {CATEGORIES.get(old_tags[n][1])} -> {CATEGORIES.get(new_tags[n][1])}"
-                    for n in moved[:show]]]
-    return "\n".join(lines) + "\n"
+        f"- Tags: {len(old.tags)} -> {len(new.tags)}",
+        f"- Added: {len(added)} ({', '.join(f'{counts[c]} {c}' for c in sorted(counts)) or 'none'})",
+        f"- Aliases: {len(old.aliases)} -> {len(new.aliases)}",
+        f"- New character tags that characters.jsonl does not describe: {undescribed}",
+        *part("Renamed", renamed, lambda n: f"- `{n}` is now `{new.aliases[n][0]}`, since {new.aliases[n][1]}"),
+        *part("Retired", retired, lambda n: f"- `{n}` ({about(n)}), on {new_tags[n][4] or 'a day not known'}"),
+        *part("Added, the most used first", added, lambda n: f"- `{n}` ({about(n)})"),
+        *part("Changed category", moved,
+              lambda n: f"- `{n}`: {CATEGORIES.get(old_tags[n][1])} -> {CATEGORIES[new_tags[n][1]]}"),
+    ]) + "\n"
 
 
 # --------------------------------------------------------------------------- main
 
-def rebuild(until: dt.date) -> None:
+def rebuild() -> None:
     """Everything built on the tag list. The descriptions cover the tags of the groups, so
     the groups come first."""
-    for script, *options in (("build_groups.py",), ("build_tag_vocab.py",),
-                             ("build_related.py", "--until", until.isoformat())):
+    for script in ("build_groups.py", "build_tag_vocab.py", "build_related.py"):
         print(f"Running {script} ...", file=sys.stderr)
-        subprocess.run([sys.executable, str(ROOT / "scripts" / script), *options], check=True, cwd=ROOT)
-
-
-def last_until() -> dt.date | None:
-    until = json.loads(INFO_JSON.read_text(encoding="utf-8")).get("snapshot", {}).get("until")
-    return dt.date.fromisoformat(until) if until else None
+        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, cwd=ROOT)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="fetch and report, write nothing")
     parser.add_argument("--report", type=Path, help="also write the report (markdown) here")
-    parser.add_argument("--until", type=dt.date.fromisoformat, default=last_until(),
-                        help="the image model's training-data cutoff, YYYY-MM-DD (default: the last run's)")
     parser.add_argument("--min-posts", type=int, default=MIN_POSTS,
                         help=f"smallest post count a tag needs to be indexed (default {MIN_POSTS})")
     args = parser.parse_args(argv)
 
-    if args.until is None:
-        parser.error("--until is needed: there is no earlier run to take the date from")
-
     today = dt.date.today()
+    old = read_snapshot()
     print(f"Reading {API} ...", file=sys.stderr)
     try:
         with httpx.Client(base_url=API, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
-            old = read_snapshot()
-            tag_records, alias_records, renamed_records, target_records = fetch(
-                client, args.min_posts, args.until, {t[0] for t in old.tags})
+            read = fetch(client, (tag[0] for tag in old.tags))
     except RefreshError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-
-    if not tag_records:
-        print("error: the API returned no tags; nothing written", file=sys.stderr)
+    if not read.tags or not read.aliases:
+        print("error: the API returned no tags or no aliases; nothing written", file=sys.stderr)
         return 1
-    new = build(tag_records, alias_records, args.until, args.min_posts, previous=old,
-                renamed_records=renamed_records, target_records=target_records)
-    text = report(old, new, today, args.until, described=_character_entries())
+
+    new = build(read, old, args.min_posts)
+    text = report(old, new, today, described=_character_entries())
     print(text)
     if args.report:
         args.report.write_text(text, encoding="utf-8")
     if args.dry_run:
         return 0
 
-    write(new, args.min_posts, today, args.until)
-    rebuild(args.until)
+    write(new, args.min_posts, today)
+    rebuild()
     print("Done. Read the report and `git diff --stat` before committing.", file=sys.stderr)
     return 0
 

@@ -31,6 +31,11 @@ from typing import Any
 import httpx
 import numpy as np
 
+try:
+    from mcp_danbooru import vocab
+except ImportError:
+    import vocab  # type: ignore[no-redef]  # run as a script
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -148,8 +153,8 @@ class CooccurrenceIndex:
                 with self._characters_jsonl.open(encoding="utf-8") as f:
                     for line in f:
                         rec = _json.loads(line)
-                        traits.update(rec.get("characteristics", []))
-                        traits.update(rec.get("clothing", []))
+                        for trait in (*rec.get("characteristics", []), *rec.get("clothing", [])):
+                            traits.add(_today(trait))
             except Exception as exc:
                 logger.warning("CooccurrenceIndex: failed to load character traits: %s", exc)
         self._character_traits = frozenset(traits)
@@ -219,7 +224,7 @@ class CooccurrenceIndex:
 
         _categories = DEFAULT_CATEGORIES if categories is None else categories
         _exclude_cats = set(exclude_categories or [])
-        _exclude_norm = {_normalise_tag(t) for t in (exclude_tags or [])}
+        _exclude_norm = {_today(t) for t in (exclude_tags or [])}
         _char_traits = self._load_character_traits() if exclude_character_traits else frozenset()
         _noise = self._NOISE_TAGS if exclude_character_traits else frozenset()
 
@@ -243,6 +248,7 @@ class CooccurrenceIndex:
         # Fetch and cache per-tag results.
         per_tag: list[list[tuple[str, int]]] = []
         for tag in normalised_inputs:
+            tag = _today(tag)
             if tag not in self._tag_cache:
                 self._tag_cache[tag] = self.related(tag)
             per_tag.append(_filter(self._tag_cache[tag]))
@@ -280,6 +286,11 @@ class CooccurrenceIndex:
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------
+
+def _today(tag: str) -> str:
+    """The name a tag has today, in the form of the Danbooru API."""
+    return vocab.default().current(tag).replace(" ", "_")
+
 
 def _normalise_tag(tag: str) -> str:
     """Lowercase, strip, replace spaces with underscores (Danbooru API form)."""
