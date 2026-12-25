@@ -212,7 +212,8 @@ def test_a_page_that_is_behind_is_built_before_it_is_shown(built, tmp_path, monk
     monkeypatch.setattr(page, "run", lambda: ran.append("built"))
     folder = ["--folder", str(tmp_path / "pictures")]
     assert main(["publish", "--dry-run", *folder]) == 0
-    assert "built again first: the rules changed" in capsys.readouterr().out and not ran
+    said = capsys.readouterr().out
+    assert "built again first, the rules changed" in said and re.search(r"^page: \d+ files change", said, re.M) and not ran
     assert main(["publish", "pictures", "--yes", *folder]) == 0 and not ran
     capsys.readouterr()
     assert main(["publish", "page", "--yes", *folder]) == 1   # nobody saw what it would send

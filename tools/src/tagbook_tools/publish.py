@@ -242,14 +242,15 @@ def _run(args, api, ask: Callable[[], str]) -> int:
                 raise Wrong("the page is behind what it is made from. Run `tagbook build`, show the owner what "
                             "`tagbook publish --dry-run` says, and then run this again")
             page.run()
-        if why == [] or sends:
-            for place in places():
-                if count := place.changed(api):
-                    changed.append(place)
-                    print(f"{place.name}: {count} files change")
-        else:
-            print("the page is built again first:", f"{' and '.join(why)} changed" if why else "it was not on this computer")
-            changed = places()
+        behind = why != [] and not sends   # there is no telling yet what changes in its data
+        if behind:
+            print("data: it is built again first,", f"{' and '.join(why)} changed" if why else "it was not on this computer")
+        for place in places():
+            if behind and place.kind == "dataset":
+                changed.append(place)
+            elif count := place.changed(api):
+                changed.append(place)
+                print(f"{place.name}: {count} files change")
     if not found and not changed:
         print("nothing to send")
         if found is not None and not args.dry_run:
