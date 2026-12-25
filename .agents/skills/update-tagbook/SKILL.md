@@ -104,7 +104,7 @@ Then the page, after step 4 is done, so that the pictures it asks for are there:
 uv run --extra pictures python scripts/tagbook_publish.py page
 ```
 
-It refuses when the dataset does not have the pictures of this branch. Run it right after the build above, never with a `build/tagbook` left from before. It sends `build/tagbook` to the dataset and `page/` to the Space that `tagbook/pictures.toml` names. Both are public: ask the owner first, or in the same question as step 4. The account is the one of step 4, and it has to be able to write to the Space too. Open the Space when it ends, and look for a tag that came in and a picture that was drawn.
+It refuses when the dataset does not have the pictures of this branch. Run it right after the build above, never with a `build/tagbook` left from before. It sends `build/tagbook` to the dataset and `page/` to the Space that `tagbook/pictures.toml` names. Both are public: ask the owner first, or in the same question as step 4. The account is the one of step 4, and it has to be able to write to the Space too. The versions of mcp-danbooru already installed have their own copy of the page and read this same data: a file or field may be added, but a change the older page cannot read goes to a new folder of the dataset, and the old one stays. The same holds for `pictures.json`. Open the Space when it ends, and look for a tag that came in and a picture that was drawn.
 
 Show the owner the counts, the sheets and `git diff --stat`, and ask before committing. `data/` and `tagbook/` go in the commit, and nothing from `build/` or `pictures/`.
 
