@@ -3,6 +3,9 @@
   "page.loading": "Loading",
   "page.failed": "Tagbook did not load.",
   "page.again": "Try again",
+  "page.barred": "This program does not let Tagbook load here.",
+  "page.no_pictures": "The pictures do not open here.",
+  "page.elsewhere": "Open in the browser",
   "page.groups": "Groups",
   "page.sections": "Sections",
   "page.open_tag": "Open tag",
@@ -72,5 +75,12 @@
   "copy.done_what": "Copied: {text}",
   "copy.failed": "Not copied",
   "copy.failed_why": "The browser did not allow copying",
+  "use.button": "Use in chat",
+  "use.wait": "Sending",
+  "use.message": "Use these tags: {text}",
+  "use.done": "Sent",
+  "use.done_what": "Sent to the chat: {text}",
+  "use.failed": "Not sent",
+  "use.failed_why": "The chat did not take the message",
   "tag.pair": "{one} with {two}"
 }

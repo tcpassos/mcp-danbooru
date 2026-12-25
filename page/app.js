@@ -4,7 +4,7 @@ const press = (props, ...kids) => el('button', {type: 'button', ...props}, ...ki
 const icon = d => { const n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
 const LEFT = 'M15 5l-7 7 7 7', RIGHT = 'M9 5l7 7-7 7', DOWN = 'M6 9l6 6 6-6', CROSS = 'M6 6l12 12M18 6L6 18', LENS = 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3L20 20';
 const say = text => { $('live').textContent = ''; requestAnimationFrame(() => { $('live').textContent = text; }); };
-const narrow = matchMedia('(max-width:899px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const narrow = matchMedia('(max-width:779px)'), tight = matchMedia('(max-width:779px) and (max-height:520px) and (orientation:portrait)'), still = matchMedia('(prefers-reduced-motion:reduce)');
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const first = text => text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
 // The longest word of a name sets how big it can be written in its frame.
@@ -16,15 +16,41 @@ async function read(where, heard = () => {}, tries = 3) {
   try {
     const x = await fetch(where(), {signal: AbortSignal.timeout(30000)}); if (!x.ok) throw new Error(`${where()}: ${x.status}`);
     heard(x.headers); return await x.json();
-  } catch (e) { if (tries < 2) throw e; await rest(tries > 2 ? 1000 : 4000); return read(where, heard, tries - 1); }
+  } catch (e) { if (tries < 2 || barred.has('connect-src')) throw e; await rest(tries > 2 ? 1000 : 4000); return read(where, heard, barred.has('connect-src') ? 1 : tries - 1); }
 }
-const failed = (text, button) => $('sheet').replaceChildren(el('div', {className: 'empty', role: 'alert'}, el('p', {textContent: text}), press({className: 'slab', onclick: () => location.reload()}, button)));
+// Asks until it comes: each time it does not, says so and waits for the button.
+async function insist(get, text, button) {
+  const page = document.documentElement;
+  for (;;) try { return await get(); } catch {
+    const loading = [...$('sheet').childNodes]; page.classList.add('failed'); chat?.size(200);
+    await new Promise(go => $('sheet').replaceChildren(el('div', {className: 'empty', role: 'alert'}, ...barred.has('connect-src') ? elsewhere(T('page.barred')) : [el('p', {textContent: text()}), press({className: 'slab', onclick: go}, button())])));
+    waited = true; $('sheet').replaceChildren(...loading); page.classList.remove('failed'); chat?.size();
+  }
+}
 
-/* ---- texts: a table a language in locales/, the reader's own when there is one and English when not ---- */
-const TABLES = document.querySelector('meta[name=languages]').content.split(' '), table = name => read(() => `locales/${name}.json`).catch(() => null);
-let LANG = navigator.languages.map(want => TABLES.find(x => x === want) ?? TABLES.find(x => x.split('-')[0] === want.split('-')[0])).find(Boolean) ?? 'en';
-const [english, theirs] = await Promise.all([table('en'), LANG === 'en' ? null : table(LANG)]);
-if (!english && !theirs) { failed('Tagbook did not load.', 'Try again'); throw new Error('no texts'); }
+/* ---- what the program that shows this page does not let it load: known by the kind, as the browser tells it ---- */
+const barred = new Set(), chat = window.chat;
+let unseen = () => {}, waited = false;
+document.addEventListener('securitypolicyviolation', e => {
+  if (e.disposition !== 'enforce' || !e.blockedURI.startsWith(new URL(DATA).origin)) return;
+  const kind = e.effectiveDirective, known = barred.has(kind); barred.add(kind); if (kind === 'img-src' && !known) unseen();
+});
+// The way to the public page, at the same tags.
+const elsewhere = text => {
+  const url = new URL(document.querySelector('link[rel=canonical]').href); if (wanted?.length) { url.searchParams.set('tags', wanted.join()); if (idea) url.searchParams.set('for', idea); }
+  return [el('p', {textContent: text}), el('a', {className: 'slab', href: url.href, target: '_blank', rel: 'noopener', textContent: T('page.elsewhere'), onclick: async e => { if (!host.links) return; e.preventDefault(); const link = e.currentTarget; await chat.link(url.href).catch(() => { if (!link.nextSibling) link.after(el('code', {textContent: url.href})); }); }})];
+};
+let DATA = document.querySelector('meta[name=dataset]').content, wanted, idea;
+
+/* ---- texts: a table a language in locales/, the chat's or the reader's own when there is one and English when not ---- */
+const host = await chat?.opened ?? {};
+// In a chat the tables come in the page itself.
+const inside = JSON.parse($('texts')?.textContent ?? 'null');
+const TABLES = document.querySelector('meta[name=languages]').content.split(' '), table = name => inside ? inside[name] : read(() => `locales/${name}.json`).catch(() => null);
+let LANG = [host.language, ...navigator.languages].filter(Boolean).map(want => TABLES.find(x => x === want) ?? TABLES.find(x => x.split('-')[0] === want.split('-')[0])).find(Boolean) ?? 'en';
+const [english, theirs] = await insist(async () => {
+  const both = await Promise.all([table('en'), LANG === 'en' ? null : table(LANG)]); if (!both.some(Boolean)) throw new Error('no texts'); return both;
+}, () => 'Tagbook did not load.', () => 'Try again');
 if (!theirs) LANG = 'en';
 // What a table lacks is said in English.
 const TEXTS = {...english, ...theirs};
@@ -37,24 +63,27 @@ for (const e of document.querySelectorAll('[data-label]')) e.ariaLabel = T(e.dat
 $('find').placeholder = T('search.placeholder'); document.querySelector('meta[name=description]').content = T('page.description');
 
 /* ---- everything is in the dataset: the lists, and a file a picture ---- */
-let DATA = document.querySelector('meta[name=dataset]').content; const files = {};
+const files = {};
 // All of it comes from the commit of the first file, so that an update meanwhile mixes nothing.
 const pin = headers => { const at = headers.get('x-repo-commit'); if (at) DATA = DATA.replace(/\/resolve\/main\/$/, `/resolve/${at}/`); };
 const load = name => files[name] ??= read(() => `${DATA}${name}`, pin).catch(e => { delete files[name]; throw e; });
 const again = go => press({className: 'slab', onclick: go}, T('page.again'));
+// Known before the data comes, so that the way to the public page has them even when it does not.
+load('tagbook/index.json').catch(() => {});
+const query = new URLSearchParams(location.search);
+({tags: wanted = [], idea} = await chat?.wanted ?? {tags: query.get('tags')?.split(','), idea: query.get('for')});
 const start = async () => { const index = await load('tagbook/index.json'); return [index, await load('pictures.json')]; };
-const [{names: NAMES, homes: HOMES, posts: POSTS, moods: MOODS, tree: TREE}, LOOKS] = await start()
-  .catch(e => { failed(T('page.failed'), T('page.again')); throw e; });
+const [{names: NAMES, homes: HOMES, posts: POSTS, moods: MOODS, tree: TREE}, LOOKS] = await insist(start, () => T('page.failed'), () => T('page.again'));
 for (const [whose, tags] of Object.entries(LOOKS)) for (const a of Object.values(tags)) a.whose = whose;
 
-/* ---- the wiki's outline, with the tags of the address in front: ?tags=smirk,pout&for=an+idea ---- */
+/* ---- the wiki's outline, with the tags of the chat in front, or the ones of the address: ?tags=smirk,pout&for=an+idea ---- */
 // A name is a number of NAMES; what a tag means and goes with comes later, 250 tags at a time.
 const TAGS = Object.fromEntries(NAMES.map((tag, id) => [tag, {tag, id, posts: POSTS[id], mood: MOODS[id]}]));
 // The names that are not of the wiki are the page's own, in its language.
 for (const g of TREE) { g.slug = g.own ?? g.group; if (g.own) g.group = T(`group.${g.own}`); for (const s of g.sections) if (s.own) s.name = T(`group.${s.own}`); }
 for (const g of TREE) for (const s of g.sections) s.tags = s.tags.map(x => x.length ? [NAMES[x[0]], x[1]] : [NAMES[x], 0]);
-const query = new URLSearchParams(location.search), wanted = [...new Set((query.get('tags') ?? '').split(',').map(t => t.trim().toLowerCase().replace(/_/g, ' ')))].filter(t => Object.hasOwn(TAGS, t));
-const GROUPS = [...wanted.length ? [{group: T('group.suggestions'), slug: 'suggestions', own: true, sections: [{name: query.get('for') ? `“${query.get('for')}”` : T('group.from_chat'), own: true, level: 0, tags: wanted.map(t => [t, 0])}]}] : [], ...TREE];
+wanted = [...new Set(wanted.map(t => t.trim().toLowerCase().replace(/_/g, ' ')))].filter(t => Object.hasOwn(TAGS, t));
+const GROUPS = [...wanted.length ? [{group: T('group.suggestions'), slug: 'suggestions', own: true, sections: [{name: idea ? `“${idea}”` : T('group.from_chat'), own: true, level: 0, tags: wanted.map(t => [t, 0])}]}] : [], ...TREE];
 // Where the page opens when its address says nothing.
 const HOME = wanted.length ? GROUPS[0] : TREE.find(g => g.group === 'Face tags') ?? TREE[0];
 TREE.forEach((g, i) => { const up = []; for (const s of g.sections) { up.length = s.level; s.up = [...up]; up.push(s); s.of = g; for (const [t] of s.tags) if (HOMES[TAGS[t].id] === i) TAGS[t].where ??= s; } });
@@ -81,7 +110,7 @@ function when(tags, go) {
 // Draws the open tag again without taking the focus from who is in it.
 function fresh() { const kept = $('stage').contains(document.activeElement); stage(); if (kept) $('stage').querySelector('h1').focus({preventScroll: true}); }
 // A tag shows the person in view; while that person has no picture of it, the first who has one lends it, in grey, someone of the same sex before the others. A picture of nobody is everyone's.
-const shows = (p, tag) => p.art?.[tag] ?? LOOKS.anyone?.[tag], owner = tag => shows(who(), tag) ? who() : [true, false].map(same => PEOPLE.find(p => (p.tags[0] === who().tags[0]) === same && shows(p, tag))).find(Boolean);
+const shows = (p, tag) => barred.has('img-src') ? null : p.art?.[tag] ?? LOOKS.anyone?.[tag], owner = tag => shows(who(), tag) ? who() : [true, false].map(same => PEOPLE.find(p => (p.tags[0] === who().tags[0]) === same && shows(p, tag))).find(Boolean);
 const art = tag => { const p = owner(tag); return p ? shows(p, tag) : null; }, lent = tag => { const p = owner(tag); return p && p !== who() ? p : null; };
 // Whose picture it is, said once when one person lends all of them, and by tag when not.
 const lenders = tags => new Set(tags.map(lent)).size === 1 ? [T(`person.${lent(tags[0]).id}.${tags.length > 1 ? 'pictures' : 'picture'}`).replace(/^./, x => x.toLocaleUpperCase(LANG))]
@@ -147,7 +176,8 @@ function stage() {
     // What is above the title shrinks: where the tag scrolls with the page, the title stays where it was pressed.
     const y = e.currentTarget.getBoundingClientRect().top; more = !more; stage(); const b = $('stage').querySelector('h2 button');
     if (getComputedStyle($('stage')).position !== 'sticky') scrollBy({top: b.getBoundingClientRect().top - y, behavior: 'instant'}); b.focus({preventScroll: true}); }}, T('tag.matches'), icon(DOWN));
-  const slim = narrow.matches && more && parts.length, goes = t.goes?.[part] ?? [], all = goes.length;
+  // A short frame has no room for more than that either.
+  const slim = tight.matches || narrow.matches && more && parts.length, goes = t.goes?.[part] ?? [], all = goes.length;
   // The picture comes in only when it changes.
   const key = [one, two, who().name].join(), same = $('stage').dataset.key === key; $('stage').dataset.key = key;
   // With the matches open a phone draws only what has a picture, beside the names.
@@ -155,14 +185,14 @@ function stage() {
   $('stage').className = `${shots.length > 1 ? 'pair' : ''} ${slim ? shots.length ? 'slim' : 'slim bare' : ''} ${same ? 'same' : ''}`;
   $('stage').replaceChildren(
     el('div', {className: 'view'}, el('div', {className: 'scene', ariaHidden: 'true'}, ...shots.map((x, i) => half(x, 'ab'[i]))),
-      press({className: 'who', ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, who().name, icon(DOWN)), people()),
+      barred.has('img-src') ? null : press({className: 'who', ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, who().name, icon(DOWN)), people()),
     el('div', {className: 'words'},
       el('div', {className: 'path'}, last ? press({className: 'back', ariaLabel: T('tag.back', {tags: listed(last)}), onclick: back}, icon(LEFT), el('span', {lang: 'en', textContent: last.join(' + ')})) : null,
         press({className: 'where', onclick: () => { leave(); quit(); show(where.of, where); }}, el('span', {lang: tongue(where.of), textContent: where.of.group}), ' › ', el('span', {lang: tongue(where), textContent: where.name})),
         !both.some(lent) ? null : el('span', {className: 'lender'}, ...lenders(both))),
       el('h1', {lang: 'en', tabIndex: -1}, ...(b ? [press({onclick: () => step(one)}, one), el('i', {textContent: '+'}), press({onclick: () => step(two)}, two)] : [one])),
       press({className: `slab pick ${on ? 'on' : ''}`, onclick: () => { pick(both, !on, b); $('stage').querySelector('.pick').focus({preventScroll: true}); }}, T(on ? 'tag.unpick' : b ? 'tag.pick_both' : 'tag.pick')),
-      el('div', {className: 'about', lang: 'en'}, ...(slim ? [b] : [t, b]).filter(x => x?.about).map(x => el('p', {textContent: b ? first(x.about) : x.about})))),
+      el('div', {className: 'about', lang: 'en'}, ...(slim && more ? [b] : [t, b]).filter(x => x?.about).map(x => el('p', {textContent: b ? first(x.about) : x.about})))),
     ...t.lost ? [el('div', {className: 'mates lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); }))]
     : !t.goes ? [el('div', {className: 'mates wait', ariaBusy: 'true'}, el('h2', {textContent: T('tag.matches')}))] : parts.length ? [el('div', {className: 'mates'}, el('h2', {}, narrow.matches ? folds() : T('tag.matches')), ...!shown ? [] : [
       el('div', {className: 'parts', role: 'group', ariaLabel: T('tag.matches')}, ...parts.map(([p]) => press({lang: tongue(TREE.find(g => g.group === p)), ariaPressed: p === part, onclick: () => { part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); }}, p)), press({className: 'rest', ariaHasPopup: 'dialog', onclick: () => groups(parts.map(([p]) => p))})),
@@ -371,7 +401,7 @@ function atlas(on, mouse = false) {
   b.scrollIntoView({block: 'nearest'}); if (!mouse) b.focus({preventScroll: true});
 }
 $('menu').onclick = () => { if (loose) { loose = false; return; } atlas($('atlas').hidden); };
-matchMedia('(min-width:900px)').addEventListener('change', () => { index(false); atlas(false); });
+matchMedia('(min-width:780px)').addEventListener('change', () => { index(false); atlas(false); });
 
 /* ---- the mouse opens the sheet by resting on its button, and lists a group by resting on it ---- */
 let aim, aimed, last = [], trace = [], calm = false; // `calm`: just clicked, so the sheet stays shut under the mouse
@@ -449,19 +479,32 @@ function pick(tags, on, both) {
 // The open tag is out of sight while a phone searches.
 const after = b => (b.offsetParent || !$('stage').contains(b) ? b : $('lens')).focus();
 function tray() {
-  const n = picked.length + !!asked; $('tray').hidden = !n; document.documentElement.classList.toggle('picking', n > 0); $('send').textContent = T('copy.button');
+  const n = picked.length + !!asked; $('tray').hidden = !n; document.documentElement.classList.toggle('picking', n > 0); if (state === 'wait') changed = true; else button('');
   $('stack').replaceChildren(el('span', {textContent: many(n)}), icon(DOWN));
   $('picked').replaceChildren(...asked ? [el('li', {}, el('span', {className: 'see', lang: 'en', textContent: words(asked)}), press({className: 'off', ariaLabel: T('picked.take', {what: asked.name}), onclick: () => { person(asked); after($('picked').querySelector('.off') ?? $('stage').querySelector('.who')); }}, icon(CROSS)))] : [], ...picked.map((t, i) => el('li', {}, press({className: 'see', onclick: () => { stack(false); leave(); quit(); open(t); show(TAGS[t].where.of, TAGS[t].where); }}, art(t) ? pic(t) : null, el('span', {lang: 'en', textContent: t})),
     press({className: 'off', ariaLabel: T('picked.take', {what: t}), onclick: () => { pick([t], false); after($('picked').querySelectorAll('.off')[Math.min(i + !!asked, picked.length - !asked)] ?? $('stage').querySelector('.pick')); }}, icon(CROSS)))));
   if (!n) stack(false);
 }
+let state = '', changed = false, reset;
 const stack = on => { $('tray').classList.toggle('open', on); $('stack').setAttribute('aria-expanded', on); };
 $('stack').onclick = () => stack(!$('tray').classList.contains('open'));
-let copied;
+// In a chat that takes messages they go to it, as said by the person; elsewhere they are copied.
+// Once sent, the button waits for another choice, so that the same one does not go twice.
+function button(now) {
+  clearTimeout(reset); state = now; $('send').dataset.is = now; $('send').ariaDisabled = now === 'wait' || now === 'done' && !!host.writes;
+  $('send').textContent = (host.writes ? {'': T('use.button'), wait: T('use.wait'), done: T('use.done'), failed: T('use.failed')} : {'': T('copy.button'), done: T('copy.done'), failed: T('copy.failed')})[now] ?? T('copy.button');
+}
 $('send').onclick = async () => {
-  clearTimeout(copied); copied = setTimeout(() => { $('send').textContent = T('copy.button'); }, 2500);
-  const text = [...asked ? [words(asked)] : [], ...picked].join(', ');
-  try { await navigator.clipboard.writeText(text); $('send').textContent = T('copy.done'); say(T('copy.done_what', {text})); } catch { $('send').textContent = T('copy.failed'); say(T('copy.failed_why')); }
+  if ($('send').ariaDisabled === 'true') return; const text = [...asked ? [words(asked)] : [], ...picked].join(', '), writes = host.writes; button('wait'); changed = false;
+  try {
+    if (writes) { say(T('use.wait')); await chat.write(T('use.message', {text})); } else await navigator.clipboard.writeText(text);
+    button('done'); say(writes ? T('use.done_what', {text}) : T('copy.done_what', {text}));
+  } catch {
+    button('failed'); say(T(writes ? 'use.failed_why' : 'copy.failed_why'));
+    // A chat that takes no message may still let the page copy.
+    if (writes && host.copies) host.writes = false;
+  }
+  if (changed) button(''); else if (state !== 'done' || !writes) reset = setTimeout(() => button(''), 2500);
 };
 
 /* ---- keys ---- */
@@ -500,8 +543,14 @@ addEventListener('keydown', e => {
   e.preventDefault(); if (to) { open(to.tag, to); for (const x of all) x.tabIndex = x === to ? 0 : -1; to.focus({preventScroll: true}); }
 });
 new ResizeObserver(measure).observe($('stage'));
+new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('barred').hidden ? '0px' : `${$('barred').offsetHeight + 12}px`)).observe($('barred'));
+tight.addEventListener('change', () => stage());
 new ResizeObserver(() => document.documentElement.style.setProperty('--foot', `${$('tray').offsetHeight}px`)).observe($('tray'));
 narrow.addEventListener('change', () => { const on = !$('people').hidden, was = mates.open; mates.close(); stage(); ask(on); if (was) $('stage').querySelector('.parts [aria-pressed=true], .mates h2 button')?.focus({preventScroll: true}); lens(narrow.matches && $('find').value !== ''); });
 addEventListener('resize', () => { if (!$('atlas').hidden && drawnFor !== room()) atlas(false); fold(); ends(); here = null; spy(); });
 stage(); show(HOME); opening = false; if (named() !== group) pass(named(), true); else when([one], stage);
+if (waited) $('stage').querySelector('h1').focus({preventScroll: true});
 if ($('find').value.trim()) $('find').oninput();   // typed while this loaded
+// Without its pictures the page goes on with the names, and says where they are.
+unseen = () => { const sheet = group, y = scrollY; $('barred').replaceChildren(...elsewhere(T('page.no_pictures'))); $('barred').hidden = false; leave(); group = null; show(sheet, null, y); stage(); tray(); };
+if (barred.has('img-src')) unseen();

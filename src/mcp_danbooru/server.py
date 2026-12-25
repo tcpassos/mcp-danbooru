@@ -1,9 +1,13 @@
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import Context, FastMCP
+from mcp.types import CallToolResult, TextContent
+from pydantic import BeforeValidator
 import json
 import os
 import re
+import sys
 import asyncio
 from collections.abc import Iterable
+from typing import Annotated
 
 try:
     # Installed as package (e.g. via pip install -e .)
@@ -29,9 +33,10 @@ except ImportError:
     )
 
 try:
-    from mcp_danbooru import tag_search, vocab
+    from mcp_danbooru import tag_search, tagbook_page, vocab
 except ImportError:
     import tag_search  # type: ignore[no-redef]  # run as a script
+    import tagbook_page  # type: ignore[no-redef]
     import vocab  # type: ignore[no-redef]
 
 # Tags used together, from the bundled data/ directory (no env vars needed).
@@ -53,6 +58,7 @@ mcp = FastMCP(
         "- suggest_tags(concept, kind) — tags for a plain-language idea ('holding back tears'), with what each means.\n"
         "- browse_tags(group, section, tag) — Danbooru's own tag groups (posture, hands, food...), to see what exists.\n"
         "- get_related_tags(tags) — tags that often appear with the given ones.\n"
+        "- open_tagbook(idea) — opens a page where the person sees a picture of each tag and chooses.\n"
         "\n"
         "CHARACTERS:\n"
         "1. get_character_tags(name) — exact lookup when you know the character tag.\n"
@@ -523,6 +529,86 @@ _BROWSE_MAX = 80
 _BROWSE_SAMPLE = 6
 
 
+#: How many tags the Tagbook opens at when it is given an idea.
+_TAGBOOK_TAGS = 12
+
+
+def _tag_list(value: object) -> object:
+    """Tags left out, or written as one text (`smirk, pout`), as a small model often does."""
+    if value is None:
+        return []
+    return [tag for tag in value.strip("[] ").split(",") if tag.strip()] if isinstance(value, str) else value
+
+
+def _shows_pages(ctx: Context) -> bool:
+    """Whether the chat program said, when it connected, that it shows MCP App pages."""
+    client = ctx.session.client_params
+    extensions = getattr(client.capabilities, "extensions", None) if client else None
+    return tagbook_page.EXTENSION in (extensions or {})
+
+
+@mcp.resource(tagbook_page.URI, name="tagbook", title="Tagbook", mime_type=tagbook_page.MIME,
+              description="Danbooru tags with a picture of each", meta=tagbook_page.resource_meta())
+def tagbook() -> str:
+    return tagbook_page.html()
+
+
+@mcp.tool(title="Tagbook", meta={"ui": {"resourceUri": tagbook_page.URI}})
+def open_tagbook(ctx: Context, idea: Annotated[str, BeforeValidator(lambda idea: idea or "")] = "",
+                 tags: Annotated[list[str], BeforeValidator(_tag_list)] = []) -> CallToolResult:
+    """Open the Tagbook, a page where the person sees a picture of each Danbooru tag, browses
+    and chooses: expressions, poses, gestures, clothes, hair, bodies.
+
+    Use it when the person wants to see or compare options, or does not know which one they
+    want ("show me some mischievous smiles"). Not for every picture: when the request already
+    says what to draw, pick the tags yourself.
+
+    Give the idea alone: the tags for it are found here, so do not call suggest_tags first.
+    What the person chooses comes as their next message, with the tags in it. Go on with
+    those, without opening the Tagbook again.
+
+    Args:
+        idea: What the person is looking for, in a few concrete English words that
+            say what it is ("mischievous smile", "sitting on the floor", "elegant dress").
+            Leave it out to open the first page.
+        tags: Only when you already have tags to show, instead of the ones found for the idea.
+    """
+    idea = " ".join(idea.split())
+    known, chosen, notes = tagbook_page.tags(), [], []
+    outside, unknown = [], []
+    for name in tags[:60]:
+        result = vocab.default().check(name)
+        tag = result.get("use") or vocab.normalize(name)
+        (chosen if tag in known else unknown if result["status"] == "not_found" else outside).append(tag)
+    if outside:
+        notes.append(f"Not in the Tagbook, which only has tags that involve people: {', '.join(outside)}.")
+    if unknown:
+        notes.append(f"Not Danbooru tags: {', '.join(unknown)}.")
+    if idea and not chosen:
+        try:
+            found = tag_search.lookup(idea, k=4 * _TAGBOOK_TAGS)
+        except Exception as exc:  # without its search the Tagbook still opens, at the first page
+            print(f"[mcp-danbooru] open_tagbook: tag search failed: {exc}", file=sys.stderr)
+            found = []
+            notes.append("The search for the idea failed.")
+        chosen = [entry["tag"] for entry in found if entry["tag"] in known][:_TAGBOOK_TAGS]
+    chosen = list(dict.fromkeys(chosen))
+
+    at = f"at: {', '.join(chosen)}" if chosen else "at its first page"
+    link = tagbook_page.address(chosen, idea)
+    if _shows_pages(ctx):
+        said = [f"The Tagbook is open for the person {at}.",
+                "They choose there, and their choice comes as their next message. Tell them so in "
+                "one sentence and wait: do not list the tags or choose for them.",
+                f"Only if they say that nothing opened, give them this link: {link}"]
+    else:
+        said = [f"This chat program does not show the Tagbook. Give the person this link, which "
+                f"opens it {at}", link,
+                "They can copy the tags they choose there and paste them here."]
+    return CallToolResult(content=[TextContent(type="text", text="\n".join(said + notes))],
+                          structuredContent={"tags": chosen, "idea": idea})
+
+
 @mcp.tool()
 def browse_tags(group: str | None = None, section: str | None = None, tag: str | None = None,
                 offset: int = 0) -> str:
@@ -778,7 +864,6 @@ def run():
     # async MCP loop starts. Lazy onnxruntime init inside an async tool handler
     # crashes the stdio server (native crash, no traceback). Warming is best-effort:
     # if deps/artifact are missing, suggest_tags returns an error but the rest works.
-    import sys
     try:
         tag_search.warm()
     except Exception as exc:

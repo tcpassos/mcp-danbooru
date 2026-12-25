@@ -80,6 +80,8 @@ It needs about 12 GB of memory. Read the report and the diff of `data/` and `tag
 
 The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook). `scripts/tagbook_publish.py page` sends the data and the page.
 
+**In a chat**, `open_tagbook` opens the same page as an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview): the package has `page/` inside, and `src/mcp_danbooru/tagbook_page.py` puts its files in one HTML document, with `page/chat.js`, which talks to the chat program. The page takes the chat's language and sends the choice to it. The data and the pictures come from the dataset, which the page's content policy names. Where the program does not let them load, the page gives the link to the public one.
+
 **Which tags enter the page** is decided by [`tagbook/rules.toml`](tagbook/rules.toml), a list of rules in one format:
 
 ```toml
@@ -123,6 +125,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 | `check_tags(tags)` | Checks a list of tags against the Danbooru index: `ok` with category, kind and post count, `alias` with the canonical tag, `not_found` with suggestions, or `not_checked` for quality/rating/artist tags. |
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
+| `open_tagbook(idea, tags)` | Opens the [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook) in the conversation, at the tags for an idea, for the person to see a picture of each and choose. The choice comes back as a message. Without MCP Apps, it gives the link. |
 | `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section with their levels, or what a tag means, where it is filed and the tags below it. |
 | `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), most posts in common first. |
 

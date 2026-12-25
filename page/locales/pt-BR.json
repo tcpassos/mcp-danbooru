@@ -3,6 +3,9 @@
   "page.loading": "Carregando",
   "page.failed": "O Tagbook não carregou.",
   "page.again": "Tentar de novo",
+  "page.barred": "Este programa não deixa o Tagbook carregar aqui.",
+  "page.no_pictures": "As imagens não abrem aqui.",
+  "page.elsewhere": "Abrir no navegador",
   "page.groups": "Grupos",
   "page.sections": "Seções",
   "page.open_tag": "Tag aberta",
@@ -72,6 +75,13 @@
   "copy.done_what": "Copiado: {text}",
   "copy.failed": "Não copiou",
   "copy.failed_why": "O navegador não deixou copiar",
+  "use.button": "Usar no chat",
+  "use.wait": "Enviando",
+  "use.message": "Use estas tags: {text}",
+  "use.done": "Enviado",
+  "use.done_what": "Enviado ao chat: {text}",
+  "use.failed": "Não enviou",
+  "use.failed_why": "O chat não aceitou a mensagem",
   "tag.pair": "{one} com {two}",
   "tags.zero": "{n} tags"
 }
