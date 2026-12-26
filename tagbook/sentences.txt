@@ -116,7 +116,7 @@
 \o/ | C | - | one | green | is cheering, both arms raised high and wide above the head, joyful.
 \||/ | U | - | one | green | makes a \||/ sign, a raised hand with the middle and ring fingers pressed together and the others apart.
 \||/, arm up | U | - | one | green | raises one arm high with the open hand, the middle and ring fingers pressed together and the others spread apart, the other arm down.
-\||/, hand on own chest | U | - | one | green | lays one hand on the chest, the middle and ring fingers pressed together and the others spread apart, the other arm down.
+\||/, hand on own chest | - | - | one | none | -
 \||/, knee up | B | - | one | green | sits on the floor with one knee up and raises one open hand, the middle and ring fingers pressed together and the others apart.
 \||/, outstretched arm | U | - | one | green | stretches one arm toward the camera with an open hand, the middle and ring fingers pressed together and the others apart, the other arm down.
 \||/, outstretched arms | U | - | one | green | stretches both arms toward the camera, open hands with the middle and ring fingers pressed together and the others apart.

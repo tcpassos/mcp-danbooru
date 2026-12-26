@@ -109,8 +109,4 @@ arms up, crying | C | - | one | green | raises both arms straight above {their} 
 When the two cannot be in one picture, or it came out wrong twice, leave it without one: `:d, closed mouth | - | - | one | none | -`.
 
 ## What is not drawn
-
-- Every person in a picture is an adult. For a tag about children or school, draw the object or the garment (`O`, `object`), or write `-`.
-- Nothing sexual and no nudity. The tags Danbooru files as sexual are never listed by `missing`, and `add` refuses them. For others that come close, write `-`.
-- Wounds and blood stay mild. Self-harm, suicide and torture get `-`.
 - No real person, and no text to be read beyond a word or two.

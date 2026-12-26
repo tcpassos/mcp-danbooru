@@ -200,13 +200,34 @@ function stage() {
       t.lost ? el('div', {className: 'lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); })) : el('p', {className: 'about', lang: 'en', textContent: t.about}),
       t.goes ? past(t) : null),
     press({className: 'close', ariaLabel: T('page.close'), onclick: () => { shut = true; large = false; stage(); [...$('sheet').querySelectorAll('.tile')].find(b => b.tag === one)?.focus({preventScroll: true}); }}, icon(CROSS)));
-  framed(); measure();
+  beside(); framed(); measure();
 }
-function open(tag, tile) { when([tag], () => opened(tag, tile)); }
-function opened(tag, tile) {
+// The other tags of the scene, in panels beside the large picture: two that have a picture together share one. Those with fewest partners choose first, so that more of them find one.
+function panels() {
+  const rest = picked.filter(x => x !== one && x !== mate), partners = t => rest.filter(x => x !== t && joint(t, x)), free = new Set(rest), all = [];
+  for (const t of rest.map(t => [t, partners(t).length]).sort((a, b) => a[1] - b[1]).map(([t]) => t)) {
+    if (!free.delete(t)) continue;
+    const other = partners(t).find(x => free.has(x)); free.delete(other);
+    if (other || art(t)) all.push([t, other].filter(Boolean).sort((a, b) => rest.indexOf(a) - rest.indexOf(b)));
+  }
+  return {rest, all: all.sort((a, b) => rest.indexOf(a[0]) - rest.indexOf(b[0]))};
+}
+// As many as the height has room for: the ones of two tags first, then the last added. The others are a number.
+let held;
+const holds = () => Math.max(0, Math.min(3, Math.floor(($('stage').querySelector('.view').clientHeight - 54) / 110)));
+function beside() {
+  const view = $('stage').querySelector('.view'), {rest, all} = panels(); held = holds();
+  const some = new Set([...all].reverse().sort((a, b) => b.length - a.length).slice(0, held)), left = rest.filter(t => ![...some].flat().includes(t));
+  view.querySelector('.beside')?.remove(); view.classList.toggle('shared', some.size > 0); if (!some.size) return;
+  view.append(el('div', {className: 'beside', role: 'group', ariaLabel: T('picked.label')}, left.length ? el('b', {title: listed(left), textContent: `+${number(left.length)}`}) : null,
+    ...all.filter(x => some.has(x)).map(([t, other]) => press({className: `panel ${TAGS[t].mood ?? TAGS[other]?.mood ?? ''}`, onclick: () => open(t, null, other)}, pic(t, false, other && joint(t, other)), label(other ? `${t} + ${other}` : t), other ? null : lentTo(t)))));
+}
+// `other`: the tag to show it with, when it comes from a panel of the two.
+function open(tag, tile, other) { const inside = $('stage').contains(document.activeElement); when([tag], () => { opened(tag, tile, other); if (inside) $('stage').querySelector('h1').focus({preventScroll: true}); }); }
+function opened(tag, tile, other) {
   // The second press of a double one on the button that has just brought these tiles.
   if (group.flow && performance.now() - flow.since < 350) return;
-  const y = tile?.getBoundingClientRect().top; document.body.classList.remove('seek'); one = tag; wish = undefined; shut = false; stage(); marks();
+  const y = tile?.getBoundingClientRect().top; document.body.classList.remove('seek'); one = tag; wish = other; shut = false; stage(); marks();
   const by = askers(tag), l = $('picked'); say([mate ? `${tag} + ${mate}` : tag, by.length ? T('scene.goes_with', {tags: listed(by)}) : ''].filter(Boolean).join(', '));
   // One of the tags that ask for it is in sight in the scene.
   const all = [...l.children].filter(li => by.includes(li.tag)); if (all.length && !all.some(li => li.offsetLeft >= l.scrollLeft && li.offsetLeft + li.offsetWidth <= l.scrollLeft + l.clientWidth)) l.scrollLeft = all[0].offsetLeft - 24;
@@ -624,7 +645,7 @@ addEventListener('keydown', e => {
   else return;
   e.preventDefault(); if (to) { open(to.tag, to); for (const x of all) x.tabIndex = x === to ? 0 : -1; to.focus({preventScroll: true}); }
 });
-new ResizeObserver(measure).observe($('stage'));
+new ResizeObserver(() => { measure(); if ($('stage').querySelector('.view') && holds() !== held) beside(); }).observe($('stage'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('barred').hidden ? '0px' : `${$('barred').offsetHeight + 12}px`)).observe($('barred'));
 new ResizeObserver(measure).observe($('tray'));
 narrow.addEventListener('change', () => { const on = !$('people').hidden; stage(); ask(on); lens(narrow.matches && $('find').value !== ''); if (group) { snug(); centred = null; tabs(); } });
