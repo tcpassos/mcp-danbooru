@@ -127,7 +127,7 @@ def kept(tmp_path, monkeypatch):
                                  "hat": {"posts": 90, "group": "Headwear"}, "sword": {"posts": 70, "group": "Weapons"},
                                  "scarf": {"posts": 60, "group": "Neckwear"}, "rare": {"posts": 5, "group": "Hair"},
                                  "lewd": {"posts": 99, "group": "Sex", "sexual": True}})}.items():
-        (tmp_path / name).write_text(text, encoding="utf-8")
+        (tmp_path / name).write_text(text, encoding="utf-8", newline="\n")   # as the real ones, also on Windows
     monkeypatch.setattr(sentences, "SENTENCES", tmp_path / "sentences.txt")
     monkeypatch.setattr(sentences, "TAGS", tmp_path / "tags.json")
     monkeypatch.setattr(pictures, "MANIFEST", tmp_path / "pictures.json")
@@ -400,9 +400,10 @@ def test_draw_makes_what_is_missing_and_then_only_what_changed(run, kept, monkey
     found = pictures.manifest()
     assert {who: list(tags) for who, tags in found.items()} == {"anyone": ["sword"], "young-woman": ["hat"]}
     hat = found["young-woman"]["hat"]
-    cut = Image.open(kept / "pictures" / "young-woman" / "h" / f"{hat['file']}.avif")
-    assert cut.mode == "RGBA" and hat["side"] == ""
-    assert abs(cut.width / cut.height - 401 / 601) < .02   # only the square is left
+    # Closed after it: Windows does not let a file that is open be drawn again.
+    with Image.open(kept / "pictures" / "young-woman" / "h" / f"{hat['file']}.avif") as cut:
+        assert cut.mode == "RGBA" and hat["side"] == ""
+        assert abs(cut.width / cut.height - 401 / 601) < .02   # only the square is left
     assert (kept / "pictures" / "young-woman" / "original" / f"{hat['file']}.jpg").is_file()
     assert len(list((kept / "pictures" / "sheets").iterdir())) == 1
 
