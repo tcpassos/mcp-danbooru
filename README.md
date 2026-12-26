@@ -66,9 +66,10 @@ It changes nothing. It says what is out of date, and ends with the next step.
 | Command | What it does | It needs | It takes |
 |---|---|---|---|
 | `tagbook status` | what is out of date, and the next step | nothing; online, it compares with what is published | seconds |
+| `tagbook show` | how a tag or a pair stands, such as `show "arms up, smile"`, or all that stand in one way | nothing | seconds |
 | `tagbook tags` | reads Danbooru and updates all that comes from it | a home connection, 12 GB of memory | about 40 minutes |
 | `tagbook build` | applies the rules and makes the data of the page, without asking Danbooru anything | 9 GB of memory | 2 minutes |
-| `tagbook sentences` | lists the tags with no sentence; `add`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
+| `tagbook sentences` | lists the tags with no sentence; `add`, `remove`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
 | `tagbook draw` | draws the missing pictures | ComfyUI | 9 s a picture on an RTX 3070 |
 | `tagbook publish` | shows what changes on Hugging Face, asks, and sends the pictures and the page | an account that can write there | minutes |
 
@@ -77,6 +78,8 @@ Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook
 - **To update the tags:** `tags`, `build`, `publish`.
 - **To change a rule:** edit `tagbook/rules.toml`, look at who enters and leaves with `build --dry-run`, then `build`, `draw`, which also takes the pictures of the tags that left off the list, and `publish`.
 - **To draw new tags:** write their sentences, then `draw`, `build` and `publish`.
+
+Three files are written by hand, all in `tagbook/`: `rules.toml` says which tags enter, `sentences.txt` how each one is drawn, and `pictures.toml` who is drawn, with which model and which pairs. The commands write the others, there and in `data/`.
 
 `tags` and `build` use a file with the tags of every post (5 GB, downloaded once). The code is in [`tools/`](tools), a package of its own that installing the server does not bring.
 
@@ -119,6 +122,19 @@ uv run tagbook sentences add lines.txt      # checks new lines and puts them in
 uv run tagbook draw --dry-run               # what is to be drawn, and why
 uv run tagbook draw                         # draws it with ComfyUI
 ```
+
+A tag or a pair that is better without a picture has `-` for a sentence. To take it off:
+
+```bash
+uv run tagbook show --where no-picture --group Hands    # which have it; also --rule, --like and --min-posts
+uv run tagbook sentences remove --group Hands           # takes it off them; the same filters, or names: "split, standing"
+```
+
+The filters are the group in the page, the name of the rule of `rules.toml` that decided the tag (`--rule "a kind of person"`), the name (`--like standing`, `--like "holding *"`, or `--like ","` for the pairs) and the posts (`--min-posts 1000`). A tag has to pass all that are given, and a pair passes with either of its tags, but needs the posts in both.
+
+To give them a sentence instead, save that list to a file, write the sentences in it and `sentences add` it.
+
+With no line, a tag waits for a sentence and a pair is drawn from the lines of its two tags, when both have one. The other lists of `--where` are `in-page`, `to-draw`, `cannot-draw` (suggested pairs that their lines do not let be drawn, and why) and `left-out` (tags the rules leave out, and by which).
 
 The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
 

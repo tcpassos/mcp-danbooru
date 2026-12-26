@@ -4,6 +4,7 @@
 `look` is for a tag whose meaning does not say what it looks like: it asks Danbooru for posts that
 have it, and leaves a sheet of them in build/look/. `add` checks a file of new or corrected lines
 and, when none is wrong, puts them in tagbook/sentences.txt, which stays in alphabetical order.
+`remove` takes the `-` off tags and pairs. `tagbook show` lists them, in the format of `add`.
 `prompt` shows what is sent to the model.
 
 The people, their clothes and the words that ask for other clothes are in tagbook/pictures.toml.
@@ -11,6 +12,7 @@ How to write a line: .agents/skills/update-tagbook/references/writing-sentences.
 """
 from __future__ import annotations
 
+import codecs
 import io
 import json
 import re
@@ -65,7 +67,9 @@ def read(path: Path | None = None) -> list[dict[str, str]]:
     path = path or SENTENCES
     found = []
     try:
-        text = path.read_text(encoding="utf-8-sig")   # some editors begin a file with a mark
+        # Some editors begin a file with a mark, and the `>` of Windows PowerShell writes UTF-16, with its own.
+        data = path.read_bytes()
+        text = data.decode("utf-16" if data[:2] in (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE) else "utf-8-sig")
     except UnicodeDecodeError as exc:
         raise Wrong(f"{path.name} is not UTF-8: save it again as UTF-8") from exc
     for number, line in enumerate(text.splitlines(), 1):
@@ -394,6 +398,31 @@ def add(args) -> int:
     if not args.dry_run:
         write(list((kept | {item["tag"]: item for item in new}).values()))
     print(f"{len(new) - changed} lines {'to add' if args.dry_run else 'added'}, {changed} {'to replace' if args.dry_run else 'replaced'}")
+    return 0
+
+
+def remove(args) -> int:
+    """Takes the `-` off: a tag waits for a sentence again, and a pair is drawn from the lines of its tags."""
+    from . import show
+
+    kept = {item["tag"]: item for item in read()}
+    can = show.chosen("no-picture", **show.filters(args)).keys()
+    asked = set(map(show.named, args.names)) or can
+    wrong = [f"{tag}: " + ("has no line" if tag not in kept else "has a sentence, and `add` changes it"
+                           if kept[tag]["sentence"] != NONE else "sexual or not in the page, so it can have no sentence")
+             for tag in sorted(asked - can)]
+    if wrong:
+        print("\n".join(wrong))
+        print(f"nothing was removed: {len(wrong)} wrong of {len(asked)}")
+        return 1
+    if not asked:
+        raise Wrong("nothing with `-` there")
+    if not args.dry_run:
+        write([item for tag, item in kept.items() if tag not in asked])
+    pairs = sum(", " in tag for tag in asked)
+    print("\n".join(sorted(asked)))
+    print(f"`-` {'to be taken' if args.dry_run else 'taken'} off {len(asked) - pairs} tags, which need a sentence, "
+          f"and off {pairs} pairs, drawn from the lines of their tags when both have one")
     return 0
 
 

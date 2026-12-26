@@ -186,6 +186,16 @@ def test_what_is_sexual_is_not_suggested_beside_what_is_not(safety):
     assert not safety.fit("smile", "sex") and safety.fit("sex", "bed") and safety.fit("smile", "blush")
 
 
+def test_every_general_tag_is_in_the_page_or_left_out_for_a_reason(page):
+    out = tagbook.left_out(page)
+    general = {tag for tag, (category, _) in page.tree.index.tags.items() if category == "general"}
+    assert general <= out.keys() | page.ids.keys() and not out.keys() & page.ids.keys()
+    assert out["laptop"] == "meets no rule"
+    rules = tagbook.decided(page)
+    assert rules["laptop"] is None and rules["smile"] == "about people" and general <= rules.keys()
+    assert "'used too little'" in out[min((tag for tag in out if tag not in page.rules.decided), key=str)]
+
+
 def test_a_rare_tag_has_its_closest_groups_kept(tree):
     votes = tagbook.closest_groups(tree)
     _, shipped = tagbook.shipped_vectors()

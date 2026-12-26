@@ -15,6 +15,8 @@ uv run tagbook status
 
 It changes nothing. It says what is out of date and the next step. Run it again whenever you do not know where things stand.
 
+To know how one tag or pair stands, and why it has no picture: `uv run tagbook show "<tag>"`, or `"<tag>, <tag>"`. `show --where in-page|no-picture|to-draw|cannot-draw|left-out` lists all that stand in one way, narrowed with `--group`, `--rule`, `--like` and `--min-posts`. Use it instead of searching the files.
+
 ## Before starting
 
 - Work on a branch. When beginning at step 1, `git status` has to be clean.
@@ -49,6 +51,8 @@ Read [references/writing-sentences.md](references/writing-sentences.md) before w
 1. Write the lines to a file such as `build/sentences.txt`.
 2. `uv run tagbook sentences add build/sentences.txt`. If any line is wrong it says why and adds none: correct them and run it again.
 3. Read two or three whole prompts: `uv run tagbook sentences prompt "<tag>"`.
+
+When the owner wants pictures for tags or pairs marked `-`, take the list with `uv run tagbook show --where no-picture --group <group>`, write their sentences in it and `add` it. `uv run tagbook sentences remove`, with names or the same filters (try `--dry-run`), only takes the `-` off: a tag then waits for a sentence, and a pair is drawn from the lines of its tags, which is how it may have come out wrong before.
 
 Write each sentence yourself, from the meaning. Do not generate them with a template or paste the wiki's text: that was tried, and it drew about five times as many wrong pictures.
 
