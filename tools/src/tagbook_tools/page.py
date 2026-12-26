@@ -8,7 +8,8 @@ last line printed is a fingerprint of them, to compare two runs.
 `read_wiki`, a part of `tagbook tags`, reads what only this page uses:
 
   tagbook/sources.json   which tag is a kind of which, and the wiki pages that point to each group
-  tagbook/meanings.json  the wiki's text for the tags descriptions.json does not explain
+  tagbook/meanings.json  the wiki's text for the tags descriptions.json does not explain,
+                         empty when it had none
   tagbook/closest.json   the groups closest in meaning to the tags in no group that the
                          suggest_tags embeddings leave out for having few posts
 
@@ -330,7 +331,7 @@ def closest_groups(tree: Tree) -> dict[str, list[tuple[str, float]]]:
     kept = json.loads(CLOSEST.read_text(encoding="utf-8"))
     if new := [tag for tag in tree.loose if tag not in at and tag not in kept]:
         # Their closest group also tells whether they are about sex: never show them without it.
-        raise Wrong(f"{len(new)} tags are not in {CLOSEST.name}, such as {new[0]}: `tagbook tags --only wiki`")
+        raise Wrong(f"{len(new)} tags are not in {CLOSEST.name}, such as {new[0]}: `tagbook tags --only wiki --new-meanings`")
     rare = {tag: [(group, vote) for group, vote in kept.get(tag, ()) if group in tree.groups]
             for tag in tree.loose if tag not in at}
     return closest(tree, tags, vectors[[at[tag] for tag in tags]], vectors, at) | rare
@@ -346,7 +347,7 @@ def closest_of_rare(tree: Tree, meanings: dict[str, str]) -> dict[str, list[tupl
     if not tags:
         return {}
     # Worded as meanings.py words the shipped ones.
-    texts = [f"Danbooru tag '{tag}'. {meanings[tag]}" if tag in meanings else tag for tag in tags]
+    texts = [f"Danbooru tag '{tag}'. {meanings[tag]}" if meanings.get(tag) else tag for tag in tags]
     try:
         model = TextEmbedding(model_name=wiki.MODEL_NAME)
     except ValueError as exc:   # what fastembed raises when it cannot download it
@@ -890,15 +891,18 @@ def drawn() -> set[str]:
     return {tag for tags in json.loads(PICTURES.read_text(encoding="utf-8")).values() for tag in tags}
 
 
-def read_wiki() -> str:
-    """Asks Danbooru again for what only the page uses."""
+def read_wiki(new_only: bool = False) -> str:
+    """Asks Danbooru again for what only the page uses. `new_only`: of the meanings, those never asked for."""
     print("Reading the wiki ...", file=sys.stderr)
     index = vocab.default()
     sources = fetch_sources(index)
     tree = Tree(index, sources)
-    asked = missing(tree.all)
+    lacking = missing(tree.all)
+    kept = json.loads(MEANINGS.read_text(encoding="utf-8")) if new_only else {}
+    asked = [tag for tag in lacking if tag not in kept]
+    print(f"{len(asked)} meanings to ask for, {len(lacking) - len(asked)} kept", file=sys.stderr)
     found = wiki.fetch_wiki([tag.replace(" ", "_") for tag in asked])
-    meanings = {tag: text for tag in asked if (text := found.get(tag.replace(" ", "_")))}
+    meanings = {tag: kept[tag] if tag in kept else found.get(tag.replace(" ", "_"), "") for tag in lacking}
     rare = closest_of_rare(tree, meanings)
     # All or none: the page is made of the three.
     write_kept(SOURCES, sources)

@@ -20,7 +20,7 @@ def status(args) -> int:
 
 def tags(args) -> int:
     from . import tags
-    return tags.run(args.only, args.dry_run, args.discover)
+    return tags.run(args.only, args.dry_run, args.discover, args.new_meanings)
 
 
 def build(args) -> int:
@@ -99,6 +99,8 @@ def parser() -> argparse.ArgumentParser:
                   "read the tags and say what would change")
     one.add_argument("--only", action="append", choices=PARTS, metavar="PART",
                      help=f"only this part, can be repeated: {', '.join(PARTS)}")
+    one.add_argument("--new-meanings", action="store_true",
+                     help="in the part wiki, ask only for the meanings never asked for, and keep the others as they were read")
     one.add_argument("--discover", nargs="*", metavar="PAGE",
                      help="with --only taxonomy: show the sections of the pages it reads, and of these, to write its rules")
 

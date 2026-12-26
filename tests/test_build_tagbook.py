@@ -206,7 +206,7 @@ def test_a_rare_tag_has_its_closest_groups_kept(tree):
 def test_a_rare_tag_without_its_groups_stops_the_build(tree, monkeypatch, tmp_path):
     (tmp_path / "closest.json").write_text("{}")
     monkeypatch.setattr(tagbook, "CLOSEST", tmp_path / "closest.json")
-    with pytest.raises(Wrong, match="tagbook tags --only wiki"):
+    with pytest.raises(Wrong, match="tagbook tags --only wiki --new-meanings"):
         tagbook.closest_groups(tree)
 
 
@@ -228,6 +228,24 @@ def test_a_refresh_that_fails_changes_no_file(monkeypatch, tmp_path):
     with pytest.raises(Wrong):
         tagbook.read_wiki()
     assert [path.read_text() for path in sorted(tmp_path.iterdir())] == ["{}", "{}", "{}"]
+
+
+def test_only_the_meanings_never_asked_for(monkeypatch, tmp_path):
+    for name in ("SOURCES", "MEANINGS", "CLOSEST"):
+        monkeypatch.setattr(tagbook, name, tmp_path / name)
+    (tmp_path / "MEANINGS").write_text('{"known": "Kept.", "pageless": "", "gone": "Left."}')
+    asked = []
+    monkeypatch.setattr(tagbook, "fetch_sources", lambda index: {"kinds": {}, "pages": {}})
+    monkeypatch.setattr(tagbook, "missing", lambda tags: ["known", "new tag", "pageless"])
+    monkeypatch.setattr(tagbook.wiki, "fetch_wiki", lambda tags: asked.append(tags) or {"new_tag": "Read.", "known": "Edited."})
+    monkeypatch.setattr(tagbook, "closest_of_rare", lambda tree, meanings: {})
+    monkeypatch.setattr(tagbook, "follow_names", lambda: [])
+    tagbook.read_wiki(new_only=True)
+    assert asked == [["new_tag"]]
+    assert json.loads((tmp_path / "MEANINGS").read_text()) == {"known": "Kept.", "new tag": "Read.", "pageless": ""}
+    tagbook.read_wiki()
+    assert asked[1] == ["known", "new_tag", "pageless"]
+    assert json.loads((tmp_path / "MEANINGS").read_text())["known"] == "Edited."
 
 
 def test_the_tree_does_not_depend_on_the_order_of_sets():
