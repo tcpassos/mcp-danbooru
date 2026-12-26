@@ -45,10 +45,12 @@ def of_page() -> Line:
 
 
 def of_sentences() -> Line:
-    lacking = sentences.missing(MIN_POSTS)
+    lacking, all_lacking = sentences.missing(MIN_POSTS), sentences.missing(0)
+    rest = f"; {count} with fewer have none" if (count := len(all_lacking) - len(lacking)) else ""
     if not lacking:
-        return Line("Sentences", f"all the tags with {MIN_POSTS} posts or more have one")
-    return Line("Sentences", f"{len(lacking)} tags with {MIN_POSTS} posts or more have none {some(lacking)}", "tagbook sentences")
+        return Line("Sentences", f"all the tags with {MIN_POSTS} posts or more have one{rest}")
+    return Line("Sentences", f"{len(lacking)} tags with {MIN_POSTS} posts or more have none {some(lacking)}{rest}",
+                "tagbook sentences")
 
 
 def of_pictures() -> Line:

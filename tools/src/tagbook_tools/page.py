@@ -804,6 +804,19 @@ def report(before: dict[str, dict], page: Page) -> str:
     return "\n".join(lines) + "\n"
 
 
+def decided(page: Page) -> dict[str, str | None]:
+    """The rule that let each tag in or left it out, None for one that meets none."""
+    return page.rules.decided | {tag: rule for tag, (category, posts) in page.tree.index.tags.items()
+                                 if category == "general" and tag not in page.rules.decided and (rule := too_rare(posts))}
+
+
+def left_out(page: Page) -> dict[str, str]:
+    """The tags the rules see that are not in the page, and why."""
+    return {tag: "only in groups that are hidden" if tag in page.rules.included
+            else f"left out by the rule {rule!r}" if rule else "meets no rule"
+            for tag, rule in decided(page).items() if tag not in page.ids}
+
+
 # --------------------------------------------------------------------------- the tags, for the pictures
 
 def one_sex(tags: Iterable[str], posts: sp.csr_matrix, column: dict[str, int]) -> dict[str, str]:

@@ -30,18 +30,34 @@ def suggested() -> Iterator[tuple[str, str]]:
 
 def joined(a: dict[str, str], b: dict[str, str]) -> dict[str, str] | None:
     """The line of both, or None when they do not go in one picture."""
+    return None if apart(a, b) else together(a, b)
+
+
+def apart(a: dict[str, str], b: dict[str, str]) -> str | None:
+    """Why two tags do not go in one picture, or None when they do."""
+    for item in (a, b):
+        if item["sentence"] == sentences.NONE:
+            return f"{item['tag']} has no picture, with `-`"
+        if not item["who"].startswith("one"):
+            return f"{item['tag']} is not of one person"
+        if item["frame"] not in FRAMES:
+            return f"{item['tag']} shows only a part, with the frame {item['frame']}"
+        if item["background"] == "none":
+            return f"{item['tag']} has a place of its own"
+    if both := sentences.gives(a) & sentences.gives(b) & ONCE:
+        return f"both say what the {' and the '.join(sorted(both))} is like"
+    return sentences.problem(together(a, b))
+
+
+def together(a: dict[str, str], b: dict[str, str]) -> dict[str, str]:
     both = (a, b)
-    if any(item["sentence"] == sentences.NONE or not item["who"].startswith("one") or item["frame"] not in FRAMES
-           or item["background"] == "none" for item in both) or sentences.gives(a) & sentences.gives(b) & ONCE:
-        return None
     frame = max((item["frame"] for item in both), key=FRAMES.index)
     grounds = {item["background"] for item in both} - {"green"}
     ground = "green" if not grounds else "white" if frame in sentences.FLOOR else min(grounds)
-    line = {"tag": name(item["tag"] for item in both), "frame": frame,
+    return {"tag": name(item["tag"] for item in both), "frame": frame,
             "gives": ", ".join(sorted(sentences.gives(a) | sentences.gives(b))) or sentences.NONE,
             "who": "one", "background": ground,
             "sentence": f"{a['sentence'].removesuffix('.')}, and {b['sentence']}"}
-    return None if sentences.problem(line) else line
 
 
 def lines() -> Iterator[tuple[dict[str, str], tuple[dict[str, str], dict[str, str]]]]:

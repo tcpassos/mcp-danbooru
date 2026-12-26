@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from tagbook_tools import pairs, pictures, pods, sentences
+from tagbook_tools import pairs, pictures, pods, sentences, show
 from tagbook_tools.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +109,12 @@ def test_lines_and_pictures_follow_a_renamed_tag_and_nothing_is_drawn_again(monk
     assert pictures.follow_names() == []
 
 
+def forget() -> None:
+    """What a new run of the command would read again."""
+    for kept in (sentences.tags, show.lines, show.waiting, show.gone):
+        kept.cache_clear()
+
+
 @pytest.fixture
 def kept(tmp_path, monkeypatch):
     """A Tagbook of a few tags, in place of the real one."""
@@ -125,9 +131,9 @@ def kept(tmp_path, monkeypatch):
     monkeypatch.setattr(sentences, "SENTENCES", tmp_path / "sentences.txt")
     monkeypatch.setattr(sentences, "TAGS", tmp_path / "tags.json")
     monkeypatch.setattr(pictures, "MANIFEST", tmp_path / "pictures.json")
-    sentences.tags.cache_clear()
+    forget()
     yield tmp_path
-    sentences.tags.cache_clear()
+    forget()
 
 
 def test_missing_leaves_out_the_sexual_and_the_rare(kept):
@@ -152,7 +158,7 @@ def test_add_puts_lines_in_order_or_adds_none(kept, capsys):
     assert b"\r" not in sentences.SENTENCES.read_bytes()
 
 
-@pytest.mark.parametrize("data, what", [("hat".encode("utf-16"), "not UTF-8"), (b"", "no lines")])
+@pytest.mark.parametrize("data, what", [("chapéu".encode("latin-1"), "not UTF-8"), (b"", "no lines")])
 def test_a_file_that_cannot_be_read_says_so(kept, capsys, data, what):
     (kept / "new.txt").write_bytes(data)
     assert main(["sentences", "add", str(kept / "new.txt")]) == 1
@@ -161,6 +167,132 @@ def test_a_file_that_cannot_be_read_says_so(kept, capsys, data, what):
 
 def test_a_mark_at_the_start_of_the_file_does_not_count(kept):
     assert add(kept, "\ufeffhat | F | - | one | green | wears a big hat.\n") == 0
+
+
+def with_pair(kept) -> None:
+    known = json.loads((kept / "tags.json").read_text(encoding="utf-8"))
+    known["hat"]["with"] = ["scarf", "sword"]
+    (kept / "tags.json").write_text(json.dumps(known), encoding="utf-8")
+    forget()
+
+
+def said(capsys, *asked: str) -> str:
+    forget()
+    capsys.readouterr()
+    assert main(["show", *asked]) == 0
+    return capsys.readouterr().out
+
+
+def test_show_says_how_a_tag_stands(kept, capsys):
+    add(kept, "rare | - | - | one | none | -\n")
+    pictures.write_manifest({"anyone": {"sword": pictures.made_of(line("sword | O | - | object | green | a long sword."), "young-woman")}})
+    for tag, what in {"hat": "to draw, no picture yet", "sword": "drawn, of anyone", "scarf": "none yet: write one",
+                      "rare": "none, decided with `-`", "lewd": "files it as sexual", "beard": "nobody who is drawn now"}.items():
+        assert what in said(capsys, tag), tag
+    assert said(capsys, "HAT").startswith("hat\n")
+    with pytest.raises(SystemExit):
+        main(["show"])
+    assert main(["show", "hat,"]) == 1
+
+
+def test_show_says_when_a_picture_is_behind(kept, monkeypatch, capsys):
+    hat = pictures.made_of(line("hat | F | - | one | green | wears a red hat."), "young-woman")
+    pictures.write_manifest({"young-woman": {"hat": {**hat, "made_of": "other"}, "beard": hat}})
+    assert "drawn, but the person or the model changed: `tagbook draw --look`" in said(capsys, "hat")
+    assert "no line asks for it now" in said(capsys, "beard")
+
+
+def test_show_says_how_a_pair_stands(kept, capsys):
+    with_pair(kept)
+    assert "scarf has no sentence" in said(capsys, "scarf, hat")
+    assert "sword is not of one person" in said(capsys, "hat, sword")
+    assert "not asked for" in said(capsys, "beard, hat")
+    add(kept, "scarf | U | - | one | green | wears a red scarf.\n")
+    out = said(capsys, "scarf,hat")
+    assert "wears a red hat, and wears a red scarf. (from both tags)" in out and "to draw" in out
+    add(kept, "hat, scarf | - | - | one | none | -\n")
+    assert "none, decided with `-`" in said(capsys, "hat, scarf")
+    add(kept, "hat, sword | U | - | one | green | wears a red hat and lifts a sword.\n")
+    assert "(its own)" in said(capsys, "hat, sword")   # which is what lets it be drawn
+    assert main(["show", "hat, hat"]) == 1 and main(["show", "hat, scarf, sword"]) == 1
+
+
+def test_the_lists_of_show(kept, capsys):
+    with_pair(kept)
+    add(kept, "rare | - | - | one | none | -\nscarf | - | - | one | none | -\n")
+    assert said(capsys, "--where", "no-picture").splitlines()[1:] == ["rare | - | - | one | none | -", "scarf | - | - | one | none | -"]
+    assert said(capsys, "--where", "no-picture", "--group", "hair").splitlines()[1:] == ["rare | - | - | one | none | -"]
+    assert said(capsys, "--where", "no-picture", "--like", "sca").splitlines()[1:] == ["scarf | - | - | one | none | -"]
+    assert "hat | F" in said(capsys, "--where", "to-draw")
+    assert said(capsys, "--where", "cannot-draw").splitlines()[1:] == [
+        "hat, scarf: scarf has no picture, with `-`", "hat, sword: sword is not of one person"]
+    assert main(["show", "--where", "no-picture", "--group", "Nothing"]) == 1
+    for wrong in ([], ["hat", "--where", "to-draw"], ["hat", "--group", "Hair"]):
+        with pytest.raises(SystemExit):
+            main(["show", *wrong])
+
+
+@pytest.mark.parametrize("coding", ["utf-8", "utf-16"])   # the second is what `>` writes in Windows PowerShell
+def test_add_takes_the_lists_of_show(kept, capsys, coding):
+    add(kept, "scarf | - | - | one | none | -\n")
+    listed = said(capsys, "--where", "no-picture").replace("- | - | one | none | -", "U | - | one | green | wears a red scarf.")
+    (kept / "list.txt").write_text(listed, encoding=coding)
+    assert main(["sentences", "add", str(kept / "list.txt")]) == 0 and "wears a red scarf." in sentences.SENTENCES.read_text()
+
+
+def test_the_filters_of_show_and_remove(kept, monkeypatch, capsys):
+    with_pair(kept)
+    add(kept, "rare | - | - | one | none | -\nscarf | - | - | one | none | -\nhat, scarf | - | - | one | none | -\n")
+    monkeypatch.setattr(show, "by_rules", lambda: ({"scarf": "an action", "rare": "about people", "hat": None}, {}))
+
+    def names(where: str, *asked: str) -> list[str]:
+        return [re.split(r" \| |:", row)[0] for row in said(capsys, "--where", where, *asked).splitlines()[1:]]
+
+    assert names("no-picture", "--rule", "An action") == ["hat, scarf", "scarf"]   # a pair, by either tag
+    assert names("no-picture", "--like", "sc*") == ["hat, scarf", "scarf"] and names("no-picture", "--like", "*, sc*") == ["hat, scarf"]
+    assert names("no-picture", "--like", "ca") == ["hat, scarf", "scarf"] and names("no-picture", "--like", "ca*") == []
+    assert names("no-picture", "--min-posts", "60") == ["hat, scarf", "scarf"] and names("no-picture", "--min-posts", "61") == []
+    assert names("no-picture", "--rule", "about people", "--min-posts", "6") == []   # all of them
+    assert names("in-page", "--min-posts", "90") == ["hat", "lewd"]
+    assert main(["show", "--where", "in-page", "--rule", "no such"]) == 1 and "a kind of person" in capsys.readouterr().err
+    assert remove("--rule", "an action") == 0 and [item["tag"] for item in sentences.read()] == ["beard", "hat", "rare", "sword"]
+    assert remove("--min-posts", "0") == 1 and remove("--like", " ") == 1 and remove("--min-posts", "6") == 1 and remove("--min-posts", "5") == 0
+
+
+def remove(*asked: str) -> int:
+    forget()
+    return main(["sentences", "remove", *asked])
+
+
+def test_remove_takes_names_or_what_show_takes(kept, capsys):
+    with_pair(kept)
+    before = sentences.SENTENCES.read_bytes()
+    marks = "rare | - | - | one | none | -\nscarf | - | - | one | none | -\nhat, scarf | - | - | one | none | -\n"
+    for asked in (["rare", "Scarf", "scarf,hat"], ["--like", "ar"]):
+        add(kept, marks)
+        marked = sentences.SENTENCES.read_bytes()
+        assert remove(*asked, "--dry-run") == 0 and sentences.SENTENCES.read_bytes() == marked
+        capsys.readouterr()
+        assert remove(*asked) == 0
+        assert "off 2 tags" in (out := capsys.readouterr().out) and "off 1 pairs" in out and "hat, scarf\n" in out
+        assert sentences.SENTENCES.read_bytes() == before
+    add(kept, marks)
+    assert remove("--group", "neckwear") == 0 and [item["tag"] for item in sentences.read()] == ["beard", "hat", "rare", "sword"]
+    assert remove("--like", "nothing") == 1
+    for wrong in ([], ["rare", "--group", "Hair"]):
+        with pytest.raises(SystemExit):
+            remove(*wrong)
+
+
+def test_remove_takes_all_or_none_and_leaves_sentences_alone(kept, capsys):
+    add(kept, "scarf | - | - | one | none | -\n")
+    add(kept, "lewd | - | - | one | none | -\n")
+    before = sentences.SENTENCES.read_bytes()
+    assert remove("--group", "Neckwear", "--like", "") == 1
+    assert remove("scarf", "hat", "rare", "lewd") == 1
+    out = capsys.readouterr().out
+    assert "lewd: sexual or not in the page" in out
+    assert "hat: has a sentence" in out and "rare: has no line" in out and sentences.SENTENCES.read_bytes() == before
 
 
 def test_each_of_two_people_wears_their_own():

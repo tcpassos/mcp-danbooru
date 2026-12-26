@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -29,8 +30,14 @@ def build(args) -> int:
 
 def sentences(args) -> int:
     from . import sentences
-    return {"missing": sentences.show_missing, "look": sentences.look, "add": sentences.add, "check": sentences.check,
+    return {"missing": sentences.show_missing, "look": sentences.look, "add": sentences.add, "remove": sentences.remove,
+            "check": sentences.check,
             "prompt": sentences.show_prompt}[args.what or "missing"](args)
+
+
+def show(args) -> int:
+    from . import show
+    return show.run(args)
 
 
 def draw(args) -> int:
@@ -71,9 +78,22 @@ def parser() -> argparse.ArgumentParser:
             made.add_argument("--dry-run", action="store_true", help=dry_run)
         return made
 
+    def narrow(some: argparse.ArgumentParser, when: str) -> None:
+        some.add_argument("--group", help=f"{when} of this group of the page")
+        some.add_argument("--rule", help=f"{when} decided by this rule of rules.toml, by its name; it takes some seconds")
+        some.add_argument("--like", metavar="TEXT",
+                          help=f'{when} with this in the name; * is anything, as in "holding *"; a comma for the pairs')
+        some.add_argument("--min-posts", type=int, metavar="N", help=f"{when} with this many posts or more, of a pair both")
+
     folder = {"type": Path, "default": ROOT / "pictures", "help": "where the pictures are kept (%(default)s)"}
 
     command(status, "what is out of date, and the next step")
+
+    one = command(show, "how a tag or a pair stands, or all that stand in one way")
+    one.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
+    one.add_argument("--where", choices=["in-page", "no-picture", "to-draw", "cannot-draw", "left-out"],
+                     help="list all of these instead; no-picture and to-draw in the format of `sentences add`")
+    narrow(one, "with --where: only")
 
     one = command(tags, "read Danbooru again: about 40 minutes, 12 GB of memory, from a home connection",
                   "read the tags and say what would change")
@@ -97,10 +117,14 @@ def parser() -> argparse.ArgumentParser:
     adding = what.add_parser("add", help="put the lines of a file in sentences.txt")
     adding.add_argument("file", type=Path)
     adding.add_argument("--dry-run", action="store_true", help="only check them")
+    removing = what.add_parser("remove", help="take the `-` off, so that they can have a picture")
+    removing.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
+    narrow(removing, "instead of names:")
+    removing.add_argument("--dry-run", action="store_true", help="only say which")
     what.add_parser("check", help="what is wrong in sentences.txt")
-    show = what.add_parser("prompt", help="what is sent to the model")
-    show.add_argument("tag")
-    show.add_argument("--person", help="the first one who can have the tag when none is given")
+    shown = what.add_parser("prompt", help="what is sent to the model")
+    shown.add_argument("tag")
+    shown.add_argument("--person", help="the first one who can have the tag when none is given")
 
     one = command(draw, "draw the missing pictures with ComfyUI", "say what is to be drawn and why; it needs no ComfyUI")
     one.add_argument("--url", action="append", help="ComfyUI's address, http://127.0.0.1:8188 when none is given; "
@@ -151,7 +175,18 @@ def main(argv: list[str] | None = None) -> int:
             asked.error("--again needs --only")
         if args.command == "draw" and args.pod and args.url:
             asked.error("--pod or --url, not both")
+        if args.command == "show" and bool(args.names) == bool(args.where):
+            asked.error("a name, or --where")
+        if args.command == "show" or args.command == "sentences" and args.what == "remove":
+            from .show import filters
+            if args.command == "show" and filters(args) and not args.where:
+                asked.error("the filters need --where")
+            if args.command == "sentences" and bool(args.names) == bool(filters(args)):
+                asked.error("names, or filters: --group, --rule, --like, --min-posts")
         return args.run(args)
+    except BrokenPipeError:   # whoever reads it, such as `head`, has enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
     except (Wrong, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
     except (KeyboardInterrupt, EOFError):
