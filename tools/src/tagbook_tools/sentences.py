@@ -416,7 +416,8 @@ def remove(args) -> int:
         print(f"nothing was removed: {len(wrong)} wrong of {len(asked)}")
         return 1
     if not asked:
-        raise Wrong("nothing with `-` there")
+        raise Wrong("no tag or pair that passes these filters has `-`, so there is nothing to remove. A tag that a rule "
+                    "leaves out of the page has no `-` either: `tagbook show --where left-out` lists those")
     if not args.dry_run:
         write([item for tag, item in kept.items() if tag not in asked])
     pairs = sum(", " in tag for tag in asked)

@@ -61,7 +61,7 @@ def differs(commit: str) -> dict[str, str]:
 
 
 def left() -> dict:
-    """{"date", "parts", "from"} of a run that did not end, or nothing. `from` is the commit it began at,
+    """{"date", "parts", "from", "new_meanings"} of a run that did not end, or nothing. `from` is the commit it began at,
     when there was nothing uncommitted that going back to it would lose."""
     if not LEFT.is_file():
         return {}
@@ -74,14 +74,17 @@ def cut_short() -> str | None:
     """What to do about a run that did not end."""
     if not (found := left()):
         return None
-    on = f"go on with `tagbook tags {' '.join(f'--only {part}' for part in found['parts'])}`"
+    on = f"go on with `tagbook tags {' '.join(f'--only {part}' for part in found['parts'])}{' --new-meanings' if found.get('new_meanings') else ''}`"
     back = f", or go back with `git restore --source {found['from']} {' '.join(WRITTEN + RENAMED)}`" if found["from"] else ""
     return f"the last `tagbook tags` did not end. If none is running, {on}{back}"
 
 
-def run(only: list[str] | None = None, dry_run: bool = False, discover: list[str] | None = None) -> int:
+def run(only: list[str] | None = None, dry_run: bool = False, discover: list[str] | None = None,
+        new_meanings: bool = False) -> int:
     """`tagbook tags`"""
     parts = [part for part in PARTS if not only or part in only]
+    if new_meanings and (dry_run or "wiki" not in parts):
+        raise Wrong("--new-meanings goes with the part wiki, and without --dry-run")
     if discover is not None:
         if parts != ["taxonomy"]:
             raise Wrong("--discover goes with --only taxonomy")
@@ -109,7 +112,8 @@ def run(only: list[str] | None = None, dry_run: bool = False, discover: list[str
         todo, date = set(PARTS), dt.date.today().isoformat()
 
     def keep() -> None:
-        LEFT.write_text(json.dumps({"date": date, "parts": [part for part in PARTS if part in todo], "from": commit}),
+        LEFT.write_text(json.dumps({"date": date, "parts": [part for part in PARTS if part in todo], "from": commit,
+                                    "new_meanings": new_meanings}),
                         encoding="utf-8")
 
     BUILD.mkdir(exist_ok=True)
@@ -117,7 +121,7 @@ def run(only: list[str] | None = None, dry_run: bool = False, discover: list[str
     keep()
     for part in parts:
         print(f"{part}: {PARTS[part]} ...", file=sys.stderr, flush=True)
-        if subprocess.run([sys.executable, "-m", __spec__.name, part], cwd=ROOT, check=False).returncode:
+        if subprocess.run([sys.executable, "-m", __spec__.name, *(["--new-meanings"] if new_meanings else []), part], cwd=ROOT, check=False).returncode:
             if not before and differs("HEAD") == start:
                 LEFT.unlink()
                 raise Wrong(f"{part} was not read, and nothing was changed")
@@ -135,11 +139,11 @@ def run(only: list[str] | None = None, dry_run: bool = False, discover: list[str
     return 0
 
 
-def one(part: str, dry_run: bool = False) -> str:
+def one(part: str, dry_run: bool = False, new_meanings: bool = False) -> str:
     """Runs a part here, and gives its report."""
     if part == "wiki":
         from .page import read_wiki
-        return read_wiki()
+        return read_wiki(new_meanings)
     module = importlib.import_module(f".{part}", __package__)
     return (module.run(dry_run) if part in DRY else module.run()) or ""
 
@@ -147,7 +151,7 @@ def one(part: str, dry_run: bool = False) -> str:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")   # the console of Windows has another one
     try:
-        said = one(sys.argv[1])
+        said = one(sys.argv[-1], new_meanings="--new-meanings" in sys.argv)
     except (Wrong, httpx.HTTPError, OSError) as exc:
         sys.exit(f"error: {exc}")
     print(said)

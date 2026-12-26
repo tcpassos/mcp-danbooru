@@ -24,7 +24,7 @@ def reading(tmp_path, monkeypatch):
     def run(command, **how):
         if command[0] == "git":
             return real(command, **how)
-        part = command[-1]
+        part, repo.command = command[-1], command
         repo.ran.append(part)
         if part == repo.fails:
             return SimpleNamespace(returncode=1)
@@ -104,6 +104,14 @@ def test_a_part_that_fails_does_not_put_at_risk_what_was_there(reading, capsys):
 def test_a_new_index_asks_for_all_the_rest(reading, capsys):
     assert main(["tags", "--only", "index"]) == 0 and reading.date() is None
     assert "--only groups --only taxonomy" in capsys.readouterr().out
+
+
+def test_only_new_meanings_goes_to_the_part_that_reads_them(reading, capsys):
+    assert main(["tags", "--only", "wiki", "--new-meanings"]) == 0 and reading.command[-2:] == ["--new-meanings", "wiki"]
+    assert main(["tags", "--only", "index", "--new-meanings"]) == 1 and "goes with the part wiki" in capsys.readouterr().err
+    reading.git("restore", ".")
+    reading.fails = "related"
+    assert main(["tags", "--new-meanings"]) == 1 and "--only related --only wiki --new-meanings`" in capsys.readouterr().err
 
 
 def test_one_part_does_not_change_the_date(reading):

@@ -135,6 +135,6 @@ Show the owner the counts, the sheets and `git diff --stat`, and ask before comm
 The rules are in `tagbook/rules.toml`, whose top explains them: a tag goes down the list, and the first rule it meets lets it in or leaves it out. They decide what the Tagbook shows. The search tools of the MCP see every tag, whatever the rules say.
 
 1. Change the rule, or the list of words or groups it uses. Prefer one that says what the tags have in common to a list of tags. Do not loosen the ones about children.
-2. `uv run tagbook build --dry-run`. It takes seconds, changes nothing but its report, `build/tagbook.md`, and lists every tag that enters or leaves with the rule that decided it.
+2. `uv run tagbook build --dry-run`. It takes seconds, changes nothing but its report, `build/tagbook.md`, and lists every tag that enters or leaves with the rule that decided it. When it asks for the wiki, the rules now reach tags that nobody read about: `uv run tagbook tags --only wiki --new-meanings`, from a home connection, reads what those mean and leaves the others as they are. Then run it again.
 3. Look through the lists for what should not be there, and show the owner the counts with some examples.
 4. When the owner agrees, `uv run tagbook build` makes it so. Go on to step 2 for the tags that came in. A tag that left keeps its sentence, for when it comes back; its picture leaves the list at the next `draw`.
