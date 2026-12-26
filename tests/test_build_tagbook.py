@@ -167,8 +167,14 @@ def test_a_tag_is_judged_by_its_former_names_too(tree, monkeypatch):
     assert "smile" in tagbook.Safety(tree, meanings, close).lewd
 
 
-def test_what_is_sexual_is_not_suggested_beside_what_is_not(safety):
-    assert not safety.fit("smile", "sex") and safety.fit("sex", "bed") and safety.fit("smile", "blush")
+def test_what_is_sexual_can_be_suggested_beside_what_is_not(safety):
+    assert safety.fit("smile", "sex") and safety.fit("sex", "bed") and safety.fit("smile", "blush")
+
+
+def test_nothing_is_suggested_beside_a_child_and_nothing_lewd_beside_the_young(safety):
+    assert not safety.fit("child", "smile") and not safety.fit("smile", "child")
+    assert not safety.fit("school uniform", "sex") and not safety.fit("sex", "school uniform")
+    assert safety.fit("school uniform", "smile")
 
 
 def test_every_general_tag_is_in_the_page_or_left_out_for_a_reason(page):
