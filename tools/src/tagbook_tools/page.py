@@ -566,7 +566,7 @@ class Safety:
             return False
         if a in self.young and b in self.lewd or a in self.lewd and b in self.young:
             return False
-        return a in self.sexual or b not in self.sexual
+        return True
 
 
 # --------------------------------------------------------------------------- what goes with what
@@ -855,14 +855,12 @@ def one_sex(tags: Iterable[str], posts: sp.csr_matrix, column: dict[str, int]) -
     return found
 
 
-def together(page: Page, goes: dict[str, list[list[int]]], shared: dict[str, dict[str, int]],
-             safety: Safety) -> dict[str, list[str]]:
+def together(page: Page, goes: dict[str, list[list[int]]], shared: dict[str, dict[str, int]]) -> dict[str, list[str]]:
     """The pairs to be drawn in one picture: tag -> the ones after it in the alphabet. They are what the
-    page suggests, under [pairs] in pictures.toml, and nothing sexual."""
+    page suggests, under [pairs] in pictures.toml."""
     asked = tomllib.loads(PEOPLE.read_text(encoding="utf-8"))["pairs"]
     names = list(page.ids)
-    can = {tag for tag in names if page.groups[page.home[tag]]["group"] in asked["groups"]
-           and tag not in page.rules.sexual | safety.lewd}
+    can = {tag for tag in names if page.groups[page.home[tag]]["group"] in asked["groups"]}
     found = {tuple(sorted((tag, names[i]))) for tag in can for group in goes[tag] for i in group[1:]
              if names[i] in can and shared[tag][names[i]] >= asked["posts"]}
     by = defaultdict(list)
@@ -933,7 +931,7 @@ def build() -> tuple[Page, dict[str, str], dict[str, dict]]:
     matches = pairs.matches()
     goes = {tag: page.goes(tag, matches.get(tag, []), safety) for tag in page.ids}
     shared = {tag: {other: posts for other, posts, _ in found} for tag, found in matches.items()}
-    return page, files(page, pairs, goes, meanings), for_pictures(page, who, together(page, goes, shared, safety))
+    return page, files(page, pairs, goes, meanings), for_pictures(page, who, together(page, goes, shared))
 
 
 def digests() -> dict[str, str]:
