@@ -188,14 +188,14 @@ function stage() {
   const focus = kind => s.querySelector(kind)?.focus({preventScroll: true});
   s.replaceChildren(
     el('div', {className: 'view'}, el('div', {className: `scene ${t.mood ?? ''}`, ariaHidden: 'true'}, mate || art(one) ? pic(one, true, mate && joint(one, mate)) : Object.assign(label(one), {className: `none ${one.length > 19 ? 'long' : ''}`})),
-      barred.has('img-src') ? null : press({className: 'who', title: who().name, ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, icon(PERSON)), people(),
       mate || art(one) ? press({className: 'zoom', ariaExpanded: large, ariaLabel: T(large ? 'tag.shrink' : 'tag.enlarge'), onclick: () => { large = !large; stage(); focus('.zoom'); }}) : null),
     press({className: `slab pick ${on ? 'on' : ''}`, title: T(on ? 'tag.unpick' : 'tag.pick'), onclick: () => { pick(one, !on); focus('.pick'); }}, T(on ? 'tag.unpick' : 'tag.pick')),
     mates.length ? el('div', {className: 'joint', role: 'group', ariaLabel: T('tag.in_picture')}, el('span', {lang: 'en', textContent: one}), el('i', {textContent: '+'}),
       ...mates.map((x, i) => press({lang: 'en', ariaPressed: x === mate, onclick: () => { const at = s.querySelector('.joint').scrollTop; wish = x === mate ? null : x; stage(); s.querySelector('.joint').scrollTop = at; s.querySelectorAll('.joint button')[i].focus({preventScroll: true}); }}, x))) : '',
     el('div', {className: 'words'},
       el('div', {className: 'path'}, press({className: 'where', onclick: () => { asking++; leave(); quit(); show(where.of, where); }}, el('span', {lang: tongue(where.of), textContent: where.of.group}), ' › ', el('span', {lang: tongue(where), textContent: where.name})),
-        !mate && lent(one) ? el('span', {className: 'lender', textContent: lentBy(one).replace(/^./, x => x.toLocaleUpperCase(LANG))}) : null),
+        !mate && lent(one) ? el('span', {className: 'lender', textContent: lentBy(one).replace(/^./, x => x.toLocaleUpperCase(LANG))}) : null,
+        barred.has('img-src') ? null : press({className: 'who', title: who().name, ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, icon(PERSON)), people()),
       el('h1', {lang: 'en', tabIndex: -1}, one),
       t.lost ? el('div', {className: 'lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); })) : el('p', {className: 'about', lang: 'en', textContent: t.about}),
       t.goes ? past(t) : null),
@@ -214,13 +214,13 @@ function panels() {
 }
 // As many as the height has room for: the ones of two tags first, then the last added. The others are a number.
 let held;
-const holds = () => Math.max(0, Math.min(3, Math.floor(($('stage').querySelector('.view').clientHeight - 54) / 110)));
+const holds = () => Math.max(0, Math.min(3, Math.floor(($('stage').querySelector('.view').clientHeight - 38) / 110)));
 function beside() {
   const view = $('stage').querySelector('.view'), {rest, all} = panels(); held = holds();
   const some = new Set([...all].reverse().sort((a, b) => b.length - a.length).slice(0, held)), left = rest.filter(t => ![...some].flat().includes(t));
   view.querySelector('.beside')?.remove(); view.classList.toggle('shared', some.size > 0); if (!some.size) return;
-  view.append(el('div', {className: 'beside', role: 'group', ariaLabel: T('picked.label')}, left.length ? el('b', {title: listed(left), textContent: `+${number(left.length)}`}) : null,
-    ...all.filter(x => some.has(x)).map(([t, other]) => press({className: `panel ${TAGS[t].mood ?? TAGS[other]?.mood ?? ''}`, onclick: () => open(t, null, other)}, pic(t, false, other && joint(t, other)), label(other ? `${t} + ${other}` : t), other ? null : lentTo(t)))));
+  view.append(el('div', {className: 'beside', role: 'group', ariaLabel: T('picked.label')}, ...all.filter(x => some.has(x)).map(([t, other]) => press({className: `panel ${TAGS[t].mood ?? TAGS[other]?.mood ?? ''}`, onclick: () => open(t, null, other)}, pic(t, false, other && joint(t, other)), label(other ? `${t} + ${other}` : t), other ? null : lentTo(t))),
+    left.length ? el('b', {title: listed(left), textContent: `+${number(left.length)}`}) : null));
 }
 // `other`: the tag to show it with, when it comes from a panel of the two.
 function open(tag, tile, other) { const inside = $('stage').contains(document.activeElement); when([tag], () => { opened(tag, tile, other); if (inside) $('stage').querySelector('h1').focus({preventScroll: true}); }); }
