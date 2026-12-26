@@ -2,11 +2,10 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const k in props) k in e ? e[k] = props[k] : e.setAttribute(k, props[k]); e.append(...kids.filter(k => k != null)); return e; };
 const press = (props, ...kids) => el('button', {type: 'button', ...props}, ...kids);
 const icon = d => { const n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
-const LEFT = 'M15 5l-7 7 7 7', RIGHT = 'M9 5l7 7-7 7', DOWN = 'M6 9l6 6 6-6', CROSS = 'M6 6l12 12M18 6L6 18', LENS = 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3L20 20';
+const LEFT = 'M15 5l-7 7 7 7', RIGHT = 'M9 5l7 7-7 7', DOWN = 'M6 9l6 6 6-6', CROSS = 'M6 6l12 12M18 6L6 18', LENS = 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3L20 20', PLUS = 'M12 5v14M5 12h14', PERSON = 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20.5c.6-4 3.5-6 7.5-6s6.9 2 7.5 6';
 const say = text => { $('live').textContent = ''; requestAnimationFrame(() => { $('live').textContent = text; }); };
-const narrow = matchMedia('(max-width:779px)'), tight = matchMedia('(max-width:779px) and (max-height:520px) and (orientation:portrait)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const narrow = matchMedia('(max-width:779px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
 const EASE = 'cubic-bezier(.22,1,.36,1)';
-const first = text => text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
 // The longest word of a name sets how big it can be written in its frame.
 const label = tag => { const e = el('span', {lang: 'en'}, ...tag.split(/(?<=\w-)(?=\w)/).flatMap((x, i) => i ? [el('wbr'), x] : [x])); e.style.setProperty('--w', Math.max(5, ...tag.split(/ |(?<=\w-)(?=\w)/).map(x => x.length))); return e; };
 
@@ -55,7 +54,7 @@ if (!theirs) LANG = 'en';
 // What a table lacks is said in English.
 const TEXTS = {...english, ...theirs};
 const T = (key, what = {}) => (TEXTS[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => what[name]);
-const number = n => n.toLocaleString(LANG), plural = new Intl.PluralRules(LANG), form = n => n === 0 && TEXTS['tags.zero'] ? 'zero' : plural.select(n), many = n => T(TEXTS[`tags.${form(n)}`] ? `tags.${form(n)}` : 'tags.other', {n: number(n)});
+const number = n => n.toLocaleString(LANG), plural = new Intl.PluralRules(LANG), form = (key, n) => TEXTS[`${key}.zero`] && n === 0 ? 'zero' : plural.select(n), count = (key, n) => T(TEXTS[`${key}.${form(key, n)}`] ? `${key}.${form(key, n)}` : `${key}.other`, {n: number(n)});
 const listed = all => new Intl.ListFormat(LANG).format(all);
 document.documentElement.lang = LANG;
 for (const e of document.querySelectorAll('[data-text]')) e.textContent = T(e.dataset.text);
@@ -100,13 +99,13 @@ function learnt(tag) {
 }
 // Goes on once what these tags mean is here, or without it when it takes long: it comes in later. Only the last thing asked for counts.
 let asking = 0;
-function when(tags, go) {
+function when(tags, go, late = () => { if (tags.includes(one)) fresh(); }) {
   const mine = ++asking; if (tags.every(learnt)) return go();
   for (const t of tags) TAGS[t].lost = false;
   let gone = false; const on = () => { if (!gone && mine === asking) { gone = true; go(); } }, soon = setTimeout(on, 250);
   Promise.allSettled(tags.map(learn)).then(() => {
     clearTimeout(soon); for (const t of tags) TAGS[t].lost = !learnt(t);
-    if (!gone) on(); else if (tags.includes(one) || tags.includes(two)) fresh();
+    if (!gone) on(); else late();
   });
 }
 // Draws the open tag again without taking the focus from who is in it.
@@ -114,10 +113,9 @@ function fresh() { const kept = $('stage').contains(document.activeElement); sta
 // A tag shows the person in view; while that person has no picture of it, the first who has one lends it, in grey, someone of the same sex before the others. A picture of nobody is everyone's.
 const shows = (p, tag) => barred.has('img-src') ? null : p.art?.[tag] ?? LOOKS.anyone?.[tag], owner = tag => shows(who(), tag) ? who() : [true, false].map(same => PEOPLE.find(p => (p.tags[0] === who().tags[0]) === same && shows(p, tag))).find(Boolean);
 const art = tag => { const p = owner(tag); return p ? shows(p, tag) : null; }, lent = tag => { const p = owner(tag); return p && p !== who() ? p : null; };
-// Whose picture it is, said once when one person lends all of them, and by tag when not.
-const lenders = tags => new Set(tags.map(lent)).size === 1 ? [T(`person.${lent(tags[0]).id}.${tags.length > 1 ? 'pictures' : 'picture'}`).replace(/^./, x => x.toLocaleUpperCase(LANG))]
-  : tags.filter(lent).flatMap((t, i) => [i ? ', ' : '', el('span', {lang: 'en', textContent: t}), `: ${T(`person.${lent(t).id}.picture`)}`]);
-const lentTo = tag => lent(tag) ? el('i', {className: 'hid', textContent: `, ${T(`person.${lent(tag).id}.picture`)}`}) : null;
+const lentBy = tag => T(`person.${lent(tag).id}.picture`), lentTo = tag => lent(tag) ? el('i', {className: 'hid', textContent: `, ${lentBy(tag)}`}) : null;
+// The picture of two tags together, kept under both names in order; only the person in view shows it.
+const joint = (a, b) => shows(who(), [a, b].sort().join(', '));
 const file = (a, big) => `${DATA}${a.whose}/${big ? '' : 'small/'}${a.file[0]}/${a.file}.avif`, got = new Set();
 const fetched = src => got.has(src) ? null : new Promise((ok, no) => { const i = new Image(); i.onload = () => { got.add(src); ok(); }; i.onerror = no; i.src = src; });
 const from = img => file(img.art, img.big), fill = img => { img.src = from(img); };
@@ -127,7 +125,7 @@ const near = new IntersectionObserver(list => {
   const come = list.filter(x => x.isIntersecting).map(x => x.target), tall = come.map(img => { const name = img.nextElementSibling; return name?.tagName === 'SPAN' && !img.matches('.t') && name.offsetHeight > Math.max(34, img.parentElement.clientHeight / 4) ? name.offsetHeight : 0; });
   come.forEach((img, i) => { near.unobserve(img); if (tall[i]) img.style.height = `calc(100% - ${tall[i]}px)`; put(img); });
 }, {rootMargin: '500px'});
-const pic = (tag, big) => { const i = el('img', {alt: '', decoding: 'async', draggable: false}); i.art = art(tag); i.big = big; i.classList.toggle('loan', !!lent(tag)); if (i.art.side) i.classList.add(...i.art.side.split(' ')); near.observe(i); return i; };
+const pic = (tag, big, other) => { const i = el('img', {alt: '', decoding: 'async', draggable: false}); i.art = other ?? art(tag); i.big = big; i.classList.toggle('loan', !other && !!lent(tag)); if (i.art.side) i.classList.add(...i.art.side.split(' ')); near.observe(i); return i; };
 
 /* ---- a change of view shows at once and fades in, so that nothing pressed meanwhile is lost ---- */
 function swap(change) {
@@ -152,19 +150,24 @@ const DRAWN = PEOPLE.filter(p => Object.keys(p.art ?? {}).length);   // nobody e
 let asked = null;
 const who = () => asked ?? DRAWN[0], words = p => [...p.tags, p.text].filter(Boolean).join(', ');
 function person(p) {
-  const old = asked, sheet = group, left = row()?.scrollLeft; asked = p === asked ? null : p; const y = scrollY;
-  // the sheet changes height with who has pictures: the first tile in view stays where it is
-  const tiles = () => [...document.querySelectorAll('#sheet .tile')], n = tiles().findIndex(t => t.getBoundingClientRect().top >= shade()), at = n < 0 ? 0 : tiles()[n].getBoundingClientRect().top;
-  group = null; show(sheet, null, y); stage(); if (y && n >= 0) scrollTo({top: scrollY + tiles()[n].getBoundingClientRect().top - at, behavior: 'instant'}); if (left) row().scrollLeft = left; tray();
-  const gone = one && lent(one) ? `; ${T(`person.${lent(one).id}.picture`)}` : '';
+  const old = asked, sheet = group; asked = p === asked ? null : p;
+  if (group.flow) redraw(true);
+  else {
+    // the sheet changes height with who has pictures: the first tile in view stays where it is
+    const y = scrollY, tiles = () => [...document.querySelectorAll('#sheet .tile')], n = tiles().findIndex(t => t.getBoundingClientRect().top >= shade()), at = n < 0 ? 0 : tiles()[n].getBoundingClientRect().top;
+    group = null; show(sheet, null, y); stage(); if (y && n >= 0) scrollTo({top: scrollY + tiles()[n].getBoundingClientRect().top - at, behavior: 'instant'}); tray();
+  }
+  const gone = one && lent(one) ? `; ${lentBy(one)}` : '';
   say(T(asked ? 'picked.added' : 'picked.taken', {what: (asked ?? old).name}) + gone);
 }
-function ask(on) { const b = $('stage').querySelector('.who'), l = $('people'); if (l.hidden === !on) return; if (on) stack(false); l.hidden = !on; b.setAttribute('aria-expanded', on); if (on) (l.querySelector('[aria-pressed=true]') ?? l.querySelector('.shown')).focus({preventScroll: true}); }
+function ask(on) { const b = $('stage').querySelector('.who'), l = $('people'); if (l.hidden === !on) return; l.hidden = !on; b.setAttribute('aria-expanded', on); if (on) (l.querySelector('[aria-pressed=true]') ?? l.querySelector('.shown')).focus({preventScroll: true}); }
 const people = () => el('div', {className: 'people', id: 'people', hidden: true}, ...[['1girl', T('person.woman')], ['1boy', T('person.man')]].map(([sex, name]) => [name, DRAWN.filter(p => p.tags[0] === sex)]).filter(([, some]) => some.length).map(([name, some]) =>
   el('div', {role: 'group', ariaLabel: name}, el('b', {ariaHidden: 'true', textContent: name}), ...some.map(p => press({className: p === who() ? 'shown' : '', ariaPressed: p === asked, onclick: () => { person(p); $('stage').querySelector('.who').focus({preventScroll: true}); }}, p.age)))));
 
-/* ---- the open tag, alone or with another ---- */
-let group, here, sent, one = (HOME.sections.flatMap(s => s.tags).find(t => art(t[0])) ?? HOME.sections.find(s => s.tags.length).tags[0])[0], two = null, part = null, wish = null, trail = [], more = false, added = [];
+/* ---- the open tag, alone or drawn together with one of the scene ---- */
+let group, here, sent, one = (HOME.sections.flatMap(s => s.tags).find(t => art(t[0])) ?? HOME.sections.find(s => s.tags.length).tags[0])[0];
+// `mate`: the tag of the scene that the picture has too. `wish`: the one asked for, or null for none. On a phone the tag opens in a panel, which `shut` hides and `large` makes tall.
+let mate, wish, shut = true, large = false;
 const picked = [];
 const has = t => picked.includes(t);
 const month = day => new Date(`${day}T12:00`).toLocaleDateString(LANG, {month: 'long', year: 'numeric'});
@@ -175,78 +178,114 @@ function past(t) {
   return said.length ? el('div', {className: 'past'}, ...said) : null;
 }
 function stage() {
-  const t = TAGS[one], b = two && TAGS[two], both = [one, two].filter(Boolean), on = both.every(has), parts = Object.entries(t.goes ?? {});
-  const where = group?.sections.find(s => s.of && s.tags.some(x => x[0] === one)) ?? t.where, own = parts.findIndex(([p]) => p === where.of.group); if (own > 0) parts.unshift(...parts.splice(own, 1));
-  // The group pressed last stays while a tag has it.
-  if (!t.goes?.[part] || !two && part !== wish) part = t.goes?.[wish] ? wish : parts[0]?.[0];
-  const half = (tag, side) => el('div', {className: `half ${side} ${TAGS[tag].mood ?? ''}`}, art(tag) ? pic(tag, true) : Object.assign(label(tag), {className: `none ${tag.length > 19 ? 'long' : ''}`}));
-  const last = trail.at(-1);
-  // On a phone the matches wait behind their title, so that the sheet keeps its room.
-  const shown = !narrow.matches || more, folds = () => press({ariaExpanded: more, onclick: e => {
-    // What is above the title shrinks: where the tag scrolls with the page, the title stays where it was pressed.
-    const y = e.currentTarget.getBoundingClientRect().top; more = !more; stage(); const b = $('stage').querySelector('h2 button');
-    if (getComputedStyle($('stage')).position !== 'sticky') scrollBy({top: b.getBoundingClientRect().top - y, behavior: 'instant'}); b.focus({preventScroll: true}); }}, T('tag.matches'), icon(DOWN));
-  // A short frame has no room for more than that either.
-  const slim = tight.matches || narrow.matches && more && parts.length, goes = t.goes?.[part] ?? [], all = goes.length;
+  const t = TAGS[one], on = has(one), s = $('stage'), where = group.sections.find(s => s.of && s.tags.some(x => x[0] === one)) ?? t.where;
+  // The tags of the scene it has a picture with, the last one added first: that is the one shown, until another or none is asked for.
+  const mates = picked.filter(x => x !== one && joint(one, x)).reverse(); if (wish && !mates.includes(wish)) wish = undefined;
+  mate = wish === undefined ? mates[0] : wish;
   // The picture comes in only when it changes.
-  const key = [one, two, who().name].join(), same = $('stage').dataset.key === key; $('stage').dataset.key = key;
-  // With the matches open a phone draws only what has a picture, beside the names.
-  const shots = slim ? both.filter(art) : both;
-  $('stage').className = `${shots.length > 1 ? 'pair' : ''} ${slim ? shots.length ? 'slim' : 'slim bare' : ''} ${same ? 'same' : ''}`;
-  $('stage').replaceChildren(
-    el('div', {className: 'view'}, el('div', {className: 'scene', ariaHidden: 'true'}, ...shots.map((x, i) => half(x, 'ab'[i]))),
-      barred.has('img-src') ? null : press({className: 'who', ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, who().name, icon(DOWN)), people()),
+  const key = [one, mate, who().name].join(), same = s.dataset.key === key; s.dataset.key = key;
+  s.className = `${same ? 'same' : ''} ${shut ? 'shut' : ''} ${large ? 'large' : ''}`;
+  const focus = kind => s.querySelector(kind)?.focus({preventScroll: true});
+  s.replaceChildren(
+    el('div', {className: 'view'}, el('div', {className: `scene ${t.mood ?? ''}`, ariaHidden: 'true'}, mate || art(one) ? pic(one, true, mate && joint(one, mate)) : Object.assign(label(one), {className: `none ${one.length > 19 ? 'long' : ''}`})),
+      barred.has('img-src') ? null : press({className: 'who', title: who().name, ariaExpanded: false, ariaLabel: T('person.whose', {name: who().name}), onclick: () => ask($('people').hidden)}, icon(PERSON)), people(),
+      mate || art(one) ? press({className: 'zoom', ariaExpanded: large, ariaLabel: T(large ? 'tag.shrink' : 'tag.enlarge'), onclick: () => { large = !large; stage(); focus('.zoom'); }}) : null),
+    press({className: `slab pick ${on ? 'on' : ''}`, title: T(on ? 'tag.unpick' : 'tag.pick'), onclick: () => { pick(one, !on); focus('.pick'); }}, T(on ? 'tag.unpick' : 'tag.pick')),
+    mates.length ? el('div', {className: 'joint', role: 'group', ariaLabel: T('tag.in_picture')}, el('span', {lang: 'en', textContent: one}), el('i', {textContent: '+'}),
+      ...mates.map((x, i) => press({lang: 'en', ariaPressed: x === mate, onclick: () => { const at = s.querySelector('.joint').scrollTop; wish = x === mate ? null : x; stage(); s.querySelector('.joint').scrollTop = at; s.querySelectorAll('.joint button')[i].focus({preventScroll: true}); }}, x))) : '',
     el('div', {className: 'words'},
-      el('div', {className: 'path'}, last ? press({className: 'back', ariaLabel: T('tag.back', {tags: listed(last)}), onclick: back}, icon(LEFT), el('span', {lang: 'en', textContent: last.join(' + ')})) : null,
-        press({className: 'where', onclick: () => { leave(); quit(); show(where.of, where); }}, el('span', {lang: tongue(where.of), textContent: where.of.group}), ' › ', el('span', {lang: tongue(where), textContent: where.name})),
-        !both.some(lent) ? null : el('span', {className: 'lender'}, ...lenders(both))),
-      el('h1', {lang: 'en', tabIndex: -1}, ...(b ? [press({onclick: () => step(one)}, one), el('i', {textContent: '+'}), press({onclick: () => step(two)}, two)] : [one])),
-      press({className: `slab pick ${on ? 'on' : ''}`, onclick: () => { pick(both, !on, b); $('stage').querySelector('.pick').focus({preventScroll: true}); }}, T(on ? 'tag.unpick' : b ? 'tag.pick_both' : 'tag.pick')),
-      el('div', {className: 'about', lang: 'en'}, ...(slim && more ? [b] : [t, b]).filter(x => x?.about).map(x => el('p', {textContent: b ? first(x.about) : x.about}))),
-      b || slim && more || !(t.goes || t.lost) ? null : past(t)),
-    ...t.lost ? [el('div', {className: 'mates lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); }))]
-    : !t.goes ? [el('div', {className: 'mates wait', ariaBusy: 'true'}, el('h2', {textContent: T('tag.matches')}))] : parts.length ? [el('div', {className: 'mates'}, el('h2', {}, narrow.matches ? folds() : T('tag.matches')), ...!shown ? [] : [
-      el('div', {className: 'parts', role: 'group', ariaLabel: T('tag.matches')}, ...parts.map(([p]) => press({lang: tongue(TREE.find(g => g.group === p)), ariaPressed: p === part, onclick: () => { part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); }}, p)), press({className: 'rest', ariaHasPopup: 'dialog', onclick: () => groups(new Map(parts.map(([p, tags]) => [p, tags.length])))})),
-      press({className: 'turn', ariaLabel: T('tag.previous'), onclick: () => turn(-1)}, icon(LEFT)), press({className: 'turn', ariaLabel: T('tag.next'), onclick: () => turn(1)}, icon(RIGHT)),
-      el('ul', {onscroll: ends, className: goes.some(art) ? !narrow.matches ? '' : all > 6 ? 'duo' : 'whole' : all > (narrow.matches ? 6 : 12) ? 'low' : 'low whole'}, ...goes.map((x, i) => el('li', {}, press({tabIndex: x === two || !t.goes[part].includes(two) && !i ? 0 : -1, className: `${TAGS[x].mood ?? ''} ${art(x) ? '' : 'text'} ${has(x) ? 'on' : ''}`, ariaPressed: x === two, onclick: () => pair(x)}, art(x) ? pic(x) : null, label(x), lentTo(x), has(x) ? el('i', {className: 'say', textContent: T('picked.mark')}) : null))))])] : []);
-  fold(); ends(); measure();
-}
-// The others open in a sheet of their own, under their areas as in the menu.
-// Pressed outside the sheet it closes, not when a press only ends there.
-let pressed; const mates = el('dialog', {id: 'groups', ariaLabel: T('tag.match_groups'), onpointerdown: e => { pressed = e.target; }, onclick: e => { if (e.target === mates && pressed === mates) mates.close(); }}); document.body.append(mates);
-// `counts`: how many tags of each group go with the open one.
-function groups(counts) {
-  const choose = p => { mates.close(); part = wish = p; two = null; stage(); $('stage').querySelector('.parts [aria-pressed=true]').focus({preventScroll: true}); };
-  mates.replaceChildren(el('div', {className: 'head'}, el('h2', {}, T('tag.matches')), press({ariaLabel: T('page.close'), onclick: () => mates.close()}, icon(CROSS))),
-    el('div', {className: 'all'}, ...AREAS.map(a => [a, a.groups.filter(g => counts.has(g.group))]).filter(([, gs]) => gs.length).sort(([a], [b]) => b.lone - a.lone).map(([a, gs]) => el('section', a.lone ? {} : {'aria-labelledby': `mates-${a.at}`},
-      a.lone ? null : el('h3', {id: `mates-${a.at}`, lang: 'en', textContent: a.name}), el('div', {}, ...gs.map(g => press({lang: tongue(g), ariaPressed: g.group === part, onclick: () => choose(g.group)}, el('span', {textContent: g.group}), ' ', el('i', {textContent: counts.get(g.group)}))))))));
-  mates.showModal(); const b = mates.querySelector('[aria-pressed=true]'); b.focus({preventScroll: true}); b.scrollIntoView({block: 'nearest'});
-}
-// The groups that go in one row stay in sight, the open one among them; the others wait behind a button.
-function fold() {
-  const box = $('stage').querySelector('.parts'); if (!box) return; const rest = box.lastChild, all = [...box.children].slice(0, -1), top = () => box.firstChild.offsetTop;
-  for (const b of all) b.hidden = false; rest.hidden = true; if (all.at(-1).offsetTop === top()) return;
-  rest.hidden = false; const open = all.find(b => b.ariaPressed === 'true');
-  for (const b of all.toReversed()) { rest.textContent = T('group.more', {n: all.filter(b => b.hidden).length || 1}); if (rest.offsetTop === top()) break; if (b !== open) b.hidden = true; }
-}
-// The matches turn a full row at a time.
-const row = () => $('stage').querySelector('.mates ul');
-function ends() { const r = row(), [a, b] = $('stage').querySelectorAll('.turn'); if (!b) return; const all = r.scrollWidth - r.clientWidth; a.hidden = b.hidden = all < 4; a.ariaDisabled = r.scrollLeft < 4; b.ariaDisabled = r.scrollLeft > all - 4; }
-function turn(d) { row().scrollBy({left: d * (row().clientWidth + 6), behavior: still.matches ? 'auto' : 'smooth'}); }
-function pair(x) { when([x], () => paired(x)); }
-function paired(x) {
-  const left = row().scrollLeft, i = TAGS[one].goes[part]?.indexOf(x) ?? -1; if (i < 0) return; two = two === x ? null : x; stage(); row().scrollLeft = left;
-  row().querySelectorAll('button')[i]?.focus({preventScroll: true}); say(two ? T('tag.pair', {one, two}) : one);
+      el('div', {className: 'path'}, press({className: 'where', onclick: () => { asking++; leave(); quit(); show(where.of, where); }}, el('span', {lang: tongue(where.of), textContent: where.of.group}), ' › ', el('span', {lang: tongue(where), textContent: where.name})),
+        !mate && lent(one) ? el('span', {className: 'lender', textContent: lentBy(one).replace(/^./, x => x.toLocaleUpperCase(LANG))}) : null),
+      el('h1', {lang: 'en', tabIndex: -1}, one),
+      t.lost ? el('div', {className: 'lost'}, el('p', {textContent: T('tag.failed')}), again(() => { when([one], stage); stage(); })) : el('p', {className: 'about', lang: 'en', textContent: t.about}),
+      t.goes ? past(t) : null),
+    press({className: 'close', ariaLabel: T('page.close'), onclick: () => { shut = true; large = false; stage(); [...$('sheet').querySelectorAll('.tile')].find(b => b.tag === one)?.focus({preventScroll: true}); }}, icon(CROSS)));
+  framed(); measure();
 }
 function open(tag, tile) { when([tag], () => opened(tag, tile)); }
 function opened(tag, tile) {
-  const y = tile?.getBoundingClientRect().top; document.body.classList.remove('seek'); one = tag; two = null; trail = []; more = false; stage(); marks(); say(tag);
+  // The second press of a double one on the button that has just brought these tiles.
+  if (group.flow && performance.now() - flow.since < 350) return;
+  const y = tile?.getBoundingClientRect().top; document.body.classList.remove('seek'); one = tag; wish = undefined; shut = false; stage(); marks();
+  const by = askers(tag), l = $('picked'); say([mate ? `${tag} + ${mate}` : tag, by.length ? T('scene.goes_with', {tags: listed(by)}) : ''].filter(Boolean).join(', '));
+  // One of the tags that ask for it is in sight in the scene.
+  const all = [...l.children].filter(li => by.includes(li.tag)); if (all.length && !all.some(li => li.offsetLeft >= l.scrollLeft && li.offsetLeft + li.offsetWidth <= l.scrollLeft + l.clientWidth)) l.scrollLeft = all[0].offsetLeft - 24;
   // The tile pressed stays where it was, in sight below the open tag.
   if (tile) { scrollBy(0, tile.getBoundingClientRect().top - y); tile.scrollIntoView({block: 'nearest'}); }
 }
-// From a pair to one of its tags alone, and back.
-function step(tag) { asking++; trail.push([one, two]); one = tag; two = null; stage(); marks(); $('stage').scrollTop = 0; $('stage').querySelector('h1').focus({preventScroll: true}); say(tag); }
-function back() { [one, two] = trail.pop(); asking++; if (!TAGS[one].goes?.[part]?.includes(two)) part = Object.entries(TAGS[one].goes ?? {}).find(x => x[1].includes(two))?.[0]; stage(); marks(); $('stage').scrollTop = 0; $('stage').querySelector('h1').focus({preventScroll: true}); }
+
+/* ---- what goes with the scene: a sheet of its own, with a row for each group ---- */
+// `from`: the group it was opened from. `order`: the groups, which keep their places while the scene is the same or changes from here. `kept`: the tags of the rows from which one was added. `wide`: the rows shown whole. `all`: whether every group is shown.
+const FIRST = 10, flow = {from: null, scene: '', order: [], kept: {}, wide: new Set(), all: false, rows: [], since: 0, pushed: false};
+// One of each kind first: the first row has pants, not pants in three colours.
+function varied(tags) { const kinds = new Set(), first = [], rest = []; for (const t of tags) { const kind = t.split(' ').at(-1); (kinds.has(kind) ? rest : first).push(t); kinds.add(kind); } return [...first, ...rest]; }
+// By group, first what goes with most of the scene, then what goes with it best; names without a picture last.
+function suits() {
+  const sum = new Map();
+  for (const t of picked) for (const [g, tags] of Object.entries(TAGS[t].goes ?? {})) tags.forEach((x, i) => {
+    if (has(x)) return; if (!sum.has(g)) sum.set(g, new Map()); const n = sum.get(g).get(x) ?? [0, 0]; sum.get(g).set(x, [n[0] + 1, n[1] + 1 / (i + 3)]);
+  });
+  return new Map([...sum].map(([g, tags]) => { const all = varied([...tags].sort(([, a], [, b]) => b[0] - a[0] || b[1] - a[1]).map(([x]) => x)); return [g, [...all.filter(art), ...all.filter(x => !art(x))]]; }));
+}
+// The strongest groups first: those the scene has a tag of come after the others, and those outside the wiki at the end.
+function ranked(found) {
+  const own = new Set(TREE.filter(g => g.own).map(g => g.group)), used = new Set(picked.map(t => TREE[HOMES[TAGS[t].id]]?.group));
+  const worth = g => found.get(g).slice(0, 12).filter(art).reduce((n, x) => n + picked.filter(t => TAGS[t].goes?.[g]?.includes(x)).length, 0) - (own.has(g) ? 2e4 : used.has(g) ? 1e4 : 0);
+  return [...found.keys()].map(g => [g, worth(g)]).sort((a, b) => b[1] - a[1]).map(([g]) => g);
+}
+// Opens the sheet, or draws it again when the scene changes: `at` is the row the change came from, which keeps its tags, and the page stays where it was.
+function relate(at, y) {
+  if (!picked.length) return unrelate();
+  if (at === undefined) flow.since = performance.now();
+  when([...new Set([...picked, one])], () => related(at, y), () => { if (group.flow) related(null); });
+}
+function related(at, y) {
+  const found = suits(), now = picked.join(), again = group.flow && y === undefined;
+  if (!flow.order.length || !again && now !== flow.scene) Object.assign(flow, {order: ranked(found), kept: {}, wide: new Set(), all: false});
+  flow.scene = now; if (at) flow.kept[at] ??= group.sections.find(s => s.name === at)?.tags.map(x => x[0]);
+  for (const [g, tags] of Object.entries(flow.kept)) if (tags) found.set(g, tags);
+  flow.order.push(...[...found.keys()].filter(g => !flow.order.includes(g)));
+  flow.rows = flow.order.filter(g => found.get(g)?.length).map(g => ({name: g, own: TREE.find(x => x.group === g).own, level: 0, tags: found.get(g).map(x => [x, 0])}));
+  if (!group.flow) {
+    if (!before?.flow) flow.from = before ?? group;
+    quit();
+    // In a chat Back is the chat's.
+    if (!flow.pushed && !chat) try { history.scrollRestoration = 'manual'; history.pushState(null, '', location.href); flow.pushed = true; } catch { /* a page that may not change its address */ }
+  }
+  redraw(again, y);
+}
+// The same sheet with other rows: what was in sight and what had the focus stay so.
+function redraw(again, y) {
+  const rows = () => [...$('sheet').children].filter(e => e.of), keys = e => [...e.querySelectorAll('.tile')].map(b => b.tag).join(), was = new Map(rows().map(e => [e.of.name, keys(e)]));
+  const mark = again && rows().find(e => e.getBoundingClientRect().bottom > shade() + 40), top = mark && mark.getBoundingClientRect().top;
+  const active = document.activeElement, focus = active.closest('.tile')?.tag, corner = active.matches('.pick'), off = [...$('picked').querySelectorAll('.off')].indexOf(active);
+  show({group: T('scene.suits'), own: true, flow: true, sections: flow.rows.slice(0, flow.all ? undefined : FIRST)}, null, y ?? (again ? scrollY : 0));
+  const rest = flow.all ? 0 : flow.rows.length - FIRST; if (rest > 0) $('sheet').append(press({className: 'groups', onclick: () => { flow.all = true; redraw(true); }}, count('scene.groups', rest), icon(DOWN)));
+  const same = mark && rows().find(e => e.of.name === mark.of.name); if (same) scrollBy({top: same.getBoundingClientRect().top - top, behavior: 'instant'});
+  for (const i of $('sheet').querySelectorAll('img:not([src])')) if (got.has(from(i))) { near.unobserve(i); fill(i); }
+  if (!still.matches) for (const e of rows()) if (!again || was.get(e.of.name) !== keys(e)) e.animate({opacity: [.25, 1]}, {duration: 200, easing: EASE});
+  stage(); marks(); tray();
+  const back = focus ? [...$('sheet').querySelectorAll('.tile')].find(b => b.tag === focus) : corner ? $('stage').querySelector('.pick') : off >= 0 ? $('picked').querySelectorAll('.off')[off] : null; back?.focus({preventScroll: true});
+}
+// Back to the group it was opened from, by the way of the browser's Back when it is one step of it.
+function unrelate() { if (flow.pushed) history.back(); else left(); }
+function left() {
+  const g = flow.from, last = picked.at(-1); asking++; shut = true;
+  swap(() => { show(g, null, g.y); if (g.sections.some(s => s.tags.some(t => t[0] === last))) one = last; stage(); marks(); tray(); if (document.activeElement === document.body) (narrow.matches ? $('menu') : $('stage').querySelector('.pick')).focus({preventScroll: true}); });
+}
+// As many tiles as go in one row, and the others when asked.
+const fit = () => { const n = narrow.matches ? 3 : Math.floor(($('sheet').clientWidth + 7) / 135); return n < 3 ? 4 : n; };
+function shelf(e, s, tile) {
+  const n = fit(), name = e.firstChild, all = flow.wide.has(s.name), rest = s.tags.length - n; $('sheet').style.setProperty('--n', n); e.classList.toggle('short', s.tags.length < 3);
+  const text = all ? T('group.less') : T('group.more', {n: number(rest)}), turn = () => {
+    flow.wide[all ? 'delete' : 'add'](s.name); shelf(e, s, tile); marks();
+    if (all && name.getBoundingClientRect().top < shade()) scrollBy({top: name.getBoundingClientRect().top - shade(), behavior: 'instant'});
+    e.querySelector('.more').focus({preventScroll: true}); };
+  e.replaceChildren(name, ...rest > 0 ? [press({className: 'more', ariaExpanded: all, ariaLabel: `${text}, ${s.name}`, onclick: turn}, text, icon(DOWN))] : [], el('div', {className: 'tiles'}, ...s.tags.slice(0, all ? undefined : n).map(tile)));
+}
+// The tags of the scene that go with this one, which is open or pointed at: the others go dim.
+const askers = x => group.flow && !has(x) ? picked.filter(t => Object.values(TAGS[t].goes ?? {}).some(tags => tags.includes(x))) : [];
+function lit(x) { const by = askers(x); for (const li of $('picked').children) li.classList.toggle('dim', by.length > 0 && !!li.tag && ![...by, one, mate].includes(li.tag)); }
 
 /* ---- the sheet of a group ---- */
 function marks() {
@@ -276,7 +315,7 @@ function bring(enough) {
 }
 const whole = () => { if (coming.length) bring(() => false); };
 function show(to, section, y) {
-  index(false); atlas(false); leave(); went(to);
+  index(false); atlas(false); leave(); went(to); document.documentElement.classList.toggle('related', !!to.flow);
   if (to !== group) {
     group = to; coming = [];
     const all = [...new Set(to.sections.flatMap(s => s.tags.map(t => t[0])))].filter(art).sort((a, b) => TAGS[b].posts - TAGS[a].posts), star = new Set(to.own ? [] : all.slice(0, Math.ceil(all.length / 14)));
@@ -286,16 +325,22 @@ function show(to, section, y) {
       coming.push(() => { $('sheet').append(e); return 4; });
       for (const tags of grids(s.tags)) {
         const few = to.own && !to.places && s.tags.length === 9, box = el('div', {className: `tiles ${few ? 'few' : ''} ${tags.low ? 'names' : ''}`});
+        // Among the suggestions a tile shows the tag as it goes in the scene, with the last one it has a picture with.
+        const beside = t => to.flow && picked.filter(x => x !== t).map(x => joint(t, x)).findLast(Boolean) || null;
         const tile = ([t, deep], n) => { const img = art(t), big = img && !tags.low && (!deep && tags[n + 1]?.[1] || star.has(t));
-          return Object.assign(press({className: `tile ${TAGS[t].mood ?? ''} ${img ? '' : 'text'} ${big ? 'big' : ''}`, tabIndex: -1, onpointerenter: () => learn(t).catch(() => {}), onclick: e => e.detail || t !== one || two ? open(t, e.currentTarget) : $('stage').querySelector('.pick').focus()}, img ? pic(t, big || few) : null, label(t), lentTo(t)), {tag: t}); };
+          const b = Object.assign(press({className: `tile ${TAGS[t].mood ?? ''} ${img ? '' : 'text'}`, tabIndex: -1, onpointerenter: e => { learn(t).catch(() => {}); if (e.pointerType === 'mouse') lit(t); }, onpointerleave: () => lit(one), ondblclick: () => { if (!has(t)) into(t, s.name); }, onclick: e => e.detail || t !== one ? open(t, e.currentTarget) : $('stage').querySelector('.pick').focus()}, img ? pic(t, big || few, beside(t)) : null, label(t), lentTo(t)), {tag: t});
+          // For a mouse only: on the keyboard the open tag has the same button.
+          return el('div', {className: `cell ${big ? 'big' : ''}`}, b, el('i', {className: 'plus', ariaHidden: 'true', onclick: () => into(t, s.name)}, icon(PLUS))); };
+        if (to.flow) { coming.push(() => { shelf(e, s, tile); return 6; }); continue; }
         if (to.places) coming.push(() => { e.append(some(box, tags, 120, tile)); return box.children.length; });
         else for (let at = 0; at < tags.length; at += 300) coming.push(() => { const part = tags.slice(at, at + 300); box.append(...part.map((x, i) => tile(x, at + i))); if (!at) e.append(box); return part.length; });
       }
     }
     bring(n => n >= 300);
     if (to.places?.length) $('sheet').prepend(el('section', {className: 'places'}, el('h2', {textContent: T('search.places')}), some(el('div', {className: 'list'}), to.places, 9, ([g, s]) => press({onclick: () => { if (s) visit(g, s); else pass(g); $('menu').focus({preventScroll: true}); }}, el('span', {lang: tongue(g), textContent: g.group}), s ? ' › ' : null, s ? el('span', {lang: tongue(s), textContent: s.name}) : null))));
-    if (!to.sections.length && !to.places?.length && !to.waiting) $('sheet').append(el('p', {className: 'empty'}, ...T('search.none', {text: '\n'}).split('\n').flatMap((x, i) => i ? [el('b', {textContent: `“${$('find').value.trim()}”`}), x] : [x])), lost ? el('div', {className: 'empty'}, el('p', {textContent: T('search.failed')}), again(ready)) : '');
-    $('menu').replaceChildren(el('span', {lang: tongue(to), textContent: to.group}), icon(DOWN));
+    if (to.flow && !to.sections.length) { const lost = picked.some(t => TAGS[t].lost), here = picked.every(t => TAGS[t].goes); $('sheet').append(el('p', {className: 'empty', textContent: lost ? T('tag.failed') : here ? T('scene.none') : T('page.loading')}), lost ? again(() => relate(null)) : ''); }
+    else if (!to.sections.length && !to.places?.length && !to.waiting) $('sheet').append(el('p', {className: 'empty'}, ...T('search.none', {text: '\n'}).split('\n').flatMap((x, i) => i ? [el('b', {textContent: `“${$('find').value.trim()}”`}), x] : [x])), lost ? el('div', {className: 'empty'}, el('p', {textContent: T('search.failed')}), again(ready)) : '');
+    const g = to.flow ? flow.from : to; $('menu').replaceChildren(el('span', {lang: tongue(g), textContent: g.group}), icon(DOWN)); $('suits').ariaCurrent = !!to.flow;
     marks();
   }
   if (y) whole(); group.left = false; here = sent = null; if (section) reach(section); else scrollTo(0, y ?? 0); spy();
@@ -305,17 +350,18 @@ function visit(g, s) {
   index(false); atlas(false); if (g === group) { asking++; return reach(s, true); }
   const tags = g.sections.slice(g.sections.indexOf(s)).flatMap(x => x.tags), tag = (tags.slice(0, s.tags.length || 1e4).find(t => art(t[0])) ?? tags[0])[0];
   when([tag], () => swap(() => {
-    leave(); quit(); two = null; trail = []; one = tag; more = false;
+    leave(); quit(); one = tag; shut = true;
     show(g, null, 0); stage(); marks(); reach(s);
   }));
 }
 // To another group: to where it was left, or to its first picture.
 function pass(g, first) {
+  if (group.flow && g === flow.from) return unrelate();
   if (g === group) { asking++; $('menu').focus({preventScroll: true}); return glide(0); }
   const all = g.sections.find(s => s.tags.length).tags.map(t => t[0]), tag = g.one ?? all.find(art) ?? all[0];
   when([tag], () => swap(() => {
-    quit(); leave(); const seen = g.one, y = g.y; two = null; trail = [];
-    one = tag; more = false; show(g, null, 0); stage(); marks();
+    quit(); leave(); const seen = g.one, y = g.y;
+    one = tag; shut = true; show(g, null, 0); stage(); marks();
     const s = g.sections.find(s => s.tags.some(t => t[0] === tag)); if (seen) { whole(); scrollTo(0, y); } else if (s && s !== g.sections.find(s => s.tags.length)) reach(s);
     if (!first) $('menu').focus({preventScroll: true});
   }));
@@ -323,10 +369,17 @@ function pass(g, first) {
 // Each group has its address, so that Back returns to the one before.
 const slug = g => g === HOME ? '' : plain(g.slug ?? g.group).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), named = () => GROUPS.find(g => slug(g) === location.hash.slice(1)) ?? HOME;
 let opening = true;
-function went(g) { if (opening || !GROUPS.includes(g) || slug(g) === location.hash.slice(1)) return; try { history.pushState(null, '', `${location.pathname}${location.search}${slug(g) ? '#' : ''}${slug(g)}`); } catch { /* a page that may not change its address */ } }
-addEventListener('popstate', () => { if (named() !== group) pass(named()); });
-const pinned = () => narrow.matches && getComputedStyle($('stage')).position === 'sticky' ? $('stage').offsetHeight : 0, shade = () => $('top').offsetHeight + pinned();
-function measure() { document.documentElement.style.setProperty('--stage', `${pinned()}px`); }
+// From the suggestions, it takes the place of theirs.
+function went(g) { if (opening || !GROUPS.includes(g)) return; const same = flow.pushed; flow.pushed = false; if (slug(g) === location.hash.slice(1)) return; try { history[same ? 'replaceState' : 'pushState'](null, '', `${location.pathname}${location.search}${slug(g) ? '#' : ''}${slug(g)}`); } catch { /* a page that may not change its address */ } }
+addEventListener('popstate', () => {
+  flow.pushed = false;
+  // From a search begun among the suggestions, back to them.
+  if (before?.flow) { try { history.pushState(null, '', location.href); flow.pushed = true; } catch { /* the same */ } $('find').value = ''; $('find').oninput(); lens(false); }
+  else if (group.flow && named() === flow.from) { quit(); left(); } else if (named() !== group) pass(named());
+});
+// How much of the top the bars take, and of the foot the panel of a phone.
+const shade = () => $('top').getBoundingClientRect().height + (getComputedStyle($('tabs')).position === 'absolute' ? $('tabs').offsetHeight : 0) + $('tray').offsetHeight;
+function measure() { const css = document.documentElement.style; css.setProperty('--scene', `${$('tray').offsetHeight}px`); css.setProperty('--dock', `${narrow.matches ? $('stage').offsetHeight : 0}px`); }
 function reach(s, soft) {
   if (coming.length) { const at = group.sections.indexOf(s), end = () => $('sheet').lastElementChild?.of && group.sections.indexOf($('sheet').lastElementChild.of) > at; bring(() => end() && $('sheet').scrollHeight - [...$('sheet').children].find(x => x.of === s).offsetTop > innerHeight * 2); }
   const e = [...$('sheet').children].find(x => x.of === s), y = scrollY; scrollTo(0, 0); scrollTo(0, e.getBoundingClientRect().top - shade());
@@ -347,7 +400,7 @@ function snug() {
   const all = [...$('line').children], r = document.createRange(); for (const b of all) b.style.width = '';
   const wide = all.map(b => { r.selectNodeContents(b.firstChild); return Math.ceil(r.getBoundingClientRect().width) + 1; }); all.forEach((b, i) => { b.style.width = `${wide[i] + 20}px`; });
 }
-function centre(b, behavior) { const l = $('line'); aim = null; l.scrollTo({left: b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : behavior}); }
+function centre(b, behavior) { const l = $('line'); aim = null; l.scrollTo({left: b.offsetLeft + b.offsetWidth < l.clientWidth - 32 ? 0 : b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'instant' : behavior}); }
 function tabs() {
   if (tabbed !== group) {
     tabbed = group; centred = null; $('tabs').hidden = group.sections.length < 2;
@@ -399,7 +452,9 @@ function outline(g, go) {
 function index(on) {
   if ($('index').hidden === !on) return; if (on) { atlas(false); ask(false); }
   $('index').hidden = !on; $('spot').setAttribute('aria-expanded', on); if (!on) return $('index').replaceChildren();
-  $('index').replaceChildren(outline(group, s => { visit(group, s); $('spot').focus({preventScroll: true}); })); mark();
+  $('index').replaceChildren(outline(group.flow ? {...group, sections: flow.rows} : group, s => {
+    if (group.flow && !group.sections.includes(s)) { flow.all = true; redraw(true); }
+    visit(group, s); $('spot').focus({preventScroll: true}); })); mark();
   $('index').style.left = narrow.matches ? '' : `${Math.max(20, Math.min($('spot').getBoundingClientRect().left, document.documentElement.clientWidth - 20 - $('index').offsetWidth))}px`;
   const b = $('index').querySelector('[aria-current=true]'); b?.scrollIntoView({block: 'nearest'}); b?.focus({preventScroll: true});
 }
@@ -432,19 +487,21 @@ function unfold(b, on) {
 }
 function atlas(on) {
   if ($('atlas').hidden === !on) return; if (on) { index(false); ask(false); lay(); }
-  $('atlas').hidden = !on; $('menu').setAttribute('aria-expanded', on); document.documentElement.classList.toggle('mapping', on); if (!on) return;
-  const home = GROUPS.includes(group) ? group : HOME;
+  $('atlas').hidden = !on; for (const b of [$('menu'), $('down')]) b.setAttribute('aria-expanded', on); document.documentElement.classList.toggle('mapping', on); if (!on) return;
+  const home = GROUPS.includes(group) ? group : group.flow ? flow.from : HOME;
   const b = [...$('areas').querySelectorAll('button')].find(b => b.of === home); for (const x of $('areas').querySelectorAll('button')) if (x.of) x.setAttribute('aria-current', x === b);
   if (narrow.matches) { const h = b.closest('.area').querySelector('h2 button'); if (h) unfold(h, true); }
   b.scrollIntoView({block: 'nearest'}); b.focus({preventScroll: true});
 }
-$('menu').onclick = () => atlas($('atlas').hidden);
+// Beside a scene the name of the group goes back to it, and the arrow opens the others.
+$('menu').onclick = () => group.flow ? unrelate() : atlas($('atlas').hidden); $('down').onclick = () => atlas($('atlas').hidden); $('down').append(icon(DOWN));
+$('suits').onclick = () => { shut = true; relate(); };
 matchMedia('(min-width:780px)').addEventListener('change', () => { index(false); atlas(false); });
 // Tab leaves the sheet from the group the arrows went to.
 $('areas').addEventListener('focusin', e => { if (e.target.of && !narrow.matches) for (const b of $('areas').querySelectorAll('button')) b.tabIndex = b === e.target ? 0 : -1; });
-$('atlas').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#atlas,#menu')) atlas(false); });
+$('atlas').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#atlas,#menu,#down')) atlas(false); });
 $('index').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('#index,#spot')) index(false); });
-addEventListener('pointerdown', e => { if (!e.target.closest('#index,#spot')) index(false); if (!e.target.closest('#atlas,#menu')) atlas(false); if (!e.target.closest('.who,.people')) ask(false); });
+addEventListener('pointerdown', e => { if (!e.target.closest('#index,#spot')) index(false); if (!e.target.closest('#atlas,#menu,#down')) atlas(false); if (!e.target.closest('.who,.people')) ask(false); });
 $('stage').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.who,.people')) ask(false); });
 
 /* ---- search ---- */
@@ -480,10 +537,10 @@ function sought(keep = 0) {
   const q = plain(text), words = q.split(/[\s_]+/).filter(Boolean), hits = found(q, words), named = hits.filter(x => x[1] > 2), by = new Map(), y = before.y, at = places(words);
   for (const [i, n] of hits) if (n === 2) { const w = TAGS[NAMES[i]].where.of; by.set(w, [...by.get(w) ?? [], [NAMES[i], 0]]); }
   show({group: T('search.group'), own: true, places: at, waiting: !told && !lost, sections: [...named.length ? [{name: T('search.in_name', {text}), own: true, level: 0, tags: named.map(x => [NAMES[x[0]], 0])}] : [], ...by.size ? [{name: T('search.in_meaning'), own: true, level: 0, tags: []}] : [], ...[...by].sort((a, b) => b[1].length - a[1].length).map(([g, tags]) => ({name: g.group, own: g.own, level: 1, tags}))]}, null, keep);
-  before.y = y; clearTimeout(wait); wait = setTimeout(() => say(many(hits.length)), 400);
+  before.y = y; clearTimeout(wait); wait = setTimeout(() => say(count('tags', hits.length)), 400);
 }
 $('find').oninput = () => {
-  asking++; if (!$('find').value.trim()) { clearTimeout(wait); document.body.classList.remove('seek'); if (before) { const g = before; before = null; show(g, null, g.y); } return; }
+  asking++; if (!$('find').value.trim()) { clearTimeout(wait); document.body.classList.remove('seek'); if (before) { const g = before; before = null; if (g.flow) { show(g, null, g.y); relate(null, g.y); } else show(g, null, g.y); } return; }
   if (!before) { before = group; leave(); before.left = false; } document.body.classList.add('seek'); sought(); ready();
 };
 // Leaves the search for good, without going back to where it began.
@@ -492,25 +549,35 @@ function lens(on) { $('top').classList.toggle('finding', on); $('lens').setAttri
 $('lens').onclick = () => { const on = !$('top').classList.contains('finding'); index(false); atlas(false); lens(on); if (on) $('find').focus(); else { $('find').value = ''; $('find').oninput(); } };
 $('search').prepend(icon(LENS)); lens(false);
 
-/* ---- what is copied ---- */
-function pick(tags, on, both) {
-  // Taking a pair back leaves out what was already chosen before it.
-  if (both && on) added = [tags.join(), tags.filter(t => !has(t))]; else if (both && added[0] === tags.join() && added[1].some(has)) tags = added[1];
-  for (const t of tags) { const i = picked.indexOf(t); if (on && i < 0) picked.push(t); if (!on && i >= 0) picked.splice(i, 1); }
-  const left = row()?.scrollLeft; stage(); if (left) row().scrollLeft = left; marks(); tray(); say(T(on ? 'picked.added' : 'picked.taken', {what: listed(tags)}));
+/* ---- the scene: the tags chosen, kept while the window is open ---- */
+// `at`: the row of the suggestions it was pressed in.
+function pick(tag, on, at = group.flow ? group.sections.find(s => s.tags.some(x => x[0] === tag))?.name : null) {
+  if (on) picked.push(tag); else picked.splice(picked.indexOf(tag), 1);
+  stage(); marks(); tray(); say(T(on ? 'picked.added' : 'picked.taken', {what: tag})); if (group.flow) relate(at ?? null);
 }
+// From a tile: the tag opens too.
+function into(tag, at) { one = tag; wish = undefined; pick(tag, !has(tag), at); if (!group.flow) when([tag], fresh); }
 // The open tag is out of sight while a phone searches.
 const after = b => (b.offsetParent || !$('stage').contains(b) ? b : $('lens')).focus();
+// In the scene, the open tag and the one in its picture.
+function framed() { for (const li of $('picked').children) { if (li.tag === one) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current'); li.classList.toggle('with', !!mate && li.tag === mate); } lit(one); }
+function edges() { const l = $('picked'); l.classList.toggle('before', l.scrollLeft > 1); l.classList.toggle('after', l.scrollLeft + l.clientWidth < l.scrollWidth - 1); }
+$('picked').addEventListener('scroll', edges, {passive: true});
 function tray() {
-  const n = picked.length + !!asked; $('tray').hidden = !n; document.documentElement.classList.toggle('picking', n > 0); if (state === 'wait') changed = true; else button('');
-  $('stack').replaceChildren(el('span', {textContent: many(n)}), icon(DOWN));
-  $('picked').replaceChildren(...asked ? [el('li', {}, el('span', {className: 'see', lang: 'en', textContent: words(asked)}), press({className: 'off', ariaLabel: T('picked.take', {what: asked.name}), onclick: () => { person(asked); after($('picked').querySelector('.off') ?? $('stage').querySelector('.who')); }}, icon(CROSS)))] : [], ...picked.map((t, i) => el('li', {}, press({className: 'see', onclick: () => { stack(false); leave(); quit(); open(t); show(TAGS[t].where.of, TAGS[t].where); }}, art(t) ? pic(t) : null, el('span', {lang: 'en', textContent: t})),
-    press({className: 'off', ariaLabel: T('picked.take', {what: t}), onclick: () => { pick([t], false); after($('picked').querySelectorAll('.off')[Math.min(i + !!asked, picked.length - !asked)] ?? $('stage').querySelector('.pick')); }}, icon(CROSS)))));
-  if (!n) stack(false);
+  const n = picked.length + !!asked, l = $('picked'), first = $('tray').hidden, more = l.children.length < n, at = l.scrollLeft, top = e => e.getBoundingClientRect().top, below = [$('top'), $('sheet')], tops = below.map(top), was = new Map([...l.children].map(e => [e.tag, e.getBoundingClientRect().left]));
+  $('tray').hidden = !n; if (state === 'wait') changed = true; else button('');
+  document.documentElement.classList.toggle('scened', picked.length > 0); $('suits').hidden = $('down').hidden = !picked.length;
+  $('scenes').replaceChildren(T('scene.title'), ...n > 1 ? [' ', el('i', {textContent: number(n)})] : []);
+  const item = (tag, name, see, take) => Object.assign(el('li', {}, see, press({className: 'off', ariaLabel: T('picked.take', {what: name}), onclick: take}, icon(CROSS))), {tag});
+  l.replaceChildren(...asked ? [item(undefined, asked.name, el('span', {className: 'see', lang: 'en'}, el('span', {textContent: words(asked)})), () => { person(asked); after(l.querySelector('.off') ?? $('stage').querySelector('.who')); })] : [],
+    ...picked.map((t, i) => item(t, t, press({className: 'see', onclick: () => open(t)}, art(t) ? pic(t) : null, label(t)), () => { pick(t, false); after(l.querySelectorAll('.off')[Math.min(i + !!asked, l.children.length - 1)] ?? $('stage').querySelector('.pick')); })));
+  l.classList.remove('small'); l.classList.toggle('small', l.scrollWidth > l.clientWidth + 1); l.scrollLeft = more ? l.scrollWidth : at;
+  measure(); framed(); edges(); if (!chat) try { sessionStorage.setItem('scene', JSON.stringify(picked)); } catch { /* a page that may not keep anything */ }
+  if (still.matches) return; const go = {duration: 200, easing: EASE};
+  if (first !== $('tray').hidden) { below.forEach((e, i) => { const d = tops[i] - top(e); if (d && Math.abs(d) < 200) e.animate({transform: [`translateY(${d}px)`, 'none']}, go); }); if (first) $('tray').animate({transform: ['translateY(-100%)', 'none']}, go); return; }
+  for (const e of l.children) { const d = was.get(e.tag) - e.getBoundingClientRect().left; if (!was.has(e.tag)) e.animate({opacity: [0, 1], transform: ['translateY(10px)', 'none']}, go); else if (d) e.animate({transform: [`translateX(${d}px)`, 'none']}, go); }
 }
 let state = '', changed = false, reset;
-const stack = on => { $('tray').classList.toggle('open', on); $('stack').setAttribute('aria-expanded', on); };
-$('stack').onclick = () => stack(!$('tray').classList.contains('open'));
 // In a chat that takes messages they go to it, as said by the person; elsewhere they are copied.
 // Once sent, the button waits for another choice, so that the same one does not go twice.
 function button(now) {
@@ -532,15 +599,13 @@ $('send').onclick = async () => {
 
 /* ---- keys ---- */
 addEventListener('keydown', e => {
-  if (mates.open) return;
   if (e.key === 'Escape') {
     if (!$('atlas').hidden) { atlas(false); $('menu').focus(); }
     else if (!$('index').hidden) { index(false); $('spot').focus(); }
     else if (!$('people').hidden) { ask(false); $('stage').querySelector('.who').focus(); }
     else if (e.target === $('find')) { if (!$('find').value && $('top').classList.contains('finding')) { lens(false); $('lens').focus(); } }
-    else if ($('tray').classList.contains('open')) { stack(false); $('stack').focus(); }
-    else if (!two && e.target.matches('.pick') && $('sheet').querySelector('.tile.open')) $('sheet').querySelector('.tile.open').focus();
-    else if (two) { two = null; stage(); $('stage').scrollTop = 0; $('stage').querySelector('h1').focus({preventScroll: true}); } else if (trail.length) back();
+    else if (e.target.matches('.pick')) $('sheet').querySelector('.tile.open')?.focus();
+    else if (narrow.matches && !shut) $('stage').querySelector('.close').click();
     return;
   }
   if (!$('atlas').hidden && $('atlas').contains(e.target) && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -550,14 +615,8 @@ addEventListener('keydown', e => {
     const to = {ArrowDown: () => all[i + 1], ArrowUp: () => all[i - 1], ArrowRight: () => !narrow.matches && beside(1), ArrowLeft: () => !narrow.matches && beside(-1), Home: () => all[0], End: () => all.at(-1)}[e.key]; if (!to) return;
     e.preventDefault(); const next = to(); if (next) next.focus(); return;
   }
-  // The matches take one Tab, as each grid of the sheet does.
-  const mate = e.target.closest?.('.mates li');
-  if (mate && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const li = {ArrowRight: mate.nextSibling, ArrowLeft: mate.previousSibling, Home: mate.parentElement.firstChild, End: mate.parentElement.lastChild}[e.key]; if (!li) return;
-    e.preventDefault(); e.target.tabIndex = -1; li.firstChild.tabIndex = 0; li.firstChild.focus(); return;
-  }
   const b = e.target; if (!b.classList?.contains('tile') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const all = [...b.parentElement.querySelectorAll('.tile')], i = all.indexOf(b), r = b.getBoundingClientRect(); let to;
+  const all = [...b.closest('.tiles').querySelectorAll('.tile')], i = all.indexOf(b), r = b.getBoundingClientRect(); let to;
   const next = gap => all.map(x => [x, x.getBoundingClientRect()]).filter(([, q]) => gap(q) > -2 && q.left < r.right - 2 && q.right > r.left + 2).sort((a, b) => gap(a[1]) - gap(b[1]) || a[1].left - b[1].left)[0]?.[0];
   if (e.key === 'ArrowRight') to = all[i + 1]; else if (e.key === 'ArrowLeft') to = all[i - 1]; else if (e.key === 'Home') to = all[0]; else if (e.key === 'End') to = all.at(-1);
   else if (e.key === 'ArrowDown') to = next(q => q.top - r.bottom);
@@ -567,14 +626,15 @@ addEventListener('keydown', e => {
 });
 new ResizeObserver(measure).observe($('stage'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--bar', $('barred').hidden ? '0px' : `${$('barred').offsetHeight + 12}px`)).observe($('barred'));
-tight.addEventListener('change', () => stage());
-new ResizeObserver(() => document.documentElement.style.setProperty('--foot', `${$('tray').offsetHeight}px`)).observe($('tray'));
-narrow.addEventListener('change', () => { const on = !$('people').hidden, was = mates.open; mates.close(); stage(); ask(on); if (was) $('stage').querySelector('.parts [aria-pressed=true], .mates h2 button')?.focus({preventScroll: true}); lens(narrow.matches && $('find').value !== '');  if (group) { snug(); centred = null; tabs(); } });
-let across = innerWidth; addEventListener('resize', () => { if (!$('atlas').hidden && drawnFor !== room()) atlas(false); fold(); ends(); if (across !== innerWidth) { across = innerWidth; centred = null; index(false); } here = null; spy(); });
-document.fonts?.addEventListener('loadingdone', () => { fold(); if (group) { snug(); tabs(); } });
-stage(); show(HOME); opening = false; if (named() !== group) pass(named(), true); else when([one], stage);
+new ResizeObserver(measure).observe($('tray'));
+narrow.addEventListener('change', () => { const on = !$('people').hidden; stage(); ask(on); lens(narrow.matches && $('find').value !== ''); if (group) { snug(); centred = null; tabs(); } });
+let across = innerWidth; addEventListener('resize', () => { if (!$('atlas').hidden && drawnFor !== room()) atlas(false); if (across !== innerWidth) { if (group.flow) redraw(true); across = innerWidth; centred = null; index(false); } here = null; spy(); });
+document.fonts?.addEventListener('loadingdone', () => { if (group) { snug(); tabs(); } });
+// The scene stays while the window is open; each time a chat opens the page is another.
+if (!chat) try { picked.push(...JSON.parse(sessionStorage.getItem('scene') ?? '[]').filter(t => Object.hasOwn(TAGS, t))); } catch { /* a page that may not keep anything */ }
+show(HOME); stage(); tray(); for (const t of picked) learn(t).then(() => learnt(t), () => {}); opening = false; if (named() !== group) pass(named(), true); else when([one], stage);
 if (waited) $('stage').querySelector('h1').focus({preventScroll: true});
 if ($('find').value.trim()) $('find').oninput();   // typed while this loaded
 // Without its pictures the page goes on with the names, and says where they are.
-unseen = () => { const sheet = group, y = scrollY; $('barred').replaceChildren(...elsewhere(T('page.no_pictures'))); $('barred').hidden = false; leave(); group = null; show(sheet, null, y); stage(); tray(); };
+unseen = () => { const sheet = group, y = scrollY; $('barred').replaceChildren(...elsewhere(T('page.no_pictures'))); $('barred').hidden = false; if (group.flow) return redraw(true); leave(); group = null; show(sheet, null, y); stage(); tray(); };
 if (barred.has('img-src')) unseen();

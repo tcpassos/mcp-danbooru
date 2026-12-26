@@ -65,7 +65,7 @@ def test_a_tag_in_no_group_goes_where_its_kinds_are(tree):
 
 
 def test_every_drawn_tag_is_shown(page):
-    assert not set(page.pictures) - set(page.ids)   # when a rule changed: `tagbook draw`
+    assert not {tag for name in page.pictures for tag in name.split(", ")} - set(page.ids)   # when a rule changed: `tagbook draw`
     assert set(page.ids) == set(page.tree.all) - page.out
 
 

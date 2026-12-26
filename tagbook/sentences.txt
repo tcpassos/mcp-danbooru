@@ -1,9 +1,28 @@
 # tag | frame | gives way | who | background | sentence      (how to write one: the skill update-tagbook)
 #unicus (idolmaster) | - | - | one | none | -
 + + | F | eyes | one | green | has + + eyes, bright cross-shaped sparkles in both eyes, excited.
++ +, = = | - | - | one | none | -
 + - | - | - | one | none | -
 . . | F | eyes | one | green | has a . . face, eyes drawn as two tiny black dots, in a funny cartoon style.
+. ., = = | - | - | one | none | -
+. ., > < | - | - | one | none | -
+. ., ^ ^ | - | - | one | none | -
+. ., black eyes | - | - | one | none | -
+. ., blush stickers | - | - | one | none | -
+. ., closed eyes | - | - | one | none | -
+. ., happy | - | - | one | none | -
+. ., jitome | - | - | one | none | -
+. ., no mouth | - | - | one | none | -
+. ., o o | - | - | one | none | -
+. ., | | | - | - | one | none | -
 0 0 | F | eyes | one | green | has a 0 0 face, eyes drawn as empty white ovals with a thick black outline, shocked.
+0 0, = = | - | - | one | none | -
+0 0, > < | - | - | one | none | -
+0 0, ^ ^ | - | - | one | none | -
+0 0, closed eyes | - | - | one | none | -
+0 0, jitome | - | - | one | none | -
+0 0, xd | - | - | one | none | -
+0 0, | | | - | - | one | none | -
 0w0 | F | eyes | one | green | has a 0w0 face, big round white eyes and a small cat mouth, surprised.
 1-up mushroom | U | - | one | blue | holds a 1-up mushroom, a green mushroom with white dots and two black eyes, in both hands.
 114514 (meme) | - | - | one | none | -
@@ -70,25 +89,40 @@
 9s (nier:automata) (cosplay) | - | - | one | none | -
 :/ | F | - | one | green | has a :/ face, closed mouth pulled crooked to one side, doubtful.
 :3 | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w.
+:3, :d | - | - | one | none | -
+:3, blinking | - | - | one | none | -
+:3, jumping | - | - | one | none | -
 :< | F | - | one | green | has a :< face, a small mouth bent down like an upside-down v, unhappy.
 :> | F | - | one | green | has a :> face, a small closed smile shaped like a pointed v.
+:>, triangle mouth | - | - | one | none | -
 :c | F | - | one | green | has a :c face, a wide sad mouth turned down.
 :d | F | - | one | green | has a :d face, a big open happy smile.
+:d, a-pose | - | - | one | none | -
+:d, double \m/ | - | - | one | none | -
+:d, l hand | - | - | one | none | -
 :i | F | - | one | green | has a :i face, lips pressed and pushed to a flat serious line with puffed cheeks.
+:i, closed eyes | - | - | one | none | -
 :o | F | - | one | green | has a :o face, a small round open mouth, a little surprised.
+:o, | | | - | - | one | none | -
 :p | F | - | one | green | has a :p face, smiling with the tip of the tongue sticking out of the corner of the mouth downwards.
+:p, fang out | - | - | one | none | -
 :q | F | - | one | green | has a :q face, smiling with the tip of the tongue pointing up over the upper lip.
+:q, split mouth | - | - | one | none | -
 :s | F | - | one | green | has a :s face, a wavy uneasy mouth.
 :t | F | - | one | green | has a :t face, pouting with one puffed cheek and a small bent mouth.
+:t, wavy mouth | - | - | one | none | -
 :v | F | - | one | green | has a :v face, a big open mouth seen from the side.
 :| | F | - | one | green | has a :| face, mouth in one straight flat line, no emotion.
 ;( | - | - | one | none | -
 ;) | F | - | one | green | has a ;) face, one eye closed and a closed-mouth smile.
+;), ;p | - | - | one | none | -
+;), fang out | - | - | one | none | -
 ;/ | - | - | one | none | -
 ;3 | F | - | one | green | has a ;3 face, one eye closed and a small cat-like smile curled like a w.
 ;< | - | - | one | none | -
 ;> | - | - | one | none | -
 ;d | F | - | one | green | has a ;d face, winking with one eye and a big open smile.
+;d, salute | - | - | one | none | -
 ;i | - | - | one | none | -
 ;o | F | - | one | green | has a ;o face, one eye closed and a small round open mouth.
 ;p | F | - | one | green | has a ;p face, winking with one eye and sticking the tongue out downwards, smiling.
@@ -98,23 +132,67 @@
 <o> <o> | - | - | one | none | -
 <|> <|> | F | eyes | one | green | has <|> <|> eyes, wide yellow cat eyes with thin vertical pupils.
 = = | F | eyes | one | green | has a = = face, eyes closed and drawn as two flat horizontal lines, tired.
-> < | F | eyes | one | green | has a > < face, eyes squeezed tightly shut and drawn as two arrows pointing at each other.
+= =, > < | - | - | one | none | -
+= =, @ @ | - | - | one | none | -
+= =, ^ ^ | - | - | one | none | -
+= =, blank eyes | - | - | one | none | -
+= =, jitome | - | - | one | none | -
+= =, no mouth | - | - | one | none | -
+= =, o o | - | - | one | none | -
+= =, pointing | - | - | one | none | -
+= =, wavy mouth | - | - | one | none | -
+= =, wide oval eyes | - | - | one | none | -
+= =, xd | - | - | one | none | -
+= =, | | | - | - | one | none | -
+> < | F | eyes | one | green | has eyes squeezed tightly shut, >_<, each eye only one thick black angled line, in a funny cartoon style.
+> <, @ @ | - | - | one | none | -
+> <, ^ ^ | - | - | one | none | -
+> <, blank eyes | - | - | one | none | -
+> <, heart-shaped eyes | - | - | one | none | -
+> <, jitome | - | - | one | none | -
+> <, o o | - | - | one | none | -
+> <, wide oval eyes | - | - | one | none | -
+> <, | | | - | - | one | none | -
 > o | F | eyes | one | green | has a > o face, one eye squeezed shut like an arrow and the other wide open.
+> o, arm up | - | - | one | none | -
+> o, open mouth | - | - | one | none | -
 >3< | F | eyes | one | green | has a >3< face, both eyes squeezed shut like arrows and the lips pushed out.
 >:( | F | - | one | green | has a >:( face, eyebrows slanted down in a v and a closed mouth turned down, angry.
 >:) | F | - | one | green | has a >:) face, eyebrows slanted down in a v and a sly closed-mouth smile.
+>:), index finger raised | - | - | one | none | -
+>:), outstretched arm | - | - | one | none | -
+>:), pointing | - | - | one | none | -
+>:), split mouth | - | - | one | none | -
 >:p | - | - | one | none | -
 >o< | F | eyes | one | green | has a >o< face, eyes squeezed shut like two arrows pointing at each other and mouth wide open.
 @ @ | F | eyes | one | green | has @ @ @ @ eyes, both eyes drawn as spirals, dizzy, mouth wavy.
+@ @, | | | - | - | one | none | -
 \(^o^)/ | - | - | one | none | -
 \\// | - | - | one | none | -
 \m/ | U | - | one | green | makes a \m/ sign, a raised hand with the thumb, forefinger and little finger out.
+\m/, arm up | - | - | one | none | -
+\m/, standing on one leg | - | - | one | none | -
 \n/ | U | - | one | green | makes a \n/ sign, a raised hand with only the forefinger and little finger out.
-\o/ | U | - | one | green | makes a \o/ pose, both arms raised and spread, very happy.
+\o/ | C | - | one | green | is cheering, both arms raised high and wide above the head, joyful.
 \||/ | U | - | one | green | makes a \||/ sign, a raised hand with the middle and ring fingers pressed together and the others apart.
+\||/, arm up | - | - | one | none | -
+\||/, hand on own chest | - | - | one | none | -
+\||/, knee up | - | - | one | none | -
+\||/, outstretched arm | - | - | one | none | -
+\||/, outstretched arms | - | - | one | none | -
+\||/, standing on one leg | - | - | one | none | -
 ^ ^ | F | eyes | one | green | has a ^ ^ face, happy closed eyes drawn as two upward arches, smiling.
+^ ^, blank eyes | - | - | one | none | -
+^ ^, heart-shaped eyes | - | - | one | none | -
+^ ^, no mouth | - | - | one | none | -
+^ ^, o o | - | - | one | none | -
+^ ^, scared | - | - | one | none | -
+^ ^, split mouth | - | - | one | none | -
+^ ^, surprised | - | - | one | none | -
+^ ^, | | | - | - | one | none | -
 ^3^ | F | eyes | one | green | has a ^3^ face, happy curved closed eyes and lips pushed out for a kiss.
-^^^ | F | - | one | green | has three small short lines above the head, ^^^, surprised.
+^^^ | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks.
+^^^, closed eyes | - | - | one | none | -
 ^q^ | F | eyes | one | green | has a ^q^ face, happy curved closed eyes and the tongue sticking out.
 ^v^ | F | eyes | one | green | has a ^v^ face, happy curved closed eyes and a small open smile.
 a certain high school gym uniform | C | top, legs | one | green | wears an a certain high school gym uniform, a white t-shirt and long dark sports trousers.
@@ -491,11 +569,17 @@ angel's 24 uniform (blue archive) | - | - | one | none | -
 angel's swimsuit (idolmaster) | - | - | one | none | -
 angela balzac (cosplay) | - | - | one | none | -
 anger vein | F | - | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry.
+anger vein, blank eyes | - | - | one | none | -
+anger vein, closed eyes | - | - | one | none | -
+anger vein, o o | - | - | one | none | -
+anger vein, | | | - | - | one | none | -
 angewomon (cosplay) | - | - | one | none | -
 anglerfish costume | B | top, legs, feet | one | green | wears an anglerfish costume, a dark blue fish suit with a small lamp hanging in front of the face.
 anglerfish girl | U | - | one:f | green | is an anglerfish girl, an adult woman with a small glowing lamp hanging from the forehead and sharp teeth.
 angry | F | - | one | green | is angry, eyebrows drawn down hard, teeth showing, glaring.
 angry sex | - | - | one | none | -
+angry, o o | - | - | one | none | -
+angry, | | | - | - | one | none | -
 animal | U | - | one | green | holds a small fluffy brown dog, a friendly animal, in both arms.
 animal around neck | U | - | one | green | has an animal around neck, a white ferret lying around the shoulders like a scarf.
 animal bag | C | - | one | green | carries an animal bag, a small round bag shaped like a panda head.
@@ -836,8 +920,16 @@ arm around neck | U | - | two | green | {person} has one arm around neck of {oth
 arm around shoulder | U | - | two | green | {person} has one arm around shoulder, holding {other} close at the side.
 arm around waist | C | - | two | green | {person} has an arm around waist of {other}, smiling at each other.
 arm at side | C | - | one | green | has arm at side, one arm hanging straight down and the other hand on the hip.
+arm at side, blank eyes | - | - | one | none | -
+arm at side, curled fingers | - | - | one | none | -
+arm at side, floating | - | - | one | none | -
+arm at side, open hands | - | - | one | none | -
+arm at side, pointing at self | - | - | one | none | -
 arm behind back | C | - | one | green | has arm behind back, one arm held behind the back, the other hanging down.
+arm behind back, legs together | - | - | one | none | -
+arm behind back, split mouth | - | - | one | none | -
 arm behind head | U | - | one | green | has arm behind head, one arm bent with the hand on the back of the head.
+arm behind head, leg lift | - | - | one | none | -
 arm behind leg | B | - | one | green | sits with one knee up and one arm behind leg.
 arm belt | U | top | one | green | wears an arm belt, a black belt with a buckle around one upper arm, with {sleeveless}.
 arm between another's legs | - | - | one | none | -
@@ -858,7 +950,10 @@ arm on another's head | - | - | one | none | -
 arm on another's leg | - | - | one | none | -
 arm on another's shoulder | U | - | two | green | {person} rests one arm on another's shoulder, the elbow on the shoulder of {other}.
 arm on knee | B | - | one | green | sits with one knee up and one arm on knee.
+arm on knee, knees up | - | - | one | none | -
 arm on own head | U | hair, bangs | one | green | stands with one arm on own head, the forearm resting on the {hair_color} hair.
+arm on own head, arm up | - | - | one | none | -
+arm on own head, lying | - | - | one | none | -
 arm on own leg | B | - | one | green | squats with one arm on own leg.
 arm on own stomach | C | - | one | green | stands with one arm on own stomach, the forearm across the belly.
 arm on table | U | - | one | none | sits with one arm on table, leaning on the wood.
@@ -880,9 +975,20 @@ arm snake | U | top | one | blue | has an arm snake, a green snake wound around 
 arm spikes | U | top | one | green | has arm spikes, short black spikes growing from both forearms, with {sleeveless}.
 arm strap | U | top | one | green | wears an arm strap, a black leather band with a buckle around one bare upper arm, with {sleeveless}.
 arm support | B | - | one | green | sits on the floor leaning back with arm support, one straight arm behind on the floor.
+arm support, crossed legs | - | - | one | none | -
+arm support, invisible chair | - | - | one | none | -
+arm support, knees together feet apart | - | - | one | none | -
+arm support, leg lift | - | - | one | none | -
+arm support, narrowed eyes | - | - | one | none | -
+arm support, on one knee | - | - | one | none | -
+arm support, reclining | - | - | one | none | -
+arm support, split | - | - | one | none | -
 arm tattoo | U | top | one | green | wears an arm tattoo, black curved patterns drawn along one bare arm, with {sleeveless}.
 arm under breasts | - | - | one | none | -
 arm up | U | - | one | green | has arm up, one arm raised straight up.
+arm up, flexing | - | - | one | none | -
+arm up, outstretched arm | - | - | one | none | -
+arm up, v over eye | - | - | one | none | -
 arm vines | U | top | one | blue | has arm vines, green leafy vines wound around both arms, with {sleeveless}.
 arm warmers | U | top | one | green | wears arm warmers, long knitted grey tubes from the wrists to above the elbows, with {sleeveless}.
 arm wrap | U | top | one | green | wears an arm wrap, a long strip of dark cloth wound around one forearm, with {sleeveless}.
@@ -927,7 +1033,12 @@ arms around another's back | U | - | two | green | {person} hugs {other} with bo
 arms around another's waist | C | - | two | green | {person} has both arms around another's waist of {other}, sitting behind on a bicycle.
 arms around neck | U | - | two | green | {person} has both arms around neck of {other}, close and smiling.
 arms at sides | B | - | one | green | stands straight with both arms at sides, hands down.
+arms at sides, clenched hand | - | - | one | none | -
+arms at sides, clenched hands | - | - | one | none | -
+arms at sides, open hands | - | - | one | none | -
+arms at sides, split mouth | - | - | one | none | -
 arms behind back | C | - | one | green | has arms behind back, both arms held behind the back.
+arms behind back, struggling | - | - | one | none | -
 arms behind head | U | - | one | green | has arms behind head, both arms bent with the hands on the back of the head.
 arms between legs | - | - | one | none | -
 arms bound above head | - | - | one | none | -
@@ -937,6 +1048,8 @@ arms on knees | B | - | one | green | squats with both arms on knees.
 arms on table | U | - | one | none | sits with both crossed arms on table.
 arms under breasts | - | - | one | none | -
 arms up | U | - | one | green | has arms up, both arms raised straight up.
+arms up, leg lift | - | - | one | none | -
+arms up, lying | - | - | one | none | -
 army | U | - | one | none | stands in front of an army, many rows of soldiers with flags.
 arona (blue archive) (cosplay) | - | - | one | none | -
 around corner | U | - | one | none | looks around corner, only the head and one hand showing behind a wall.
@@ -1104,6 +1217,7 @@ avatar state | - | - | one | none | -
 ave mujica (bang dream!) | - | - | one | none | -
 aventail | - | - | one | none | -
 averting eyes | F | - | one | green | is averting eyes, face forward and eyes turned away, embarrassed.
+averting eyes, split mouth | - | - | one | none | -
 aviator cap | F | hair, bangs | one | green | wears an aviator cap, a brown leather pilot cap with ear flaps and goggles on top.
 aviator glasses | F | - | one | green | wears aviator glasses, sunglasses with thin golden frames shaped like drops.
 aviator goggles | F | - | one | green | wears aviator goggles, brown leather pilot goggles with round glasses on the forehead.
@@ -1122,6 +1236,7 @@ awkward sex | - | - | one | none | -
 awooo | F | eyes | one | green | goes awooo, head tilted back and howling with closed eyes like a wolf.
 axe in head | - | - | one | none | -
 axe kick | B | - | one | green | does an axe kick, one straight leg raised high above the head.
+axe kick, split | - | - | one | none | -
 axent wear | - | - | one | none | -
 axolotl ears | F | - | one | green | has axolotl ears, three soft pink frilled gills at each side of the head.
 axolotl girl | U | - | one:f | green | is an axolotl girl, an adult woman with pink frilled gills at the sides of the head and a flat pink tail.
@@ -1229,6 +1344,7 @@ baggy clothes | B | top, legs | one | green | wears baggy clothes, a very wide l
 baggy pants | B | legs | one | green | wears baggy pants, very wide loose trousers that fold over the shoes.
 baggy shorts | B | legs | one | green | wears baggy shorts, very wide knee-long grey shorts.
 bags under eyes | F | - | one | green | has bags under eyes, dark shadows under tired eyes.
+bags under eyes, bloodshot eyes | - | - | one | none | -
 bait | - | - | one | none | -
 bait and switch | - | - | one | none | -
 bakatare (hololive) | - | - | one | none | -
@@ -1591,6 +1707,7 @@ bending | C | - | one | green | is bending, leaning down to pick up a coin from 
 bending backward | C | - | one | green | is bending backward, leaning far back with arched back.
 bent | O | - | object | green | a bent spoon, a metal spoon with its handle strongly curved.
 bent back | C | - | one | green | stands with a bent back, bowed forward like an old person, one hand on the hip.
+bent back, sitting | - | - | one | none | -
 bent over furniture | - | - | one | none | -
 bent v | - | - | one | none | -
 bent w | - | - | one | none | -
@@ -1810,6 +1927,10 @@ black dress | C | top, legs | one | green | wears a black dress, that reaches th
 black ears | F | - | one | green | has black ears, black furry cat ears on top of the head.
 black eyeliner | X | eyes | one | green | has black eyeliner, a clean line along both eyelids.
 black eyes | F | eyes | one | green | has black eyes, wide open.
+black eyes, bloodshot eyes | - | - | one | none | -
+black eyes, looking at object | - | - | one | none | -
+black eyes, solid eyes | - | - | one | none | -
+black eyes, uneven eyes | - | - | one | none | -
 black eyeshadow | F | bangs, eyes | one | green | has black eyeshadow, fully painted on both eyelids, eyes closed.
 black feathers | U | - | one | green | is under black feathers, falling all around.
 black feet | L | legs, feet | one | green | has black feet, feet colored fully black like ink up to the ankles, with {short}.
@@ -1963,6 +2084,11 @@ blade to throat | - | - | one | none | -
 bladeless fan | U | - | one | green | stands beside a bladeless fan, a white upright ring on a base that blows air.
 blank censor | - | - | one | none | -
 blank eyes | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil.
+blank eyes, closed eyes | - | - | one | none | -
+blank eyes, hollow eyes | - | - | one | none | -
+blank eyes, running | - | - | one | none | -
+blank eyes, turn pale | - | - | one | none | -
+blank eyes, | | | - | - | one | none | -
 blank page | U | - | one | green | holds an open notebook with a blank page, white and empty.
 blank stare | F | - | one | green | has blank stare, wide empty eyes and no emotion at all.
 blanket | U | - | one | green | sits wrapped in a thick soft blanket, only face and hands out.
@@ -1987,9 +2113,11 @@ blindfold mask | F | - | one | green | wears a blindfold mask, a stiff black mas
 blindfold pull | F | eyes | one | green | does a blindfold pull, one finger lifting a black cloth band off one eye.
 blindfold slip | - | - | one | none | -
 bling | U | - | one | green | wears bling, lots of shiny golden chains, rings and sunglasses with stones.
-blinking | F | - | one | green | is blinking, both eyes just closing, calm face.
+blinking | F | - | one | green | is blinking, both eyes shut in the same way, eyelids down, calm face.
 blinking inside eyes | - | - | one | none | -
 blinking lights | U | - | one | none | stands between blinking lights, small lamps flashing red and green.
+blinking, blush stickers | - | - | one | none | -
+blinking, portrait | - | - | one | none | -
 blister pack | X | - | one | green | holds a blister pack, a silver foil sheet with white pills.
 blizzard | C | top | one | none | walks through a blizzard, thick snow flying sideways, in {warm}.
 bloated | C | - | one | green | is bloated, with a round full belly under the shirt after eating too much, comic.
@@ -2069,6 +2197,7 @@ blood vessels | - | - | one | none | -
 blood wings | B | - | one | green | has blood wings, ones made of dark red liquid open behind the back.
 blood writing | O | - | object | green | blood writing, a grey wall with the red dripping word "HELP".
 bloodshot eyes | F | eyes | one | green | has bloodshot eyes, thin red lines all over the whites.
+bloodshot eyes, teeth | - | - | one | none | -
 bloody footprints | O | - | object | green | bloody footprints, a line of red bare foot marks on a white floor.
 bloody wings | B | - | one | green | has bloody wings, white feathered ones with red stains open behind the back.
 bloom | U | - | one | none | stands in very soft glowing light that spills over all edges, bloom.
@@ -2282,9 +2411,12 @@ blurry vision | U | - | one | green | sees with blurry vision, one hand reaching
 blush | F | - | one | green | has blush, cheeks red and warm, shy look.
 blush spirals | F | - | one | green | has blush spirals, red round swirls on both cheeks.
 blush stickers | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks.
+blush stickers, running | - | - | one | none | -
+blush stickers, standing on one leg | - | - | one | none | -
 blush visible through clothes | - | - | one | none | -
 blush visible through hair | F | hair, bangs | one | green | has a blush visible through hair, red cheeks showing in front of the bangs.
 blush visible through hands | F | - | one | green | has a blush visible through hands, red cheeks covered with both hands.
+blush, v legs | - | - | one | none | -
 blushing girls are cute (template) | - | - | one | none | -
 blutgang (fire emblem) | - | - | one | none | -
 bnahabra (armor) | - | - | one | none | -
@@ -2440,6 +2572,8 @@ bow-shaped hair | F | hair, bangs | one | green | has bow-shaped hair, {hair_col
 bowed wings | B | - | one | green | has bowed wings, white ones with red ribbon bows on them open behind the back.
 bowing | B | - | one | green | is bowing, bent forward from the waist with straight arms at the sides, seen from the side.
 bowing and scraping | B | - | one | green | is bowing and scraping, knees bent and body folded deep, one arm swept to the side.
+bowing, curtsey | - | - | one | none | -
+bowing, standing | - | - | one | none | -
 bowl cut | F | hair, bangs | one | green | has a bowl cut, {hair_color} hair cut to one even length all around like a bowl.
 bowl hat | F | - | one | green | wears a bowl hat, a small black lacquered soup bowl turned upside down on the head.
 bowlegged pose | - | - | one | none | -
@@ -2930,6 +3064,7 @@ bycocket | F | hair, bangs | one | blue | wears a bycocket, a green pointed robi
 c-string | - | - | one | none | -
 c.c. (cosplay) | - | - | one | none | -
 c: | F | - | one | green | has a c: face, a tight wide closed smile rounded like a half circle.
+c:, split mouth | - | - | one | none | -
 cable | U | - | one | green | holds a tangled black cable.
 cable hair | F | hair, bangs | one | green | has cable hair, black and red electric cables with plugs in place of hair.
 cable insertion | - | - | one | none | -
@@ -3402,6 +3537,7 @@ chest belt | U | - | one | green | wears a chest belt, a brown leather belt with
 chest binder | - | - | one | none | -
 chest blush | - | - | one | none | -
 chest eye | U | top | one | green | wears dark armor with a chest eye, a big open eye in the middle of the chest.
+chest eye, third eye | - | - | one | none | -
 chest freckles | - | - | one | none | -
 chest fur | - | - | one | none | -
 chest guard | U | top | one | green | wears a chest guard, a black leather archery plate on one side of the chest over a white shirt.
@@ -3574,6 +3710,7 @@ claw bra | - | - | one | none | -
 claw hair clip | F | hair, bangs | one | green | wears a claw hair clip, a big brown toothed clip holding {hair_color} hair up behind the head.
 claw mark | U | - | one | green | stands beside a wall with a claw mark, three deep parallel scratches.
 claw pose | U | - | one | green | makes a claw pose, both hands raised with bent fingers like claws, playful growl.
+claw pose, open mouth | - | - | one | none | -
 claw ring | X | - | one | green | wears a claw ring, a long pointed metal claw covering one finger, one hand held up in front of the camera.
 clawed boots | L | feet | one | green | wears clawed boots, black metal boots with long claws on the toes.
 clawed feet | L | legs, feet | one | green | has clawed feet, big dark monster feet with sharp claws, with {short}.
@@ -3602,7 +3739,10 @@ cleavage cutout tug | - | - | one | none | -
 cleft anus | - | - | one | none | -
 clenched butt | - | - | one | none | -
 clenched hand | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest.
+clenched hand, compound eyes | - | - | one | none | -
+clenched hand, pointing | - | - | one | none | -
 clenched hands | U | - | one | green | has clenched hands, both hands closed in tight fists in front of the chest.
+clenched hands, compound eyes | - | - | one | none | -
 clenched teeth | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face.
 cleric | C | top, legs | one | green | is a cleric, in a white and blue robe with a golden staff and a holy book.
 clerical collar | U | top | one | green | wears a clerical collar, a black shirt with a small white square at the throat like a priest.
@@ -3640,8 +3780,17 @@ clone harem | - | - | one | none | -
 clone trooper | - | - | one | none | -
 close-up | X | - | one | green | looks at the camera, only the face filling the picture, close-up.
 closed eyes | F | - | one | green | has closed eyes, calm face.
+closed eyes, curled up | - | - | one | none | -
+closed eyes, false smile | - | - | one | none | -
+closed eyes, o o | - | - | one | none | -
+closed eyes, profile | - | - | one | none | -
+closed eyes, rectangular mouth | - | - | one | none | -
+closed eyes, surprised | - | - | one | none | -
+closed eyes, t t | - | - | one | none | -
+closed eyes, | | | - | - | one | none | -
 closed lab coat | C | top | one | green | wears a closed lab coat, a white laboratory coat with all buttons closed.
 closed mouth | F | - | one | green | has a closed mouth, calm face.
+closed mouth, googly eyes | - | - | one | none | -
 closed umbrella | C | - | one | green | holds a closed umbrella, a folded black umbrella pointing down to the ground like a cane.
 closing book | U | - | one | green | is closing book, pushing a thick book shut with both hands.
 closing eyes | F | - | one | green | is closing eyes, slowly lowering the lids, calm.
@@ -3861,6 +4010,10 @@ completely unamused | F | - | one | green | is completely unamused, dead flat st
 completionist cape (runescape) | - | - | one | none | -
 complex exterior | - | - | one | none | -
 compound eyes | F | eyes | one | green | has compound eyes, big red insect eyes made of many small cells.
+compound eyes, legs apart | - | - | one | none | -
+compound eyes, looking ahead | - | - | one | none | -
+compound eyes, standing | - | - | one | none | -
+compound eyes, white eyes | - | - | one | none | -
 compressed breasts | - | - | one | none | -
 compression sleeve | U | top | one | green | wears a compression sleeve, a tight black sports tube on one arm, with {sleeveless}.
 computer fan | - | - | one | none | -
@@ -3990,6 +4143,7 @@ covered clitoris | - | - | one | none | -
 covered collarbone | - | - | one | none | -
 covered ears | F | - | one | green | has covered ears, ears hidden under a knitted hat that covers them.
 covered eyes | F | eyes | one | green | has covered eyes, both eyes hidden under a low black hat brim.
+covered eyes, profile | - | - | one | none | -
 covered face | F | - | one | green | has covered face, the whole face hidden under a white cloth.
 covered fellatio | - | - | one | none | -
 covered groin | - | - | one | none | -
@@ -4235,6 +4389,11 @@ crossbone vanguard | - | - | one | none | -
 crosscounter | U | - | two | green | a crosscounter, {person} and {other} throw punches that cross each other, comic.
 crossdraw holster | C | - | one | green | wears a crossdraw holster, a leather gun holder at the belt on the opposite side of the drawing hand.
 crossed ankles | B | - | one | green | sits on a bench with crossed ankles, legs stretched.
+crossed ankles, feet up | - | - | one | none | -
+crossed ankles, head rest | - | - | one | none | -
+crossed ankles, hugging own legs | - | - | one | none | -
+crossed ankles, legs together | - | - | one | none | -
+crossed ankles, lying | - | - | one | none | -
 crossed arms | U | - | one | green | has crossed arms, both arms folded over the chest.
 crossed bandaids | F | - | one | green | has crossed bandaids, two small sticking plasters in an x on one cheek.
 crossed bangs | F | hair, bangs | one | green | has crossed bangs, {hair_color} hair with locks of the fringe crossing over each other in the middle of the forehead.
@@ -4242,6 +4401,10 @@ crossed belts | C | top | one | green | wears crossed belts, two wide leather be
 crossed fingers | X | - | one | green | holds up crossed fingers, the middle finger laid over the index finger.
 crossed knees | B | - | one | green | sits on a chair with crossed knees, one leg over the other.
 crossed legs | B | - | one | green | sits on a chair with crossed legs, one knee over the other.
+crossed legs, feet up | - | - | one | none | -
+crossed legs, floating | - | - | one | none | -
+crossed legs, indian style | - | - | one | none | -
+crossed legs, looking at phone | - | - | one | none | -
 crossed weapons | C | - | one | green | holds two swords crossed in an X in front, crossed weapons.
 crossed wrists | U | - | one | green | holds both arms forward with crossed wrists.
 crosshair pupils | X | eyes | one | green | has crosshair pupils, black aiming crosses inside light eyes.
@@ -4355,6 +4518,7 @@ cupping ears | U | - | one | green | has cupping ears, one hand cupped behind on
 cupping glass | U | - | one | green | holds a warm drinking glass with both hands around it, cupping glass.
 cupping hand | U | - | one | green | holds water in one hollow hand, cupping hand.
 cupping hands | U | - | one | green | is cupping hands, both hands together held like a bowl in front of the chest.
+cupping hands, hands up | - | - | one | none | -
 cure black (cosplay) | - | - | one | none | -
 cure black pose | - | - | one | none | -
 cure happy (cosplay) | - | - | one | none | -
@@ -4364,6 +4528,9 @@ cure white pose | - | - | one | none | -
 curious | F | - | one | green | is curious, leaning close with big eyes and a question mark.
 curled ends | U | hair, bangs | one | green | has curled ends, long straight {hair_color} hair that curls only at the ends.
 curled fingers | U | - | one | green | has curled fingers, both hands in front of the chest with softly bent fingers.
+curled fingers, hand on own face | - | - | one | none | -
+curled fingers, open hand | - | - | one | none | -
+curled fingers, outstretched arm | - | - | one | none | -
 curled horns | F | - | one | green | has curled horns, two big horns that turn in spirals beside the ears.
 curled tail | B | - | one | green | has a curled tail, a curled round dog one, seen from the side.
 curled up | B | - | one | green | lies curled up on the side with the knees at the chest.
@@ -4384,7 +4551,7 @@ curtain call challenge (meme) | - | - | one | none | -
 curtain grab | U | - | one | none | does a curtain grab, holding the edge of a long red curtain.
 curtained hair | F | hair, bangs | one | green | has curtained hair, {hair_color} hair divided in the middle with the fringe falling in an arch on both sides.
 curtains | U | - | one | none | stands beside a window with long red curtains.
-curtsey | B | - | one | green | makes a curtsey, one foot behind the other, knees bent, holding out the edges of the clothes.
+curtsey | B | legs | one | green | wears a wide knee-length blue skirt and does a curtsey, holding out the skirt with both hands, head bowed, one foot crossed behind.
 curved horns | F | - | one | green | has curved horns, two dark horns curving in a circle.
 curved penis | - | - | one | none | -
 cushion | B | - | one | green | sits on the floor on a big soft red cushion.
@@ -4426,7 +4593,7 @@ d'orsay heels | L | legs, feet | one | green | wears d'orsay heels, red high hee
 d-ark | - | - | one | none | -
 d-pad hair ornament | F | hair, bangs | one | green | wears a d-pad hair ornament, a clip shaped like the plus-shaped button of a game controller in {their} {hair_color} hair.
 d.va (overwatch) (cosplay) | - | - | one | none | -
-d: | F | - | one | green | has a d: face, mouth wide open in a big upside-down smile, horrified.
+d: | F | - | one | green | is horrified and dismayed, D:, mouth wide open in a big frown shape, brows drawn up in worry.
 d; | - | - | one | none | -
 da capo (e.g.o) | - | - | one | none | -
 dab (dance) | U | - | one | green | does a dab (dance), face hidden in one bent elbow, the other arm straight up.
@@ -4773,6 +4940,7 @@ dock (tail) | - | - | one | none | -
 doctor | C | - | one | green | is a doctor, in a long white coat with a stethoscope, holding papers.
 doctor (arknights) (cosplay) | - | - | one | none | -
 dodging | C | - | one | green | is dodging, leaning far back while an arrow flies past.
+dodging, teeth | - | - | one | none | -
 dog boy | U | - | one:m | green | is a dog boy, an adult man with floppy brown dog ears and a dog tail.
 dog costume | B | top, legs, feet | one | green | wears a dog costume, a soft brown dog suit with floppy ears.
 dog ear hairband | F | hair, bangs | one | green | wears a dog ear hairband, a hairband with two brown hanging dog ears.
@@ -4889,6 +5057,7 @@ double strap slip | - | - | one | none | -
 double thumbs down | U | - | one | green | gives a double thumbs down, both thumbs pointing to the floor.
 double thumbs up | U | - | one | green | gives a double thumbs up, both thumbs raised, smiling.
 double v | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling.
+double v, rolling eyes | - | - | one | none | -
 double vertical stripe | B | legs | one | green | wears black trousers with a double vertical stripe, two white lines down each side.
 double w | U | - | one | green | makes a double w sign, three middle fingers up on both hands.
 double-breasted | U | top | one | green | wears a double-breasted jacket, one side folded over the other with two columns of buttons.
@@ -5106,6 +5275,7 @@ dyed ahoge | F | hair, bangs | one | green | has a dyed ahoge, one upright lock 
 dying | - | - | one | none | -
 dying message | - | - | one | none | -
 dynamic pose | B | - | one | green | jumps in a dynamic pose, one arm forward and legs wide, seen from below.
+dynamic pose, standing on one leg | - | - | one | none | -
 dystopia | B | - | one | none | stands in a dystopia, dark towers, smoke and searchlights.
 dytica (nijisanji) | - | - | one | none | -
 e-kid fashion | U | hair, bangs, top | one | green | wears black and white striped sleeves under a black t-shirt, chains and split dyed hair.
@@ -5266,6 +5436,7 @@ elysia (honkai impact) (cosplay) | - | - | one | none | -
 ema | U | - | one | green | holds an ema, a small wooden japanese wish board with a red cord.
 emaciated | F | - | one | green | is emaciated, very thin cheeks and dark rings under the eyes.
 embarrassed | F | - | one | green | is embarrassed, face red, eyes looking away and a wavy mouth.
+embarrassed, twisted torso | - | - | one | none | -
 embellished costume | - | - | one | none | -
 emblem ring | X | - | one | none | -
 embroidered bra | - | - | one | none | -
@@ -5369,6 +5540,7 @@ evidence markers | B | - | one | green | squats beside small yellow numbered evi
 evil eyes | F | eyes | one | green | has evil eyes, sharp glowing red eyes in a dark face.
 evil grin | F | - | one | green | has an evil grin, a wide menacing smile with teeth, eyes in shadow.
 evil smile | F | - | one | green | has an evil smile, a sinister smile, eyebrows slanted down, eyes narrow.
+evil smile, scared | - | - | one | none | -
 evo grim | - | - | one | none | -
 evo moment #37 | - | - | one | none | -
 evoker | - | - | one | none | -
@@ -5389,6 +5561,7 @@ exercise bike | B | top, legs, feet | one | none | pedals on an exercise bike, i
 exercise machine | B | top, legs, feet | one | none | pulls the handles of an exercise machine in a gym, in {sport}.
 exercising | B | top, legs, feet | one | green | is exercising in {sport} and white running shoes, doing a squat with small weights.
 exhausted | U | - | one | green | is exhausted, bent forward, sweating, breathing with an open mouth.
+exhausted, lying | - | - | one | none | -
 exorcism | C | top, legs | one | green | does an exorcism, holding up paper charms and beads against a dark ghost, in shrine clothes.
 exoskeleton | B | top, legs | one | green | wears an exoskeleton, a metal frame along arms and legs over a dark suit.
 expectation vs. reality | - | - | one | none | -
@@ -5405,6 +5578,8 @@ exposed pocket | - | - | one | none | -
 expression 35 | - | - | one | none | -
 expression chart | - | - | one | none | -
 expressionless | F | - | one | green | is expressionless, no emotion at all, mouth straight.
+expressionless, googly eyes | - | - | one | none | -
+expressionless, invisible chair | - | - | one | none | -
 expressive clothes | U | top | one | green | wears expressive clothes, a hoodie whose printed cartoon face makes the same angry face.
 expressive hair | - | - | one | none | -
 expressive object | - | - | one | none | -
@@ -5457,6 +5632,8 @@ eye socket | - | - | one | none | -
 eye symbol | U | - | one | none | stands before a wall with one huge painted eye symbol.
 eye tattoo | U | top | one | green | has an eye tattoo, an open eye drawn on the upper arm, with {sleeveless}.
 eye trail | U | eyes | one | green | has an eye trail, red eyes that leave long lines of red light in the air as the head turns.
+eye trail, running | - | - | one | none | -
+eye trail, serious | - | - | one | none | -
 eye twitch | F | eyes | one | green | has an eye twitch, one eyelid shaking with small lines, annoyed.
 eyeball | U | - | one | green | holds an eyeball, a round white eye with a blue iris like a glass ball, in the palm of one hand.
 eyeball hair ornament | F | hair, bangs | one | green | wears an eyeball hair ornament, a hairclip shaped like a big round eyeball in {their} {hair_color} hair.
@@ -5739,6 +5916,10 @@ feet on table | B | - | one | none | leans back in a chair with both feet on tab
 feet only | - | - | one | none | -
 feet out of frame | C | - | one | green | stands calmly, seen down to the lower legs, feet out of frame.
 feet up | B | - | one | green | lies on the stomach with both feet up in the air behind.
+feet up, hugging own legs | - | - | one | none | -
+feet up, knees together feet apart | - | - | one | none | -
+feet up, knees up | - | - | one | none | -
+feet up, looking back | - | - | one | none | -
 feigning hypnosis | - | - | one | none | -
 feigning sleep | U | top, legs | one | none | is feigning sleep, in bed, one eye secretly open, in {sleep}.
 feixianji (hairstyle) | U | hair, bangs, top, legs | one | green | has a feixianji (hairstyle), {hair_color} hair in two tall upright rings on top, in a chinese robe.
@@ -5798,6 +5979,7 @@ fighting | B | - | two | green | {person} and {other} are fighting, fists up, in
 fighting ex layer | - | - | one | none | -
 fighting game | U | - | one | none | stands in a fighting game screen with two life bars and a timer above.
 fighting stance | B | - | one | green | stands in a fighting stance, fists raised, knees bent.
+fighting stance, glowing eyes | - | - | one | none | -
 fighting vipers | - | - | one | none | -
 figma | - | - | one | none | -
 figure | U | - | one | green | holds a small painted figure of a knight on a round base.
@@ -5827,10 +6009,10 @@ finger claws | X | - | one | green | wears finger claws, pointed silver metal ca
 finger cots | X | - | one | green | wears finger cots, small thin rubber covers on the finger tips.
 finger counting | U | - | one | green | does finger counting, touching the raised fingers of one hand with the other.
 finger counting duo | - | - | one | none | -
-finger frame | U | - | one | green | makes a finger frame, thumbs and forefingers of both hands forming a rectangle in front of one eye.
+finger frame | - | - | one | none | -
 finger frame duo | U | - | two | green | does a finger frame duo, {person} and {other} join their hands into one rectangle to look through.
 finger frame over eye | F | eyes | one | green | makes a finger frame over eye, looking through a small square of fingers.
-finger gun | U | - | one | green | makes a finger gun, one hand shaped like a pistol, forefinger out and thumb up, winking.
+finger gun | U | - | one | green | makes a finger gun with an empty hand, forefinger stretched out and thumb up like a pretend pistol, no weapon.
 finger gun to head | U | - | one | green | holds a finger gun to head, two fingers pointed at the own temple, bored face.
 finger heart | U | - | one | green | makes a finger heart, thumb and forefinger of one hand crossed at the tips.
 finger in another's mouth | - | - | one | none | -
@@ -5857,6 +6039,7 @@ finger to eyewear | - | - | one | none | -
 finger to face | F | - | one | green | puts one finger to face, touching the chin, thinking.
 finger to head | U | - | one | green | holds one finger to head, tapping the temple, thinking.
 finger to mouth | F | - | one | green | has finger to mouth, one finger resting on the lower lip, thinking.
+finger to mouth, pinky out | - | - | one | none | -
 finger to own chin | F | - | one | green | has finger to own chin, one finger on the tip of the chin, thinking.
 finger to own nose | F | - | one | green | puts one finger to own nose, pointing at the own face.
 finger to tongue | F | - | one | green | puts one finger to tongue, tasting cream.
@@ -5951,6 +6134,7 @@ fist bumping viewer | U | - | one | green | holds a fist toward the viewer for a
 fist fight | U | - | two | green | a fist fight, {person} and {other} swing at each other, comic dust.
 fist in hand | U | - | one | green | hits one fist in hand, the idea or resolve gesture.
 fist pump | U | - | one | green | does a fist pump, one bent arm pulled down in victory.
+fist pump, open mouth | - | - | one | none | -
 fist shaking | U | - | one | green | is fist shaking, one raised angry fist.
 fixed-point camera | - | - | one | none | -
 flab | - | - | one | none | -
@@ -6017,6 +6201,7 @@ floating armor | C | top, legs | one | green | wears floating armor, silver plat
 floating ball | U | - | one | green | looks at a floating ball of glowing glass above the hand.
 floating blood | - | - | one | none | -
 floating book | U | - | one | green | reads a floating book that hovers open with light around.
+floating book, purple eyes | - | - | one | none | -
 floating breasts | - | - | one | none | -
 floating candle | U | - | one | none | stands among many floating candle lights in a dark hall.
 floating cape | B | - | one | green | wears a floating cape, a long red cape blowing far behind in the wind.
@@ -6043,6 +6228,7 @@ floating liquid | U | - | one | green | controls floating liquid, a ribbon of wa
 floating mask | - | - | one | none | -
 floating neckwear | - | - | one | none | -
 floating object | U | - | one | green | looks at a floating object, a blue book hanging in the air above one open hand.
+floating object, standing on one leg | - | - | one | none | -
 floating ribbon | U | - | one | green | is surrounded by long red floating ribbon winding in the air.
 floating rock | B | - | one | none | stands on a floating rock in the sky.
 floating scarf | U | - | one | green | has a floating scarf, a long red scarf blowing far to one side in the air.
@@ -6055,6 +6241,7 @@ floating tears | F | - | one | green | has floating tears, drops drifting upward
 floating tray | - | - | one | none | -
 floating veil | - | - | one | none | -
 floating weapon | B | - | one | green | stands with a floating weapon on each side, shining swords hanging in the air.
+floating, leg up | - | - | one | none | -
 flogger | - | - | one | none | -
 floorplan | U | - | one | green | holds a paper with a floorplan, lines of rooms seen from above.
 floppy ears | F | - | one | green | has floppy ears, two long white rabbit ears hanging limp down the sides of the head.
@@ -6481,9 +6668,11 @@ front-tie top | C | top | one | green | wears a front-tie top, a short white top
 front-to-back | - | - | one | none | -
 frontal wedgie | - | - | one | none | -
 frontbend | B | top, legs, feet | one | green | does a frontbend, legs straight and hands touching the floor, in {sport}.
+frontbend, standing | - | - | one | none | -
 frontless outfit | - | - | one | none | -
 frost splinter (e.g.o) | - | - | one | none | -
 frown | F | - | one | green | has a frown, eyebrows drawn together and mouth turned down.
+frown, uneven eyes | - | - | one | none | -
 fruit earrings | F | - | one | green | wears fruit earrings, small red and yellow fruits hanging from the ears.
 fruit focus | - | - | one | none | -
 fruit hair ornament | F | hair, bangs | one | green | wears a fruit hair ornament, a hairclip shaped like red cherries and a strawberry in {their} {hair_color} hair.
@@ -6520,6 +6709,8 @@ full-body blush | - | - | one | none | -
 full-body clothes hanger | - | - | one | none | -
 full-body tattoo | U | top | one | green | has a full-body tattoo, black patterns covering both arms, neck and face, with {sleeveless}.
 full-face blush | F | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead.
+full-face blush, looking down | - | - | one | none | -
+full-face blush, lying | - | - | one | none | -
 full-leg boots | - | - | one | none | -
 full-length mirror | C | - | one | none | stands before a full-length mirror, a tall mirror showing the whole body.
 full-length zipper | C | top, legs | one | green | wears a dark jumpsuit with a full-length zipper, one long zipper from the neck down to the waist and below.
@@ -6878,7 +7069,7 @@ glitter dress | C | top, legs | one | green | wears a glitter dress, a silver dr
 glitter makeup | F | - | one | green | has glitter makeup, sparkling silver dust on lids and cheeks.
 globus cruciger | U | top | one | green | holds a globus cruciger, a golden ball with a cross on top, in a red royal cape.
 glomp | B | - | two | green | {person} jumps on {other} in a glomp, a sudden happy hug with both arms.
-gloom (expression) | F | - | one | green | has a gloomy face, blue vertical lines over the upper half of the face, head hanging, depressed.
+gloom (expression) | F | - | one | green | is depressed, thin dark vertical lines falling from the forehead over the eyes, blue shade on the upper face, cartoon gloom.
 gloria (pokemon) (cosplay) | - | - | one | none | -
 glorious azure costume (umamusume) | - | - | one | none | -
 glorious success | - | - | one | none | -
@@ -6914,7 +7105,10 @@ glowing earrings | F | - | one | green | wears glowing earrings, bright glowing 
 glowing ears | F | - | one | green | has glowing ears, cat ears glowing bright blue.
 glowing engravings | C | - | one | green | holds a sword with glowing engravings, blue shining letters on the blade.
 glowing eye | F | eyes | one | green | has a glowing eye, one eye shining with bright blue light, the other eye normal.
+glowing eye, serious | - | - | one | none | -
 glowing eyes | F | eyes | one | green | has glowing eyes, bright red eyes shining with light, shadowed face.
+glowing eyes, legs apart | - | - | one | none | -
+glowing eyes, on one knee | - | - | one | none | -
 glowing feather | U | - | one | green | holds a glowing feather, one white shining plume.
 glowing feet | L | legs, feet | one | green | has glowing feet, bare feet shining with golden light, with {short}.
 glowing finger | U | - | one | none | holds up a glowing finger, the tip of the raised index finger shining with a bright yellow light in a dark room, the other fingers closed.
@@ -6941,6 +7135,7 @@ glowing liquid | U | - | one | blue | holds a glass bottle with green glowing li
 glowing markings | U | top | one | green | has glowing markings, blue shining stripes on face and arms, with {sleeveless}.
 glowing mask | F | - | one | green | wears a glowing mask, a black mask with bright glowing blue lines.
 glowing mouth | F | - | one | green | has a glowing mouth, orange light coming out of the open mouth.
+glowing mouth, teeth | - | - | one | none | -
 glowing mushroom | U | - | one | none | squats beside big blue glowing mushroom in a dark forest.
 glowing nails | X | - | one | green | wears glowing nails, finger nails shining bright pink.
 glowing necklace | U | top | one | green | wears a glowing necklace, a bright glowing blue stone hanging on the chest, with {open_neck}.
@@ -7102,6 +7297,8 @@ good luck knot | U | - | one | green | holds a red good luck knot, a woven chine
 good morning my brother! (meme) | - | - | one | none | -
 goodbye | U | - | one | green | waves one hand with a sad smile, saying goodbye.
 googly eyes | F | eyes | one | green | wears a googly eyes, plastic toy eyes with rolling black dots over the lids, comic.
+googly eyes, green eyes | - | - | one | none | -
+googly eyes, v | - | - | one | none | -
 goosebumps | U | top | one | green | has goosebumps, tiny raised dots along the bare forearm, shivering, with {sleeveless}.
 gopnik | B | top, legs | one | green | is a gopnik, squatting in a black track suit with three stripes and a flat cap.
 gorget | U | top | one | green | wears a gorget, a shiny metal armor collar around the throat over dark clothes.
@@ -7524,6 +7721,7 @@ grimace | F | - | one | green | has a grimace, face twisted, teeth showing, eyes
 grimoire | U | - | one | green | holds a thick old grimoire with a glowing star on the cover.
 grimoire of alice | - | - | one | none | -
 grin | F | - | one | green | has a grin, a wide smile with all the teeth showing.
+grin, salute | - | - | one | none | -
 grind fiction | - | - | one | none | -
 grinding | - | - | one | none | -
 gris swimsuit | - | - | one | none | -
@@ -7737,8 +7935,9 @@ half up braid | U | hair, bangs | one | green | has a half up braid, long loose 
 half up bun | F | hair, bangs | one | green | has a half up bun, upper part of {hair_color} hair in a small knot and the rest loose.
 half up half down braid | F | hair, bangs | one | green | has a half up half down braid, upper part of {hair_color} hair in a plait and the rest loose.
 half updo | U | hair, bangs | one | green | has a half updo, the upper half of {their} long {hair_color} hair tied at the back and the rest loose, seen from the side.
-half-closed eye | F | - | one | green | has half-closed eye, one eye half closed and the other wide open.
+half-closed eye | - | - | one | none | -
 half-closed eyes | F | - | one | green | has half-closed eyes, heavy lowered eyelids, calm face.
+half-closed eyes, lying | - | - | one | none | -
 half-coat | C | top | one | green | wears a half-coat, a coat with only one side and one sleeve.
 half-erect | - | - | one | none | -
 half-harpy | - | - | one | none | -
@@ -7872,6 +8071,7 @@ hand on eyewear | F | - | one | green | has hand on eyewear, two fingers holding
 hand on forehead | F | - | one | green | has one hand on forehead, eyes shut, tired.
 hand on glass | U | - | one | none | has one hand on glass, the palm flat against a window, seen from outside.
 hand on ground | B | - | one | green | crouches with one hand on ground, looking forward.
+hand on ground, knees up | - | - | one | none | -
 hand on hand | X | - | one | green | lays one hand on hand, crossed gently.
 hand on handle | C | - | one | none | has one hand on handle, the knob of a closed door.
 hand on headphones | F | - | one | green | holds one hand on headphones, listening.
@@ -7888,24 +8088,35 @@ hand on own arm | U | - | one | green | has hand on own arm, one hand holding th
 hand on own ass | - | - | one | none | -
 hand on own back | C | - | one | green | stands with one hand on own back, in pain.
 hand on own cheek | F | - | one | green | has hand on own cheek, one palm resting on the cheek.
+hand on own cheek, invisible chair | - | - | one | none | -
 hand on own chest | U | - | one | green | has hand on own chest, one flat hand over the heart.
 hand on own chin | F | - | one | green | has hand on own chin, thumb and forefinger holding the chin, thinking.
 hand on own crotch | - | - | one | none | -
 hand on own ear | F | - | one | green | holds one hand on own ear, listening closely.
 hand on own elbow | U | - | one | green | has hand on own elbow, one hand holding the elbow of the other arm.
 hand on own face | F | - | one | green | has hand on own face, one hand resting on the side of the face.
+hand on own face, invisible chair | - | - | one | none | -
+hand on own face, one eye covered | - | - | one | none | -
+hand on own face, uneven eyes | - | - | one | none | -
 hand on own foot | - | - | one | none | -
 hand on own forehead | F | - | one | green | has hand on own forehead, one palm pressed on the forehead, tired.
 hand on own hat | U | - | one | green | wears a hand on own hat, a brown hat with one hand holding its brim.
 hand on own head | U | - | one | green | has hand on own head, one hand on top of the head, embarrassed.
 hand on own hip | C | - | one | green | has hand on own hip, one hand resting on the hip, standing relaxed.
+hand on own hip, hand on own leg | - | - | one | none | -
 hand on own knee | B | - | one | green | sits on a stool with one hand on own knee.
+hand on own knee, invisible chair | - | - | one | none | -
+hand on own knee, leaning back | - | - | one | none | -
 hand on own leg | B | - | one | green | sits on a stool with one hand on own leg, resting below the knee.
+hand on own leg, standing on one leg | - | - | one | none | -
+hand on own leg, standing split | - | - | one | none | -
 hand on own neck | U | - | one | green | has hand on own neck, one hand at the side of the neck.
 hand on own opposite hip | - | - | one | none | -
 hand on own penis | - | - | one | none | -
 hand on own shoulder | U | - | one | green | has hand on own shoulder, one hand resting on the opposite shoulder.
 hand on own stomach | U | - | one | green | has hand on own stomach, one hand resting on the belly over the clothes.
+hand on own stomach, knees up | - | - | one | none | -
+hand on own stomach, lying | - | - | one | none | -
 hand on own tail | - | - | one | none | -
 hand on own tentacles | - | - | one | none | -
 hand on own thigh | B | - | one | green | sits on a stool with one hand on own thigh, resting on the leg.
@@ -8006,17 +8217,27 @@ hands on own ass | - | - | one | none | -
 hands on own back | C | - | one | green | stands with both hands on own back, leaning back in pain.
 hands on own breasts | - | - | one | none | -
 hands on own cheeks | F | - | one | green | has hands on own cheeks, one palm on each cheek, delighted.
+hands on own cheeks, split mouth | - | - | one | none | -
 hands on own chest | U | - | one | green | has hands on own chest, both flat hands crossed over the heart.
+hands on own chest, hands up | - | - | one | none | -
 hands on own chin | U | - | one | green | rests both hands on own chin, elbows on a table.
 hands on own crotch | - | - | one | none | -
 hands on own face | F | - | one | green | has hands on own face, both hands resting on the sides of the face.
+hands on own face, hands up | - | - | one | none | -
 hands on own feet | B | - | one | green | sits with both hands on own feet, soles together.
 hands on own head | U | - | one | green | has hands on own head, both hands on top of the head, desperate.
 hands on own hips | C | - | one | green | has hands on own hips, both hands resting on the hips, elbows out, confident.
 hands on own knee | B | - | one | green | sits with both hands on own knee, one leg over the other.
-hands on own knees | B | - | one | green | leans forward with both hands on own knees, out of breath.
+hands on own knees | B | - | one | green | kneels upright on the floor, one hand on each knee, calm.
+hands on own knees, knees together feet apart | - | - | one | none | -
+hands on own knees, knees up | - | - | one | none | -
+hands on own knees, own hands together | - | - | one | none | -
+hands on own knees, sitting | - | - | one | none | -
+hands on own knees, squatting | - | - | one | none | -
 hands on own leg | B | - | one | green | sits holding one shin with both hands on own leg.
 hands on own legs | B | - | one | green | squats with both hands on own legs.
+hands on own legs, knees up | - | - | one | none | -
+hands on own legs, lying | - | - | one | none | -
 hands on own neck | F | - | one | green | holds both hands on own neck, rubbing a stiff neck.
 hands on own shoulders | U | - | one | green | crosses both arms with the hands on own shoulders.
 hands on own stomach | U | - | one | green | has hands on own stomach, both hands resting on the belly over the clothes.
@@ -8030,6 +8251,17 @@ hands on thighs | - | - | one | none | -
 hands under chin | F | - | one | green | holds both folded hands under chin, smiling.
 hands under legs | B | - | one | green | sits with both hands under legs of a chair seat.
 hands up | U | - | one | green | has hands up, both open hands raised beside the head.
+hands up, heart hands | - | - | one | none | -
+hands up, index fingers together | - | - | one | none | -
+hands up, knees up | - | - | one | none | -
+hands up, looking at object | - | - | one | none | -
+hands up, looking at phone | - | - | one | none | -
+hands up, own hands clasped | - | - | one | none | -
+hands up, own hands together | - | - | one | none | -
+hands up, palms together | - | - | one | none | -
+hands up, pinky out | - | - | one | none | -
+hands up, steepled fingers | - | - | one | none | -
+hands up, uneven eyes | - | - | one | none | -
 handshake | U | - | two | green | a handshake, {person} and {other} in suits shake hands.
 handstand | B | top, legs | one | green | does a handstand, upside down on both hands with straight legs up, in {sport}.
 hane (hanetsuki) | U | top, legs | one | green | holds a hane (hanetsuki), a small feather ball, and a wooden paddle, in a kimono.
@@ -8067,6 +8299,8 @@ happy | F | - | one | green | is happy, with a warm wide smile and bright eyes.
 happy aura | F | - | one | green | has a happy aura, small flowers and sparkles floating around a big smile.
 happy happy happy cat (meme) | - | - | one | none | -
 happy tears | F | - | one | green | has happy tears, a big smile with tears at the corners of closed eyes.
+happy, split mouth | - | - | one | none | -
+happy, standing on one leg | - | - | one | none | -
 haraegushi | U | top, legs | one | green | waves a haraegushi, a wooden wand with white zigzag paper strips, in shrine clothes.
 haramaki | U | top | one | green | wears a short white shirt and a haramaki, a wide knitted beige band wrapped around {their} belly.
 hard hat | F | - | one | green | wears a hard hat, a yellow plastic builder helmet.
@@ -8192,6 +8426,7 @@ head out of frame | - | - | one | none | -
 head pinned down | - | - | one | none | -
 head removed | - | - | one | none | -
 head rest | U | - | one | green | leans the head on one hand with the elbow on a table, head rest.
+head rest, invisible chair | - | - | one | none | -
 head rub | F | - | one | green | does a head rub, rubbing the back of the own head, embarrassed.
 head spikes | F | - | one | green | has head spikes, a row of short bone spikes on the forehead.
 head steam | F | - | one | green | has head steam, white clouds puffing from the top of the head, red face.
@@ -8199,6 +8434,7 @@ head swap | - | - | one | none | -
 head tail | B | - | one | green | has a head tail, a long one that ends in a small snake head, seen from the side.
 head tattoo | F | top | one | green | has a head tattoo, black patterns drawn on the side of the forehead and temple, with {sleeveless}.
 head tilt | F | - | one | green | gives a head tilt, head bent to one side, curious.
+head tilt, invisible chair | - | - | one | none | -
 head under another's clothes | - | - | one | none | -
 head under skirt | - | - | one | none | -
 head wings | F | - | one | green | has head wings, a pair of small white feathered wings growing from the sides of the head.
@@ -8381,6 +8617,8 @@ herringbone | C | top | one | green | wears a herringbone, a grey wool coat with
 hetero | - | - | one | none | -
 heterochromatic eyewear | F | - | one | green | wears heterochromatic eyewear, glasses with one red glass and one blue glass.
 heterochromia | F | eyes | one | green | has heterochromia, one blue eye and one golden eye.
+heterochromia, pink eyes | - | - | one | none | -
+heterochromia, white eyes | - | - | one | none | -
 hev suit | - | - | one | none | -
 hex nail (e.g.o) | - | - | one | none | -
 hex tails | - | - | one | none | -
@@ -9186,6 +9424,7 @@ hollow (bleach) | - | - | one | none | -
 hollow (zenless zone zero) | - | - | one | none | -
 hollow body | - | - | one | none | -
 hollow eyes | F | eyes | one | green | has hollow eyes, fully black empty eyes.
+hollow eyes, standing | - | - | one | none | -
 hollow mask | F | - | one | green | wears a hollow mask, a white bone mask with red marks and teeth over half of the face.
 hollow mouth | - | - | one | none | -
 hollow purple (jujutsu kaisen) | - | - | one | none | -
@@ -9311,6 +9550,7 @@ horns pose | U | - | one | green | does the horns pose, both index fingers raise
 horns through headwear | F | - | one | green | has horns through headwear, two dark horns coming out of holes in a red cap.
 horns through hood | - | - | one | none | -
 horrified | F | eyes | one | green | is horrified, pale face, wide eyes, both hands on the cheeks.
+horrified, lying | - | - | one | none | -
 horror (theme) | U | - | one | none | stands in a dark ruined corridor with a pale scary face and wide eyes, horror (theme).
 horse costume | B | top, legs, feet | one | green | wears a horse costume, a brown horse suit with a mane and an open face.
 horse earrings | F | - | one | green | wears horse earrings, small golden horses hanging from the ears.
@@ -9401,7 +9641,9 @@ hugging another's leg | B | - | two | green | {person} sits on the floor hugging
 hugging ass | - | - | one | none | -
 hugging book | U | - | one | green | is hugging book, a thick book with both arms at the chest.
 hugging doll | U | - | one | green | is hugging doll, a teddy bear held to the chest with both arms.
+hugging doll, knees up | - | - | one | none | -
 hugging object | U | - | one | green | is hugging object, both arms around a big soft cushion.
+hugging object, lying | - | - | one | none | -
 hugging own leg | B | - | one | green | sits hugging own leg, one knee pulled up with both arms.
 hugging own legs | B | - | one | green | sits on the floor hugging own legs, knees pulled to the chest.
 hugging viewer | U | - | one | green | leans to the viewer with wide arms, incoming hug.
@@ -9682,7 +9924,8 @@ inconvenient horns | - | - | one | none | -
 inconvenient tail | - | - | one | none | -
 index (identity) (project moon) | - | - | one | none | -
 index finger raised | U | - | one | green | has one index finger raised, pointing up beside the face as if to explain.
-index fingers raised | U | - | one | green | has both index fingers raised, one on each hand, pointing up beside the face.
+index finger raised, pointing at self | - | - | one | none | -
+index fingers raised | U | - | one | green | points up with both forefingers, one on each side at the height of the shoulders, other fingers closed.
 index fingers together | U | - | one | green | has index fingers together, the tips of both forefingers touching in front of the chest, shy.
 index ring | X | - | one | green | wears an index ring, a silver band worn on one finger of a raised hand.
 indian | - | - | one | none | -
@@ -9792,7 +10035,10 @@ inverted cross necklace | U | top | one | green | wears an inverted cross neckla
 inverted eyelashes | F | eyes | one | green | has very light white lashes on dark painted lids, inverted eyelashes.
 invisibility cloak | U | - | one | green | wears an invisibility cloak, only the head can be seen floating.
 invisible | - | - | one | none | -
-invisible chair | B | - | one | green | sits in the air as if on an invisible chair, no chair under {them}.
+invisible chair | B | - | one | green | is seen from the side, sitting upright on an invisible chair, thighs level, knees bent at a right angle, feet flat on the ground, nothing under {them}.
+invisible chair, knee up | - | - | one | none | -
+invisible chair, knees up | - | - | one | none | -
+invisible chair, light smile | - | - | one | none | -
 invisible floor | B | - | one | none | stands in the open sky on an invisible floor.
 invisible man | U | hair, bangs, top | one:m | green | is an invisible man, a hat, sunglasses and bandages with no face.
 invisible object | U | - | one | green | holds an invisible object, both hands around nothing.
@@ -9964,6 +10210,8 @@ jingle bell earrings | F | - | one | green | wears jingle bell earrings, round g
 jingu | U | - | one | none | stands before a jingu, a big japanese shrine with straw ropes.
 jirai kei | C | top, legs | one | green | is in jirai kei clothes, a pink frilled blouse, a black skirt and platform shoes, with reddish eye makeup.
 jitome | F | - | one | green | has jitome, flat half-closed eyes with a straight upper lid, unimpressed.
+jitome, o o | - | - | one | none | -
+jitome, | | | - | - | one | none | -
 jizou | O | - | object | green | a jizou, a small round stone statue of a bald monk with a red bib.
 jk gumi (nijisanji) | - | - | one | none | -
 job application form (meme) | - | - | one | none | -
@@ -9994,6 +10242,7 @@ jujutsu high school uniform | C | top, legs | one | green | wears the jujutsu te
 juliet capulet (cosplay) | - | - | one | none | -
 juliet sleeves | U | top | one | green | wears a dark blouse with juliet sleeves, puffed at the shoulder and close along the arm.
 jumping | B | - | one | green | is jumping high with bent legs and raised arms, happy.
+jumping, leg up | - | - | one | none | -
 jumpscare | F | eyes | one | green | jumps back with a scream from a sudden ghost in front, jumpscare.
 jumpsuit | B | top, legs, feet | one | green | wears a jumpsuit, a loose one-piece work suit with a zipper at the front.
 jumpsuit around waist | C | top | one | green | has a jumpsuit around waist, an orange work suit tied by its sleeves at the hips below a white t-shirt.
@@ -10278,6 +10527,11 @@ knee strap | L | legs | one | green | wears a knee strap, a thin black belt belo
 knee to chest | B | - | one | green | sits with one knee to chest, held by both arms.
 knee to face | - | - | one | none | -
 knee up | B | - | one | green | sits on the floor with one knee up, the other leg flat.
+knee up, leg lift | - | - | one | none | -
+knee up, leg up | - | - | one | none | -
+knee up, lying | - | - | one | none | -
+knee up, midair | - | - | one | none | -
+knee up, standing on one leg | - | - | one | none | -
 kneehighs | L | legs, feet | one | green | wears kneehighs, dark blue socks that end just below the knees, with {short} and brown shoes.
 kneehighs pull | - | - | one | none | -
 kneeless merfolk | - | - | one | none | -
@@ -10288,7 +10542,17 @@ knees | L | legs, feet | one | white | has bare knees, standing with both knees 
 knees apart feet together | - | - | one | none | -
 knees out of frame | C | - | one | green | stands calmly, cut above the knees, knees out of frame.
 knees together feet apart | B | - | one | green | stands with knees together feet apart, shy.
-knees up | B | - | one | green | sits on the floor with both knees up, feet flat on the floor.
+knees together feet apart, looking up | - | - | one | none | -
+knees together feet apart, lying | - | - | one | none | -
+knees together feet apart, reclining | - | - | one | none | -
+knees together feet apart, standing on one leg | - | - | one | none | -
+knees up | B | - | one | green | sits on the floor with both knees raised together in front of the chest, both feet flat on the floor.
+knees up, legs folded | - | - | one | none | -
+knees up, lying | - | - | one | none | -
+knees up, midair | - | - | one | none | -
+knees up, pillow hug | - | - | one | none | -
+knees up, split mouth | - | - | one | none | -
+knees up, turning head | - | - | one | none | -
 knife hair ornament | F | hair, bangs | one | green | wears a knife hair ornament, a hairclip shaped like a small silver knife in {their} {hair_color} hair.
 knife in chest | - | - | one | none | -
 knife in head | - | - | one | none | -
@@ -10409,6 +10673,9 @@ kyoudaidon | - | - | one | none | -
 kyubey (cosplay) | - | - | one | none | -
 kyurumaru | - | - | one | none | -
 l hand | U | - | one | green | makes an l hand, thumb and forefinger of one hand in the shape of the letter l.
+l hand, one eye closed | - | - | one | none | -
+l hand, pointing | - | - | one | none | -
+l hand, standing | - | - | one | none | -
 l'antica (idolmaster) | - | - | one | none | -
 l'avenir academy school uniform | C | top, legs | one | green | wears the l'avenir academy school uniform, worn by an adult as a costume.
 l'ecole des cinq lumieres school uniform | C | top, legs | one | green | wears the l'ecole des cinq lumieres school uniform, worn by an adult as a costume.
@@ -10622,7 +10889,7 @@ layered sleeves | U | top | one | green | wears layered sleeves, a short-sleeved
 layered swimsuit | - | - | one | none | -
 layout plan | U | - | one | green | looks at a big paper with a room drawing, a layout plan.
 lazy | B | - | one | none | is lazy, lying on a sofa eating chips with half-closed eyes.
-lazy eye | F | eyes | one | green | has a lazy eye, one pupil turned to the outside.
+lazy eye | - | - | one | none | -
 lcb uniform (project moon) | - | - | one | none | -
 lce (identity) (project moon) | - | - | one | none | -
 lce clothes (project moon) | - | - | one | none | -
@@ -10657,7 +10924,15 @@ leaning | C | - | one | none | is leaning with one shoulder on a wall, relaxed.
 leaning against motorcycle | C | - | one | none | is leaning against motorcycle, a big black parked bike with crossed ankles.
 leaning against vehicle | C | - | one | none | is leaning against vehicle, a parked blue car with crossed arms.
 leaning back | C | - | one | green | is leaning back, upper body bent away, hands behind.
+leaning back, leg up | - | - | one | none | -
+leaning back, legs apart | - | - | one | none | -
+leaning back, legs together | - | - | one | none | -
+leaning back, reclining | - | - | one | none | -
+leaning back, sitting | - | - | one | none | -
+leaning back, squatting | - | - | one | none | -
 leaning forward | C | - | one | green | is leaning forward, upper body bent to the camera, hands on the knees.
+leaning forward, looking at mirror | - | - | one | none | -
+leaning forward, looking back | - | - | one | none | -
 leaning in | F | - | one | green | is leaning in, very close to the camera with curious eyes.
 leaning on animal | B | - | one | none | is leaning on animal, the side of a huge calm white dog.
 leaning on ball | B | top, legs, feet | one | green | is leaning on ball, a big blue rubber ball with both arms, in {sport}.
@@ -10726,6 +11001,8 @@ leg hair | - | - | one | none | -
 leg hold | - | - | one | none | -
 leg holster | L | legs | one | green | wears a leg holster, a black gun holder strapped around one leg over long trousers.
 leg lift | B | - | one | green | does a leg lift, one straight leg raised to the side.
+leg lift, lying | - | - | one | none | -
+leg lift, standing split | - | - | one | none | -
 leg lock | - | - | one | none | -
 leg markings | L | legs, feet | one | green | has leg markings, red painted stripes around both shins, with {short}.
 leg on another's leg | - | - | one | none | -
@@ -10735,6 +11012,12 @@ leg ribbon | B | legs, feet | one | green | wears a leg ribbon, a long red ribbo
 leg support | - | - | one | none | -
 leg tattoo | B | legs, feet | one | green | has a leg tattoo, a black snake drawn along one bare lower leg, with {short} and shoes.
 leg up | B | - | one | white | stands with one leg up, foot on a low box.
+leg up, midair | - | - | one | none | -
+leg up, pointing up | - | - | one | none | -
+leg up, reclining | - | - | one | none | -
+leg up, running | - | - | one | none | -
+leg up, split | - | - | one | none | -
+leg up, w | - | - | one | none | -
 leg warmers | L | legs, feet | one | green | wears leg warmers, thick white knitted tubes bunched around the lower legs, with {short} and shoes.
 leg wings | - | - | one | none | -
 leg wrap | B | legs, feet | one | green | has leg wrap, white cloth strips wound around both lower legs, with {short}.
@@ -10754,11 +11037,13 @@ legs | L | legs, feet | one | green | has bare legs, standing straight in simple
 legs apart | B | - | one | green | stands with the legs apart, feet wide, firm.
 legs behind head | - | - | one | none | -
 legs folded | B | - | one | green | sits on the floor with both legs folded under the body.
+legs folded, lying | - | - | one | none | -
 legs grab | - | - | one | none | -
 legs on another's lap | - | - | one | none | -
 legs on another's shoulders | - | - | one | none | -
 legs on table | B | - | one | none | leans back in a chair with both legs on table and hands behind the head.
 legs together | B | - | one | green | stands with the legs together, feet side by side.
+legs together, lying | - | - | one | none | -
 legwear cutout | B | legs, feet | one | green | wears a black long-sleeved top with a legwear cutout, long black socks with a heart hole at each knee, with {short}.
 legwear garter | L | legs, feet | one | green | wears a legwear garter, black elastic bands with clips around the calves holding up dark socks, with {short}.
 lei | U | - | one | green | wears a lei, a big chain of pink and yellow hawaiian flowers around the neck.
@@ -10892,6 +11177,7 @@ light frown | F | - | one | green | has a light frown, a slightly bent down mout
 light nipples | - | - | one | none | -
 light persona | - | - | one | none | -
 light smile | F | - | one | green | has a light smile, a very faint closed-mouth smile.
+light smile, split mouth | - | - | one | none | -
 light trail | B | - | one | white | runs forward leaving a light trail, a long bright blue line of light in the air.
 light-skinned palms | - | - | one | none | -
 light-skinned soles | - | - | one | none | -
@@ -11070,7 +11356,10 @@ long torso | - | - | one | none | -
 long veil | F | hair, bangs | one | green | wears a long veil, very long, of thin cloth falling from the top of the head over {hair_color} hair.
 look-alike | - | - | one | none | -
 looking afar | U | - | one | green | is looking afar, staring into the distance with the head raised.
+looking afar, sad | - | - | one | none | -
+looking afar, walking | - | - | one | none | -
 looking ahead | F | - | one | green | is looking ahead, face in profile, eyes straight forward.
+looking ahead, one eye covered | - | - | one | none | -
 looking around | U | - | one | green | is looking around, one hand at the brow, head turned, searching.
 looking at animal | B | - | one | green | is looking at animal, bent down to a small white cat.
 looking at another | U | - | two | green | {person} is looking at another, eyes turned to {other}, who looks straight ahead.
@@ -11092,12 +11381,15 @@ looking at object | U | - | one | green | is looking at object, eyes on a small 
 looking at panties | - | - | one | none | -
 looking at pectorals | - | - | one | none | -
 looking at phone | U | - | one | green | is looking at phone, eyes on a mobile phone held in one hand.
+looking at phone, lying | - | - | one | none | -
 looking at reflection | U | - | one | none | is looking at reflection, the own face in a dark window.
 looking at screen | U | - | one | none | is looking at screen, a bright monitor, blue light on the face.
 looking at self | C | - | one | green | is looking at self, down at the own new clothes, arms a bit open.
+looking at self, standing | - | - | one | none | -
 looking at viewer | F | - | one | green | is looking at viewer, eyes straight at the camera, calm face.
 looking at watch | U | - | one | green | is looking at watch, a wrist watch with raised arm.
 looking back | U | - | one | green | is looking back, turned away and looking over one shoulder.
+looking back, sitting split | - | - | one | none | -
 looking down | F | - | one | green | is looking down, head bent and eyes lowered to the ground.
 looking for glasses | - | - | one | none | -
 looking inside | U | - | one | green | is looking inside, a big box, head bent over the edge.
@@ -11110,7 +11402,9 @@ looking through own legs | - | - | one | none | -
 looking through scope | U | - | one | green | is looking through scope, one eye at the tube on top of a rifle.
 looking through window | U | - | one | none | is looking through window, the glass from outside with both hands beside the face.
 looking to the side | F | - | one | green | is looking to the side, head straight and eyes turned to one side.
+looking to the side, walking | - | - | one | none | -
 looking up | F | - | one | green | is looking up, head raised and eyes turned to the sky.
+looking up, walking | - | - | one | none | -
 loose bandages | U | top | one | green | has loose bandages, white bands hanging down from both arms, with {sleeveless}.
 loose belt | C | - | one | green | wears a loose belt, much too loose and hanging slack, around the waist, clearly visible.
 loose bikini | C | top, legs | one | green | wears a loose bikini, much too loose and hanging slack, standing straight with relaxed arms.
@@ -11218,6 +11512,13 @@ lying on clothes | - | - | one | none | -
 lying on lap | B | - | two | green | {other} is lying on lap, head on the legs of {person} who sits on a couch.
 lying on person | - | - | one | none | -
 lying on water | B | hair, bangs, top, legs | one | none | is lying on water, on the back on still water in a white dress, {hair_color} hair floating.
+lying, mouth drool | - | - | one | none | -
+lying, reclining | - | - | one | none | -
+lying, rolling eyes | - | - | one | none | -
+lying, sleepy | - | - | one | none | -
+lying, upside-down | - | - | one | none | -
+lying, v legs | - | - | one | none | -
+lying, wince | - | - | one | none | -
 lyra (pokemon) (cosplay) | - | - | one | none | -
 lyre | C | - | one | green | plays a lyre, a small golden u-shaped harp held on one arm.
 m legs | - | - | one | none | -
@@ -11982,6 +12283,9 @@ mousepad (medium) | - | - | one | none | -
 mouth beam | F | - | one | green | shoots a mouth beam, a thick ray of light from the open mouth.
 mouth bubble | - | - | one | none | -
 mouth drool | F | - | one | green | has a mouth drool, a line of saliva running from the corner of the open mouth, asleep.
+mouth drool, open mouth | - | - | one | none | -
+mouth drool, tears | - | - | one | none | -
+mouth drool, white eyes | - | - | one | none | -
 mouth focus | - | - | one | none | -
 mouth guard | F | - | one | green | has a blue plastic mouth guard over the teeth, open mouth.
 mouth hold | F | - | one | green | has a slice of toast held in the mouth, mouth hold.
@@ -12046,6 +12350,7 @@ multicolored clothes | C | top, legs | one | green | wears multicolored clothes,
 multicolored coat | C | top | one | green | wears a multicolored coat, in clear blocks of red, yellow and blue, that reaches the knees.
 multicolored dress | C | top, legs | one | green | wears a multicolored dress, in clear blocks of red, yellow and blue, that reaches the knees.
 multicolored eyes | F | eyes | one | green | has multicolored eyes, in clear blocks of red, yellow and blue, wide open.
+multicolored eyes, white eyes | - | - | one | none | -
 multicolored eyeshadow | F | bangs, eyes | one | green | has multicolored eyeshadow, in clear blocks of red, yellow and blue, fully painted on both eyelids, eyes closed.
 multicolored feathers | U | - | one | green | is under multicolored feathers, in clear blocks of red, yellow and blue, falling all around.
 multicolored footwear | L | feet | one | green | wears multicolored footwear, in clear blocks of red, yellow and blue, shoes seen up close.
@@ -12537,6 +12842,7 @@ no lips | - | - | one | none | -
 no mask | - | - | one | none | -
 no mole | - | - | one | none | -
 no mouth | F | - | one | green | has no mouth, only eyes and nose on a smooth face.
+no mouth, scared | - | - | one | none | -
 no navel | - | - | one | none | -
 no necktie | - | - | one | none | -
 no neckwear | - | - | one | none | -
@@ -12551,7 +12857,7 @@ no reflection | U | - | one | none | stands before a mirror that shows only the 
 no ribbon | - | - | one | none | -
 no scar | - | - | one | none | -
 no scarf | - | - | one | none | -
-no sclera | F | eyes | one | green | has no sclera, big eyes with no white at all, only the dark iris.
+no sclera | - | - | one | none | -
 no seek no find (project sekai) | - | - | one | none | -
 no shirt | - | - | one | none | -
 no shoes | L | feet | one | none | has no shoes, white socks on a wooden floor beside an empty pair of shoes.
@@ -12660,6 +12966,8 @@ nymph | C | hair, bangs, top, legs | one | none | is a nymph, in a thin white lo
 o arms | - | - | one | none | -
 o medal | - | - | one | none | -
 o o | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned.
+o o, xd | - | - | one | none | -
+o o, | | | - | - | one | none | -
 o scanner | - | - | one | none | -
 o x | - | - | one | none | -
 o-ring | U | top | one | green | wears a black top with an o-ring, one round metal ring joining the straps at the chest.
@@ -12897,12 +13205,14 @@ one arm handstand | B | top, legs, feet | one | green | does a one arm handstand
 one bar prison | - | - | one | none | -
 one ear down | F | - | one | green | has one ear down, two rabbit ears, one standing up and one folded down.
 one eye closed | F | - | one | green | has one eye closed, winking with a light smile.
+one eye closed, salute | - | - | one | none | -
 one eye covered | F | - | one | green | has one eye covered by a black patch.
 one eye in shadow | F | eyes | one | green | has one eye in shadow, half of the face dark.
 one side up | U | hair, bangs | one | green | has one side up, long loose {hair_color} hair with one small bunch tied high on one side.
 one year artist progress record | - | - | one | none | -
 one-armed hug | U | - | two | green | gives a one-armed hug, {person} lays one arm around {other}.
 one-eyed | F | - | one | green | is one-eyed, one eye open and the other closed for good with a scar.
+one-eyed, pink eyes | - | - | one | none | -
 one-finger caress | - | - | one | none | -
 one-hour drawing challenge | - | - | one | none | -
 one-piece swimsuit | C | top, legs | one | green | wears a one-piece swimsuit, a simple dark blue one, standing straight with relaxed arms.
@@ -13197,11 +13507,14 @@ outie navel | - | - | one | none | -
 outline | U | - | one | green | is drawn with a thick white outline around the whole figure.
 outside border | U | - | one | none | has one hand reaching out of the frame of the picture over its white edge, outside border.
 outstretched arm | U | - | one | green | has outstretched arm, one arm stretched straight to the side.
+outstretched arm, standing on one leg | - | - | one | none | -
+outstretched arm, uneven eyes | - | - | one | none | -
 outstretched arms | U | - | one | green | has outstretched arms, both arms stretched straight forward to the camera.
+outstretched arms, running | - | - | one | none | -
 outstretched crossed arms | U | - | one | green | holds both arms straight forward and crossed at the wrists, outstretched crossed arms.
 outstretched foot | B | - | one | green | sits with one outstretched foot, the sneaker near the camera.
 outstretched hand | U | - | one | green | has an outstretched hand, one open hand reaching to the camera as if to help.
-outstretched leg | B | - | one | green | sits on the floor with one outstretched leg forward, the other bent.
+outstretched leg | - | - | one | none | -
 outstretched legs | B | - | one | green | sits on the floor with both outstretched legs straight forward.
 ovaries | - | - | one | none | -
 oven mitts | U | - | one | green | wears oven mitts, thick padded red kitchen gloves on both hands.
@@ -13254,6 +13567,7 @@ owl girl | U | - | one:f | green | is an owl girl, an adult woman with feather t
 own cum in mouth | - | - | one | none | -
 own hands clasped | U | - | one | green | has own hands clasped, both hands joined with the fingers interlaced in front of the chest.
 own hands together | U | - | one | green | has own hands together, both palms and fingers touching in front of the chest.
+own hands together, w arms | - | - | one | none | -
 ox guard | C | - | one | green | stands in the ox guard, a longsword held at head height pointing forward.
 oxfords | L | feet | one | green | wears oxfords, brown laced leather shoes with small hole patterns.
 oxygen mask | F | - | one | green | wears an oxygen mask, a clear plastic breathing mask over nose and mouth with a tube.
@@ -14199,6 +14513,7 @@ pointing at breasts | - | - | one | none | -
 pointing at mouth | F | - | one | green | is pointing at mouth, one index finger at the open lips.
 pointing at object | U | - | one | green | is pointing at object, at a red apple on a table.
 pointing at self | U | - | one | green | is pointing at self, one finger turned to {their} own chest.
+pointing at self, thumbs up | - | - | one | none | -
 pointing at viewer | U | - | one | green | is pointing at viewer, one arm stretched to the camera with one finger out.
 pointing backward | U | - | one | green | is pointing backward, with one thumb over the shoulder.
 pointing down | U | - | one | green | is pointing down, one index finger to the floor.
@@ -14210,6 +14525,8 @@ pointing sword | C | - | one | green | is pointing sword, the tip of a blade str
 pointing to the side | U | - | one | green | is pointing to the side, both index fingers to the left.
 pointing up | U | - | one | green | is pointing up, one arm raised with one finger to the sky.
 pointing with thumb | U | - | one | green | is pointing with thumb, at the own chest, proud.
+pointing, sigh | - | - | one | none | -
+pointing, | | | - | - | one | none | -
 pointless censoring | - | - | one | none | -
 pointy boots | L | legs, feet | one | green | wears pointy boots, dark boots with long sharp pointed toes, with {short}.
 pointy breasts | - | - | one | none | -
@@ -14355,6 +14672,7 @@ portable barricade | - | - | one | none | -
 portmanteau | - | - | one | none | -
 portrait | F | - | one | green | looks calmly at the camera, portrait of the head and shoulders.
 portrait (object) | U | - | one | green | holds a framed portrait (object), a painted picture of an old king.
+portrait, uneven eyes | - | - | one | none | -
 pose imitation | C | - | two | green | pose imitation, {person} copies the pose of a stone statue, and {other} watches.
 poses | - | - | one | none | -
 posing | C | - | one | green | is posing, one hand on the hip and one behind the head like a model.
@@ -14565,6 +14883,7 @@ proboscis | - | - | one | none | -
 product girl | - | - | one | none | -
 profile | F | - | one | green | shows the face in profile, seen exactly from the side.
 profile picture | F | - | one | green | is shown as a profile picture, face inside a round frame.
+profile, | | | - | - | one | none | -
 programming (topic) | U | - | one | none | writes code on two screens with colorful lines, programming (topic).
 progression | - | - | one | none | -
 progrisekey | - | - | one | none | -
@@ -15691,6 +16010,9 @@ running ganger (meme) | - | - | one | none | -
 running on liquid | B | - | one | none | is running on liquid, over a wide water surface with splashes.
 running towards viewer | B | - | one | green | is running towards viewer, straight with a wide smile and one hand out.
 running track | B | top, legs, feet | one | none | runs on a red running track with white lines, in {sport}.
+running, spread arms | - | - | one | none | -
+running, standing on one leg | - | - | one | none | -
+running, | | | - | - | one | none | -
 runny makeup | F | - | one | green | has runny makeup, black lines running down the cheeks from crying eyes.
 runny nose | F | - | one | green | has a runny nose, a clear drop hanging, sick eyes.
 rupee (zelda) | - | - | one | none | -
@@ -16217,6 +16539,7 @@ shackles | U | - | one | green | holds an iron pair of shackles joined by a chai
 shadaloo dolls | - | - | one | none | -
 shaded eye | F | eyes | one | green | has one shaded eye, one side of the face in dark shadow.
 shaded face | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear.
+shaded face, | | | - | - | one | none | -
 shading eyes | U | - | one | green | is shading {their} eyes, one flat hand held at {their} forehead like a visor against the sun, looking far away, {their} other arm hanging down at {their} side.
 shading face | F | - | one | green | is shading face, one hand above the eyes against the sun.
 shadow (persona) | - | - | one | none | -
@@ -16629,8 +16952,9 @@ sidetail miku noodle stopper (meme) | - | - | one | none | -
 sideways | U | - | one | green | is drawn lying turned by a quarter circle, the picture sideways.
 sideways glance | F | - | one | green | gives a sideways glance, head still and only the eyes moved to the corner.
 sideways hat | F | - | one | green | wears a sideways hat, a baseball cap turned to one side.
-sideways mouth | F | - | one | green | has a sideways mouth, face in profile with the whole mouth drawn on the cheek, in a cartoon style.
+sideways mouth | - | - | one | none | -
 sigh | F | - | one | green | lets out a sigh, eyes closed, a small white puff of air from the mouth.
+sigh, | | | - | - | one | none | -
 sight magnifier | - | - | one | none | -
 sighting | U | - | one | green | is sighting, one eye shut and a rifle at the cheek.
 sigil | U | - | one | green | holds a card with a glowing round magic sigil.
@@ -17073,6 +17397,7 @@ smile (e.g.o) | - | - | one | none | -
 smile emoji | - | - | one | none | -
 smile lines | F | - | one | green | has smile lines, folds from the nose to the mouth, smiling.
 smile of dreamer (project sekai) | - | - | one | none | -
+smile, split mouth | - | - | one | none | -
 smiley face | U | top | one | green | wears a black t-shirt with a big yellow smiley face.
 smiley face hair ornament | F | hair, bangs | one | green | wears a smiley hair ornament, a hairclip shaped like a yellow smiling face in {their} {hair_color} hair.
 smiley face hat ornament | F | - | one | green | wears a dark blue hat with a smiley hat ornament, a yellow smiling face pinned on it.
@@ -17089,6 +17414,7 @@ smoking barrel | - | - | one | none | -
 smoking pipe | F | - | one | green | has a brown wooden smoking pipe between the lips with a little smoke.
 smug | F | - | one | green | is smug, half-closed eyes, one raised eyebrow and a self-satisfied smile.
 smug inori (meme) | - | - | one | none | -
+smug, split mouth | - | - | one | none | -
 snack bag | U | - | one | green | eats from an open snack bag of potato chips.
 snagharpoon (e.g.o) | - | - | one | none | -
 snail girl | U | - | one:f | green | is a snail girl, an adult woman with two long feelers and a big spiral shell on the back.
@@ -17198,11 +17524,11 @@ soldier | C | top, legs | one | blue | is a soldier in a camouflage uniform with
 solemn lament (e.g.o) | - | - | one | none | -
 soles | - | - | one | none | -
 soles together | B | top, legs, feet | one | green | sits with both foot soles together and knees out, in {sport}.
-solid circle eyes | F | eyes | one | green | has two simple solid black circles for eyes, solid circle eyes, in a funny cartoon style.
+solid circle eyes | - | - | one | none | -
 solid circle pupils | X | eyes | one | green | has solid circle pupils, flat black circles inside light eyes.
 solid eye | - | - | one | none | -
 solid eyes | F | eyes | one | green | has solid eyes, eyes of one plain flat red, without iris, pupil or white.
-solid oval eyes | F | eyes | one | green | has two simple solid black ovals for eyes, solid oval eyes, in a funny cartoon style.
+solid oval eyes | - | - | one | none | -
 solid snake (cosplay) | - | - | one | none | -
 solo | - | - | one | none | -
 solo focus | - | - | one | none | -
@@ -17386,8 +17712,13 @@ split depth | - | - | one | none | -
 split head | - | - | one | none | -
 split image | F | - | one | none | is a split image, left half in day light and right half in dark night.
 split mouth | F | - | one | green | has a split mouth, a wide monster mouth cut open to the cheeks with sharp teeth.
+split mouth, tareme | - | - | one | none | -
+split mouth, turning head | - | - | one | none | -
 split ponytail | U | hair, bangs | one | green | has a split ponytail, {hair_color} hair tied at the back in one bunch that divides in two long tails, seen from behind, looking back.
 split screen | U | - | one | none | is shown in a split screen, day on the left half and night on the right half.
+split, standing | - | - | one | none | -
+split, standing on one leg | - | - | one | none | -
+split, upside-down | - | - | one | none | -
 split-color clothes | C | top, legs | one | green | wears split-color clothes, a coat, the left half black and the right half white.
 split-color hair | U | hair, bangs | one | green | has split-color hair, hair divided down the middle, one half white and the other half black.
 split-color skin | F | - | one | green | has split-color skin, one half of the face white and the other half blue.
@@ -17535,6 +17866,8 @@ standing on liquid | B | - | one | none | is standing on liquid, on the still su
 standing on magic circle | - | - | one | none | -
 standing on object | B | - | one | green | is standing on object, on a big wooden barrel.
 standing on one leg | B | - | one | green | is standing on one leg, the other knee raised, arms out for balance.
+standing on one leg, twisted torso | - | - | one | none | -
+standing on one leg, v over eye | - | - | one | none | -
 standing on person | - | - | one | none | -
 standing on rock | B | - | one | none | is standing on rock, on a big stone above the sea.
 standing on roof | B | - | one | none | is standing on roof, on red tiles with coat blowing.
@@ -17545,7 +17878,7 @@ standing on three legs | - | - | one | none | -
 standing on torii | B | - | one | none | is standing on torii, on the top beam of a red shrine gate.
 standing on weapon | B | - | one | none | is standing on weapon, on top of a giant axe set in the ground.
 standing restraints | - | - | one | none | -
-standing split | B | legs, feet | one | green | does a standing split, one leg raised straight up beside the head, in sports leggings.
+standing split | B | legs, feet | one | green | does a standing split like a gymnast, balancing on one straight leg, the other leg pointing straight up at the sky, whole body small in the picture, in sports leggings.
 standing up | B | - | one | green | is standing up, from a chair with both hands on the arm rests.
 staple | - | - | one | none | -
 stapled | O | - | object | none | -
@@ -18168,6 +18501,7 @@ swinging on swing | B | - | one | none | is swinging on swing, forward with stra
 swinging on vine | B | - | one | none | is swinging on vine, through the green jungle on a long plant.
 swinging on web | - | - | one | none | -
 swinging weapon | B | - | one | green | is swinging weapon, a big sword drawn in a wide curve.
+swinging weapon, teeth | - | - | one | none | -
 swiping | - | - | one | none | -
 swirling | U | - | one | blue | is surrounded by swirling colorful leaves and wind lines.
 switch (ensemble stars!) | - | - | one | none | -
@@ -18202,6 +18536,7 @@ syringe hair ornament | F | hair, bangs | one | green | wears a syringe hair orn
 syringe in head | - | - | one | none | -
 syringe necklace | U | top | one | green | wears a syringe necklace, a tiny syringe hanging on the chest, with {open_neck}.
 t t | F | eyes | one | green | has a t t face, eyes like two letter T with streams of tears.
+t t, tears | - | - | one | none | -
 t-800 (cosplay) | - | - | one | none | -
 t-back | - | - | one | none | -
 t-back spats | - | - | one | none | -
@@ -18443,6 +18778,8 @@ tearing up | F | - | one | green | is tearing up, eyes full of tears that do not
 tears | F | - | one | green | has tears, big drops running down both cheeks.
 tears from one eye | F | - | one | green | has tears from one eye, a stream on one cheek only.
 tears of joy emoji | - | - | one | none | -
+tears, uneven eyes | - | - | one | none | -
+tears, | | | - | - | one | none | -
 teasing | - | - | one | none | -
 technology | U | - | one | none | is surrounded by technology, screens, chips and a small robot.
 techpriest | - | - | one | none | -
@@ -18609,7 +18946,7 @@ thighs together | - | - | one | none | -
 thin thighs | - | - | one | none | -
 thinking | F | - | one | green | is thinking, looking up with one finger on the chin.
 thinking emoji | F | - | one | green | makes the thinking emoji face, hand at the chin and one brow up.
-third eye | F | hair, bangs | one | green | has a third eye, one more open eye in the middle of the bare forehead.
+third eye | F | bangs | one | green | has a third eye, one more open eye in the middle of the bare forehead, bangs parted to both sides.
 thong | - | - | one | none | -
 thong aside | - | - | one | none | -
 thong bikini | - | - | one | none | -
@@ -19090,6 +19427,7 @@ triangle hair ornament | F | hair, bangs | one | green | wears a triangle hair o
 triangle halo | F | - | one | green | has a triangle halo, a glowing golden triangle above the head.
 triangle hands | U | - | one | green | makes triangle hands, thumbs and index fingers forming a triangle.
 triangle mouth | F | - | one | green | has a triangle mouth, a small open mouth shaped like a triangle.
+triangle mouth, | | | - | - | one | none | -
 triangle necklace | U | top | one | green | wears a triangle necklace, a golden triangle hanging on the chest, with {open_neck}.
 triangle nose | F | - | one | green | has a triangle nose, {their} nose drawn as one small simple black triangle, cartoon style, calm face.
 triangle o-ring | - | - | one | none | -
@@ -19189,6 +19527,7 @@ turing love | - | - | one | none | -
 turkish clothes | C | top, legs | one | green | wears turkish clothes, a red embroidered vest, a wide sash and loose trousers.
 turn cuff socks | L | legs, feet | one | green | wears turn cuff socks, short white socks with the top turned down, with {short}.
 turn pale | F | - | one | green | has turn pale, face gone white and blue from fear, blue lines over the forehead.
+turn pale, | | | - | - | one | none | -
 turnaround | B | - | one | green | is shown four times standing straight, from the front, both sides and the back, a turnaround.
 turning around | C | hair, bangs | one | green | is turning around, with flying {hair_color} hair, looking back.
 turning head | U | - | one | green | is turning head to look to one side, body forward.
@@ -19721,7 +20060,7 @@ v legs | B | top, legs, feet | one | green | sits with both legs up and spread i
 v over crotch | - | - | one | none | -
 v over eye | F | - | one | green | makes a v over eye, two fingers in a v held sideways around one eye.
 v over face | F | - | one | green | makes a V sign with two fingers in front of the face, v over face.
-v over head | U | hair, bangs | one | green | makes a v over head, two raised fingers behind the own {hair_color} hair like small ears.
+v over head | U | - | one | green | raises both hands above the head, each making a v sign on top of the head like bunny ears.
 v over mouth | F | - | one | green | makes a v over mouth, two fingers in a v held in front of the lips.
 v sisters | - | - | one | none | -
 v-bangs | F | hair, bangs | one | green | has v-bangs, bangs of {hair_color} hair cut to a point between the eyes.
@@ -20597,6 +20936,7 @@ x-shaped pupils | X | eyes | one | green | has x-shaped pupils, white x marks in
 x3 | F | eyes | one | green | has an x3 face, eyes squeezed like an X and a cat mouth.
 x< | - | - | one | none | -
 xd | F | eyes | one | green | has an xd face, eyes squeezed shut like > < and mouth wide open laughing.
+xd, | | | - | - | one | none | -
 xiangyun | - | - | one | none | -
 xiangyun print | C | top | one | green | wears a shirt with a xiangyun print, golden curled chinese clouds on red cloth.
 xiaohongshu logo | - | - | one | none | -
@@ -20920,4 +21260,4 @@ zwei association (identity) (project moon) | - | - | one | none | -
 zwei association south (identity) (project moon) | - | - | one | none | -
 zwei association south uniform | C | top, legs | one | green | wears a zwei association south uniform, a blue armored coat.
 zwei association west uniform | C | top, legs | one | green | wears a zwei association west uniform, a dark blue armored coat with a big sword.
-| | | F | eyes | one | green | has both eyes drawn as two long vertical black lines, in a funny cartoon style.
+| | | F | eyes | one | green | has no irises, each eye only one solid black vertical bar, in a funny cartoon style.

@@ -16,6 +16,12 @@ rarer = 0.05
 oftener = 100
 posts = 20
 
+# Which two tags are also drawn together, on one person: what the page suggests beside a tag, when both
+# are of these groups and share this many posts or more. Their sentence is the ones of both.
+[pairs]
+groups = ["Face tags", "Eyes tags", "Gestures", "Hands", "Posture"]
+posts = 100
+
 [model]
 # A change here, but for `files`, asks for every picture again.
 name = "Nova Anime AM v8.0 29B, Anima turbo LoRA v0.2"
