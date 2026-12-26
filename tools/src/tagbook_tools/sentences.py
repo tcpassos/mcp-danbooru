@@ -30,8 +30,13 @@ FRAMES = {"F": "portrait", "U": "upper body", "C": "cowboy shot", "B": "full bod
           "X": "close-up", "O": "no humans"}
 PARTS = {"hair", "bangs", "beard", "eyes", "face", "top", "legs", "feet"}
 KINDS = {"one", "two", "same", "group", "object"}
-GROUNDS = {"green": "pure emerald green, like a film green screen",
-           "blue": "pure bright blue, like a film blue screen"}
+GROUNDS = {"green": "saturated, pure emerald green, like a film green screen",
+           "blue": "saturated, pure bright blue, like a film blue screen",
+           "white": "pure white"}
+#: The grounds that are cut off.
+CUT = {"green", "blue"}
+#: The frames that show the floor, with the shadow of the person on it.
+FLOOR = {"B", "L"}
 NONE = "-"
 
 #: Slots: what a sentence can ask of the person, of two people, and to wear.
@@ -119,6 +124,8 @@ def problem(item: dict[str, str]) -> str | None:
         return f"frame cannot be {item['frame']!r}"
     if item["background"] not in (*GROUNDS, "none"):
         return f"background cannot be {item['background']!r}"
+    if item["background"] == "blue" and item["frame"] in FLOOR:
+        return "a shadow on a blue floor has the color of clothes, and they are cut off with it: use white"
     if gone - PARTS:
         return f"gives way cannot have {sorted(gone - PARTS)}"
     if asks - SELF - PAIR:
@@ -226,8 +233,8 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
     flat = f"simple background, {ground} background" if ground in GROUNDS else ""
     first = ", ".join(part for part in (settings()["model"]["quality"], tags, item["tag"], FRAMES[frame], flat) if part)
     return f"{first}\n\n{capital(body)}" + (
-        f" The whole background is one flat, saturated, {GROUNDS[ground]}.\n\n"
-        f"flat background, {ground} screen, {FRAMES[frame]}" if flat else "")
+        f" The whole background is one flat, {GROUNDS[ground]}.\n\n"
+        f"flat background, {ground} {'screen' if ground in CUT else 'background'}, {FRAMES[frame]}" if flat else "")
 
 
 # --------------------------------------------------------------------------- what is missing

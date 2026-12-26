@@ -224,7 +224,7 @@ class Fake(BaseHTTPRequestHandler):
         number = int(re.search(r"filename=(\d+)", self.path)[1])
         ground = ground_of(Fake.asked[number])
         color, close = {"green": ((20, 200, 60), (60, 120, 70)), "blue": ((20, 60, 220), (60, 70, 140)),
-                        "none": ((90, 80, 70), None)}[ground]
+                        "white": ((255, 255, 255), None)}[ground]
         made = Image.new("RGB", (896, 1152), color)
         draw = ImageDraw.Draw(made)
         draw.rectangle((250, 300, 650, 900), fill=(200, 30, 30))
@@ -301,10 +301,19 @@ def test_a_picture_no_color_can_cut_is_drawn_whole(run, kept):
     from PIL import Image
     Fake.holes = ("green", "blue")
     assert run("--only", "hat") == 0
-    assert [ground_of(graph) for graph in Fake.asked] == ["green", "blue", "none"]
+    assert [ground_of(graph) for graph in Fake.asked] == ["green", "blue", "white"]
     hat = pictures.manifest()["young-woman"]["hat"]
     whole = Image.open(kept / "pictures" / "young-woman" / "h" / f"{hat['file']}.avif")
     assert hat["side"] == "full" and whole.size == (560, 720)
+
+
+def test_a_person_on_the_floor_is_never_cut_off_blue(run, kept):   # the shadow has the color of clothes
+    add(kept, "hat | B | - | one | green | wears a hat.\n")
+    Fake.holes = ("green",)
+    assert run("--only", "hat") == 0
+    assert [ground_of(graph) for graph in Fake.asked] == ["green", "white"]
+    assert pictures.manifest()["young-woman"]["hat"]["side"] == "full"
+    assert "use white" in sentences.problem(dict(zip(sentences.KEYS, ("hat", "B", "-", "one", "blue", "wears a hat."))))
 
 
 def test_a_loose_piece_stays_and_a_sparkle_does_not():
@@ -332,20 +341,6 @@ def test_clothes_near_the_color_of_the_ground_are_missed_when_they_go_away_with_
     assert not cutout.cut(made, "green", feet=False).good
     draw.rectangle((250, 700, 650, 1151), fill=(30, 30, 120))
     assert cutout.cut(made, "green", feet=False).good
-
-
-def test_jeans_on_a_blue_floor_are_not_its_shadow():
-    from PIL import Image, ImageDraw
-
-    from tagbook_tools import cutout
-    picture = Image.new("RGB", (400, 500), (40, 70, 200))
-    draw = ImageDraw.Draw(picture)
-    draw.rectangle((150, 60, 250, 300), fill=(200, 60, 50))
-    draw.rectangle((150, 300, 250, 470), fill=(28, 45, 78))    # the jeans, down to the floor
-    draw.ellipse((60, 455, 150, 485), fill=(32, 55, 155))       # the shadow
-    made = cutout.cut(picture, "blue", feet=True)
-    assert made.good and abs(made.picture.width - 101) < 6 and abs(made.picture.height - 411) < 6
-    assert made.picture.getchannel("A").getpixel((made.picture.width // 2, made.picture.height - 20)) == 255
 
 
 def test_what_fails_once_is_tried_again(run):

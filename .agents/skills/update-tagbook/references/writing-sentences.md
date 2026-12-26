@@ -32,7 +32,7 @@ The prompt is the person, then the sentence: "A beautiful adult woman ... with l
 
 Ask it of each tag: would someone who searches it be surprised by this person? A young woman is wrong for `balding`, `groom` or `wrinkled skin`. She is right for what anyone can put on or do, even when the posts are mostly of men: `fake beard`, `suit`, `knight`. A person who does not fit is not drawn, and the page shows the picture of one who does, in grey, as soon as there is one. Until then the tag has only its meaning.
 
-**background**: `green`, which is cut off. `blue` when the subject is green. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
+**background**: `green`, which is cut off. `blue` when the subject is green. `white`, which is not cut off, when the subject is green or aqua and stands on the floor (`B`, `L`), since a shadow on blue has the color of clothes. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
 
 **sentence**: `-` alone for a tag that a picture cannot show.
 

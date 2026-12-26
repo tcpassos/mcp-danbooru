@@ -64,7 +64,7 @@ uv run tagbook draw
 - It refuses more than 300 at once. Go over it, or use `--look` (every picture again), only when the owner agreed to that number.
 - If your commands have a time limit, use `--minutes 8` and run it again until nothing is left. It ends with an error code while some are left. Stop when a run draws none, or the same tags fail twice, and tell the owner.
 - It can be stopped with Ctrl+C and run again: it goes on from where it was, and each run leaves its own sheets. It uses ComfyUI's queue like anyone else: do not clear the queue or restart ComfyUI.
-- It cuts the background off by itself, and draws again on the other color when the cut damaged the picture. When neither color works, as with glass or clothes of both colors, it draws the picture with a background of its own and does not cut it. At the end it names those.
+- It cuts the background off by itself, and draws again on the other color when the cut damaged the picture (not on blue for `B` and `L`, whose floor shows). When no color works, as with glass or clothes of both colors, it draws the picture on white and does not cut it. At the end it names those.
 
 The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the list of them. Tell the owner where they are. On another machine `--dry-run` says how many are not there: that is no reason to draw them again.
 
@@ -79,7 +79,7 @@ The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the
 
 When a sheet is too small to tell, open the picture: `pictures/<person>/<first letter>/` has it cut, and `pictures/<person>/original/` as it was drawn. Things and groups are of the person `anyone`. A detail that takes nothing from the tag, such as a finger in the back, is not a mistake.
 
-For each wrong one, `look` at the tag if its shape is the mistake, rewrite the line to say what went wrong ("both legs straight and close together", "a white sticker with only the code"), `add` it and `draw` again: the changed line is enough. When only the cut is wrong, change its background: the other color, or `none`. Check the new one the same way. If it is still wrong, write `-`: the next `draw` takes its picture off the list, and no picture is better than a wrong one.
+For each wrong one, `look` at the tag if its shape is the mistake, rewrite the line to say what went wrong ("both legs straight and close together", "a white sticker with only the code"), `add` it and `draw` again: the changed line is enough. When only the cut is wrong, change its background: the other color, or `white`, the only other one for `B` and `L`. Check the new one the same way. If it is still wrong, write `-`: the next `draw` takes its picture off the list, and no picture is better than a wrong one.
 
 Tell the owner how many you checked, which ones you changed and which ones you gave up on. Only publish what was checked. If there are too many to check, ask the owner before drawing: they may choose to go without it, and then say so again before publishing.
 

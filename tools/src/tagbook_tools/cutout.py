@@ -31,7 +31,8 @@ class Cut:
 
 
 def cut(picture: Image.Image, ground: str, feet: bool) -> Cut:
-    """`feet`: the subject stands on the ground, which has its shadow."""
+    """`feet`: the subject stands on the ground, which has its shadow. Only for green: on blue, the shadow has the color
+    of clothes."""
     picture = picture.convert("RGB")
     blue = ground == "blue"
     if blue:   # the rest is worked out for green
@@ -91,8 +92,7 @@ def _green(a: np.ndarray, feet: bool, blue: bool) -> Cut:
     like = (greener > np.minimum(.13, .45 * ratio) * green) & (green > np.maximum(55, .55 * blue * ground[..., 1]))
     low = np.zeros_like(like)   # a shadow on the floor turns teal: there a weaker green is enough
     low[int(h * .72):] = feet
-    # It is far lighter than jeans, which have the hue of a blue one.
-    like |= low & (greener > .04 * green) & (green > np.maximum(45, .6 * blue * ground[..., 1])) & (red < .75 * green)
+    like |= low & (greener > .04 * green) & (green > 45) & (red < .75 * green)
 
     label, count = nd.label(nd.binary_opening(like, iterations=2))
     size = np.bincount(label.ravel())

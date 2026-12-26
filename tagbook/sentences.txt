@@ -355,7 +355,7 @@ alpaca girl | U | hair, bangs | one:f | green | is an alpaca girl, an adult woma
 alpaca hair ornament | F | hair, bangs | one | green | wears an alpaca hair ornament, a hairclip shaped like a white alpaca in {their} {hair_color} hair.
 alpha legion | - | - | one | none | -
 alphes (style) | - | - | one | none | -
-alraune | B | top, legs, feet | one | blue | is alraune, a plant person with green skin, sitting in a huge pink flower and covered with leaves.
+alraune | B | top, legs, feet | one | white | is alraune, a plant person with green skin, sitting in a huge pink flower and covered with leaves.
 alstroemeria (idolmaster) | - | - | one | none | -
 alter servant | - | - | one | none | -
 altering (agito) | - | - | one | none | -
@@ -666,18 +666,18 @@ aqua bag | C | - | one | blue | wears an aqua bag, a light blue green, hanging f
 aqua belt | C | - | one | blue | wears an aqua belt, a light blue green, around the waist, clearly visible.
 aqua bikini | C | top, legs | one | blue | wears an aqua bikini, a light blue green, standing straight with relaxed arms.
 aqua bodysuit | C | top, legs | one | blue | wears an aqua bodysuit, a light blue green, one close piece that covers body, arms and legs.
-aqua boots | L | feet | one | blue | wears aqua boots, a light blue green, seen up close.
+aqua boots | L | feet | one | white | wears aqua boots, a light blue green, seen up close.
 aqua border | U | - | one | none | stands inside a picture with a wide aqua border, a light blue green frame.
 aqua bow | F | hair, bangs | one | blue | wears an aqua bow, a light blue green, a big cloth bow tied on top of {their} {hair_color} hair.
 aqua bowtie | U | top | one | blue | wears an aqua bowtie, a light blue green, over {collared}.
 aqua bra | - | - | one | none | -
 aqua buruma | - | - | one | none | -
 aqua camisole | U | top | one | blue | wears an aqua camisole, a light blue green, a light top with thin shoulder straps.
-aqua cape | B | - | one | blue | wears an aqua cape, a light blue green, falling from the shoulders down the back.
+aqua cape | B | - | one | white | wears an aqua cape, a light blue green, falling from the shoulders down the back.
 aqua capelet | U | - | one | blue | wears an aqua capelet, a light blue green, a short cape that covers only the shoulders.
 aqua cardigan | U | top | one | blue | wears an aqua cardigan, a light blue green, over {collared}.
 aqua choker | F | top | one | blue | wears an aqua choker, a light blue green, a tight band around the neck, with {open_neck}.
-aqua cloak | B | - | one | blue | wears an aqua cloak, a light blue green, falling from the shoulders to the ankles.
+aqua cloak | B | - | one | white | wears an aqua cloak, a light blue green, falling from the shoulders to the ankles.
 aqua coat | C | top | one | blue | wears an aqua coat, a light blue green, that reaches the knees.
 aqua collar | F | top | one | blue | wears an aqua collar, a light blue green, on a plain top.
 aqua dress | C | top, legs | one | blue | wears an aqua dress, a light blue green, that reaches the knees.
@@ -685,15 +685,15 @@ aqua eyeliner | X | eyes | one | blue | has aqua eyeliner, a light blue green, a
 aqua eyes | F | eyes | one | blue | has aqua eyes, a light blue green, wide open.
 aqua eyeshadow | F | bangs, eyes | one | blue | has aqua eyeshadow, a light blue green, fully painted on both eyelids, eyes closed.
 aqua feathers | U | - | one | blue | is under aqua feathers, a light blue green, falling all around.
-aqua footwear | L | feet | one | blue | wears aqua footwear, a light blue green, shoes seen up close.
+aqua footwear | L | feet | one | white | wears aqua footwear, a light blue green, shoes seen up close.
 aqua fur | U | hair, bangs, beard, eyes, face, top, feet | one | blue | has aqua fur, a light blue green, covering the whole face and body of an animal person with a muzzle and animal ears.
 aqua gem | U | - | one | blue | wears an aqua gem, a light blue green, a big cut stone set in a brooch on the chest.
 aqua gloves | U | - | one | blue | wears aqua gloves, a light blue green, both hands raised in front of the chest.
 aqua hair | U | hair, bangs | one | blue | has aqua hair, a light blue green, well visible.
 aqua hairband | F | hair, bangs | one | blue | wears an aqua hairband, a light blue green, in {their} {hair_color} hair.
-aqua hakama | B | top, legs, feet | one | blue | wears aqua hakama, a light blue green, wide pleated trousers tied over a white kimono top.
+aqua hakama | B | top, legs, feet | one | white | wears aqua hakama, a light blue green, wide pleated trousers tied over a white kimono top.
 aqua halo | F | - | one | blue | has an aqua halo, a light blue green, a ring of light floating above {their} head.
-aqua hanfu | B | top, legs, feet | one | blue | wears an aqua hanfu, a light blue green, a long chinese robe with wide sleeves.
+aqua hanfu | B | top, legs, feet | one | white | wears an aqua hanfu, a light blue green, a long chinese robe with wide sleeves.
 aqua haori | C | - | one | blue | wears an aqua haori, a light blue green, an open japanese jacket with wide sleeves.
 aqua hat | F | - | one | blue | wears an aqua hat, a light blue green.
 aqua headband | F | hair, bangs | one | blue | wears an aqua headband, a light blue green, a band of cloth around the forehead, over {hair_color} hair.
@@ -703,7 +703,7 @@ aqua hoodie | U | top | one | blue | wears an aqua hoodie, a light blue green, w
 aqua horns | F | hair, bangs | one | blue | has aqua horns, a light blue green, on top of {their} head, over {hair_color} hair.
 aqua jacket | U | top | one | blue | wears an aqua jacket, a light blue green.
 aqua kimono | C | top, legs | one | blue | wears an aqua kimono, a light blue green, with wide sleeves and a sash at the waist.
-aqua leg warmers | L | legs, feet | one | blue | wears aqua leg warmers, a light blue green, knitted tubes around the lower legs, with {short}.
+aqua leg warmers | L | legs, feet | one | white | wears aqua leg warmers, a light blue green, knitted tubes around the lower legs, with {short}.
 aqua leotard | C | top, legs | one | blue | wears an aqua leotard, a light blue green, a one-piece dance suit, standing straight with relaxed arms.
 aqua lips | X | - | one | blue | has aqua lips, a light blue green, closed, seen up close.
 aqua nails | X | - | one | blue | has aqua nails, a light blue green, painted, one hand held up in front of the camera.
@@ -714,14 +714,14 @@ aqua outline | U | - | one | blue | has an aqua outline, a thick light blue gree
 aqua overalls | C | top, legs | one | blue | wears aqua overalls, light blue green trousers with a chest piece and two shoulder straps, over a plain t-shirt.
 aqua pajamas | C | top, legs | one | blue | wears aqua pajamas, a light blue green, loose sleeping clothes with buttons.
 aqua panties | - | - | one | none | -
-aqua pants | B | legs | one | blue | wears aqua pants, a light blue green.
-aqua pantyhose | B | legs, feet | one | blue | wears aqua pantyhose, a light blue green, covering the whole legs, with {short} and black shoes.
+aqua pants | B | legs | one | white | wears aqua pants, a light blue green.
+aqua pantyhose | B | legs, feet | one | white | wears aqua pantyhose, a light blue green, covering the whole legs, with {short} and black shoes.
 aqua penis | - | - | one | none | -
 aqua pupils | X | eyes | one | blue | has aqua pupils, a light blue green, inside light eyes.
 aqua ribbon | F | hair, bangs | one | blue | wears an aqua ribbon, a light blue green, tied in {their} {hair_color} hair with long loose ends.
-aqua robe | B | top, legs, feet | one | blue | wears an aqua robe, a light blue green, that reaches the floor.
+aqua robe | B | top, legs, feet | one | white | wears an aqua robe, a light blue green, that reaches the floor.
 aqua sailor collar | U | top | one | blue | wears an aqua sailor collar, a light blue green, a wide square collar over the shoulders of a white top.
-aqua sandals | L | legs, feet | one | blue | wears aqua sandals, a light blue green, bare feet and {short}.
+aqua sandals | L | legs, feet | one | white | wears aqua sandals, a light blue green, bare feet and {short}.
 aqua sarong | C | legs | one | blue | wears an aqua sarong, a light blue green, a cloth wrapped around the hips and tied at one side.
 aqua sash | C | - | one | blue | wears an aqua sash, a light blue green, a wide band of cloth tied around the waist.
 aqua scales | F | - | one | blue | has aqua scales, small shining blue green scales on the cheeks and neck.
@@ -731,27 +731,27 @@ aqua scrunchie | F | hair, bangs | one | blue | wears an aqua scrunchie, a light
 aqua serafuku | C | top, legs | one | blue | wears an aqua serafuku, a light blue green, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 aqua shawl | U | top, legs | one | blue | wears an aqua shawl, a light blue green wrap over the shoulders, with a plain long dress.
 aqua shirt | U | top | one | blue | wears an aqua shirt, a light blue green.
-aqua shoes | L | feet | one | blue | wears aqua shoes, a light blue green, seen up close.
+aqua shoes | L | feet | one | white | wears aqua shoes, a light blue green, seen up close.
 aqua shorts | C | legs | one | blue | wears aqua shorts, a light blue green, hands behind {their} back.
 aqua shrug | U | top | one | blue | wears an aqua shrug, a light blue green, a tiny jacket that is only sleeves and shoulders, over a plain top.
 aqua skin | F | face | one | blue | has aqua skin, a light blue green, on the whole face and neck.
 aqua skirt | C | legs | one | blue | wears an aqua skirt, a light blue green, that reaches the knees.
 aqua sleeves | U | top | one | blue | wears aqua sleeves, a light blue green, on a plain top, both arms held out a little.
-aqua slippers | L | legs, feet | one | blue | wears aqua slippers, soft light blue green ones on both feet, with {short}.
-aqua socks | L | legs, feet | one | blue | wears aqua socks, a light blue green, {short} and no shoes.
+aqua slippers | L | legs, feet | one | white | wears aqua slippers, soft light blue green ones on both feet, with {short}.
+aqua socks | L | legs, feet | one | white | wears aqua socks, a light blue green, {short} and no shoes.
 aqua sports bra | - | - | one | none | -
 aqua streaks | F | hair, bangs | one | blue | has aqua streaks, a light blue green, a few locks in another color in {their} {hair_color} hair.
 aqua suit | C | top, legs | one | blue | wears an aqua suit, a light blue green, with a jacket, a shirt and a tie.
 aqua sweater | U | top | one | blue | wears an aqua sweater, a light blue green, of thick wool.
 aqua sweater vest | U | top | one | blue | wears an aqua sweater vest, a light blue green, a knitted sleeveless vest over {collared}.
-aqua tail | B | - | one | blue | has an aqua tail, a light blue green, a fluffy animal tail, seen from the side.
+aqua tail | B | - | one | white | has an aqua tail, a light blue green, a fluffy animal tail, seen from the side.
 aqua tank top | U | top | one | blue | wears an aqua tank top, a light blue green, arms bare.
-aqua thighhighs | B | legs, feet | one | blue | wears aqua thighhighs, a light blue green, long socks that end at the thighs, with {short}.
+aqua thighhighs | B | legs, feet | one | white | wears aqua thighhighs, a light blue green, long socks that end at the thighs, with {short}.
 aqua tongue | F | - | one | blue | has an aqua tongue, a light blue green, stuck out.
 aqua trim | U | top | one | blue | wears a white jacket with aqua trim, light blue green lines along every edge.
 aqua umbrella | U | - | one | blue | holds an aqua umbrella, a light blue green, open over {their} head, held in one hand.
 aqua vest | U | top | one | blue | wears an aqua vest, a light blue green, a sleeveless buttoned vest over {collared}.
-aqua wings | B | - | one | blue | has aqua wings, a light blue green, large, open behind {their} back.
+aqua wings | B | - | one | white | has aqua wings, a light blue green, large, open behind {their} back.
 aqua wrist cuffs | U | top | one | blue | wears aqua wrist cuffs, a light blue green, loose bands of cloth around both wrists, with {sleeveless}.
 aqua-framed eyewear | F | - | one | blue | wears aqua-framed eyewear, glasses with a light blue green frame.
 aqua-tinted eyewear | F | - | one | blue | wears aqua-tinted eyewear, round glasses with thin silver frames and see-through aqua lenses, {their} eyes visible behind them.
@@ -1584,7 +1584,7 @@ belted coat | C | top | one | green | wears a belted coat, a long beige coat clo
 belted jacket | U | top | one | green | wears a belted jacket, a brown jacket with a belt at the waist.
 belted skirt | C | legs | one | green | wears a belted skirt, a brown knee-long skirt with a wide leather belt.
 ben-day dots | U | - | one | none | is drawn with ben-day dots, rows of tiny colored printing dots like an old comic.
-bench | B | - | one | blue | sits on a green wooden park bench.
+bench | B | - | one | white | sits on a green wooden park bench.
 bench press | B | top, legs, feet | one | none | does a bench press, lying on a bench and pushing a heavy bar up, in {sport}.
 bend | C | - | one | green | is bend, leaning forward from the hips.
 bending | C | - | one | green | is bending, leaning down to pick up a coin from the ground.
@@ -2259,7 +2259,7 @@ blue veil | F | hair, bangs | one | green | wears a blue veil, of thin cloth fal
 blue vest | U | top | one | green | wears a blue vest, a sleeveless buttoned vest over {collared}.
 blue visor | F | eyes | one | green | wears a blue visor, a clear shiny plate over both eyes.
 blue visor cap | F | hair, bangs | one | green | wears a blue visor cap, a cap with only a wide brim and a band, open on top.
-blue wings | B | - | one | green | has blue wings, large, open behind {their} back.
+blue wings | B | - | one | white | has blue wings, large, open behind {their} back.
 blue wrist cuffs | U | top | one | green | wears {sleeveless} and blue wrist cuffs, a wide blue shirt cuff around each bare wrist without any sleeve, both hands raised in front of {their} chest.
 blue-framed eyewear | F | - | one | green | wears blue-framed eyewear, glasses with bright blue frames.
 blue-tinted eyewear | F | - | one | green | wears blue-tinted eyewear, glasses with see-through blue lenses, the eyes visible behind them.
@@ -2684,7 +2684,7 @@ brown footwear | L | feet | one | green | wears brown footwear, shoes seen up cl
 brown fur | U | hair, bangs, beard, eyes, face, top, feet | one | green | has brown fur, covering the whole face and body of an animal person with a muzzle and animal ears.
 brown garter belt | - | - | one | none | -
 brown garter straps | - | - | one | none | -
-brown gem | O | - | object | green | a brown gemstone, a big cut stone shining.
+brown gem | O | - | object | white | a brown gemstone, a big cut stone shining.
 brown gloves | U | - | one | green | wears brown gloves, both hands raised in front of the chest.
 brown hair | U | hair, bangs | one | green | has brown hair, well visible.
 brown hairband | F | hair, bangs | one | green | wears a brown hairband, in {their} {hair_color} hair.
@@ -2846,7 +2846,7 @@ bunny hood (zelda) | - | - | one | none | -
 bunny slippers | L | legs, feet | one | green | wears bunny slippers, fluffy white ones with rabbit ears on both feet, with {short}.
 buoy | U | top, legs | one | none | swims in {swim} holding a big red buoy.
 buraikan (paradox live) | - | - | one | none | -
-burger costume | B | top, legs, feet | one | green | wears a burger costume, a round hamburger suit with an open face.
+burger costume | B | top, legs, feet | one | white | wears a burger costume, a round hamburger suit with an open face.
 burger hair ornament | F | hair, bangs | one | green | wears a burger hair ornament, a hairclip shaped like a small hamburger in {their} {hair_color} hair.
 burger king crown | F | - | one | green | wears a burger king crown, a golden cardboard crown from a burger restaurant.
 burger skater (idolmaster) | - | - | one | none | -
@@ -2978,19 +2978,19 @@ camouflage | C | top, legs | one | blue | wears camouflage clothes, a pattern of
 camouflage bag | C | - | one | blue | wears a camouflage bag, with patches of brown, green and beige, hanging from one shoulder.
 camouflage bikini | C | top, legs | one | blue | wears a camouflage bikini, with patches of brown, green and beige, standing straight with relaxed arms.
 camouflage bra | - | - | one | none | -
-camouflage cloak | B | - | one | blue | wears a camouflage cloak, with patches of brown, green and beige, falling from the shoulders to the ankles.
+camouflage cloak | B | - | one | white | wears a camouflage cloak, with patches of brown, green and beige, falling from the shoulders to the ankles.
 camouflage coat | C | top | one | blue | wears a camouflage coat, with patches of brown, green and beige, that reaches the knees.
-camouflage footwear | L | feet | one | blue | wears camouflage footwear, with patches of brown, green and beige, shoes seen up close.
+camouflage footwear | L | feet | one | white | wears camouflage footwear, with patches of brown, green and beige, shoes seen up close.
 camouflage gloves | U | - | one | blue | wears camouflage gloves, with patches of brown, green and beige, both hands raised in front of the chest.
 camouflage hat | F | - | one | blue | wears a camouflage hat, a soft cap with irregular patches of green, brown and black.
 camouflage headwear | F | - | one | blue | wears camouflage headwear, with patches of brown, green and beige, a soft cap.
 camouflage helmet | F | - | one | blue | wears a camouflage helmet, an army helmet with patches of brown and green.
 camouflage hoodie | U | top | one | blue | wears a camouflage hoodie, with patches of brown, green and beige, with a front pocket.
 camouflage jacket | U | top | one | blue | wears a camouflage jacket, a jacket with a pattern of green, brown and black patches.
-camouflage legwear | B | legs, feet | one | blue | wears camouflage legwear, with patches of brown, green and beige, long socks, with {short}.
+camouflage legwear | B | legs, feet | one | white | wears camouflage legwear, with patches of brown, green and beige, long socks, with {short}.
 camouflage paint | F | - | one | blue | has camouflage paint, green and brown stripes painted on the face.
 camouflage panties | - | - | one | none | -
-camouflage pants | B | legs | one | blue | wears camouflage pants, trousers with a pattern of green, brown and black patches.
+camouflage pants | B | legs | one | white | wears camouflage pants, trousers with a pattern of green, brown and black patches.
 camouflage scarf | U | - | one | blue | wears a camouflage scarf, with patches of brown, green and beige, wound around {their} neck.
 camouflage shirt | U | top | one | blue | wears a camouflage shirt, with patches of brown, green and beige.
 camouflage shorts | C | legs | one | blue | wears camouflage shorts, with patches of brown, green and beige, hands behind {their} back.
@@ -3063,7 +3063,7 @@ caren hortensia (cosplay) | - | - | one | none | -
 caress | U | - | two | green | gives a gentle caress, {person} strokes the hair of {other}.
 caressing cheek | U | - | two | green | {person} is softly caressing cheek of {other} with one hand.
 cargo net | B | - | one | none | climbs a cargo net, a wide net of thick ropes.
-cargo pants | B | legs | one | blue | wears cargo pants, loose green trousers with big pockets on the sides.
+cargo pants | B | legs | one | white | wears cargo pants, loose green trousers with big pockets on the sides.
 cargo shorts | B | legs | one | green | wears cargo shorts, loose beige knee-long shorts with big pockets on the sides.
 cargo skirt | C | legs | one | blue | wears a cargo skirt, a green knee-long skirt with big pockets on the sides.
 carnival mask | F | - | one | green | wears a carnival mask, a colorful feathered party mask.
@@ -3264,7 +3264,7 @@ character brooch | U | - | one | green | wears a character brooch, a small carto
 character censor | - | - | one | none | -
 character charm | U | - | one | green | holds a character charm, a small flat plastic cartoon cat on a key ring.
 character chart | - | - | one | none | -
-character costume | B | top, legs, feet | one | green | wears a character costume, a bright cartoon hero suit with a cape.
+character costume | B | top, legs, feet | one | white | wears a character costume, a bright cartoon hero suit with a cape.
 character cutout | - | - | one | none | -
 character doll | - | - | one | none | -
 character hair ornament | - | - | one | none | -
@@ -3328,7 +3328,7 @@ checkered hat | F | - | one | green | wears a checkered hat, with a black and wh
 checkered headwear | F | - | one | green | wears checkered headwear, with a black and white checkerboard pattern, a soft cap.
 checkered jacket | U | top | one | green | wears a checkered jacket, with a black and white checkerboard pattern.
 checkered kimono | C | top, legs | one | green | wears a checkered kimono, with a black and white checkerboard pattern, with wide sleeves and a sash at the waist.
-checkered leg warmers | L | legs, feet | one | green | wears checkered leg warmers, with a black and white checkerboard pattern, knitted tubes around the lower legs, with {short}.
+checkered leg warmers | L | legs, feet | one | white | wears checkered leg warmers, with a black and white checkerboard pattern, knitted tubes around the lower legs, with {short}.
 checkered legwear | B | legs, feet | one | green | wears checkered legwear, with a black and white checkerboard pattern, long socks, with {short}.
 checkered neckerchief | U | top | one | green | wears a checkered neckerchief, with a black and white checkerboard pattern, a triangle of cloth tied in a knot at the front of the neck, over {collared}.
 checkered necktie | U | top | one | green | wears a checkered necktie, with a black and white checkerboard pattern, over {collared}.
@@ -3513,7 +3513,7 @@ chozo | - | - | one | none | -
 christian louboutin (brand) | - | - | one | none | -
 christianity | U | - | one | none | prays before a tall wooden cross and a colored church window, christianity.
 christmas nightmare (e.g.o) | - | - | one | none | -
-christmas ornaments | O | - | object | green | several shiny christmas ornaments, red and golden glass balls with ribbons.
+christmas ornaments | O | - | object | white | several shiny christmas ornaments, red and golden glass balls with ribbons.
 christmas ornaments in hair | F | hair, bangs | one | green | has christmas ornaments in hair, red and golden glass balls hanging in {hair_color} hair.
 christmas present | U | - | one | blue | holds a christmas present, a green box with a red ribbon.
 christmas stocking | U | - | one | green | holds a christmas stocking, a big red sock with white fur edge and a candy cane inside.
@@ -4150,7 +4150,7 @@ critical hit | C | - | one | green | lands a critical hit with a sword, a big st
 crochet | U | - | one | green | does crochet, making a small yellow blanket with one hook and wool.
 crocodile girl | U | - | one:f | green | is a crocodile girl, an adult woman with a thick scaly tail and sharp teeth.
 crocodile hair ornament | F | hair, bangs | one | green | wears a crocodile hair ornament, a hairclip shaped like a small crocodile in {their} {hair_color} hair.
-crocs | L | feet | one | green | wears crocs, bright rubber clogs with round holes and a strap at the heel.
+crocs | L | feet | one | white | wears crocs, bright rubber clogs with round holes and a strap at the heel.
 crooked eyewear | F | - | one | green | wears crooked eyewear, black glasses sitting crooked on the nose.
 crooked teeth | F | - | one | green | smiles with crooked teeth, uneven and slanted.
 crop top | C | top | one | green | wears a crop top, a short white top that ends above the waist, belly showing.
@@ -4443,7 +4443,7 @@ dalachi (headdress) | F | - | one | green | wears a dalachi (headdress), a wide 
 damaged | B | top, legs | one | green | wears damaged torn armor with cracks and missing pieces after a fight.
 dance floor | B | - | one | none | dances on a dance floor of glowing colored squares.
 dance on the galaxy (idolmaster) | - | - | one | none | -
-dancer | B | top, legs, feet | one | green | is a dancer, in a flowing stage costume with ribbons, one arm raised.
+dancer | B | top, legs, feet | one | white | is a dancer, in a flowing stage costume with ribbons, one arm raised.
 dancer (fire emblem: three houses) | - | - | one | none | -
 dancer's costume (dq) | - | - | one | none | -
 dancing | B | - | one | green | is dancing, with one leg lifted, arms open and a happy face.
@@ -4759,7 +4759,7 @@ diving mask | F | top, legs | one | green | wears {swim} and a diving mask, a gl
 diving mask around neck | U | top, legs | one | green | has a diving mask around neck, a glass swimming mask hanging at the throat, in {swim}.
 diving mask on head | F | top, legs | one | green | wears {swim} and has a diving mask on head, a glass mask with a black rubber edge pushed up on the forehead.
 diving regulator | F | - | one | none | breathes through a diving regulator, a black mouth piece with a hose, bubbles rising.
-diving suit | B | top, legs, feet | one | green | wears a diving suit, a heavy old deep sea suit with a round metal helmet with windows.
+diving suit | B | top, legs, feet | one | white | wears a diving suit, a heavy old deep sea suit with a round metal helmet with windows.
 dixie cup hat | F | - | one | green | wears a dixie cup hat, a round white sailor cap with the brim turned straight up all around.
 diyap (style) | - | - | one | none | -
 dizzy | F | eyes | one | green | is dizzy, spiral eyes and small stars circling the head.
@@ -4943,7 +4943,7 @@ dragonfly hair ornament | F | hair, bangs | one | green | wears a dragonfly hair
 dragonfly print | C | top | one | green | wears a shirt with a dragonfly print, dark dragonflies on light cloth.
 dragonfly wings | B | - | one | green | has dragonfly wings, four long clear ones with fine lines open behind the back.
 dragonstone | - | - | one | none | -
-dragoon | B | top, legs, feet | one | green | is a dragoon, in spiky dark blue armor with a winged helmet and a long lance.
+dragoon | B | top, legs, feet | one | white | is a dragoon, in spiky dark blue armor with a winged helmet and a long lance.
 drakeposting (meme) | - | - | one | none | -
 dramatic stars (idolmaster) | - | - | one | none | -
 draph | U | - | one | green | is a draph, with two big dark curved horns and pointed ears.
@@ -5193,7 +5193,7 @@ egg | U | - | one | green | holds a white egg between two fingers.
 egg earrings | F | - | one | green | wears egg earrings, small sunny side up eggs hanging from the ears.
 egg hair ornament | F | hair, bangs | one | green | wears an egg hair ornament, a clip shaped like a fried egg in {their} {hair_color} hair.
 egg laying | - | - | one | none | -
-eggplant costume | B | top, legs, feet | one | blue | wears an eggplant costume, a purple eggplant suit with a green leaf hat.
+eggplant costume | B | top, legs, feet | one | white | wears an eggplant costume, a purple eggplant suit with a green leaf hat.
 eggshell hat | F | - | one | green | wears an eggshell hat, half of a cracked white eggshell on the head.
 egosearching | - | - | one | none | -
 egyptian art | U | - | one | none | is drawn as egyptian art, in side view on a yellow wall with hieroglyphs and white linen.
@@ -5567,7 +5567,7 @@ fai chun | U | - | one | green | holds up a fai chun, a red square paper with go
 failure | U | - | one | green | holds a paper with a big red zero, a failure, crying.
 faint aroma (e.g.o) | - | - | one | none | -
 fainting | U | - | one | green | is fainting, falling backward with one hand on the forehead.
-fairy | B | - | one | green | is a tiny fairy with thin shimmering wings, sitting on a mushroom.
+fairy | B | - | one | white | is a tiny fairy with thin shimmering wings, sitting on a mushroom.
 fairy (girls' frontline) | - | - | one | none | -
 fairy kei | C | top, legs | one | green | wears fairy kei fashion, pastel pink and blue fluffy clothes with cute pins.
 fairy tail logo | - | - | one | none | -
@@ -5804,7 +5804,7 @@ figure | U | - | one | green | holds a small painted figure of a knight on a rou
 figure four sitting | B | - | one | green | does figure four sitting, on a chair with one ankle on the other knee.
 figure skating | B | top, legs, feet | one | none | is figure skating, gliding on one leg on ice, arms out, in a blue skating dress with tights.
 figure skating dress | B | top, legs, feet | one | green | wears a figure skating dress, a blue glittering skating dress with long sleeves, tights and white skates.
-figure stage | B | - | one | green | stands on a figure stage, a round black plastic base like a toy figure.
+figure stage | B | - | one | white | stands on a figure stage, a round black plastic base like a toy figure.
 figure stand | B | - | one | green | floats held by a clear figure stand on a round base like a toy figure.
 fila | - | - | one | none | -
 file cabinet | C | - | one | none | opens a drawer of a grey metal file cabinet.
@@ -5890,7 +5890,7 @@ fire hair ornament | F | hair, bangs | one | green | wears a fire hair ornament,
 firefighter | C | top, legs | one | green | is a firefighter, in a yellow and black heavy coat and red helmet, holding a hose.
 firefighter helmet | F | - | one | green | wears a firefighter helmet, a big red helmet with a wide back brim.
 firefighter jacket | U | top | one | green | wears a firefighter jacket, a thick black jacket with yellow shining bands.
-fireman's carry | B | - | two | green | a fireman's carry, {person} carries {other} across both shoulders.
+fireman's carry | B | - | two | white | a fireman's carry, {person} carries {other} across both shoulders.
 firing | U | - | one | green | is firing a bow, the arrow flying off the string.
 firing at viewer | U | - | one | green | is firing at viewer, a water pistol pointed straight at the camera with a splash.
 first aid | U | - | two | green | gives first aid, {person} puts a bandage on the arm of {other}.
@@ -6191,7 +6191,7 @@ following | B | - | two | green | {person} is following {other}, tiptoe steps be
 food as ears | U | - | one | green | has food as ears, two triangular pieces of toast held on the head like cat ears.
 food censor | - | - | one | none | -
 food charm | U | - | one | green | holds a food charm, a tiny plastic sushi on a key ring.
-food costume | B | top, legs, feet | one | green | wears a food costume, a big slice of pizza suit with an open face.
+food costume | B | top, legs, feet | one | white | wears a food costume, a big slice of pizza suit with an open face.
 food dildo | - | - | one | none | -
 food focus | O | - | object | green | a plate with a tall hamburger and fries, food focus.
 food in ass | - | - | one | none | -
@@ -6231,7 +6231,7 @@ foot on another's thigh | - | - | one | none | -
 foot on table | B | - | one | none | sits with one foot on table, in sneakers.
 foot on weapon | - | - | one | none | -
 foot out of frame | B | - | one | green | sits with stretched legs, one foot out of frame.
-foot tattoo | L | top, legs, feet | one | green | has a foot tattoo, small black patterns drawn on the top of both bare feet, with {sleeveless}.
+foot tattoo | L | top, legs, feet | one | white | stands with a foot tattoo, small black patterns drawn on the top of both bare feet, with the legs of the jeans rolled up to the calves.
 foot up | B | - | one | green | stands leaning on a wall with one foot up against it.
 foot wraps | L | legs, feet | one | green | wears foot wraps, white cloth strips wound around both bare feet, with {short}.
 football goal | B | top, legs, feet | one | none | stands before a football goal with a ball, white posts and net, in {sport}.
@@ -6441,7 +6441,7 @@ fringe-trimmed cape | B | - | one | green | wears a fringe-trimmed cape, a red c
 fringe-trimmed capelet | U | top | one | green | wears a fringe-trimmed capelet, a brown short shoulder cape with long hanging threads along the edge.
 frisbee | C | - | one | green | throws a red frisbee, a flat round plastic disc.
 frisk (undertale) (cosplay) | - | - | one | none | -
-frog costume | B | top, legs, feet | one | blue | wears a frog costume, a soft green frog suit with two big eyes on the hood.
+frog costume | B | top, legs, feet | one | white | wears a frog costume, a soft green frog suit with two big eyes on the hood.
 frog girl | U | - | one:f | blue | is a frog girl, an adult woman with big round frog eyes on a green headband and green clothes.
 frog hair ornament | F | hair, bangs | one | blue | wears a frog hair ornament, a clip shaped like a small frog face in {their} {hair_color} hair.
 frog hat | F | - | one | blue | wears a frog hat, a green hat with two big frog eyes.
@@ -6614,7 +6614,7 @@ fur-trimmed pajamas | C | top, legs | one | green | wears fur-trimmed pajamas, w
 fur-trimmed panties | - | - | one | none | -
 fur-trimmed pants | B | legs | one | green | wears fur-trimmed pants, with thick fluffy white fur along the edges.
 fur-trimmed poncho | C | top | one | green | wears a fur-trimmed poncho, with thick fluffy white fur along the edges, a wide cloth with a hole for the head.
-fur-trimmed robe | B | top, legs, feet | one | green | wears a fur-trimmed robe, with thick fluffy white fur along the edges, that reaches the floor.
+fur-trimmed robe | B | top, legs, feet | one | white | wears a fur-trimmed robe, with thick fluffy white fur along the edges, that reaches the floor.
 fur-trimmed scarf | U | - | one | green | wears a fur-trimmed scarf, with thick fluffy white fur along the edges, wound around {their} neck.
 fur-trimmed shawl | U | top, legs | one | green | wears a fur-trimmed shawl, a blue wrap with white fur along the edges over the shoulders, with a plain long dress.
 fur-trimmed shirt | U | top | one | green | wears a fur-trimmed shirt, with thick fluffy white fur along the edges.
@@ -6784,7 +6784,7 @@ gesture | U | - | one | green | makes a wide speaking gesture with both open han
 gesugao | F | - | one | green | has a gesugao, a nasty wide smirk looking down with narrow eyes.
 geta | L | legs, feet | one | green | wears geta, japanese wooden sandals with two teeth under the sole, bare feet.
 getting up | U | top, legs | one | none | sits up in bed stretching, just getting up, in {sleep}.
-ghillie suit | B | top, legs, feet | one | blue | wears a ghillie suit, a suit covered in hanging leaves and grass like a bush.
+ghillie suit | B | top, legs, feet | one | white | wears a ghillie suit, a suit covered in hanging leaves and grass like a bush.
 ghost | O | - | object | green | a cute round white ghost with two black eyes floating in the air.
 ghost costume | B | - | one | green | wears a ghost costume, a white sheet over the whole body with two eye holes.
 ghost driver | - | - | one | none | -
@@ -7122,7 +7122,7 @@ gotoh hitori (cosplay) | - | - | one | none | -
 gotterdammerung (fate/grand order) | - | - | one | none | -
 gouged eye | - | - | one | none | -
 gourmet guild (princess connect!) | - | - | one | none | -
-gown | B | top, legs, feet | one | green | wears a gown, a very wide rich ball dress down to the floor.
+gown | B | top, legs, feet | one | white | wears a gown, a very wide rich ball dress down to the floor.
 grabber tool | C | - | one | green | holds a grabber tool, a long stick with a claw, picking up a can.
 grabbing another's arm | U | - | two | green | {person} is grabbing another's arm, holding {other} back.
 grabbing another's chin | U | - | two | green | {person} is grabbing another's chin, lifting the chin of {other} with two fingers.
@@ -7252,7 +7252,7 @@ green blood | F | - | one | blue | wears green blood, running down from the fore
 green bloomers | - | - | one | none | -
 green bodysuit | C | top, legs | one | blue | wears a green bodysuit, one close piece that covers body, arms and legs.
 green bonnet | F | - | one | blue | wears a green bonnet, a soft green cloth hat framing the face, tied with a ribbon under the chin.
-green boots | L | feet | one | blue | wears green boots, seen up close.
+green boots | L | feet | one | white | wears green boots, seen up close.
 green border | U | - | one | none | stands inside a picture with a wide green border.
 green bow | F | hair, bangs | one | blue | wears a green bow, a big cloth bow tied on top of {their} {hair_color} hair.
 green bowtie | U | top | one | blue | wears a green bowtie, over {collared}.
@@ -7261,11 +7261,11 @@ green bridal gauntlets | - | - | one | none | -
 green brooch | U | - | one | blue | wears a green brooch, pinned on the chest.
 green buruma | - | - | one | none | -
 green camisole | U | top | one | blue | wears a green camisole, a light top with thin shoulder straps.
-green cape | B | - | one | blue | wears a green cape, falling from the shoulders down the back.
+green cape | B | - | one | white | wears a green cape, falling from the shoulders down the back.
 green capelet | U | - | one | blue | wears a green capelet, a short cape that covers only the shoulders.
 green cardigan | U | top | one | blue | wears a green cardigan, over {collared}.
 green choker | F | top | one | blue | wears a green choker, a tight band around the neck, with {open_neck}.
-green cloak | B | - | one | blue | wears a green cloak, falling from the shoulders to the ankles.
+green cloak | B | - | one | white | wears a green cloak, falling from the shoulders to the ankles.
 green coat | C | top | one | blue | wears a green coat, that reaches the knees.
 green collar | F | top | one | blue | wears a green collar, on a plain top.
 green corset | U | top | one | blue | wears a green corset, laced around the waist over {collared}.
@@ -7278,7 +7278,7 @@ green eyes | F | eyes | one | blue | has green eyes, wide open.
 green eyeshadow | F | bangs, eyes | one | blue | has green eyeshadow, fully painted on both eyelids, eyes closed.
 green feathers | U | - | one | blue | is under green feathers, falling all around.
 green flag | C | - | one | blue | holds a green flag, a plain flag on a pole.
-green footwear | L | feet | one | blue | wears green footwear, shoes seen up close.
+green footwear | L | feet | one | white | wears green footwear, shoes seen up close.
 green fur | U | hair, bangs, beard, eyes, face, top, feet | one | blue | has green fur, covering the whole face and body of an animal person with a muzzle and animal ears.
 green gakuran | C | top, legs | one | blue | wears a green gakuran, a long school jacket with a high collar and golden buttons, worn by an adult as a costume.
 green garter belt | - | - | one | none | -
@@ -7287,10 +7287,10 @@ green gloves | U | - | one | blue | wears green gloves, both hands raised in fro
 green hair | U | hair, bangs | one | blue | has green hair, well visible.
 green hair ornament | F | hair, bangs | one | blue | wears a green hair ornament, a hairclip shaped like a shiny green star in {their} {hair_color} hair.
 green hairband | F | hair, bangs | one | blue | wears a green hairband, in {their} {hair_color} hair.
-green hakama | B | top, legs, feet | one | blue | wears green hakama, wide pleated trousers tied over a white kimono top.
+green hakama | B | top, legs, feet | one | white | wears green hakama, wide pleated trousers tied over a white kimono top.
 green halo | F | - | one | blue | has a green halo, a ring of light floating above {their} head.
 green hands | U | top | one | blue | has green hands, hands colored fully green, with {sleeveless}.
-green hanfu | B | top, legs, feet | one | blue | wears a green hanfu, a long chinese robe with wide sleeves.
+green hanfu | B | top, legs, feet | one | white | wears a green hanfu, a long chinese robe with wide sleeves.
 green haori | C | - | one | blue | wears a green haori, an open japanese jacket with wide sleeves.
 green hat | F | - | one | blue | wears a green hat.
 green headband | F | hair, bangs | one | blue | wears a green headband, a band of cloth around the forehead, over {hair_color} hair.
@@ -7303,11 +7303,11 @@ green hoodie | U | top | one | blue | wears a green hoodie, with a front pocket.
 green horns | F | hair, bangs | one | blue | has green horns, on top of {their} head, over {hair_color} hair.
 green innertube | C | top, legs, feet | one | blue | stands in {swim} inside a green innertube, a swimming ring around the waist, plain green.
 green jacket | U | top | one | blue | wears a green jacket.
-green jumpsuit | B | top, legs | one | blue | wears a green jumpsuit, plain green, one piece of work clothes from the neck to the ankles.
+green jumpsuit | B | top, legs | one | white | wears a green jumpsuit, plain green, one piece of work clothes from the neck to the ankles.
 green kimono | C | top, legs | one | blue | wears a green kimono, with wide sleeves and a sash at the waist.
 green leaf | X | - | one | blue | holds one fresh green leaf.
-green leg warmers | L | legs, feet | one | blue | wears green leg warmers, knitted tubes around the lower legs, with {short}.
-green leggings | B | legs | one | blue | wears green leggings, close-fitting, reaching the ankles.
+green leg warmers | L | legs, feet | one | white | wears green leg warmers, knitted tubes around the lower legs, with {short}.
+green leggings | B | legs | one | white | wears green leggings, close-fitting, reaching the ankles.
 green leotard | C | top, legs | one | blue | wears a green leotard, a one-piece dance suit, standing straight with relaxed arms.
 green lightning | U | - | one | blue | has green lightning, green crackling bolts around one raised fist.
 green lining | C | top | one | blue | wears a green lining, an open black coat with a bright green lining.
@@ -7325,8 +7325,8 @@ green overalls | C | top, legs | one | blue | wears green overalls, plain green 
 green overskirt | C | legs | one | blue | wears a green overskirt, an open outer skirt over black trousers.
 green pajamas | C | top, legs | one | blue | wears green pajamas, loose sleeping clothes with buttons.
 green panties | - | - | one | none | -
-green pants | B | legs | one | blue | wears green pants.
-green pantyhose | B | legs, feet | one | blue | wears green pantyhose, covering the whole legs, with {short} and black shoes.
+green pants | B | legs | one | white | wears green pants.
+green pantyhose | B | legs, feet | one | white | wears green pantyhose, covering the whole legs, with {short} and black shoes.
 green penis | - | - | one | none | -
 green pepper | U | - | one | blue | holds a shiny green pepper.
 green pillow | U | - | one | blue | hugs a green pillow, big and soft.
@@ -7334,12 +7334,12 @@ green poncho | C | top | one | blue | wears a green poncho, a wide cloth with a 
 green pupils | X | eyes | one | blue | has green pupils, inside light eyes.
 green raincoat | C | top | one | blue | wears a green raincoat, a shiny plastic coat with a hood.
 green ribbon | F | hair, bangs | one | blue | wears a green ribbon, tied in {their} {hair_color} hair with long loose ends.
-green robe | B | top, legs, feet | one | blue | wears a green robe, that reaches the floor.
+green robe | B | top, legs, feet | one | white | wears a green robe, that reaches the floor.
 green romper | C | top, legs | one | blue | wears a green romper, one piece with short legs.
 green rope | U | - | one | blue | wears green rope, a coil held in both hands.
 green sailor collar | U | top | one | blue | wears a green sailor collar, a wide square collar over the shoulders of a white top.
-green sandals | L | legs, feet | one | blue | wears green sandals, bare feet and {short}.
-green santa costume | B | top, legs, feet | one | blue | wears a green santa costume, a green coat with white fur, green trousers and a green santa hat.
+green sandals | L | legs, feet | one | white | wears green sandals, bare feet and {short}.
+green santa costume | B | top, legs, feet | one | white | wears a green santa costume, a green coat with white fur, green trousers and a green santa hat.
 green sarong | C | legs | one | blue | wears a green sarong, a cloth wrapped around the hips and tied at one side.
 green sash | C | - | one | blue | wears a green sash, a wide band of cloth tied around the waist.
 green scales | F | - | one | blue | has green scales, small shining lizard scales on the cheeks and neck.
@@ -7350,7 +7350,7 @@ green serafuku | C | top, legs | one | blue | wears a green serafuku, a sailor u
 green shawl | U | top, legs | one | blue | wears a green shawl, a plain green wrap over the shoulders, with a plain long dress.
 green shell (mario) | - | - | one | none | -
 green shirt | U | top | one | blue | wears a green shirt.
-green shoes | L | feet | one | blue | wears green shoes, seen up close.
+green shoes | L | feet | one | white | wears green shoes, seen up close.
 green shorts | C | legs | one | blue | wears green shorts, hands behind {their} back.
 green shrug | U | top | one | blue | wears a green shrug, a tiny jacket that is only sleeves and shoulders, over a plain top.
 green skin | F | face | one | blue | has green skin, on the whole face and neck.
@@ -7358,9 +7358,9 @@ green skirt | C | legs | one | blue | wears a green skirt, that reaches the knee
 green sky | B | - | one | none | stands under a strange green sky.
 green sleeves | U | top | one | blue | wears green sleeves, on a plain top, both arms held out a little.
 green slingshot swimsuit | - | - | one | none | -
-green slippers | L | legs, feet | one | blue | wears green slippers, soft green ones on both feet, with {short}.
+green slippers | L | legs, feet | one | white | wears green slippers, soft green ones on both feet, with {short}.
 green snake | U | - | one | blue | has green snake, a bright green snake around the shoulders.
-green socks | L | legs, feet | one | blue | wears green socks, {short} and no shoes.
+green socks | L | legs, feet | one | white | wears green socks, {short} and no shoes.
 green sports bra | - | - | one | none | -
 green streaks | F | hair, bangs | one | blue | has green streaks, a few locks in another color in {their} {hair_color} hair.
 green suit | C | top, legs | one | blue | wears a green suit, with a jacket, a shirt and a tie.
@@ -7368,9 +7368,9 @@ green sweater | U | top | one | blue | wears a green sweater, of thick wool.
 green sweater vest | U | top | one | blue | wears a green sweater vest, a knitted sleeveless vest over {collared}.
 green swim trunks | - | - | one | none | -
 green tabard | C | top | one | blue | wears a green tabard, a long loose panel of cloth over the front and back.
-green tail | B | - | one | blue | has a green tail, a fluffy animal tail, seen from the side.
+green tail | B | - | one | white | has a green tail, a fluffy animal tail, seen from the side.
 green tank top | U | top | one | blue | wears a green tank top, arms bare.
-green thighhighs | B | legs, feet | one | blue | wears green thighhighs, long socks that end at the thighs, with {short}.
+green thighhighs | B | legs, feet | one | white | wears green thighhighs, long socks that end at the thighs, with {short}.
 green tongue | F | - | one | blue | has a green tongue, stuck out.
 green track suit | C | top, legs | one | blue | wears a green track suit, a zipped sports jacket and trousers.
 green trim | C | top | one | blue | wears a green trim, a white jacket with green trim, green lines along every edge.
@@ -7381,7 +7381,7 @@ green veil | F | hair, bangs | one | blue | wears a green veil, of thin cloth fa
 green vest | U | top | one | blue | wears a green vest, a sleeveless buttoned vest over {collared}.
 green visor | - | - | one | none | -
 green water | B | - | one | none | stands beside a lake with bright green water.
-green wings | B | - | one | blue | has green wings, large, open behind {their} back.
+green wings | B | - | one | white | has green wings, large, open behind {their} back.
 green wrist cuffs | U | top | one | blue | wears green wrist cuffs, loose bands of cloth around both wrists, with {sleeveless}.
 green-framed eyewear | F | - | one | blue | wears green-framed eyewear, glasses with thick bright green frames and clear lenses.
 green-tinted eyewear | F | - | one | blue | wears green-tinted eyewear, sunglasses with green glass.
@@ -9415,7 +9415,7 @@ human head | - | - | one | none | -
 human sacrifice | - | - | one | none | -
 human scabbard | - | - | one | none | -
 human shield | - | - | one | none | -
-human stacking | B | - | group | green | three friends sitting on each other's shoulders, human stacking.
+human stacking | B | - | group | white | three friends sitting on each other's shoulders, human stacking.
 human tower | B | top, legs, feet | group | green | a human tower, friends in sports clothes kneeling on each other's backs as a pyramid.
 human tug of war | U | - | group | green | a human tug of war, one person is pulled at both arms by two friends.
 humanization | - | - | one | none | -
@@ -9947,7 +9947,7 @@ jewelry | U | top | one | green | wears jewelry, a necklace, earrings and a brac
 jewelry box | U | - | one | green | opens a jewelry box full of pearls and golden rings.
 jiangshi | B | top, legs, feet | one | green | is a jiangshi, in dark blue old chinese official clothes and a round hat with a yellow paper on the forehead, both arms stretched forward.
 jiangshi costume | B | top, legs, feet | one | green | wears a jiangshi costume, dark blue old chinese official clothes and a round hat with a yellow paper on the forehead.
-jiaoling ruqun | B | top, legs, feet | one | green | wears a jiaoling ruqun, a chinese outfit with a cross-collar blouse tucked in a long skirt.
+jiaoling ruqun | B | top, legs, feet | one | white | wears a jiaoling ruqun, a chinese outfit with a cross-collar blouse tucked in a long skirt.
 jidaigeki | C | top, legs | one | none | is in a jidaigeki film scene, a samurai in a grey kimono with a topknot before old wooden houses.
 jigen daisuke (cosplay) | - | - | one | none | -
 jika-tabi | L | feet | one | green | wears jika-tabi, black japanese cloth boots with a separate big toe.
@@ -10171,7 +10171,7 @@ kikumon | C | top, legs | one | green | wears a black robe with a kikumon, a rou
 kikyo private academy school uniform | C | top, legs | one | green | wears the kikyo private academy school uniform, worn by an adult as a costume.
 kill me dance | - | - | one | none | -
 killer queen's pose | - | - | one | none | -
-kilt | B | legs | one | blue | wears a kilt, a red and green checked scottish knee-long skirt with a small fur bag and long socks.
+kilt | B | legs | one | white | wears a kilt, a red and green checked scottish knee-long skirt with a small fur bag and long socks.
 kimi ni matsuwaru mystery | - | - | one | none | -
 kimi no kokoro wa kagayaiteru kai? | - | - | one | none | -
 kimi to boku no mirai | - | - | one | none | -
@@ -10284,7 +10284,7 @@ kneeless merfolk | - | - | one | none | -
 kneeling | B | - | one | green | is kneeling on both knees, body upright.
 kneeling on liquid | B | - | one | none | kneels on a still water surface with rings around, kneeling on liquid.
 kneepits | - | - | one | none | -
-knees | L | legs, feet | one | green | has bare knees, sitting on a stool with both knees close to the camera, with {short}.
+knees | L | legs, feet | one | white | has bare knees, standing with both knees close to the camera, in denim shorts that end above the knees.
 knees apart feet together | - | - | one | none | -
 knees out of frame | C | - | one | green | stands calmly, cut above the knees, knees out of frame.
 knees together feet apart | B | - | one | green | stands with knees together feet apart, shy.
@@ -10294,7 +10294,7 @@ knife in chest | - | - | one | none | -
 knife in head | - | - | one | none | -
 knife in mouth | F | - | one | green | has a knife in mouth, a short dagger held between the teeth like a pirate.
 knifed | - | - | one | none | -
-knight | B | top, legs, feet | one | green | is a knight in shining silver plate armor with a cape, holding a sword point down.
+knight | B | top, legs, feet | one | white | is a knight in shining silver plate armor with a cape, holding a sword point down.
 knight (hollow knight) (cosplay) | - | - | one | none | -
 knighting | B | top, legs | two | green | a knighting, {person} in a crown lays a sword on the shoulder of kneeling {other}.
 knightmare frame | - | - | one | none | -
@@ -10352,7 +10352,7 @@ koonago | O | - | object | green | a pile of koonago, tiny silver dried fish in 
 koopalings | - | - | one | none | -
 kooribata | - | - | one | none | -
 korean armor | C | top, legs | one | green | wears korean armor, a long red coat covered with metal studs and a pointed helmet.
-korean clothes | B | top, legs, feet | one | green | wears korean clothes, a hanbok, a short jacket with a long ribbon and very wide lower clothes.
+korean clothes | B | top, legs, feet | one | white | wears korean clothes, a hanbok, a short jacket with a long ribbon and very wide lower clothes.
 korekara no someday | - | - | one | none | -
 koropokkuru | - | - | one | none | -
 kosaka honoka (cosplay) | - | - | one | none | -
@@ -10515,7 +10515,7 @@ laguz (fire emblem) | - | - | one | none | -
 lala satalin deviluke (cosplay) | - | - | one | none | -
 lalafell | - | - | one | none | -
 lamellar armor | C | top, legs | one | green | wears lamellar armor, rows of small plates laced with red cord.
-lamia | B | legs, feet | one | blue | is a lamia, with a long green snake tail coiled below the waist in place of legs.
+lamia | B | legs, feet | one | white | is a lamia, with a long green snake tail coiled below the waist in place of legs.
 land striker | - | - | one | none | -
 landing | B | - | one | green | comes down from a jump with bent knees and dust around, landing.
 landing craft | - | - | one | none | -
@@ -10609,7 +10609,7 @@ layered ascot | U | top | one | green | wears a layered ascot, a white layered a
 layered bikini | - | - | one | none | -
 layered capelet | U | top | one | green | wears a layered capelet, a blue short shoulder cape in three layers.
 layered clothes | C | top | one | green | wears layered clothes, a shirt, a vest, a cardigan and an open coat one over the other.
-layered dress | B | top, legs | one | green | wears a layered dress, a long dress made of several rows of cloth one over the other.
+layered dress | B | top, legs | one | white | wears a layered dress, a long dress made of several rows of cloth one over the other.
 layered gloves | X | - | one | green | wears layered gloves, short black gloves over longer white ones.
 layered hair | F | hair, bangs | one | green | has {hair_color} hair cut in many steps of different lengths, layered hair.
 layered kimono | B | top, legs, feet | one | green | wears a layered kimono, a court robe of many kimonos one over the other with colored edges showing at the neck and sleeves.
@@ -10648,9 +10648,9 @@ leaf panties | - | - | one | none | -
 leaf print | C | top | one | blue | wears a white shirt with a leaf print of small green leaves.
 leaf shirt | U | top | one | blue | wears a leaf shirt, a top made of green leaves.
 leaf skirt | C | legs | one | blue | wears a leaf skirt, a knee-long skirt of big green leaves.
-leaf tail | B | - | one | blue | has a leaf tail, a long thin one that ends in a big leaf, seen from the side.
+leaf tail | B | - | one | white | has a leaf tail, a long thin one that ends in a big leaf, seen from the side.
 leaf tattoo | U | top | one | blue | has a leaf tattoo, a vine of green leaves drawn along one arm, with {sleeveless}.
-leaf wings | B | - | one | blue | has leaf wings, ones made of big green leaves open behind the back.
+leaf wings | B | - | one | white | has leaf wings, ones made of big green leaves open behind the back.
 league club uniform | C | top, legs | one | green | wears the league club uniform, worn by an adult as a costume.
 leaking | U | - | one | green | looks at a pipe that is leaking water, with a bucket.
 leaning | C | - | one | none | is leaning with one shoulder on a wall, relaxed.
@@ -10734,7 +10734,7 @@ leg piercing | - | - | one | none | -
 leg ribbon | B | legs, feet | one | green | wears a leg ribbon, a long red ribbon wound around one bare lower leg and tied in a bow, with {short} and black shoes.
 leg support | - | - | one | none | -
 leg tattoo | B | legs, feet | one | green | has a leg tattoo, a black snake drawn along one bare lower leg, with {short} and shoes.
-leg up | B | - | one | green | stands with one leg up, foot on a low box.
+leg up | B | - | one | white | stands with one leg up, foot on a low box.
 leg warmers | L | legs, feet | one | green | wears leg warmers, thick white knitted tubes bunched around the lower legs, with {short} and shoes.
 leg wings | - | - | one | none | -
 leg wrap | B | legs, feet | one | green | has leg wrap, white cloth strips wound around both lower legs, with {short}.
@@ -10892,7 +10892,7 @@ light frown | F | - | one | green | has a light frown, a slightly bent down mout
 light nipples | - | - | one | none | -
 light persona | - | - | one | none | -
 light smile | F | - | one | green | has a light smile, a very faint closed-mouth smile.
-light trail | B | - | one | green | runs forward leaving a light trail, a long bright blue line of light in the air.
+light trail | B | - | one | white | runs forward leaving a light trail, a long bright blue line of light in the air.
 light-skinned palms | - | - | one | none | -
 light-skinned soles | - | - | one | none | -
 lightened skin | - | - | one | none | -
@@ -11511,7 +11511,7 @@ medicine | U | - | one | green | holds a spoon and a brown bottle of medicine.
 medieval | C | top, legs | one | none | stands in a medieval village, in a brown wool dress with a laced vest.
 meditation | B | top, legs, feet | one | green | does meditation, sitting with crossed legs, eyes shut, hands on the knees, in {sport}.
 medium breasts | - | - | one | none | -
-medium dress | B | top, legs | one | green | wears a medium dress, a dress that ends at the knees.
+medium dress | B | top, legs | one | white | wears a medium dress, a dress that ends at the knees.
 medium hair | U | hair, bangs | one | green | has medium hair, {hair_color} hair that reaches the shoulders.
 medium sidelocks | F | hair, bangs | one | green | has medium sidelocks, side locks of {hair_color} hair down to the chin.
 medium skirt | C | legs | one | green | wears a medium skirt, a brown skirt that reaches the knees.
@@ -11568,7 +11568,7 @@ merchant | C | top, legs | one | green | is a merchant, in a rich robe and turba
 mercury (element) | U | - | one | green | holds a glass dish with silver liquid balls of mercury (element).
 mercy (overwatch) (cosplay) | - | - | one | none | -
 merfolk | B | legs, feet | one | green | is one of the merfolk, with a long blue fish tail in place of legs, sitting on a rock.
-mermaid | B | legs, feet | one:f | blue | is a mermaid, an adult woman with a long green fish tail in place of legs, in a shell-colored top, sitting on a rock.
+mermaid | B | legs, feet | one:f | white | is a mermaid, an adult woman with a long green fish tail in place of legs, in a shell-colored top, sitting on a rock.
 mermaid costume | B | top, legs, feet | one | green | wears a mermaid costume, a long shiny blue fish tail skirt and a blue long-sleeved top.
 mermaid dress | B | top, legs, feet | one | green | wears a mermaid dress, a long blue evening gown tight to the knees and wide like a fish tail below.
 meruru (oreimo) (cosplay) | - | - | one | none | -
@@ -13301,7 +13301,7 @@ painterly | U | - | one | none | is painted with thick visible brush strokes, pa
 painting (action) | U | - | one | green | is painting (action) on a canvas with a brush.
 painting (object) | U | - | one | green | holds a framed landscape painting (object) with both hands.
 painting fingernails | U | - | one | green | is painting {their} fingernails, one hand spread flat in front of {them} and the other holding a small brush with red nail polish on one of the nails, looking down at it.
-painting toenails | L | legs, feet | one | green | is painting toenails, the nails of the own bare feet red, with {short}.
+painting toenails | L | legs, feet | one | white | is painting toenails, the nails of the own bare feet red, sitting on the floor with the knees together, in jeans rolled up to the calves.
 paisley | U | - | one | green | wears a paisley, a red cloth around the neck with the paisley pattern of curved drops.
 paizuri gesture | - | - | one | none | -
 paizuri invitation | - | - | one | none | -
@@ -13788,7 +13788,7 @@ pikarigaoka middle school uniform | - | - | one | none | -
 pile of books | B | - | one | green | sits beside a pile of books taller than the head.
 pile of coins | B | - | one | green | sits on a big golden pile of coins.
 pile of corpses | - | - | one | none | -
-pile of money | B | - | one | blue | sits on a big pile of money, green bills.
+pile of money | B | - | one | white | sits on a big pile of money, green bills.
 pile of skulls | B | - | one | none | sits on a pile of skulls, many white old bones.
 piledriver (wrestling) | - | - | one | none | -
 pill | U | - | one | green | holds a red and white pill between two fingers.
@@ -14113,7 +14113,7 @@ plant hair | F | hair, bangs | one | blue | has plant hair, long green vines and
 plant on head | F | - | one | blue | has a plant on head, a small green sprout in a pot on top.
 plant print | C | top | one | blue | wears a shirt with a plant print, green leaves on white cloth.
 plant sex | - | - | one | none | -
-plant wings | B | - | one | blue | has plant wings, ones made of green leaves open behind the back.
+plant wings | B | - | one | white | has plant wings, ones made of green leaves open behind the back.
 plantar flexion | - | - | one | none | -
 planted shield | C | - | one | green | stands behind a planted shield, a tall shield set in the ground.
 planted shovel | C | - | one | none | stands beside a planted shovel stuck in the earth.
@@ -14413,7 +14413,7 @@ powerful breasts | - | - | one | none | -
 powerpuff girls (style) | - | - | one | none | -
 pp tenshi t-shirt | - | - | one | none | -
 practicing | - | - | one | none | -
-praetor suit | B | hair, bangs, beard, eyes, face, top, legs, feet | one | blue | wears the praetor suit from Doom, heavy dark green power armor over the whole body with thick chest plates, big shoulders and a helmet with an orange visor.
+praetor suit | B | hair, bangs, beard, eyes, face, top, legs, feet | one | white | wears the praetor suit from Doom, heavy dark green power armor over the whole body with thick chest plates, big shoulders and a helmet with an orange visor.
 praise the sun | B | - | one | green | does the praise the sun pose, both arms raised in a wide V to the sky.
 prank | U | - | two | green | a prank, {person} holds a toy spider on a string above {other}.
 prattkeeping (meme) | - | - | one | none | -
@@ -14525,7 +14525,7 @@ print overalls | C | top, legs | one | green | wears print overalls, flower prin
 print pajamas | C | top, legs | one | green | wears print pajamas, covered in a colorful printed flower pattern, loose sleeping clothes with buttons.
 print panties | - | - | one | none | -
 print pants | B | legs | one | green | wears print pants, covered in a colorful printed flower pattern.
-print pantyhose | B | legs, feet | one | green | wears print pantyhose, covered in a colorful printed flower pattern, covering the whole legs, with {short} and black shoes.
+print pantyhose | B | legs, feet | one | white | wears print pantyhose, covered in a colorful printed flower pattern, covering the whole legs, with {short} and black shoes.
 print paper fan | U | - | one | green | holds a round paper fan with a painted goldfish.
 print pasties | - | - | one | none | -
 print pillow | U | - | one | green | hugs a print pillow, covered in a printed flower pattern.
@@ -14623,7 +14623,7 @@ puffy collar | U | top | one | green | wears a puffy collar, a jacket with a thi
 puffy detached sleeves | U | top | one | green | wears puffy detached sleeves, white balloon-like sleeves on the arms only, not joined to a black sleeveless top.
 puffy dress | C | top, legs | one | green | wears a puffy dress, a pink dress with a very round balloon-like skirt.
 puffy long sleeves | U | top | one | green | wears a white blouse with puffy long sleeves, wide and round down to the wrists.
-puffy pants | B | legs | one | green | wears puffy pants, balloon-like trousers tight at the ankles.
+puffy pants | B | legs | one | white | wears puffy pants, balloon-like trousers tight at the ankles.
 puffy short sleeves | U | top | one | green | wears a white blouse with puffy short sleeves, short and round like balloons.
 puffy shorts | C | legs | one | green | wears puffy shorts, round balloon-like shorts gathered at the thighs.
 puffy sleeves | U | top | one | green | wears a white shirt with puffy sleeves, big round full sleeves gathered tight at the shoulder and at the cuff.
@@ -14642,7 +14642,7 @@ pulling tongue | F | - | one | green | is pulling tongue, the own tongue out wit
 pullups | B | top, legs, feet | one | none | does pullups, chin over a high bar, in {sport}.
 pulpit | U | - | one | none | speaks from a high carved wooden church pulpit.
 pumpkin brooch | U | - | one | green | wears a pumpkin brooch, an orange pumpkin pinned on the chest.
-pumpkin costume | B | top, legs, feet | one | blue | wears a pumpkin costume, a round orange pumpkin suit with a green stem hat.
+pumpkin costume | B | top, legs, feet | one | white | wears a pumpkin costume, a round orange pumpkin suit with a green stem hat.
 pumpkin dance (meme) | - | - | one | none | -
 pumpkin earrings | F | - | one | green | wears pumpkin earrings, small orange pumpkins hanging from the ears.
 pumpkin hair ornament | F | hair, bangs | one | green | wears a pumpkin hair ornament, a hairclip shaped like an orange pumpkin in {their} {hair_color} hair.
@@ -14868,7 +14868,7 @@ qingdai guanmao | F | - | one | green | wears a qingdai guanmao, a round black c
 qipao | B | top, legs, feet | one | green | wears a qipao, a long red silk chinese dress with a high collar and golden flowers.
 qiqi (genshin impact) (cosplay) | - | - | one | none | -
 qixie | - | - | one | none | -
-qixiong ruqun | B | top, legs, feet | one | green | wears a qixiong ruqun, a chinese dress with a long skirt tied high at the chest over a thin blouse and a long scarf.
+qixiong ruqun | B | top, legs, feet | one | white | wears a qixiong ruqun, a chinese dress with a long skirt tied high at the chest over a thin blouse and a long scarf.
 qr code | O | - | object | green | a white paper sticker with a printed square qr code, small black squares in a pattern.
 quad braids | F | hair, bangs | one | green | has quad braids, {hair_color} hair in four plaits.
 quad buns | F | hair, bangs | one | green | has quad buns, {hair_color} hair in four small round balls.
@@ -15415,10 +15415,10 @@ ribbed hat | F | - | one | green | wears a ribbed hat, knitted with fine raised 
 ribbed jacket | U | top | one | green | wears a ribbed jacket, knitted with fine raised vertical ribs.
 ribbed leg warmers | L | legs, feet | one | green | wears ribbed leg warmers, knitted with fine raised vertical ribs, knitted tubes around the lower legs, with {short}.
 ribbed legwear | B | legs, feet | one | green | wears ribbed legwear, knitted with fine raised vertical ribs, long socks, with {short}.
-ribbed leotard | C | top, legs | one | green | wears a ribbed leotard, knitted with fine raised vertical ribs, a one-piece dance suit, standing straight with relaxed arms.
+ribbed leotard | C | top, legs | one | white | wears a ribbed leotard, knitted with fine raised vertical ribs, a one-piece dance suit, standing straight with relaxed arms.
 ribbed panties | - | - | one | none | -
 ribbed pants | B | legs | one | green | wears ribbed pants, knitted with fine raised vertical ribs.
-ribbed pantyhose | B | legs, feet | one | green | wears ribbed pantyhose, knitted with fine raised vertical ribs, covering the whole legs, with {short} and black shoes.
+ribbed pantyhose | B | legs, feet | one | white | wears ribbed pantyhose, knitted with fine raised vertical ribs, covering the whole legs, with {short} and black shoes.
 ribbed shirt | U | top | one | green | wears a ribbed shirt, knitted with fine raised vertical ribs.
 ribbed shorts | C | legs | one | green | wears ribbed shorts, knitted with fine raised vertical ribs, hands behind {their} back.
 ribbed shrug | U | top | one | green | wears a ribbed shrug, knitted with fine raised vertical ribs, a tiny jacket that is only sleeves and shoulders, over a plain top.
@@ -15595,14 +15595,14 @@ roman armor | C | top, legs | one | green | wears roman armor, a bronze chest pl
 roman clothes | C | top, legs | one | green | wears roman clothes, a long white toga with a red band.
 romani | - | - | one | none | -
 romeo montague (cosplay) | - | - | one | none | -
-romper | B | top, legs | one | green | wears a romper, a one-piece outfit of a top joined to short wide shorts.
+romper | B | top, legs | one | white | wears a romper, a one-piece outfit of a top joined to short wide shorts.
 ronald mcdonald (cosplay) | - | - | one | none | -
 rondel | - | - | one | none | -
 ronin | C | top, legs | one | green | is a ronin, in a worn grey kimono and a straw hat with a sword at the side.
 ronso | - | - | one | none | -
 roof shingles | B | - | one | none | sits on dark grey wooden roof shingles.
 rook piercing | F | - | one | green | has a rook piercing, a small silver bar in the upper inner fold of one ear.
-rooster tail | B | - | one | blue | has a rooster tail, long curved dark green and red feathers as one, seen from the side.
+rooster tail | B | - | one | white | has a rooster tail, long curved dark green and red feathers as one, seen from the side.
 roots (hair) | U | hair, bangs | one | green | has blonde hair with dark roots (hair), the first part near the scalp in the natural dark color.
 rope | U | - | one | green | holds a thick coiled brown rope on one shoulder.
 rope around neck | - | - | one | none | -
@@ -16407,7 +16407,7 @@ shiratsuyu-class swimsuit | B | top, legs, feet | one:f | green | wears a shirat
 shirogane noel (cosplay) | - | - | one | none | -
 shiroko (blue archive) (cosplay) | - | - | one | none | -
 shiromuku | B | top, legs, feet | one | green | wears a shiromuku, a pure white japanese wedding kimono with a big white hood.
-shiroshouzoku | B | top, legs, feet | one | green | wears a shiroshouzoku, a plain fully white kimono of a japanese ghost with a paper triangle on the forehead.
+shiroshouzoku | B | top, legs, feet | one | white | wears a shiroshouzoku, a plain fully white kimono of a japanese ghost with a paper triangle on the forehead.
 shirt | U | top | one | green | wears a shirt, a plain light blue one with buttons.
 shirt around waist | C | - | one | green | has a shirt around waist, a checked red one tied by the sleeves.
 shirt aside | - | - | one | none | -
@@ -16546,7 +16546,7 @@ shower cap | F | hair, bangs | one | green | wears a shower cap, a clear plastic
 shower curtain | - | - | one | none | -
 shower head | U | - | one | green | holds a silver shower head spraying water, dressed.
 showgirl | - | - | one | none | -
-showgirl skirt | B | top, legs | one | green | wears a showgirl skirt, a long skirt of cloth and feathers open at the front over a dance suit.
+showgirl skirt | B | top, legs | one | white | wears a showgirl skirt, a long skirt of cloth and feathers open at the front over a dance suit.
 shrimp costume | B | top, legs, feet | one | green | wears a shrimp costume, a pink shrimp suit with long feelers.
 shrimp girl | U | - | one:f | green | is a shrimp girl, an adult woman with long pink feelers and a jointed pink tail.
 shrimp hair ornament | F | hair, bangs | one | green | wears a shrimp hair ornament, a hairclip shaped like a pink shrimp in {their} {hair_color} hair.
@@ -17098,7 +17098,7 @@ snake bite | X | - | one | blue | has a snake bite, two small red dots on the ha
 snake bondage | - | - | one | none | -
 snake box sneak | - | - | one | none | -
 snake charmer | B | top, legs | one | green | is a snake charmer, in a turban playing a flute before a cobra in a basket.
-snake costume | B | top, legs, feet | one | blue | wears a snake costume, a long green snake suit with the face in its open mouth.
+snake costume | B | top, legs, feet | one | white | wears a snake costume, a long green snake suit with the face in its open mouth.
 snake earrings | F | - | one | green | wears snake earrings, golden snakes hanging from the ears.
 snake girl | U | - | one:f | green | is a snake girl, an adult woman with small scales on the cheeks and a long snake tail.
 snake hair | U | hair, bangs | one | blue | has snake hair, many living green snakes in place of hair.
@@ -17334,7 +17334,7 @@ spiked mask | F | - | one | green | wears a spiked mask, a black mouth mask with
 spiked necklace | U | top | one | green | wears a spiked necklace, a leather band with metal spikes hanging on the chest, with {open_neck}.
 spiked pauldrons | U | top | one | green | wears spiked pauldrons, big steel plates with long points on both sides.
 spiked ring | X | - | one | green | wears a spiked ring, a black band with small metal spikes on one finger of a raised hand.
-spiked shell | B | - | one | blue | carries a big green spiked shell with white spikes on the back.
+spiked shell | B | - | one | white | carries a big green spiked shell with white spikes on the back.
 spiked shield | C | - | one | green | holds a spiked shield, a round one with metal points.
 spiked shirt | U | top | one | green | wears a spiked shirt, black with metal spikes.
 spiked shoes | L | feet | one | green | wears spiked shoes, black with metal spikes, seen up close.
@@ -17415,7 +17415,7 @@ sports bra visible through clothes | - | - | one | none | -
 sports panties | - | - | one | none | -
 sports sandals | L | legs, feet | one | green | wears sports sandals, black sandals with hook straps and thick soles, with {short}.
 sports sunglasses | F | - | one | green | wears sports sunglasses, curved mirror glasses that wrap around the face.
-sportswear | B | top, legs, feet | one | green | wears sportswear, a sports top, shorts, a sweatband and running shoes.
+sportswear | B | top, legs, feet | one | white | wears sportswear, a sports top, shorts, a sweatband and running shoes.
 spot the differences | - | - | one | none | -
 spots | - | - | one | none | -
 spotted fur | U | - | one | green | holds a big yellow cat with spotted fur, black dots.
@@ -17671,7 +17671,7 @@ stingray | B | top, legs, feet | one | none | swims above a big flat grey stingr
 stippling (texture) | U | - | one | none | is drawn with stippling (texture), thousands of small ink dots.
 stirring | U | - | one | green | is stirring, a pot with a long wooden spoon.
 stirrup footwear | L | legs, feet | one | green | wears stirrup footwear, long socks with a strap below the foot, heel and toes free, with {short}.
-stirrup legwear | L | legs, feet | one | blue | wears stirrup legwear, black stockings with a strap under the foot that leaves the toes and heel bare, with {short}.
+stirrup legwear | L | legs, feet | one | white | wears stirrup legwear, black stockings with a strap under the foot that leaves the toes and heel bare, with {short}.
 stirrups (riding) | B | - | one | none | sits on a horse with boots in the metal stirrups (riding).
 stitched arm | U | top | one | green | has a stitched arm, black thread lines around the upper arm, with {sleeveless}.
 stitched chest | - | - | one | none | -
@@ -17833,7 +17833,7 @@ striped horns | F | hair, bangs | one | green | has striped horns, with bold bla
 striped innertube | C | top, legs, feet | one | green | stands in {swim} inside a striped innertube, a swimming ring around the waist, with red and white stripes.
 striped jacket | U | top | one | green | wears a striped jacket, with bold black and white stripes.
 striped kimono | C | top, legs | one | green | wears a striped kimono, with bold black and white stripes, with wide sleeves and a sash at the waist.
-striped leg warmers | L | legs, feet | one | green | wears striped leg warmers, with bold black and white stripes, knitted tubes around the lower legs, with {short}.
+striped leg warmers | L | legs, feet | one | white | wears striped leg warmers, with bold black and white stripes, knitted tubes around the lower legs, with {short}.
 striped leggings | B | legs | one | green | wears striped leggings, with bold black and white stripes, close-fitting, reaching the ankles.
 striped leotard | C | top, legs | one | green | wears a striped leotard, with bold black and white stripes, a one-piece dance suit, standing straight with relaxed arms.
 striped male swimwear | - | - | one | none | -
@@ -17861,7 +17861,7 @@ striped skin | F | face | one | green | has striped skin, with bold black and wh
 striped skirt | C | legs | one | green | wears a striped skirt, with bold black and white stripes, that reaches the knees.
 striped sleeves | U | top | one | green | wears striped sleeves, with bold black and white stripes, on a plain top, both arms held out a little.
 striped slingshot swimsuit | - | - | one | none | -
-striped socks | L | legs, feet | one | green | wears striped socks, with bold black and white stripes, {short} and no shoes.
+striped socks | L | legs, feet | one | white | wears striped socks, with bold black and white stripes, {short} and no shoes.
 striped sports bra | - | - | one | none | -
 striped suit | C | top, legs | one | green | wears a striped suit, with bold black and white stripes, with a jacket, a shirt and a tie.
 striped sweater | U | top | one | green | wears a striped sweater, with bold black and white stripes, of thick wool.
@@ -18328,7 +18328,7 @@ tanling ruqun | B | top, legs, feet | one | green | wears a tanling ruqun, a chi
 tanning oil | U | top, legs | one | green | holds a brown bottle of tanning oil, in {swim}.
 tantrum | B | - | one | green | has a tantrum, lying on the floor hitting with arms and legs, comic.
 tanuki | O | - | object | green | a tanuki, a round japanese raccoon dog with dark marks around the eyes, sitting.
-tanuki costume | B | top, legs, feet | one | blue | wears a tanuki costume, a brown raccoon dog suit with a round belly and a leaf on the head.
+tanuki costume | B | top, legs, feet | one | white | wears a tanuki costume, a brown raccoon dog suit with a round belly and a leaf on the head.
 taoist robe | B | top, legs, feet | one | green | wears a taoist robe, a wide yellow and black robe with a round black and white sign and a hat.
 taokaka (cosplay) | - | - | one | none | -
 tap out | - | - | one | none | -
@@ -18778,7 +18778,7 @@ toenails | L | legs, feet | one | green | has bare feet with neat toenails, seen
 toeprint | - | - | one | none | -
 toes | L | legs, feet | one | green | has bare feet, toes well visible, seen from the front, with {short}.
 toes up | - | - | one | none | -
-toga | B | top, legs, feet | one | blue | wears a toga, a big white roman cloth draped over one shoulder with a leaf ring.
+toga | B | top, legs, feet | one | white | wears a toga, a big white roman cloth draped over one shoulder with a leaf ring.
 togenashi togeari | - | - | one | none | -
 toggles | C | top | one | green | wears toggles, a beige coat closed with wooden toggles and cords.
 togruta | - | - | one | none | -
@@ -18806,7 +18806,7 @@ tokoyami towa (cosplay) | - | - | one | none | -
 tokusatsu | B | top, legs, feet | one | green | poses as a tokusatsu hero in a red helmet and a shiny red suit.
 tokyo-3 middle school uniform | - | - | one | none | -
 tomakanote (love live!) | - | - | one | none | -
-tomato costume | B | top, legs, feet | one | blue | wears a tomato costume, a round red tomato suit with a green leaf hat.
+tomato costume | B | top, legs, feet | one | white | wears a tomato costume, a round red tomato suit with a green leaf hat.
 tomato hair ornament | F | hair, bangs | one | green | wears a tomato hair ornament, a hairclip shaped like a red tomato in {their} {hair_color} hair.
 tomboy | U | - | one:f | green | is a tomboy, an adult woman in a loose jacket and a cap with a bold grin and a bandage on the nose.
 tombstone | O | - | object | none | a grey stone tombstone with a rounded top on grass.
@@ -19051,7 +19051,7 @@ transparent fan | U | - | one | green | holds a clear plastic hand fan with gold
 transparent hand | X | - | one | green | has a transparent hand, clear like glass.
 transparent innertube | C | top, legs, feet | one | green | stands in {swim} inside a transparent innertube, a swimming ring around the waist, made of clear plastic.
 transparent ribbon | F | hair, bangs | one | green | wears a transparent ribbon, tied in {their} {hair_color} hair with long loose ends.
-transparent seat | B | - | one | green | sits on a clear plastic chair, a transparent seat.
+transparent seat | B | - | one | white | sits on a clear plastic chair, a transparent seat.
 transparent umbrella | U | - | one | green | holds a transparent umbrella, a clear plastic umbrella with raindrops over {their} head.
 transparent wings | B | - | one | green | has transparent wings, big clear see-through wings with a faint shimmer.
 transverse plane cutting | - | - | one | none | -
@@ -19152,7 +19152,7 @@ tsab naval military uniform | C | top, legs | one | green | wears a tsab naval m
 tsubakigaoka metropolitan high school uniform | C | top, legs | one | green | wears the tsubakigaoka metropolitan high school uniform, worn by an adult as a costume.
 tsubakisakuhana school uniform | C | top, legs | one | green | wears the tsubakisakuhana school uniform, worn by an adult as a costume.
 tsubame nishi high school uniform | C | top, legs | one | green | wears the tsubame nishi high school uniform, worn by an adult as a costume.
-tsuchinoko | O | - | object | green | a tsuchinoko, a fat short snake with a thin tail.
+tsuchinoko | O | - | object | white | a tsuchinoko, a fat short snake with a thin tail.
 tsuganoki second junior high school uniform | - | - | one | none | -
 tsuka-ito | C | - | one | green | holds a katana with blue tsuka-ito, woven bands around the grip.
 tsuki ni kawatte oshioki yo | - | - | one | none | -
@@ -19195,7 +19195,7 @@ turning head | U | - | one | green | is turning head to look to one side, body f
 turning page | U | - | one | green | is turning page, one of an open big book.
 turquoise (gemstone) | U | - | one | green | holds a turquoise (gemstone), a blue green stone with brown lines.
 turtle button | - | - | one | none | -
-turtle shell | B | - | one | blue | has a big green turtle shell on the back.
+turtle shell | B | - | one | white | has a big green turtle shell on the back.
 turtleneck | U | top | one | green | wears a turtleneck, a black knitted top with a high folded neck.
 turtleneck bikini top | - | - | one | none | -
 turtleneck bodysuit | B | top, legs, feet | one | green | wears a turtleneck bodysuit, a tight black suit with a high neck.
@@ -19570,7 +19570,7 @@ unworn apron | O | - | object | green | an apron, worn by nobody, lying flat and
 unworn armband | O | - | object | green | an armband, worn by nobody, lying flat and seen from above.
 unworn armor | O | - | object | green | armor, worn by nobody, lying flat and seen from above.
 unworn ascot | O | - | object | green | an ascot, worn by nobody, lying flat and seen from above.
-unworn backpack | B | - | one | blue | sits on the floor beside an unworn backpack, a green one standing on the ground.
+unworn backpack | B | - | one | white | sits on the floor beside an unworn backpack, a green one standing on the ground.
 unworn bag | O | - | object | green | a bag, worn by nobody, lying flat and seen from above.
 unworn bandana | - | - | one | none | -
 unworn belt | O | - | object | green | a belt, worn by nobody, lying flat and seen from above.
@@ -19608,7 +19608,7 @@ unworn hairband | O | - | object | green | a hairband, worn by nobody, lying fla
 unworn hairclip | - | - | one | none | -
 unworn hat | O | - | object | green | a hat, worn by nobody, lying flat and seen from above.
 unworn headband | O | - | object | green | a headband, worn by nobody, lying flat and seen from above.
-unworn headgear | O | - | object | green | headgear, worn by nobody, lying flat and seen from above.
+unworn headgear | O | - | object | white | headgear, worn by nobody, lying flat and seen from above.
 unworn headphones | O | - | object | green | headphones, worn by nobody, lying flat and seen from above.
 unworn headwear | O | - | object | green | headwear, worn by nobody, lying flat and seen from above.
 unworn helmet | O | - | object | green | an unworn helmet, a metal knight helmet standing on a plain surface, worn by nobody.
@@ -19633,7 +19633,7 @@ unworn ribbon | O | - | object | green | a ribbon, worn by nobody, lying flat an
 unworn ring | - | - | one | none | -
 unworn robe | O | - | object | green | a robe, worn by nobody, lying flat and seen from above.
 unworn sandals | O | - | object | blue | sandals, worn by nobody, lying flat and seen from above.
-unworn sarong | O | - | object | green | a sarong, worn by nobody, lying flat and seen from above.
+unworn sarong | O | - | object | white | a sarong, worn by nobody, lying flat and seen from above.
 unworn scarf | O | - | object | green | a scarf, worn by nobody, lying flat and seen from above.
 unworn scrunchie | O | - | object | green | a scrunchie, worn by nobody, lying flat and seen from above.
 unworn shirt | O | - | object | green | a shirt, worn by nobody, lying flat and seen from above.
@@ -19888,7 +19888,7 @@ villain pose | C | - | one | green | does a villain pose, one hand raised with c
 viltrumite | - | - | one | none | -
 vine bondage | - | - | one | none | -
 vine boom (meme) | - | - | one | none | -
-vine on leg | L | legs | one | blue | has a green leafy vine on leg, wound around one shin, with {short}.
+vine on leg | L | legs | one | white | has a green leafy vine on leg, wound around one shin, with {short}.
 vine tentacle | - | - | one | none | -
 viola tricolor | - | - | one | none | -
 violence | - | - | one | none | -
@@ -19949,7 +19949,7 @@ w over head | U | - | one | green | makes a w over head, both arms raised and be
 w over mouth | F | - | one | green | holds three spread fingers over the lips, w over mouth.
 wa bunny | - | - | one | none | -
 wa lolita | C | top, legs | one | green | wears wa lolita fashion, a kimono top with wide sleeves over a frilled bell skirt.
-wa maid | B | top, legs, feet | one | green | is a wa maid, in a japanese kimono with a white frilled apron and a white headdress.
+wa maid | B | top, legs, feet | one | white | is a wa maid, in a japanese kimono with a white frilled apron and a white headdress.
 waders | B | top, legs, feet | one | none | wears waders, green rubber fishing trousers up to the chest with boots, standing in a river.
 wading | B | top, legs, feet | one | none | is wading in shallow sea water up to the knees in {swim}, barefoot.
 wading pool | B | top, legs, feet | one | green | stands barefoot in {swim} in a small round blue plastic wading pool with a little water.
@@ -19979,7 +19979,7 @@ waitress | C | top, legs | one | green | is a waitress, in a short-sleeved shirt
 waking another | U | - | two | none | {person} is waking another, shaking {other}, whose head lies on a table.
 waking up | U | top, legs, feet | one | none | is waking up in bed in {sleep}, stretching with one eye half open.
 walk cycle | - | - | one | none | -
-walking | B | - | one | green | is walking forward, one foot in front, arms swinging.
+walking | B | - | one | white | is walking forward, one foot in front, arms swinging.
 walking away | B | - | one | none | is walking away, down a road, seen from behind.
 walking backwards | B | - | one | green | is walking backwards, facing the camera with hands behind the back.
 walking bike | B | - | one | green | is walking bike, beside a blue one, pushing it by the bar.
@@ -20088,7 +20088,7 @@ weasel ears | F | - | one | green | has weasel ears, two very small round light 
 weasel girl | U | - | one:f | green | is a weasel girl, an adult woman with small round brown ears and a slim brown tail.
 weathergirl | U | top | one | none | is a weathergirl, in a smart jacket, pointing at a map with sun and cloud signs.
 web address | - | - | one | none | -
-webbed feet | L | legs, feet | one | blue | has webbed feet, green skin between the toes like a frog, with {short}.
+webbed feet | L | legs, feet | one | white | has webbed feet, green skin between the toes like a frog, with {short}.
 webbed hands | X | - | one | green | has webbed hands, thin skin between the spread fingers.
 webbing | C | top | one | blue | wears a webbing, a green soldier belt and strap set with pouches over a jacket, webbing.
 webcam | U | - | one | green | sets up a small round webcam on top of a screen.
@@ -20168,7 +20168,7 @@ whip | U | - | one | green | holds a coiled brown leather whip, like an explorer
 whip the wimp girl!! (project sekai) | - | - | one | none | -
 whipping hair | F | hair, bangs | one | green | is whipping hair, long {hair_color} hair flying in a big arc.
 whirlpool | B | - | one | none | stands above a whirlpool, turning blue water far below.
-whirlwind | B | - | one | blue | stands inside a whirlwind of leaves.
+whirlwind | B | - | one | white | stands inside a whirlwind of leaves.
 whisker markings | F | - | one | green | has whisker markings, three thin dark lines on each cheek like a cat.
 whisking | U | - | one | green | is whisking, eggs in a bowl with a wire tool.
 whisp | - | - | one | none | -
@@ -20682,7 +20682,7 @@ yellow gauntlets | U | top | one | green | wears yellow gauntlets, metal armor g
 yellow gem | U | - | one | green | wears a yellow gem, a big cut stone set in a brooch on the chest.
 yellow gloves | U | - | one | green | wears yellow gloves, both hands raised in front of the chest.
 yellow hairband | F | hair, bangs | one | green | wears a yellow hairband, in {their} {hair_color} hair.
-yellow hakama | B | top, legs, feet | one | green | wears yellow hakama, wide pleated trousers tied over a white kimono top.
+yellow hakama | B | top, legs, feet | one | white | wears yellow hakama, wide pleated trousers tied over a white kimono top.
 yellow halo | F | - | one | green | has a yellow halo, a ring of light floating above {their} head.
 yellow hands | U | - | one | green | has yellow hands, both hands bright yellow up to the wrist and the arms in {their} normal skin color, holding them up with the palms facing the viewer.
 yellow hanfu | B | top, legs, feet | one | green | wears a yellow hanfu, a long chinese robe with wide sleeves.
@@ -20900,7 +20900,7 @@ zipper skirt | C | legs | one | green | wears a zipper skirt, a black knee-long 
 zipper top | U | top | one | green | wears a zipper top, a black sleeveless shirt with a silver zipper at the neck.
 zipping | U | top | one | green | is zipping, a jacket up to the chin.
 zombie | U | - | one | blue | is a zombie, with green-grey skin, torn clothes and arms stretched forward.
-zombie costume | B | top, legs, feet | one | blue | wears a zombie costume, torn dirty grey clothes, green skin paint and bandages.
+zombie costume | B | top, legs, feet | one | white | wears a zombie costume, torn dirty grey clothes, green skin paint and bandages.
 zombie pose | U | - | one | green | makes a zombie pose, both arms stretched forward with hanging hands, blank face.
 zombification | F | - | one | blue | suffers zombification, half of the face turning green with dead eyes and stitches.
 zonai | - | - | one | none | -
