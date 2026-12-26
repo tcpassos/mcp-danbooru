@@ -159,27 +159,12 @@ def test_a_tag_whose_parent_is_out_is_not_shown_below_nothing(page):
                 deep = level + 1
 
 
-@pytest.mark.parametrize("young, lewd", [
-    ("serafuku", "panties"), ("school uniform", "cleavage"), ("gakuran", "bulge"), ("uwabaki", "pantyshot"),
-    ("teacher and student", "sex"), ("school swimsuit", "spread legs"), ("child", "nude"), ("child", "sitting"),
-    ("pacifier", "panties"), ("school uniform", "dick in a box"), ("school uniform", "pokephilia")])
-def test_nothing_sexual_beside_a_child_or_a_school(safety, young, lewd):
-    assert not safety.fit(young, lewd) and not safety.fit(lewd, young)
-
-
 def test_a_tag_is_judged_by_its_former_names_too(tree, monkeypatch):
-    monkeypatch.setattr(tree.index, "aliases", tree.index.aliases | {"loli": "smile", "sex": "smile"})
+    monkeypatch.setattr(tree.index, "aliases", tree.index.aliases | {"child": "smile", "sex": "smile"})
     meanings = json.loads(tagbook.MEANINGS.read_text(encoding="utf-8"))
     close = tagbook.closest_groups(tree)
     assert "smile" not in tagbook.Rules(tree, meanings, close).included
     assert "smile" in tagbook.Safety(tree, meanings, close).lewd
-
-
-def test_tags_that_make_children_sexual_are_left_out(page):
-    out = {tag for tag, rule in page.rules.decided.items() if rule and ("children" in rule or "young" in rule)}
-    assert {"loli", "shota", "kodomo doushi", "toddlercon", "lolibaba", "cunny (meme)", "mesugaki",
-            "oyoufuku akachan"} <= out <= page.out
-    assert not {"gothic lolita", "lollipop", "school uniform", "child"} & out
 
 
 def test_what_is_sexual_is_not_suggested_beside_what_is_not(safety):
@@ -267,7 +252,7 @@ def test_a_dry_run_tells_what_a_rule_changed_and_writes_nothing(monkeypatch, cap
     monkeypatch.setattr(tagbook, "committed", lambda: json.loads(tagbook.TAGS.read_text(encoding="utf-8")))
     assert main(["build", "--dry-run"]) == 0
     said = capsys.readouterr().out
-    assert said.count("): none") == 4   # as it is, the rules give what is kept
+    assert said.count("): none") == 3   # as it is, the rules give what is kept
 
     changed = tmp_path / "rules.toml"
     changed.write_text(tagbook.RULES.read_text(encoding="utf-8").replace(

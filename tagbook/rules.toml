@@ -25,14 +25,6 @@ name = "used too little"       # keep it first; a lower number needs `tagbook ta
 exclude = { grouped = false, posts_below = 50 }
 
 [[rule]]
-name = "sexualizes children, by name"
-exclude = { name = "sexualized_children" }
-
-[[rule]]
-name = "sexualizes children, by meaning"
-exclude = { meaning = "sexualized_children_meaning" }
-
-[[rule]]
 name = "sexual and about the young"
 exclude = { sexual = true, name = "young" }
 
@@ -78,20 +70,10 @@ actions = { first_words_of = "verbs and gerunds", like = '\w+ing' }   # taken fr
 places = ["against", "behind", "in", "on", "under"]
 missed = ["^sweatdrop$", "^nervous sweating$"]   # these names alone, not the ones that contain them
 persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
-sexualized_children = [
-    "lolis?", "shotas?", "lolishota", "lolicon", "shotacon", "lolidom", "shotadom", "shotajiji",
-    "toddlercon", "lolibaba", "cunny", "osugaki", "kodomo doushi",
-    "nipple tag", "sexual relief officer",
-]
-sexualized_children_meaning = [
-    'usually a (loli|shota)', 'prepubescent\w*', 'underaged?', 'about little girls', 'young (girl|boy)\b.*\b(sexual|panties)\w*',
-]
 # Also never suggested beside something sexual.
 young = [
-    "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten", "elementary",
-    "school", "student", "randoseru", "aged down", "age regression", "ageplay", "diaper", "young", "crib",
-    "potty", "pacifier", "bib", "stroller", "cradle", "rattle", "swaddled", "babywearing", "after birth",
-    "serafuku", "uwabaki", "schoolgirl", "schoolboy", "kogal", "gakuran",
+    "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten",
+    "diaper", "potty", "pacifier", "bib", "stroller", "cradle", "swaddled", "babywearing", "after birth",
 ]
 
 

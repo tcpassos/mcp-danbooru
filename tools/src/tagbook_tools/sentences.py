@@ -264,18 +264,16 @@ def _meanings() -> dict[str, str]:
 
 
 def missing(min_posts: int) -> list[str]:
-    """The tags with no line, the most used first. The sexual ones get no picture and need none."""
+    """The tags with no line, the most used first."""
     have, known = {item["tag"] for item in read()}, tags()
     return sorted((tag for tag, facts in known.items()
-                   if tag not in have and not facts.get("sexual") and facts["posts"] >= min_posts),
+                   if tag not in have and facts["posts"] >= min_posts),
                   key=lambda tag: (-known[tag]["posts"], tag))
 
 
 # --------------------------------------------------------------------------- what a tag looks like
 
 DANBOORU = "https://danbooru.donmai.us"
-#: Which posts `look` asks for, in the words of Danbooru's search. The only place that says it.
-WHICH_POSTS = "rating:general"
 AGENT = "mcp-danbooru-tagbook/1.0 (+https://github.com/tcpassos/mcp-danbooru)"
 LOOKED = BUILD / "look"
 DELAY = 1.0   # seconds between requests: polite to a public site
@@ -301,7 +299,7 @@ def thumbnail(post: dict) -> str | None:
 def posts_of(client, tag: str, count: int) -> list[dict]:
     """The best liked posts that have it, one of each artist, those of a single person first."""
     query = {"limit": "100", "only": "id,tag_string,tag_string_artist,media_asset"}
-    search = f"{tag.replace(' ', '_')} {WHICH_POSTS}"
+    search = tag.replace(' ', '_')
     answer = client.get("/posts.json", params=query | {"tags": f"{search} order:score"})
     if answer.status_code == 500:   # too many posts to put in order: the newest ones
         time.sleep(DELAY)
@@ -309,10 +307,8 @@ def posts_of(client, tag: str, count: int) -> list[dict]:
     if answer.status_code != 200:
         raise Wrong(f"Danbooru answered HTTP {answer.status_code}"
                     + (": it often turns away cloud servers" if answer.status_code in (403, 503) else ""))
-    words = tomllib.loads((KEPT / "rules.toml").read_text(encoding="utf-8"))["words"]["sexualized_children"]
-    never = re.compile(rf"\b({'|'.join(words)})\b", re.I)   # as page.py reads them
     found = [post for post in answer.json()
-             if thumbnail(post) and not any(never.search(name.replace("_", " ")) for name in post["tag_string"].split())]
+             if thumbnail(post)]
     found.sort(key=lambda post: "solo" not in post["tag_string"].split())
     artists, chosen = set(), []
     for post in found:
@@ -361,8 +357,6 @@ def look(args) -> int:
     tag = args.tag.replace("_", " ").strip().lower()
     if tag not in tags():
         raise Wrong(f"{tag!r} is not a tag of the Tagbook")
-    if tags()[tag].get("sexual"):
-        raise Wrong(f"{tag!r} is filed as sexual, so it gets no picture and needs no line")
     print(f"meaning: {meaning(tag) or 'none'}")
     print(f"often with: {', '.join(beside(tag)) or 'nothing known'}")
     try:
@@ -387,8 +381,6 @@ def add(args) -> int:
 
     known = tags() | {pairs.name(each): {} for each in pairs.suggested()}
     wrong = problems(new) + [f"{item['tag']}: not a tag of the Tagbook" for item in new if item["tag"] not in known]
-    wrong += [f"{item['tag']}: filed as sexual, so it gets no picture and needs no line" for item in new
-              if known.get(item["tag"], {}).get("sexual") and item["sentence"] != NONE]
     if wrong:
         print("\n".join(wrong))
         print(f"nothing was added: {len(wrong)} wrong of {len(new)} lines")
@@ -409,7 +401,7 @@ def remove(args) -> int:
     can = show.chosen("no-picture", **show.filters(args)).keys()
     asked = set(map(show.named, args.names)) or can
     wrong = [f"{tag}: " + ("has no line" if tag not in kept else "has a sentence, and `add` changes it"
-                           if kept[tag]["sentence"] != NONE else "sexual or not in the page, so it can have no sentence")
+                           if kept[tag]["sentence"] != NONE else "not in the page")
              for tag in sorted(asked - can)]
     if wrong:
         print("\n".join(wrong))

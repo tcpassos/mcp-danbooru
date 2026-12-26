@@ -436,8 +436,11 @@ def too_rare(posts: int) -> str | None:
 
 def filed_as_sexual(tree: Tree) -> set[str]:
     explicit = set(tree.index.explicit)
-    return {tag for tag in tree.all if tag in explicit or tree.above.get(tag, set()) & explicit
-            or tag in tree.home and tree.groups[tree.home[tag]].area == "sex"}
+    sexual = {tag for tag in tree.all if tag in explicit or tree.above.get(tag, set()) & explicit
+              or tag in tree.home and tree.groups[tree.home[tag]].area == "sex"}
+    sexual |= {target for alias, target in tree.index.aliases.items()
+               if alias in explicit and target in tree.all}
+    return sexual
 
 
 def meanings_of(tree: Tree, meanings: dict[str, str]) -> dict[str, str]:

@@ -74,8 +74,6 @@ def of_tag(tag: str) -> list[tuple[str, str]]:
         found = [("page", outside(tag))]
         return found + [("sentence", written(item))] if item else found
     found = [("page", f"in {facts['group']}, {facts['posts']} posts")]
-    if facts.get("sexual"):
-        return [*found, ("picture", "none: Danbooru files it as sexual")]
     if item is None:
         return [*found, ("sentence", "none yet: write one and `tagbook sentences add` it")]
     if item["sentence"] == NONE:
@@ -131,9 +129,8 @@ def every(where: str) -> Iterator[tuple[str, str]]:
     if where == "in-page":
         yield from ((tag, f"{tag}: {facts['group']}, {facts['posts']} posts") for tag, facts in known.items())
     elif where == "no-picture":
-        # Not the tags that left the page, which keep their line, nor the sexual ones, which can have no other.
         yield from ((name, written(item)) for name, item in lines().items() if item["sentence"] == NONE
-                    and all(tag in known and not known[tag].get("sexual") for tag in name.split(", ")))
+                    and all(tag in known for tag in name.split(", ")))
     elif where == "to-draw":
         yield from ((name, written(job.line)) for name, job in waiting()[0].items())
     elif where == "cannot-draw":

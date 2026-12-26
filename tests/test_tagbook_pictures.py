@@ -136,8 +136,8 @@ def kept(tmp_path, monkeypatch):
     forget()
 
 
-def test_missing_leaves_out_the_sexual_and_the_rare(kept):
-    assert sentences.missing(10) == ["scarf"]
+def test_missing_includes_the_sexual_and_leaves_out_the_rare(kept):
+    assert sentences.missing(10) == ["lewd", "scarf"]
 
 
 def add(kept, text: str) -> int:
@@ -148,13 +148,14 @@ def add(kept, text: str) -> int:
 def test_add_puts_lines_in_order_or_adds_none(kept, capsys):
     scarf = "scarf | U | - | one | green | wears a red scarf.\n"
     before = sentences.SENTENCES.read_bytes()
-    for wrong in ("cape | U | - | one | green | wears a cape.\n", "lewd | U | - | one | green | is lewd.\n",
-                  scarf, "hat | F | - | one | green | wears a hat on his head.\n"):
+    for wrong in ("cape | U | - | one | green | wears a cape.\n", scarf,
+                  "hat | F | - | one | green | wears a hat on his head.\n"):
         assert add(kept, scarf + wrong) == 1
         assert sentences.SENTENCES.read_bytes() == before
-    assert add(kept, scarf + "beard | F | beard | one | green | has a short beard.\n") == 0
-    assert "1 lines added, 1 replaced" in capsys.readouterr().out
-    assert [item["tag"] for item in sentences.read()] == ["beard", "hat", "scarf", "sword"]
+    assert add(kept, scarf + "beard | F | beard | one | green | has a short beard.\n"
+               + "lewd | U | - | one | green | is lewd.\n") == 0
+    assert "2 lines added, 1 replaced" in capsys.readouterr().out
+    assert [item["tag"] for item in sentences.read()] == ["beard", "hat", "lewd", "scarf", "sword"]
     assert b"\r" not in sentences.SENTENCES.read_bytes()
 
 
@@ -187,7 +188,7 @@ def test_show_says_how_a_tag_stands(kept, capsys):
     add(kept, "rare | - | - | one | none | -\n")
     pictures.write_manifest({"anyone": {"sword": pictures.made_of(line("sword | O | - | object | green | a long sword."), "young-woman")}})
     for tag, what in {"hat": "to draw, no picture yet", "sword": "drawn, of anyone", "scarf": "none yet: write one",
-                      "rare": "none, decided with `-`", "lewd": "files it as sexual", "beard": "nobody who is drawn now"}.items():
+                      "rare": "none, decided with `-`", "lewd": "none yet: write one", "beard": "nobody who is drawn now"}.items():
         assert what in said(capsys, tag), tag
     assert said(capsys, "HAT").startswith("hat\n")
     with pytest.raises(SystemExit):
@@ -287,12 +288,13 @@ def test_remove_takes_names_or_what_show_takes(kept, capsys):
 def test_remove_takes_all_or_none_and_leaves_sentences_alone(kept, capsys):
     add(kept, "scarf | - | - | one | none | -\n")
     add(kept, "lewd | - | - | one | none | -\n")
-    before = sentences.SENTENCES.read_bytes()
     assert remove("--group", "Neckwear", "--like", "") == 1
-    assert remove("scarf", "hat", "rare", "lewd") == 1
+    assert remove("scarf", "hat", "rare") == 1
+    assert remove("lewd") == 0
     out = capsys.readouterr().out
-    assert "lewd: sexual or not in the page" in out
-    assert "hat: has a sentence" in out and "rare: has no line" in out and sentences.SENTENCES.read_bytes() == before
+    assert "lewd:" not in out
+    assert "hat: has a sentence" in out and "rare: has no line" in out
+    assert "lewd" not in {item["tag"] for item in sentences.read()}
 
 
 def test_each_of_two_people_wears_their_own():
@@ -689,15 +691,15 @@ def test_look_leaves_a_sheet_of_posts_of_one_person_first(danbooru, capsys, tmp_
     assert main(["sentences", "look", "shaka_sign"]) == 0
     said = capsys.readouterr().out
     assert sentences.meaning("shaka sign") in said and "often with: " in said
-    assert re.findall(r"posts/(\d+)", said) == ["2", "1", "6"]
-    assert Image.open(tmp_path / "shaka-sign-2.jpg").size == (1080, 384)
+    assert re.findall(r"posts/(\d+)", said) == ["2", "4", "1", "6"]
+    assert Image.open(tmp_path / "shaka-sign-2.jpg").size == (1080, 768)
 
 
-def test_look_always_asks_for_general_posts(danbooru):
-    """Also when there are too many to put in order, and it takes the newest."""
+def test_look_without_a_rating_filter(danbooru):
+    """It asks for all ratings, and takes the newest when there are too many to put in order."""
     danbooru.found, danbooru.too_many = [a_post(1)], True
     assert main(["sentences", "look", "smile"]) == 0
-    assert danbooru.asked == ["smile rating:general order:score", "smile rating:general"]
+    assert danbooru.asked == ["smile order:score", "smile"]
 
 
 def test_look_says_when_the_answer_is_broken(danbooru, monkeypatch, capsys):
@@ -712,7 +714,12 @@ def test_look_without_posts_still_tells_the_meaning(danbooru, capsys):
     assert "band of fabric" in (said := capsys.readouterr().out) and "sheet: none" in said
 
 
-@pytest.mark.parametrize("tag, why", [("no such tag here", "not a tag of the Tagbook"), ("sex", "filed as sexual")])
-def test_look_says_why_it_cannot(danbooru, capsys, tag, why):
-    assert main(["sentences", "look", tag]) == 1
-    assert why in capsys.readouterr().err
+def test_look_says_when_the_tag_does_not_exist(danbooru, capsys):
+    assert main(["sentences", "look", "no such tag here"]) == 1
+    assert "not a tag of the Tagbook" in capsys.readouterr().err
+
+
+def test_look_allows_sexual_tags(danbooru, capsys):
+    assert main(["sentences", "look", "sex"]) == 0
+    assert danbooru.asked == ["sex order:score"]
+    assert "meaning:" in capsys.readouterr().out
