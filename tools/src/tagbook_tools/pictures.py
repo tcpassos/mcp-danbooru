@@ -28,7 +28,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import model, pods, sentences
+from . import model, pairs, pods, sentences
 from .errors import Wrong
 from .paths import KEPT, ROOT
 from .sentences import settings
@@ -126,13 +126,22 @@ def follow_names() -> list[tuple[str, str]]:
     called as today, or was used the most. A picture keeps its file, and is not drawn again."""
     from mcp_danbooru import vocab
     index, drawn = vocab.default(), manifest()
-    of: dict[str, list[dict[str, str]]] = {}
-    for item in sentences.read():
-        of.setdefault(index.current(item["tag"]), []).append(item)
+
+    def current(tag: str) -> str:   # of a pair, both
+        return pairs.name(index.current(each) for each in tag.split(", "))
+
+    def follow(entry: dict, was: dict[str, str], now: dict[str, str], person: str) -> dict:
+        model = people[0] if person == ANYONE else person
+        old, new = made_of(was, model), made_of(now, model)
+        return {key: new[key] if value == old.get(key) else value for key, value in entry.items()}
+
+    before, of = sentences.read(), {}
+    for item in before:
+        of.setdefault(current(item["tag"]), []).append(item)
     changed = {tag: items for tag, items in of.items() if [item["tag"] for item in items] != [tag]}
 
     def first(item: dict[str, str]) -> tuple:
-        tag, now = item["tag"], index.current(item["tag"])
+        tag, now = item["tag"], current(item["tag"])
         posts = max((step.posts for step in index.history.get(tag, ())), default=0)
         return (not any(tag in tags for tags in drawn.values()), tag != now, -posts, tag)
 
@@ -146,10 +155,16 @@ def follow_names() -> list[tuple[str, str]]:
         for person, tags in drawn.items():
             entries = {other["tag"]: tags.pop(other["tag"]) for other in items if other["tag"] in tags}
             if entry := entries.get(item["tag"]):
-                model = people[0] if person == ANYONE else person
-                was, now = made_of(item, model), made_of(lines[-1], model)
-                tags[tag] = {key: now[key] if value == was.get(key) else value for key, value in entry.items()}
+                tags[tag] = follow(entry, item, lines[-1], person)
     if moved:
+        # The pairs with no line of their own, whose line comes from the ones of their tags.
+        was, now = {item["tag"]: item for item in before}, {item["tag"]: item for item in lines}
+        for person, tags in drawn.items():
+            for tag in [tag for tag in tags if ", " in tag and tag not in now and current(tag) != tag]:
+                entry, new = tags.pop(tag), current(tag)
+                old, line = (pairs.joined(*(some[each] for each in name.split(", "))) for some, name in ((was, tag), (now, new)))
+                if old and line and new not in tags:
+                    tags[new] = follow(entry, old, line, person)
         sentences.write(lines)
         write_manifest(drawn)
     return sorted(moved)
@@ -157,7 +172,7 @@ def follow_names() -> list[tuple[str, str]]:
 
 def asked(people: list[str]) -> Iterator[tuple[str, str, dict[str, str]]]:
     """Every picture the sentences ask for: whose it is, the person of the prompt and the line. The
-    most used tags come first."""
+    most used tags come first, and the pairs of tags after them."""
     known = sentences.tags()
     items = [item for item in sentences.read()
              if item["sentence"] != sentences.NONE and item["tag"] in known and not known[item["tag"]].get("sexual")]
@@ -169,6 +184,9 @@ def asked(people: list[str]) -> Iterator[tuple[str, str, dict[str, str]]]:
                 if person == people[0]:
                     yield ANYONE, person, item
             elif sentences.fits(item, person, known[item["tag"]].get("who")):
+                yield person, person, item
+        for item, both in pairs.lines():
+            if sentences.fits(item, person) and all(sentences.fits(each, person, known[each["tag"]].get("who")) for each in both):
                 yield person, person, item
 
 
@@ -328,7 +346,12 @@ def sheets(done: list[Job], folder: Path) -> list[Path]:
     from PIL import Image, ImageDraw, ImageFont
 
     made, wide, high, across = [], 200, 280, 8
-    font = ImageFont.load_default(13)
+
+    def font_of(tag: str) -> ImageFont.ImageFont:
+        """The one with which the whole name fits, as far as it can be read."""
+        return next((font for size in (13, 12, 11, 10) if (font := ImageFont.load_default(size)).getlength(tag) <= wide - 8),
+                    ImageFont.load_default(9))
+
     run = time.strftime("%Y%m%d-%H%M%S")
     for start in range(0, len(done), 40):
         part = done[start:start + 40]
@@ -340,7 +363,7 @@ def sheets(done: list[Job], folder: Path) -> list[Path]:
             picture = Image.open(folder / path(job.who, "small", job.name)).convert("RGBA")
             picture.thumbnail((wide - 10, high - 30))
             sheet.paste(picture, (x + (wide - picture.width) // 2, y + high - 24 - picture.height), picture)
-            write.text((x + 6, y + high - 20), job.tag[:28], "#222", font)
+            write.text((x + 6, y + high - 20), job.tag, "#222", font_of(job.tag))
         file = folder / "sheets" / f"{run}-{start // 40 + 1:02}.jpg"
         held = io.BytesIO()
         sheet.save(held, "jpeg", quality=85)
@@ -391,7 +414,7 @@ def waiting(only: list[str] | None = None, again: bool = False, look: bool = Fal
         raise Wrong(f"{len(wrong)} wrong lines in {sentences.SENTENCES.name}: run `tagbook sentences check`")
     found = list(jobs(settings()["drawn"], manifest(), again))
     if only:
-        unknown = set(only) - {item["tag"] for item in sentences.read()}
+        unknown = set(only) - {item["tag"] for item in sentences.read()} - {item["tag"] for item, _ in pairs.lines()}
         if unknown:
             raise Wrong(f"no line for {', '.join(sorted(unknown))}")
         found = [job for job in found if job.tag in only]

@@ -14,10 +14,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<section id="tray" aria-labelledby="scenes" hidden>
+  <h2 id="scenes"></h2>
+  <ul id="picked" aria-label="Tags in the scene" data-label="picked.label"></ul>
+  <button type="button" id="send" class="slab" data-text="copy.button">Copy</button>
+</section>
 <header id="top">
   <button type="button" id="menu" aria-expanded="false" aria-controls="atlas"></button>
-  <div id="tabs" role="group" aria-label="Sections" data-label="page.sections"><div id="rail"><div id="line"></div></div><button type="button" id="spot" aria-expanded="false" aria-controls="index" aria-label="All sections" data-label="sections.all"></button></div>
+  <button type="button" id="down" aria-expanded="false" aria-controls="atlas" aria-label="Groups" data-label="page.groups" hidden></button>
+  <button type="button" id="suits" hidden><span data-text="scene.suits">Goes with the scene</span></button>
   <label id="search"><input id="find" type="search" placeholder="Search tags" aria-label="Search tags" data-label="search.label" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+  <div id="tabs" role="group" aria-label="Sections" data-label="page.sections"><div id="rail"><div id="line"></div></div><button type="button" id="spot" aria-expanded="false" aria-controls="index" aria-label="All sections" data-label="sections.all"></button></div>
   <button type="button" id="lens" aria-expanded="false" aria-controls="search"></button>
 </header>
 <div id="barred" role="status" hidden></div>
@@ -27,11 +34,6 @@
   <section id="stage" aria-label="Open tag" data-label="page.open_tag"></section>
   <div id="sheet" role="region" aria-label="Tags" data-label="page.tags"><p class="empty" data-text="page.loading">Loading</p></div>
 </main>
-<footer id="tray" hidden>
-  <button type="button" id="stack" aria-expanded="false" aria-controls="picked"></button>
-  <ul id="picked" aria-label="Picked tags" data-label="picked.label"></ul>
-  <button type="button" id="send" class="slab" data-text="copy.button">Copy</button>
-</footer>
 <p id="live" role="status"></p>
 <script type="module" src="app.js"></script>
 </body>

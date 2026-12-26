@@ -64,6 +64,7 @@ uv run tagbook draw
 - It refuses more than 300 at once. Go over it, or use `--look` (every picture again), only when the owner agreed to that number.
 - If your commands have a time limit, use `--minutes 8` and run it again until nothing is left. It ends with an error code while some are left. Stop when a run draws none, or the same tags fail twice, and tell the owner.
 - It can be stopped with Ctrl+C and run again: it goes on from where it was, and each run leaves its own sheets. It uses ComfyUI's queue like anyone else: do not clear the queue or restart ComfyUI.
+- It also draws two tags together, on one person: the pairs that the page suggests, under `[pairs]` in `tagbook/pictures.toml`. A pair is called by both names, as in `"arms up, smile"`, and is drawn from the lines of its tags, so there is nothing to write for it. When one comes out wrong, give the pair [a line of its own](references/writing-sentences.md#two-tags-together). A wrong line spoils every pair of its tag: when a tag is new or its line changed, draw it with `--only` and check it before drawing its pairs.
 - It cuts the background off by itself, and draws again on the other color when the cut damaged the picture (not on blue for `B` and `L`, whose floor shows). When no color works, as with glass or clothes of both colors, it draws the picture on white and does not cut it. At the end it names those.
 
 The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the list of them. Tell the owner where they are. On another machine `--dry-run` says how many are not there: that is no reason to draw them again.
@@ -72,7 +73,7 @@ The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the
 
 `draw` sees when the cut takes a big piece of the picture away. It does not see a small one, nor a wrong drawing: only you do. Open every sheet the run left in `pictures/sheets/`, with the lines of its tags beside, and ask of each picture, one by one:
 
-1. **Is it the tag?** Someone who does not know the tag would learn it from this picture, and not something else with the same name (a hair bow, not a bow and arrows).
+1. **Is it the tag?** Of a pair, both of them. Someone who does not know the tag would learn it from this picture, and not something else with the same name (a hair bow, not a bow and arrows).
 2. **Is it who it should be?** The person of the line with their own face and hair, except for what gives way, or for `object` only the thing, with nobody. A print, a code or a sign easily brings in a character of its own.
 3. **Is the body right?** Count the arms and the legs, and the people when the tag says how many. Look at the hands when the tag is about them.
 4. **Is it well cut?** No clothes, legs or glass through which the purple of the sheet shows, no green or blue of the ground left, and the thing the tag names is not cut by the edge.
@@ -89,7 +90,7 @@ About 9 s a picture on an RTX 3070, 2.5 s on an RTX 4090. For some hundred pictu
 
 1. `uv run tagbook pods price --cards 1 --hours 1`. Several cards cost the same for the same work, and end sooner. Add 10 minutes for each to get ready.
 2. Show the owner the number of pictures and the highest price, and wait for a yes. A yes is for that amount, once.
-3. `uv run tagbook pods start --cards <cards> --hours <hours> --up-to-dollars <what the owner agreed to>`, with the cards and hours of the price. Then `uv run tagbook pods status`, once a minute, until they are ready. If one failed, if it lists none, or if they are not ready after 15 minutes: stop them, and tell the owner what it showed.
+3. `uv run tagbook pods start --cards <cards> --hours <hours> --up-to-dollars <what the owner agreed to>`, with the cards and hours of the price. Then `uv run tagbook pods status`, once a minute, until they are ready. Where the network only lets some addresses through, as in a cloud session, the address of each pod, `<id>-8000.proxy.runpod.net`, has to be allowed first, and taken off the list at the end. If one failed, if it lists none, or if they are not ready after 15 minutes: stop them, and tell the owner what it showed.
 4. `uv run tagbook draw --pod`, with `--minutes` and `--up-to` as above. The pictures come to this computer as they are drawn.
 5. `uv run tagbook pods stop`, always, also when something went wrong. Tell the owner what it says is left and the balance.
 

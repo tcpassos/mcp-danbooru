@@ -737,7 +737,7 @@ def packed(value) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
-def files(page: Page, pairs: Pairs, safety: Safety, meanings: dict[str, str]) -> dict[str, str]:
+def files(page: Page, pairs: Pairs, goes: dict[str, list[list[int]]], meanings: dict[str, str]) -> dict[str, str]:
     """What to write: path -> text."""
     tree, names, ids = page.tree, list(page.ids), page.ids
     nicknames: dict[str, list[str]] = defaultdict(list)
@@ -758,9 +758,8 @@ def files(page: Page, pairs: Pairs, safety: Safety, meanings: dict[str, str]) ->
                               "former": before, "retired": retired}),
         "search.json": packed([" ".join(nicknames[tag]) for tag in names]),
         "about.json": packed(said)}
-    matches = pairs.matches()
     for start in range(0, len(names), PER_FILE):
-        part = {i: [said[i], page.goes(names[i], matches.get(names[i], []), safety)]
+        part = {i: [said[i], goes[names[i]]]
                 for i in range(start, min(start + PER_FILE, len(names)))}
         found[f"t/{start // PER_FILE}.json"] = packed(part)
     return found
@@ -839,11 +838,28 @@ def one_sex(tags: Iterable[str], posts: sp.csr_matrix, column: dict[str, int]) -
     return found
 
 
-def for_pictures(page: Page, who: dict[str, str]) -> dict[str, dict]:
+def together(page: Page, goes: dict[str, list[list[int]]], shared: dict[str, dict[str, int]],
+             safety: Safety) -> dict[str, list[str]]:
+    """The pairs to be drawn in one picture: tag -> the ones after it in the alphabet. They are what the
+    page suggests, under [pairs] in pictures.toml, and nothing sexual."""
+    asked = tomllib.loads(PEOPLE.read_text(encoding="utf-8"))["pairs"]
+    names = list(page.ids)
+    can = {tag for tag in names if page.groups[page.home[tag]]["group"] in asked["groups"]
+           and tag not in page.rules.sexual | safety.lewd}
+    found = {tuple(sorted((tag, names[i]))) for tag in can for group in goes[tag] for i in group[1:]
+             if names[i] in can and shared[tag][names[i]] >= asked["posts"]}
+    by = defaultdict(list)
+    for tag, other in sorted(found):
+        by[tag].append(other)
+    return by
+
+
+def for_pictures(page: Page, who: dict[str, str], pairs: dict[str, list[str]]) -> dict[str, dict]:
     """What the sentences and the pictures have to know of each tag."""
     return {tag: {"posts": page.tree.posts[tag], "group": page.groups[page.home[tag]]["group"],
                   **({"sexual": True} if tag in page.rules.sexual else {}),
-                  **({"who": who[tag]} if tag in who else {})} for tag in sorted(page.ids)}
+                  **({"who": who[tag]} if tag in who else {}),
+                  **({"with": pairs[tag]} if tag in pairs else {})} for tag in sorted(page.ids)}
 
 
 # --------------------------------------------------------------------------- main
@@ -892,8 +908,12 @@ def arranged() -> tuple[Page, Safety, dict[str, str]]:
 def build() -> tuple[Page, dict[str, str], dict[str, dict]]:
     page, safety, meanings = arranged()
     print("Counting what goes with what ...", file=sys.stderr)
-    facts = for_pictures(page, one_sex(page.ids, *posts_matrix()))
-    return page, files(page, Pairs(page.tree), safety, meanings), facts
+    who = one_sex(page.ids, *posts_matrix())
+    pairs = Pairs(page.tree)
+    matches = pairs.matches()
+    goes = {tag: page.goes(tag, matches.get(tag, []), safety) for tag in page.ids}
+    shared = {tag: {other: posts for other, posts, _ in found} for tag, found in matches.items()}
+    return page, files(page, pairs, goes, meanings), for_pictures(page, who, together(page, goes, shared, safety))
 
 
 def digests() -> dict[str, str]:

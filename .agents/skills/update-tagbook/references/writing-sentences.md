@@ -98,6 +98,16 @@ It prints the whole meaning and the tags that go with this one, and leaves a she
 - The sheets are other people's art, only to look at. They stay in `build/`, out of git and of the dataset.
 - When the sentence already says the right shape and the picture is still wrong, the model cannot draw it: try other words once, then write `-`.
 
+## Two tags together
+
+A pair, such as `arms up, smile`, is drawn from the lines of both tags, in the wider of their frames. Write a line for it only to correct its picture: the name is both tags in alphabetical order, joined by a comma, and the rest is a line like any other. Say both things in one sentence, with what went wrong said plainly:
+
+```
+arms up, crying | C | - | one | green | raises both arms straight above {their} head, with tears running down {their} cheeks.
+```
+
+When the two cannot be in one picture, or it came out wrong twice, leave it without one: `:d, closed mouth | - | - | one | none | -`.
+
 ## What is not drawn
 
 - Every person in a picture is an adult. For a tag about children or school, draw the object or the garment (`O`, `object`), or write `-`.

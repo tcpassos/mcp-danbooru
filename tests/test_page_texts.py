@@ -38,10 +38,10 @@ def test_every_text_the_page_asks_for_is_there_and_no_other():
         asked |= set(re.findall(r"'([^']+)'", call))
     # The names put together from the people, the groups of ours and the plurals.
     asked |= {f"person.{who}{part}" for who in re.findall(r"{id: '([\w-]+)', tags", code)
-              for part in ("", ".age", ".picture", ".pictures")}
+              for part in ("", ".age", ".picture")}
     build = (PAGE.parent / "tools" / "src" / "tagbook_tools" / "page.py").read_text(encoding="utf-8")
     asked |= {f"group.{name}" for name in re.findall(r'(?:own=|"own": )"(\w+)"', build)}
-    asked |= {"tags.one", "tags.other"}
+    asked |= {f"{key}.{form}" for key in re.findall(r"\bcount\('([^']+)'", code) for form in ("one", "other")}
     assert len(asked) > 50 and asked == there
 
 

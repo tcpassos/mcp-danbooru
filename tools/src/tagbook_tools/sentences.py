@@ -114,6 +114,8 @@ def problem(item: dict[str, str]) -> str | None:
     kind, only = item["who"].partition(":")[0], limits(item)
     if kind not in KINDS or only - SEXES - set(settings()["people"]) or only and kind != "one":
         return f"who cannot be {item['who']!r}"
+    if ", " in item["tag"] and kind != "one":
+        return "two tags are drawn on one person"
     if said == NONE:
         return None
     try:
@@ -136,7 +138,9 @@ def problem(item: dict[str, str]) -> str | None:
         return "the sentence goes on from the person: it begins with a small letter and ends with a period"
     if kind in ("object", "group"):
         return "slots without a person" if asks else None
-    own = said.replace(item["tag"], "")
+    own = said
+    for tag in item["tag"].split(", "):   # two, in the line of a pair
+        own = own.replace(tag, "")
     if len({person(name)["sex"] if name not in SEXES else name for name in only}) != 1 and (
             found := FIXED.search(own)):
         return f"{found[0]!r} is not true of everyone: use a slot"
@@ -157,7 +161,7 @@ def problem(item: dict[str, str]) -> str | None:
 
 def out_of_place(item: dict[str, str], own: str) -> str | None:
     """Everyday clothes where nobody would wear them."""
-    if item["frame"] not in "FUCB" or item["tag"] in settings()["places"]["everyday"]:
+    if item["frame"] not in "FUCB" or set(item["tag"].split(", ")) & set(settings()["places"]["everyday"]):
         return None
     if item["who"].startswith("one"):
         dressed = "top" in gives(item)
@@ -375,7 +379,9 @@ def add(args) -> int:
     new = read(args.file)
     if not new:
         raise Wrong(f"{args.file} has no lines")
-    known = tags()
+    from . import pairs
+
+    known = tags() | {pairs.name(each): {} for each in pairs.suggested()}
     wrong = problems(new) + [f"{item['tag']}: not a tag of the Tagbook" for item in new if item["tag"] not in known]
     wrong += [f"{item['tag']}: filed as sexual, so it gets no picture and needs no line" for item in new
               if known.get(item["tag"], {}).get("sexual") and item["sentence"] != NONE]
@@ -402,7 +408,10 @@ def check(args) -> int:
 
 
 def show_prompt(args) -> int:
-    item = next((item for item in read() if item["tag"] == args.tag), None)
+    from . import pairs
+
+    item = next((item for item in read() if item["tag"] == args.tag), None) or next(
+        (item for item, _ in pairs.lines() if item["tag"] == args.tag), None)
     if item is None or item["sentence"] == NONE:
         raise Wrong(f"{args.tag!r} has no sentence")
     seen = tags().get(item["tag"], {}).get("who")

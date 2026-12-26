@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from tagbook_tools import pictures, pods, sentences
+from tagbook_tools import pairs, pictures, pods, sentences
 from tagbook_tools.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,20 +89,22 @@ def test_lines_and_pictures_follow_a_renamed_tag_and_nothing_is_drawn_again(monk
     monkeypatch.setattr(vocab, "default", lambda: index)
     monkeypatch.setattr(sentences, "SENTENCES", tmp_path / "sentences.txt")
     monkeypatch.setattr(pictures, "MANIFEST", tmp_path / "pictures.json")
-    monkeypatch.setattr(sentences, "tags", lambda: dict.fromkeys(index.tags, {"posts": 9}))
+    monkeypatch.setattr(sentences, "tags", lambda: {tag: {"posts": 9, "with": ["qipao"] if tag != "qipao" else []} for tag in index.tags})
     lines = [line(f"{tag} | F | - | one | green | wears a {tag}.") for tag in
-             ("china dress", "hairclip", "hairpin", "hat")]
+             ("china dress", "china dress, hat", "hairclip", "hairpin", "hat")]
     (tmp_path / "sentences.txt").write_text("# head\n")
     sentences.write(lines)
     pictures.write_manifest({"young-woman": {
-        item["tag"]: {"file": f"{item['tag']}-1", **pictures.made_of(item, "young-woman")} for item in lines}})
+        item["tag"]: {"file": f"{item['tag']}-1", **pictures.made_of(item, "young-woman")}
+        for item in (*lines, pairs.joined(lines[0], lines[2]))}})   # one has no line of its own
 
-    assert pictures.follow_names() == [("china dress", "qipao"), ("hairpin", "hairclip")]
+    assert pictures.follow_names() == [("china dress", "qipao"), ("china dress, hat", "hat, qipao"), ("hairpin", "hairclip")]
     assert {item["tag"]: item["sentence"] for item in sentences.read()} == {
-        "qipao": "wears a china dress.", "hairclip": "wears a hairclip.", "hat": "wears a hat."}
+        "qipao": "wears a china dress.", "hat, qipao": "wears a china dress, hat.", "hairclip": "wears a hairclip.", "hat": "wears a hat."}
     drawn = pictures.manifest()
     assert {tag: entry["file"] for tag, entry in drawn["young-woman"].items()} == {
-        "qipao": "china dress-1", "hairclip": "hairclip-1", "hat": "hat-1"}
+        "qipao": "china dress-1", "hat, qipao": "china dress, hat-1",
+        "hairclip, qipao": "china dress, hairclip-1", "hairclip": "hairclip-1", "hat": "hat-1"}
     assert not list(pictures.jobs(["young-woman"], drawn))
     assert pictures.follow_names() == []
 
@@ -426,6 +428,39 @@ def test_a_stopped_run_goes_on_from_there(run, kept, monkeypatch, capsys):
     assert run() == 0 and "1 drawn, 0 failed" in capsys.readouterr().out
 
 
+def test_two_tags_are_drawn_together_from_the_lines_of_both(run, kept, capsys):
+    known = json.loads((kept / "tags.json").read_text(encoding="utf-8"))
+    known["hat"]["with"] = ["scarf"]
+    (kept / "tags.json").write_text(json.dumps(known), encoding="utf-8")
+    sentences.tags.cache_clear()
+    add(kept, "scarf | U | - | one | green | wears a red scarf.\n")
+    assert main(["sentences", "prompt", "hat, scarf"]) == 0
+    assert "wears a red hat, and wears a red scarf." in capsys.readouterr().out
+    assert run("--only", "hat, scarf") == 0 and set(pictures.manifest()["young-woman"]) == {"hat, scarf"}
+    # A line of its own takes the place of that one, or leaves the pair without a picture.
+    assert add(kept, "hat, scarf | U | - | one | green | wears a red hat and a red scarf.\n") == 0
+    capsys.readouterr()
+    assert run("--dry-run") == 0 and "the sentence changed: 1 (hat, scarf)" in capsys.readouterr().out
+    add(kept, "hat, scarf | - | - | one | none | -\n")
+    assert run() == 0 and set(pictures.manifest()["young-woman"]) == {"hat", "scarf"}
+    assert add(kept, "hat, scarf | U | - | group | green | wears a red hat.\n") == 1
+    assert add(kept, "beard, hat | U | - | one | green | wears a red hat.\n") == 1   # the page does not suggest it
+
+
+@pytest.mark.parametrize("a, b, wanted", [
+    ("smile | F | - | one | green | smiles.", "arms up | C | - | one | blue | has {their} arms up.",
+     "arms up, smile | C | - | one | blue | smiles, and has {their} arms up."),
+    ("smile | F | - | one | green | smiles.", "sitting | B | legs | one | blue | sits on a chair.",
+     "sitting, smile | B | legs | one | white | smiles, and sits on a chair."),   # the floor shows
+    ("bald | F | hair | one | green | is bald.", "ponytail | F | hair | one | green | has a ponytail.", None),
+    ("sword | O | - | object | green | a sword.", "smile | F | - | one | green | smiles.", None),
+    ("rain | F | - | one | none | stands in the rain.", "smile | F | - | one | green | smiles.", None),
+    ("smile | - | - | one | none | -", "wink | F | - | one | green | winks.", None)])
+def test_the_line_of_a_pair(a, b, wanted):
+    made = pairs.joined(line(a), line(b))
+    assert made == (line(wanted) if wanted else None)
+
+
 def test_a_picture_no_line_asks_for_leaves_the_list(run, kept, capsys):
     assert run() == 0
     add(kept, "hat | - | - | one | none | -\n")
@@ -469,6 +504,7 @@ def test_draw_refuses_more_than_was_agreed(run, capsys):
 
 def test_the_kept_pictures_are_of_kept_sentences():
     lines = {item["tag"] for item in sentences.read() if item["sentence"] != sentences.NONE}
+    lines |= {item["tag"] for item, _ in pairs.lines()}
     for tags in pictures.manifest().values():
         assert tags.keys() <= lines
 
