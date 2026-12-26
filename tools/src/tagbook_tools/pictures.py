@@ -286,27 +286,23 @@ def make(comfy: Comfy, files: dict[str, str], job: Job, folder: Path) -> dict[st
         data = comfy.draw(sentences.prompt(item, job.model_of, ground), seed, files)
         return data, Image.open(io.BytesIO(data)).convert("RGB")
 
-    ground = item["background"]
-    data, picture = drawn(ground)
-    side = "full"   # not cut
-    if ground != "none":
-        def cut(picture: Image.Image, ground: str) -> cutout.Cut | None:
+    ground, floor = item["background"], item["frame"] in sentences.FLOOR
+    if ground in sentences.CUT:
+        # When something has the color of the ground, the other one; blue only without a floor.
+        for color in (ground, "blue" if ground == "green" else "green"):
+            if floor and color == "blue":
+                continue
+            data, picture = drawn(color)
             try:
-                return cutout.cut(picture, ground, feet=item["frame"] in "BL")
+                made = cutout.cut(picture, color, feet=floor)
             except (ValueError, IndexError):   # no ground to be found
-                return None
-
-        best = cut(picture, ground)
-        if best is None or not best.good:   # something had the color of the ground: the other one
-            data_b, picture_b = drawn("blue" if ground == "green" else "green")
-            other = cut(picture_b, "blue" if ground == "green" else "green")
-            if other and (best is None or other.lost < best.lost):
-                best, data, picture = other, data_b, picture_b
-        if best and best.good:
-            picture, side = best.picture, "" if item["frame"] in "BO" and best.side == "lr" else best.side
-        else:   # both colors are in it, or it lets them through: a picture of its own, not cut
-            data, picture = drawn("none")
-    return keep(job, data, picture, side, folder)
+                continue
+            if made.good:
+                side = "" if item["frame"] in "BO" and made.side == "lr" else made.side
+                return keep(job, data, made.picture, side, folder)
+        ground = "white"   # both colors are in it, or it lets them through
+    data, picture = drawn(ground)
+    return keep(job, data, picture, "full", folder)
 
 
 def keep(job: Job, data: bytes, picture: Image.Image, side: str, folder: Path) -> dict[str, str]:
@@ -449,7 +445,7 @@ def _draw(args) -> int:
             drawn.setdefault(job.who, {})[job.tag] = entry
             write_manifest(drawn)
             done.append(job)
-            if entry["side"].startswith("full") and job.line["background"] != "none":
+            if entry["side"].startswith("full") and job.line["background"] in sentences.CUT:
                 whole.append(job.tag)
             print(f"{number}/{len(now)} {job.tag}: {seconds:.0f} s")
     except KeyboardInterrupt:
