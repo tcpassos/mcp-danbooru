@@ -6,6 +6,7 @@ An MCP server that gives AI models Danbooru's tag vocabulary and its anime chara
 
 - **Tags:** checks that a tag exists (and gives the canonical spelling of an alias), finds tags by name or by a plain-language concept, and lists tags that often go together.
 - **Characters:** given a character name or a set of visual traits, returns structured Danbooru tag strings ready to paste into an image prompt. It understands relationships between character variants, can split appearance from outfit tags, and guides the model when a tag is ambiguous.
+- **Tagbook:** opens a page in the conversation where the person sees a picture of each tag, puts the ones they like together into a scene, with what goes with it, and sends the tags to the chat. It is also [public](https://huggingface.co/spaces/tcpassos/tagbook).
 
 This repository was called `mcp-danbooru-characters` until version 0.2.0. Its `master` branch is frozen at 0.1.0 for installs that still name it; new work goes to `main`.
 
@@ -172,7 +173,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 ### Option A — run directly with `uvx` (recommended)
 
 ```bash
-uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.4.0 mcp-danbooru
+uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.5.0 mcp-danbooru
 ```
 
 ### Option B — install from source
@@ -197,7 +198,7 @@ Add the server to your MCP client config (e.g. Claude Desktop `claude_desktop_co
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/tcpassos/mcp-danbooru@v0.4.0",
+        "git+https://github.com/tcpassos/mcp-danbooru@v0.5.0",
         "mcp-danbooru"
       ]
     }
