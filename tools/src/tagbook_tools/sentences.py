@@ -118,8 +118,6 @@ def problem(item: dict[str, str]) -> str | None:
     kind, only = item["who"].partition(":")[0], limits(item)
     if kind not in KINDS or only - SEXES - set(settings()["people"]) or only and kind != "one":
         return f"who cannot be {item['who']!r}"
-    if ", " in item["tag"] and kind != "one":
-        return "two tags are drawn on one person"
     if said == NONE:
         return None
     try:
