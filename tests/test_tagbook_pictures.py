@@ -72,9 +72,26 @@ def test_a_wrong_line_says_why(text, what):
     "old woman | F | - | one:old-woman | green | is an old woman.",
     "old | F | - | one:old-woman, old-man | green | is very old.",
     "hug, looking at another | U | - | two | green | {person} hugs {other}, looking at {other}.",
+    "penis on face | F | - | pov | green | has penis on face, the viewer's erect penis resting across the cheek.",
 ])
 def test_a_right_line_passes(text):
     assert sentences.problem(line(text)) is None
+
+
+def test_a_sexual_prompt_asks_for_explicit_and_not_safe():
+    smile = sentences.prompt(line("smile | F | - | one | green | smiles."), "young-woman")
+    sex = sentences.prompt(line(
+        "sex | C | top, legs | two | none | sex, both nude, {person} and {other} joined at the hips."),
+        "young-woman")
+    assert ", safe," in smile and "explicit" not in smile
+    assert ", explicit," in sex and ", safe," not in sex
+    assert "black t-shirt" not in sex and "dark blue jeans" not in sex
+    face = sentences.prompt(line(
+        "penis on face | F | - | pov | green | has penis on face, the viewer's erect penis resting across the cheek."),
+        "young-woman")
+    assert ", explicit," in face and ", safe," not in face
+    assert ", pov," in face and "1boy" not in face
+    assert "young man" not in face
 
 
 def test_lines_and_pictures_follow_a_renamed_tag_and_nothing_is_drawn_again(monkeypatch, tmp_path):

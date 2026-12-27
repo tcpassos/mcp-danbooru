@@ -139,7 +139,7 @@ With no line, a tag waits for a sentence and a pair is drawn from the lines of i
 
 The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
 
-Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `tagbook publish` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). Tags that Danbooru files as sexual get no sentence and no picture.
+Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `tagbook publish` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). A sexual tag is drawn like any other, with `explicit` in the prompt instead of `safe`. A male sex tag that does not take the woman as its target is left for a man, and has no picture while only she is drawn. When the tag is a penis on her and the man's face is not the tag, the picture is from his eyes: only she is seen, with the penis from the viewer.
 
 **With an AI agent**, ask it to "update the tags and generate the new pictures". The steps, and the guide for writing a sentence, are the skill in [`.agents/skills/update-tagbook`](.agents/skills/update-tagbook/SKILL.md), which Claude Code, Codex, Cursor and others find by themselves.
 

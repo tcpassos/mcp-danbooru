@@ -28,9 +28,11 @@ The prompt is the person, then the sentence: "A beautiful adult woman ... with l
 
 **gives way**: the parts of the person that the tag takes the place of, or `-`: `hair`, `bangs`, `beard`, `eyes`, `face`, `top`, `legs`, `feet`. The person's own is then left out of the prompt, so the sentence has to say what is there. A tag about hair needs `hair, bangs`; a dress needs `top, legs`; a shirt, `top`; shoes, `feet`.
 
-**who**: `one`; `two` (a woman and a man); `same` (two of one sex); `group` (a crowd); `object` (nobody). `one:` and who alone can have it, when the tag says who the person is: a sex (`one:f`, `one:m`) or people of `pictures.toml` by name, for an age (`one:old-woman,old-man` for `old`). `missing` says the sex the posts show; the scripts already follow it, so write a sex only to correct it. Ages are never found by the scripts.
+**who**: `one`; `two` (a woman and a man); `same` (two of one sex); `pov` (the drawn person, and only a penis or a hand from the viewer); `group` (a crowd); `object` (nobody). `one:` and who alone can have it, when the tag says who the person is: a sex (`one:f`, `one:m`) or people of `pictures.toml` by name, for an age (`one:old-woman,old-man` for `old`). `missing` says the sex the posts show; the scripts already follow it, so write a sex only to correct it. Ages are never found by the scripts.
 
 Ask it of each tag: would someone who searches it be surprised by this person? A young woman is wrong for `balding`, `groom` or `wrinkled skin`. She is right for what anyone can put on or do, even when the posts are mostly of men: `fake beard`, `suit`, `knight`. A person who does not fit is not drawn, and the page shows the picture of one who does, in grey, as soon as there is one. Until then the tag has only its meaning.
+
+A penis, testicles or another male sex tag that is not about a woman, and does not take her as the target, is `one:m` or `-`. Do not draw it on the young woman. Tags that take her as the target (`penis on face`, `paizuri`, `penis on pussy`) stay on her, with the penis coming from the viewer in a `pov` picture, never from her body, unless the tag is futanari. Two men (`testicles touching`, `penises touching`) have no picture while only a woman is drawn: `-`.
 
 **background**: `green`, which is cut off. `blue` when the subject is green. `white`, which is not cut off, when the subject is green or aqua and stands on the floor (`B`, `L`), since a shadow on blue has the color of clothes. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
 
@@ -84,6 +86,11 @@ When the place has its own outfit (a judo match, an astronaut, a chef) say it in
 - **Nothing contradicts the frame.** No shoes in `U`, no whole pose in `F`.
 - **Tags that are close need to differ.** Before writing "head tilt", see how the lines of its neighbors are: `grep` them.
 - Do not copy the meaning's words when they talk about tagging ("use this tag when").
+- Read the meaning. A name can look like another word: `ohogao` is a crossed-eye orgasm face, not a haughty laugh.
+- A sex act or a sex position is that act, nude unless the tag is about clothes, with the bodies in the pose. Pajamas, jeans or a hug are not the tag. The prompt of a sexual tag asks for `explicit`, not `safe`.
+- In a picture of two, `{person}` is the one drawn, now a young woman, and `{other}` is the man. The penis belongs to `{other}` unless the tag says otherwise. Say both are nude when the clothes would hide the act: the other person then loses the everyday clothes too.
+- When the tag is a penis on or at the drawn person, and the other person's face is not the tag, use `pov`: the penis comes from the viewer, and the boy's face stays out of the picture. Sex positions still need both bodies, so they stay `two`.
+- `another's` is the other person's body. Name whose hand and whose body: `{person}` squeezes `{other}`'s breast, not `{person}`'s own.
 
 ## When in doubt, look
 

@@ -197,7 +197,7 @@
 6+others | C | top, legs | group | green | 6+others, six androgynous figures in colored hoodies filling the frame shoulder to shoulder.
 666 | U | - | one | none | has 666, the three-digit number six six six written large in red gothic font across a black wall behind a standing figure.
 67 (meme) | U | top | one | green | wears 67 (meme), a random shirt with the number six and seven scribbled large while striking a nonsensical pose.
-69 | C | top, legs | two | none | 69, {person} and {other} inverted head to groin on white sheets, each mouth at the other's crotch.
+69 | - | - | one | none | -
 69 (meme) | U | - | one | green | 69 (meme), gives a sly smirk and a thumbs up while the number sixty-nine floats in a speech bubble.
 6koma | U | - | one | none | 6koma, six framed drawings showing {them}.
 777 | U | - | one | none | stands beside a slot machine that shows three red sevens, 777, cheering.
@@ -362,7 +362,7 @@
 :>=, hands on another's head | U | - | two | green | {person} has both hands on another's head, on top of the head of {other}, and {person} has a :>= face, lips stretched forward around something in the mouth, seen from above.
 :>=, heart-shaped pupils | F | eyes | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
 :>=, kneeling | B | - | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and is kneeling on both knees, body upright.
-:>=, looking at penis | F | - | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and looking at penis, eyes lowered toward an erect penis held at chin height.
+:>=, looking at penis | - | - | one | none | -
 :>=, looking up | F | - | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and is looking up, head raised and eyes turned to the sky.
 :>=, makeup | F | - | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and wears makeup, red lips, pink cheeks and colored eyelids.
 :>=, rolling eyes | F | - | one | green | has a :>= face, lips stretched forward around something in the mouth, seen from above, and is rolling eyes, eyes turned up to one side, bored and annoyed.
@@ -1022,7 +1022,7 @@
 @ @, hands up | U | eyes | one | green | has both eyes drawn as spirals, dizzy and both open hands raised beside the head.
 @ @, headpat | U | eyes | two | green | {person} gives {other} a headpat, one hand softly on top of the head, {other} happy with closed eyes, and {person} has @ @ @ @ eyes, both eyes drawn as spirals, dizzy, mouth wavy.
 @ @, heterochromia | - | - | one | none | -
-@ @, looking at penis | F | eyes | one | green | has both eyes drawn as spirals, dizzy and looking at penis, eyes lowered toward an erect penis held at chin height.
+@ @, looking at penis | - | - | one | none | -
 @ @, looking down | F | eyes | one | green | has both eyes drawn as spirals, dizzy and head bent and eyes lowered to the ground.
 @ @, mouth drool | F | eyes | one | green | has both eyes drawn as spirals, dizzy and a line of saliva running from the corner of the open mouth, asleep.
 @ @, multiple expressions | - | - | one | none | -
@@ -1031,7 +1031,7 @@
 @ @, o o | - | - | one | none | -
 @ @, open mouth | F | eyes | one | green | has both eyes drawn as spirals, dizzy and has an open mouth, teeth and tongue showing, talking.
 @ @, panicking | F | eyes | one | green | is panicking with @ @ spiral eyes, flying sweat and waving hands.
-@ @, penis awe | F | eyes | one | green | has both eyes drawn as spirals, dizzy and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+@ @, penis awe | - | - | one | none | -
 @ @, princess carry | B | eyes | two | green | {person} holds {other} in a princess carry, lying in both arms, and {person} has @ @ @ @ eyes, both eyes drawn as spirals, dizzy, mouth wavy.
 @ @, rectangular mouth | F | eyes | one | green | has both eyes drawn as spirals, dizzy and a wide open mouth shaped like a rectangle, shouting.
 @ @, ringed eyes | F | eyes | one | green | has both eyes drawn as spirals, dizzy and yellow eyes with several circles one inside the other.
@@ -1215,7 +1215,7 @@
 ^^^, index finger raised | U | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has one index finger raised, pointing up beside the face as if to explain.
 ^^^, jitome | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has jitome, flat half-closed eyes with a straight upper lid, unimpressed.
 ^^^, looking at another | U | - | two | white | {person} looks at {other}, surprised, three short black lines drawn above the head like surprise marks.
-^^^, looking at penis | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, and looking at penis, eyes lowered toward an erect penis held at chin height.
+^^^, looking at penis | - | - | one | none | -
 ^^^, looking down | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is looking down, head bent and eyes lowered to the ground.
 ^^^, nipple tweak | U | top | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 ^^^, no eyes | F | bangs, eyes, face, hair | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has no eyes, {hair_color} bangs swept fully over the face with smooth blank skin where the eyes should be.
@@ -1223,7 +1223,7 @@
 ^^^, o o | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has an o o face, round wide open eyes with tiny pupils, stunned.
 ^^^, outstretched arms | U | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has outstretched arms, both arms stretched straight forward to the camera.
 ^^^, panicking | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is panicking, swirly eyes, flying sweat and waving hands.
-^^^, penis awe | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+^^^, penis awe | - | - | one | none | -
 ^^^, pointing | U | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is pointing, one arm stretched to the side with one finger out.
 ^^^, pointing at another | U | - | two | white | {person} is pointing at another, one finger stretched to {other}, who looks surprised, and {person} is surprised, with three short black lines drawn above the head like a small crown of surprise marks.
 ^^^, profile | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, shows the face in profile, seen exactly from the side.
@@ -1432,19 +1432,19 @@ after onahole job | C | top, legs | one:m | green | shows after onahole job, spe
 after paizuri | U | top | one:f | green | after paizuri, white cum streaked across bare breasts and chin with relaxed arms at the sides.
 after peeing | C | legs | one | green | after peeing, standing with a relieved sigh and a small wet spot on {short} at the inner thigh.
 after rape | C | top, legs | one | none | after rape, torn clothes, bruises and tears streaming down the face while huddled on the floor.
-after sex | C | top, legs | two | none | after sex, {person} and {other} sprawled on rumpled white sheets, flushed skin and tangled limbs with a tissue nearby.
+after sex | C | top, legs | two | none | after sex, both nude, {person} and {other} sprawled on rumpled white sheets, flushed skin and tangled limbs.
 after time valentine 2026 | B | top, legs | one:f | green | wears after time valentine 2026, a valentine-themed servant dress with heart motifs, apron pockets and chocolate trays.
 after tribadism | C | top, legs | two | none | after tribadism, {person} and {other} lying flushed on white sheets with tangled bare legs and sweat.
 after urethral | C | top, legs | one:m | green | after urethral, thin cum dribbling from a swollen urethra opening after sounding play.
 after vaginal | C | top, legs | one:f | none | after vaginal, white semen drips from between bare thighs while {they} sit on the edge of a bed in {sleep}.
-afterglow | F | - | one | none | shows afterglow, flushed face with half-lidded eyes and a lazy smile on tangled white bedsheets after sex.
+afterglow | C | top, legs | two | none | shows afterglow after sex, both nude on tangled white sheets, {person} flushed with half-lidded eyes and a lazy blissful smile beside {other}.
 afterglow (bang dream!) | C | top, legs | group | green | afterglow (bang dream!), four young women in matching rock-band outfits with guitars, posing as the BanG Dream group.
-afterglow, closed eyes | F | - | one | none | shows afterglow on tangled white bedsheets, flushed face with eyes closed and a lazy smile after sex.
-afterglow, holding hands | U | - | two | green | {person} and {other} hold hands, {person} with a flushed afterglow face, half-lidded eyes and a lazy smile.
-afterglow, hug | U | - | two | green | {person} and {other} hug, {person} with a flushed afterglow face, half-lidded eyes and a lazy smile.
-afterglow, looking at another | F | - | two | green | {person} looks at {other} with a flushed afterglow face, half-lidded eyes and a lazy smile.
-afterglow, lying | B | - | one | none | shows afterglow, flushed face with half-lidded eyes and a lazy smile on tangled white bedsheets after sex, is lying on the back on the floor, seen from above.
-afterglow, spread legs | C | top, legs | one | none | shows afterglow on tangled white bedsheets, flushed face with half-lidded eyes and a lazy smile, sitting with spread legs and thighs wide apart.
+afterglow, closed eyes | C | top, legs | two | none | shows afterglow after sex, both nude on tangled white sheets, {person} flushed with eyes closed and a lazy blissful smile beside {other}.
+afterglow, holding hands | C | top, legs | two | none | {person} and {other} hold hands after sex, both nude on tangled white sheets, {person} with a flushed afterglow face, half-lidded eyes and a lazy smile.
+afterglow, hug | C | top, legs | two | none | {person} and {other} hug after sex, both nude on tangled white sheets, {person} with a flushed afterglow face, half-lidded eyes and a lazy smile.
+afterglow, looking at another | C | top, legs | two | none | {person} looks at {other} after sex, both nude on tangled white sheets, {person} with a flushed afterglow face, half-lidded eyes and a lazy smile.
+afterglow, lying | C | top, legs | two | none | shows afterglow after sex, both nude, {person} lying on {their} back on tangled white sheets with half-lidded eyes and a lazy smile, {other} beside {them}.
+afterglow, spread legs | C | top, legs | two | none | shows afterglow after sex, both nude on tangled white sheets, {person} sitting with thighs wide apart, flushed, half-lidded eyes and a lazy smile, {other} beside {them}.
 afterimage | B | - | one | none | runs fast to the side, and three faded see-through copies of the whole body follow close behind {them}, afterimage.
 against bed | B | - | one | none | sits on the floor with the back against bed.
 against bookshelf | C | - | one | none | leans with the back against bookshelf full of books.
@@ -1473,7 +1473,7 @@ against wall, crossed arms | B | - | one | none | leans against wall, back on a 
 against wall, embarrassed | B | - | one | none | leans against a brick wall with arms folded, embarrassed with a red face, eyes looking away and a wavy mouth.
 against wall, face-to-face | U | - | two | green | {person} and {other} stand face-to-face, very close, looking at each other, and {person} leans against wall, back on a brick wall, arms folded.
 against wall, faceless male | C | top, legs | one:m | green | leans back against a brick wall, shown from the neck down with no facial features in frame.
-against wall, fucked silly | B | bangs, face, hair | one | none | leans against wall, back on a brick wall, arms folded, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+against wall, fucked silly | B | bangs, face, hair, top, legs | one | none | leans against a brick wall, nude, with a fucked silly face, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs.
 against wall, half-closed eyes | B | - | one | none | leans against a brick wall with arms folded, half-closed eyes and heavy lowered eyelids on a calm face.
 against wall, hand in pocket | B | - | one | none | leans against wall, back on a brick wall, arms folded, has hand in pocket, one hand in the pocket of the trousers, the other arm hanging down.
 against wall, head tilt | B | - | one | none | leans against a brick wall with arms folded, head tilted to one side with a curious look.
@@ -1525,7 +1525,7 @@ ahegao, dashed eyes | - | - | one | none | -
 ahegao, double v | U | - | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and makes a double v, two fingers up in a v with both hands beside the face, smiling.
 ahegao, faceless | - | - | one | none | -
 ahegao, faceless male | - | - | one | none | -
-ahegao, fucked silly | F | bangs, face, hair | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+ahegao, fucked silly | F | bangs, face, hair | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 ahegao, full-face blush | F | - | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, has a full-face blush, the whole face bright red from the neck to the forehead.
 ahegao, grabbing another's breast | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks.
 ahegao, grabbing own breast | U | top | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, is grabbing own breast, the right hand squeezing a bare left breast from below with fingers sunk in soft flesh.
@@ -1542,7 +1542,7 @@ ahegao, lying | B | - | one | green | makes ahegao, eyes rolled up, tongue stuck
 ahegao, m legs | C | legs, top | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, has m legs, lying on the back with knees bent outward and feet wide, legs forming an M shape toward the camera.
 ahegao, naughty face | F | face | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 ahegao, nipple tweak | U | top | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
-ahegao, penis awe | F | - | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+ahegao, penis awe | - | - | one | none | -
 ahegao, rolling eyes | F | - | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, is rolling eyes, eyes turned up to one side, bored and annoyed.
 ahegao, spread legs | C | top, legs | one | green | makes ahegao with eyes rolled up and tongue out while sitting with spread legs, thighs wide apart on a chair facing forward.
 ahegao, squatting | B | - | one | green | makes ahegao, eyes rolled up, tongue stuck out and drool on the chin with heavy blush on the cheeks, is squatting low with bent knees, arms resting on the knees.
@@ -1634,7 +1634,7 @@ all fours, downward dog | B | feet, legs, top | one | green | is on all fours, b
 all fours, face-to-face | B | - | two | green | {person} and {other} stand face-to-face, very close, looking at each other, and {person} is on all fours, both hands and both knees on the floor, back flat like a standing animal.
 all fours, faceless | B | face | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, is faceless, the whole head in frame but the face is a smooth pink blank oval with no eyes or mouth.
 all fours, faceless male | C | top, legs | one:m | green | is on all fours with both hands and knees on the floor, shown from the neck down with no facial features in frame.
-all fours, fucked silly | B | bangs, face, hair | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+all fours, fucked silly | B | bangs, face, hair | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 all fours, full-face blush | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, has a full-face blush, the whole face bright red from the neck to the forehead.
 all fours, hand on another's head | B | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is on all fours, both hands and both knees on the floor, back flat like a standing animal.
 all fours, hand on another's thigh | B | legs | two | green | hand on another's thigh, {person}'s left hand resting on {other}'s bare knee on a couch, and {person} is on all fours, both hands and both knees on the floor, back flat like a standing animal.
@@ -1645,12 +1645,12 @@ all fours, heart-shaped pupils | F | eyes | one | green | is on all fours with h
 all fours, kneeling | - | - | one | none | -
 all fours, leg lift | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and does a leg lift, one straight leg raised to the side.
 all fours, leg lock | B | legs, top | two | white | leg lock, {person}'s legs wrapped around {other}'s waist from below, ankles locked behind the back, and {person} is on all fours, both hands and both knees on the floor, back flat like a standing animal.
-all fours, looking at penis | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and looking at penis, eyes lowered toward an erect penis held at chin height.
+all fours, looking at penis | - | - | one | none | -
 all fours, looking back | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, is looking back, turned away and looking over one shoulder.
 all fours, looking through own legs | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, is looking through own legs, bent forward with the face upside-down framed between spread bare thighs.
 all fours, naughty face | B | face | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 all fours, paw pose | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and makes a paw pose, both hands curled like cat paws beside the face.
-all fours, penis awe | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+all fours, penis awe | - | - | one | none | -
 all fours, prostration | - | - | one | none | -
 all fours, rolling eyes | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, is rolling eyes, eyes turned up to one side, bored and annoyed.
 all fours, seductive smile | B | - | one | green | is on all fours, both hands and both knees on the floor, back flat like a standing animal, has a seductive smile, half-closed eyes and a slow curved grin with lips slightly parted.
@@ -1743,7 +1743,7 @@ amarr empire (eve online) | C | top, legs | one | green | wears amarr empire (ev
 amate yuzuriha (cosplay) | C | top, legs | one:f | green | wears amate yuzuriha (cosplay), a white and green pilot suit with shoulder pads and fitted leggings.
 amatsukaze (kancolle) (cosplay) | C | top, legs | one:f | green | wears amatsukaze (kancolle) (cosplay), white sailor top, striped scarf and short grey pleated skirt with long silver twin-tails.
 amazigh clothes | B | top, legs, feet | one | green | wears amazigh clothes, bright embroidered dress with silver fibula pins and a patterned headscarf.
-amazon position | C | top, legs | two | green | is in amazon position, {person} straddling {other} while folding {o_their} legs back against the chest.
+amazon position | - | - | one | none | -
 amazon warrior | C | top, legs | one | green | is an amazon warrior, in a bronze chest plate and a leather skirt, with a spear and a round shield.
 amazons quartet | B | top, legs | group | green | amazons quartet, four small sailor circus girls in matching amazon stone-themed costumes together.
 amber (gemstone) | U | - | one | green | holds an amber (gemstone), a glowing orange stone with a small insect inside.
@@ -1937,7 +1937,7 @@ anglerfish girl | U | - | one:f | green | is an anglerfish girl, an adult woman 
 anglo-saxon | C | top, legs | one:m | green | wears anglo-saxon, a chain-mail byrnie over a wool tunic with a round wooden shield and spear.
 angry | F | - | one | green | is angry, eyebrows drawn down hard, teeth showing, glaring.
 angry dog noises (meme) | F | - | one | green | angry dog noises (meme), baring teeth with an angry scrunched face and sound-effect arrows near the mouth.
-angry sex | C | top, legs | two | none | angry sex, {person} and {other} grappling in rough intercourse with furious expressions and clenched fists on rumpled sheets.
+angry sex | C | top, legs | two | none | angry sex, both nude, {person} and {other} in rough intercourse with furious expressions on rumpled sheets.
 angry, blank eyes | F | eyes | one | green | is angry, eyebrows drawn down hard, teeth showing, glaring, has blank eyes, plain white eyes without iris or pupil.
 angry, cheek pinching | U | - | two | green | {person} is cheek pinching, two fingers holding the cheek of {other}, who looks annoyed, and {person} is angry, eyebrows drawn down hard, teeth showing, glaring.
 angry, cheek poking | U | - | two | green | {person} is cheek poking, one finger pressed into the cheek of {other}, who looks annoyed, and {person} is angry, eyebrows drawn down hard, teeth showing, glaring.
@@ -2364,7 +2364,7 @@ arched back, contrapposto | B | - | one | green | has an arched back, spine bent
 arched back, embarrassed | C | - | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and is embarrassed, face red, eyes looking away and a wavy mouth.
 arched back, feet up | B | - | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and lies on the stomach with both feet up in the air behind.
 arched back, flexible | B | - | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and is flexible, doing a full backbend on the floor with hands by the feet and belly arched up.
-arched back, fucked silly | C | bangs, face, hair | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+arched back, fucked silly | C | bangs, face, hair | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 arched back, half-closed eyes | C | - | one | green | has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind, and has half-closed eyes, heavy lowered eyelids, calm face.
 arched back, hand on another's back | C | - | two | green | {person} has one hand on another's back, resting it on the back of {other}, seen from behind, and {person} has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind.
 arched back, hand on another's thigh | C | legs | two | green | hand on another's thigh, {person}'s left hand resting on {other}'s bare knee on a couch, and {person} has an arched back, spine bent backward with chest pushed forward and hands braced on the floor behind.
@@ -3028,7 +3028,7 @@ arms behind back, dot mouth | C | - | one | green | has arms behind back, both a
 arms behind back, ear blush | C | - | one | green | has arms behind back, both arms held behind the back, and has an ear blush, bright red ears, head turned to show one.
 arms behind back, embarrassed | C | - | one | green | has arms behind back, both arms held behind the back, and is embarrassed, face red, eyes looking away and a wavy mouth.
 arms behind back, faceless male | C | top, legs, face | one:m | green | has arms behind back with both arms held behind the back, faceless male shown from the neck down with no facial features in frame.
-arms behind back, fucked silly | C | bangs, face, hair | one | green | has arms behind back, both arms held behind the back, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+arms behind back, fucked silly | C | bangs, face, hair | one | green | has arms behind back, both arms held behind the back, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 arms behind back, full-face blush | C | - | one | green | has arms behind back, both arms held behind the back, and has a full-face blush, the whole face bright red from the neck to the forehead.
 arms behind back, glaring | C | - | one | green | has arms behind back, both arms held behind the back, and is glaring, staring hard with anger, eyes narrow.
 arms behind back, hand on own arm | C | - | one | green | has arms behind back, both arms held behind the back, and has hand on own arm, one hand holding the other upper arm, shy.
@@ -3058,7 +3058,7 @@ arms behind head, bowlegged pose | B | - | one | green | has arms behind head, b
 arms behind head, clenched teeth | U | - | one | green | has arms behind head, both arms bent with the hands on the back of the head, and has clenched teeth, teeth pressed hard together and showing, tense face.
 arms behind head, condom in mouth | U | - | one | green | has arms behind head, both arms bent with the hands on the back of the head, and has a condom in mouth, a foil-wrapped condom held between the teeth, one corner sticking out.
 arms behind head, contrapposto | B | - | one | green | has arms behind head, both arms bent with the hands on the back of the head, and stands in contrapposto, weight on one leg, one hip higher and shoulders tilted.
-arms behind head, fucked silly | U | bangs, face, hair | one | green | has arms behind head, both arms bent with the hands on the back of the head, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+arms behind head, fucked silly | U | bangs, face, hair | one | green | has arms behind head, both arms bent with the hands on the back of the head, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 arms behind head, grabbing another's breast | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has arms behind head, both arms bent with the hands on the back of the head.
 arms behind head, heart-shaped pupils | U | eyes | one | green | has arms behind head with both hands on the back of the head and heart-shaped pupils, bright pink heart shapes in both eyes.
 arms behind head, legs together | B | - | one | green | has arms behind head, both arms bent with the hands on the back of the head, and stands with the legs together, feet side by side.
@@ -3142,14 +3142,14 @@ aroused, eyes visible through hair | F | bangs, face, hair | one | green | arous
 aroused, half-closed eyes | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and has half-closed eyes, heavy lowered eyelids, calm face.
 aroused, heart-shaped pupils | F | face, eyes | one | green | aroused with flushed cheeks, heavy-lidded eyes and parted lips, and heart-shaped pupils as bright pink hearts in both eyes.
 aroused, leaning forward | C | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and is leaning forward, upper body bent to the camera, hands on the knees.
-aroused, looking at penis | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and looking at penis, eyes lowered toward an erect penis held at chin height.
+aroused, looking at penis | - | - | one | none | -
 aroused, looking down | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and is looking down, head bent and eyes lowered to the ground.
 aroused, lying | B | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and is lying on the back on the floor, seen from above.
 aroused, mouth drool | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and has a mouth drool, a line of saliva running from the corner of the open mouth, asleep.
 aroused, naughty face | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 aroused, nipple tweak | U | face, top | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 aroused, open mouth | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and has an open mouth, teeth and tongue showing, talking.
-aroused, penis awe | F | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+aroused, penis awe | - | - | one | none | -
 aroused, spread legs | C | top, legs, face | one | green | sits on a chair with spread legs, thighs wide apart, aroused with flushed cheeks, heavy-lidded eyes and parted lips.
 aroused, squatting | B | face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and is squatting low with bent knees, arms resting on the knees.
 aroused, symbol-shaped pupils | F | eyes, face | one | green | aroused, flushed cheeks, heavy-lidded eyes and parted lips, breathing quick, and has symbol-shaped pupils, pupils in the shape of bright spades.
@@ -3247,7 +3247,7 @@ ass worship | C | top, legs | two | none | ass worship, {person} kneeling with f
 ass zipper | C | top, legs | one:f | green | has ass zipper, a long metal zipper sewn into the seat of tight black pants, pulled halfway open.
 ass-to-ass | C | top, legs | same | green | ass-to-ass, {person} and {other} back to back pressing bare buttocks together, seen from the side.
 ass-to-ass penetration | C | top, legs | two | none | ass-to-ass penetration, {person} and {other} on hands and knees rump to rump, hips pressed together in a side view on white sheets.
-ass-to-mouth | F | - | one | none | ass-to-mouth, a penis pulled from behind straight to open lips, face glistening with sweat.
+ass-to-mouth | - | - | one | none | -
 assassin | C | top, legs | one | green | is an assassin, in a dark hooded robe with a hidden blade in one hand.
 assassin (fate/zero) (cosplay) | C | top, legs | one | green | wears assassin (fate/zero) (cosplay), a tattered purple hooded cloak with skull mask and twin daggers.
 assassination | B | - | two | none | assassination, {person} stabs {other} from behind with a dagger while {other} notices too late.
@@ -4246,7 +4246,7 @@ biting clothes | U | - | one | green | is biting clothes, the collar of the own 
 biting coin | F | - | one | green | is biting coin, testing a gold coin between the teeth.
 biting ear | F | - | two | green | {person} is gently biting ear, holding the edge of the ear of {other} between the teeth, playful.
 biting finger | F | - | one | green | is biting finger, the tip of one index finger between the teeth.
-biting foreskin | X | - | two | none | biting foreskin, {person}'s teeth gently gripping {other}'s foreskin on erect penis close-up.
+biting foreskin | X | - | pov | none | is biting foreskin, teeth gently gripping the foreskin of the viewer's erect penis in close view.
 biting glove | U | - | one | green | is biting glove, pulling a black glove off with the teeth.
 biting hair | F | hair, bangs | one | green | has long {hair_color} hair and is biting {their} hair, holding a lock of {their} own hair between {their} teeth, looking playful.
 biting hat | F | - | one | green | is biting hat, brim of a cap held between the teeth while hands hang at the sides.
@@ -4763,7 +4763,7 @@ blowing in ear | U | - | two | green | {person} is blowing in ear of {other}, wh
 blowing kiss | U | - | one | green | is blowing kiss, one open hand in front of the lips and a small heart in the air.
 blowing nose | F | eyes | one | green | is blowing nose, into a white paper tissue, eyes shut.
 blowing on food | U | - | one | green | is blowing on food, air at a hot spoon of soup with steam.
-blowing on penis | C | top, legs | two | green | is blowing on penis, {person}'s lips pursed an inch from an erect penis while {other} stands still.
+blowing on penis | F | - | pov | green | is blowing on penis, lips pursed an inch from the viewer's erect penis, only the shaft in the frame.
 blowing smoke | F | - | one | green | is blowing smoke, a white cloud from the lips.
 blowing smoke on another | F | - | two | green | is blowing smoke on another, {person} exhaling grey cigarette smoke into {other}'s face from inches away.
 blowing whistle | F | - | one | green | is blowing whistle, into a silver whistle, round cheeks.
@@ -5088,14 +5088,14 @@ blush, hands on another's knees | C | legs | two | green | hands on another's kn
 blush, hands on another's stomach | U | - | two | green | has hands on another's stomach, {person}'s both palms flat on {other}'s bare belly below the navel, and {person} has blush, cheeks red and warm, shy look.
 blush, hands on own crotch | C | legs | one | green | has blush, cheeks red and warm, shy look, and hands on own crotch, both palms pressing over the jeans fly at the groin.
 blush, heart-shaped boob challenge | U | top | one | green | has blush, cheeks red and warm, shy look, and does heart-shaped boob challenge, both hands forming a heart over bare breasts with fingers hiding the nipples.
-blush, looking at penis | F | - | one | green | has blush, cheeks red and warm, shy look, and looking at penis, eyes lowered toward an erect penis held at chin height.
+blush, looking at penis | - | - | one | none | -
 blush, looking at pussy | C | legs | one | green | has blush, cheeks red and warm, shy look, and looking at pussy, eyes focused downward at an exposed crotch in a close kneeling view.
 blush, nervous smile | F | - | one | green | has blush, cheeks red and warm, shy look, and has a nervous smile, a stiff smile with a drop of sweat, eyebrows raised in the middle.
 blush, nipple tweak | U | top | one | green | has blush, cheeks red and warm, shy look, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 blush, nipple tweak through clothes | U | top | one | green | has blush, cheeks red and warm, shy look, and gets nipple tweak through clothes, fingers pinching a nipple through a grey sweater from outside.
-blush, ohogao | F | - | one | green | has blush, cheeks red and warm, shy look, and makes an ohogao, one hand at the mouth with a proud haughty laugh.
+blush, ohogao | - | - | one | none | -
 blush, peanut mouth | F | - | one | green | has blush, cheeks red and warm, shy look, and has peanut mouth, lips stretched wider at the corners than the center in an oval smile.
-blush, penis awe | F | - | one | green | has blush, cheeks red and warm, shy look, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+blush, penis awe | - | - | one | none | -
 blush, poking another's breast | U | top | two | green | poking another's breast, {person} pressing one finger into the side of {other}'s clothed breast, and {person} has blush, cheeks red and warm, shy look.
 blush, pussy juice in mouth | F | - | one | green | has blush, cheeks red and warm, shy look, and has pussy juice in mouth, shiny clear fluid dripping from the corners of the mouth down the chin.
 blush, shy | F | - | one | green | has blush, cheeks red and warm, shy look, and is shy, head lowered, red cheeks, looking up with a small smile.
@@ -5345,7 +5345,7 @@ boxing headgear | F | hair, bangs, top, legs | one | green | wears boxing headge
 boxing ring | B | top, legs | one | none | stands in a boxing ring, ropes on four sides of a raised canvas platform under bright overhead lights, in {sport}.
 boxing shorts | B | top, legs, feet | one | green | wears boxing shorts, shiny wide red shorts with a white band, and a sports tank top.
 boy and girl sandwich | B | - | group | green | boy and girl sandwich, one adult pressed between a man and a woman from front and back in a tight hug.
-boy on top | C | top, legs | two | none | boy on top, {person} lies on top of {other} on white sheets, hips pressed down.
+boy on top | C | top, legs | two | none | boy on top, both nude, {other} lying on top of {person} face to face, hips joined in intercourse.
 boy sandwich | C | top, legs | group | green | boy sandwich, one person squeezed between two boys pressing in from both sides, arms at sides.
 boyfriend's shirt | C | top, legs | one:f | green | wears boyfriend's shirt, a loose white dress shirt hanging off one shoulder with nothing but panties below, oversized sleeves past the wrists.
 boyfriend's shirt (tokimeki no mirai chizu) | C | top, legs | one:f | green | wears boyfriend's shirt (tokimeki no mirai chizu), an oversized white collared shirt and bright dolphin shorts.
@@ -5509,7 +5509,7 @@ breasts squeezed together, heart-shaped pupils | U | eyes, top | one | green | h
 breasts squeezed together, kneeling | B | top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and is kneeling on both knees, body upright.
 breasts squeezed together, leaning forward | C | top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and is leaning forward, upper body bent to the camera, hands on the knees.
 breasts squeezed together, legs together | B | top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and stands with the legs together, feet side by side.
-breasts squeezed together, looking at penis | U | top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and looking at penis, eyes lowered toward an erect penis held at chin height.
+breasts squeezed together, looking at penis | - | - | one | none | -
 breasts squeezed together, naughty face | U | face, top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 breasts squeezed together, nipple tweak | - | - | one | none | -
 breasts squeezed together, own hands together | U | top | one | green | has breasts squeezed together, both bare breasts pressed into one deep cleavage by the forearms, and has own hands together, both palms and fingers touching in front of the chest.
@@ -6197,7 +6197,7 @@ cardiogram print | U | top | one | green | wears cardiogram print clothes, a whi
 caren hortensia (cosplay) | C | top, legs | one:f | green | wears caren hortensia (cosplay), white veil, purple dress and a chain wrapped around both arms.
 caress | U | - | two | green | gives a gentle caress, {person} strokes the hair of {other}.
 caressing cheek | U | - | two | green | {person} is softly caressing cheek of {other} with one hand.
-caressing testicles | C | top, legs | two | none | caressing testicles, {person}'s fingers gently cupping {other}'s exposed scrotum from below.
+caressing testicles | - | - | one | none | -
 cargo net | B | - | one | none | climbs a cargo net, a wide net of thick ropes.
 cargo pants | B | legs | one | white | wears cargo pants, loose green trousers with big pockets on the sides.
 cargo shorts | B | legs | one | green | wears cargo shorts, loose beige knee-long shorts with big pockets on the sides.
@@ -6942,7 +6942,7 @@ cleaning rag | U | - | one | green | holds a cleaning rag, an old wet cloth.
 cleaning rod | U | - | one | green | holds a cleaning rod, a long thin metal stick, beside a rifle.
 cleaning weapon | U | - | one | green | is cleaning weapon, wiping the blade of a sword with a white cloth.
 cleaning windows | C | - | one | none | is cleaning windows, wiping a big glass pane with a cloth and a spray bottle.
-cleanup fellatio | F | - | two | none | cleanup fellatio, {person} kneeling with lips on the tip of {other}'s penis, tongue cleaning white fluid.
+cleanup fellatio | F | - | pov | none | is doing cleanup fellatio, lips on the tip of the viewer's penis, tongue cleaning white fluid.
 clear insertion | C | top, legs | one | green | has clear insertion, a translucent glass dildo halfway inside a spread vulva.
 clear marine calm (idolmaster) | C | top, legs | one | green | wears clear marine calm (idolmaster), a light blue translucent idol dress like sea foam and shells.
 cleats | L | feet | one | green | wears cleats, sports shoes with hard studs under the sole, one foot raised.
@@ -7108,7 +7108,7 @@ clenched teeth, faceless female | - | - | one | none | -
 clenched teeth, faceless male | - | - | one | none | -
 clenched teeth, fighting stance | B | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and stands in a fighting stance, fists raised, knees bent.
 clenched teeth, frown | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and has a frown, eyebrows drawn together and mouth turned down.
-clenched teeth, fucked silly | F | bangs, face, hair | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+clenched teeth, fucked silly | F | bangs, face, hair | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 clenched teeth, full-face blush | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and has a full-face blush, the whole face bright red from the neck to the forehead.
 clenched teeth, furious | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and is furious, red face, veins on the forehead and a shouting mouth.
 clenched teeth, glaring | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and is glaring, staring hard with anger, eyes narrow.
@@ -7138,7 +7138,7 @@ clenched teeth, light trail | B | - | one | white | has clenched teeth, teeth pr
 clenched teeth, looking afar | U | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and is looking afar, staring into the distance with the head raised.
 clenched teeth, looking ahead | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and is looking ahead, face toward the viewer, eyes straight forward.
 clenched teeth, looking at another | U | - | two | green | {person} looks at {other} with teeth pressed hard together, tense face.
-clenched teeth, looking at penis | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and looking at penis, eyes lowered toward an erect penis held at chin height.
+clenched teeth, looking at penis | - | - | one | none | -
 clenched teeth, looking down | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and is looking down, head bent and eyes lowered to the ground.
 clenched teeth, m legs | C | legs, top | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and has m legs, lying on the back with knees bent outward and feet wide, legs forming an M shape toward the camera.
 clenched teeth, middle finger | F | - | one | green | has clenched teeth, teeth pressed hard together and showing, tense face, and middle finger, right hand raised toward camera with middle finger extended.
@@ -7773,21 +7773,21 @@ constricted pupils, crying with eyes open | F | eyes | one | green | has tiny co
 constricted pupils, embarrassed | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and embarrassed, face red, eyes looking away and a wavy mouth.
 constricted pupils, evil smile | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and an evil smile, a sinister smile, eyebrows slanted down, eyes narrow.
 constricted pupils, frown | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and a frown, eyebrows drawn together and mouth turned down.
-constricted pupils, fucked silly | F | bangs, eyes, face, hair | one | green | has tiny constricted pupils in wide open shocked eyes, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+constricted pupils, fucked silly | F | bangs, eyes, face, hair | one | green | has tiny constricted pupils in wide open shocked eyes, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 constricted pupils, gloom (expression) | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and depressed, thin dark vertical lines falling from the forehead over the eyes, blue shade on the upper face, cartoon gloom.
 constricted pupils, glowing eyes | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and glowing eyes, bright red eyes shining with light, shadowed face.
 constricted pupils, hands up | U | eyes | one | green | raises both open hands beside the head, tiny constricted pupils in wide open shocked eyes.
 constricted pupils, horrified | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and horrified, pale face, wide eyes, both hands on the cheeks.
 constricted pupils, leaning forward | C | eyes | one | green | leans forward toward the camera with hands on the knees, tiny constricted pupils in wide open shocked eyes.
 constricted pupils, looking ahead | F | eyes | one | green | has constricted pupils, tiny pupils in wide open eyes, shocked, and is looking ahead, face toward the viewer, eyes straight forward.
-constricted pupils, looking at penis | F | eyes | one | green | looks down at an erect penis held at chin height, tiny constricted pupils in wide open shocked eyes.
+constricted pupils, looking at penis | - | - | one | none | -
 constricted pupils, looking down | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and looking down, head bent and eyes lowered to the ground.
 constricted pupils, looking up | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and looking up, head raised and eyes turned to the sky.
 constricted pupils, multiple expressions | - | - | one | none | -
 constricted pupils, nervous | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and nervous, a stiff smile, eyes to one side and drops of sweat.
 constricted pupils, one eye covered | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and one eye covered by a black patch.
 constricted pupils, panicking | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and panicking, swirly eyes, flying sweat and waving hands.
-constricted pupils, penis awe | F | eyes | one | green | stares up at a large erect penis close to the face with wide sparkling tiny constricted pupils in wide open shocked eyes.
+constricted pupils, penis awe | - | - | one | none | -
 constricted pupils, portrait | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and looks calmly at the camera, portrait of the head and shoulders.
 constricted pupils, rectangular mouth | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and a rectangular mouth, a wide open mouth shaped like a rectangle, shouting.
 constricted pupils, rolling eyes | F | eyes | one | green | has tiny constricted pupils in wide open shocked eyes, and rolling eyes, eyes turned up to one side, bored and annoyed.
@@ -8035,7 +8035,7 @@ cowboy shot | C | - | one | green | stands calmly, seen from the head to the mid
 cowboy western | B | top, legs, feet | one | green | is dressed in cowboy western style, with a wide hat, a vest, a neckerchief, jeans and boots.
 cowering | B | - | one | green | is cowering, crouched in a corner with the arms over the head, trembling.
 cowgirl (western) | C | top, legs | one | green | is a cowgirl (western), in a brown hat, a checked shirt, a denim skirt and boots, swinging a rope.
-cowgirl position | C | top, legs | two | none | cowgirl position, {person} straddling {other} facing forward on white sheets, hands on their chest.
+cowgirl position | C | top, legs | two | none | cowgirl position, both nude, {person} straddling {other} facing {o_them}, hips lowered and joined.
 cowl | U | top | one | green | wears a cowl, a dark deep hood that covers the head and shoulders.
 cowl neck | U | top | one | green | wears a cowl neck, a grey sweater with a cowl neck, wide soft folds at the neck.
 cowlick | F | hair, bangs | one | green | has a cowlick, a tuft of {hair_color} hair standing up at the back of the head.
@@ -8453,7 +8453,7 @@ crying with eyes open, faceless female | - | - | one | none | -
 crying with eyes open, faceless male | - | - | one | none | -
 crying with eyes open, facing another | U | - | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} is crying with eyes open, tears flowing from wide open eyes.
 crying with eyes open, frown | F | - | one | green | is crying with eyes open, tears flowing from wide open eyes, and has a frown, eyebrows drawn together and mouth turned down.
-crying with eyes open, fucked silly | F | bangs, face, hair | one | green | is crying with eyes open, tears flowing from wide open eyes, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+crying with eyes open, fucked silly | F | bangs, face, hair | one | green | is crying with eyes open, tears flowing from wide open eyes, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 crying with eyes open, full-face blush | F | - | one | green | is crying with eyes open, tears flowing from wide open eyes, and has a full-face blush, the whole face bright red from the neck to the forehead.
 crying with eyes open, gloom (expression) | F | - | one | green | is crying with eyes open, tears flowing from wide open eyes, and is depressed, thin dark vertical lines falling from the forehead over the eyes, blue shade on the upper face, cartoon gloom.
 crying with eyes open, half-closed eyes | F | - | one | green | is crying with eyes open, tears flowing from wide open eyes, and has half-closed eyes, heavy lowered eyelids, calm face.
@@ -8559,7 +8559,7 @@ cum in mouth, cupping hands | U | - | one | green | has cum in mouth, white seme
 cum in mouth, faceless | - | - | one | none | -
 cum in mouth, faceless male | - | - | one | none | -
 cum in mouth, fellatio gesture | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and makes a fellatio gesture, one hand circled at the open mouth with the tongue touching the finger ring.
-cum in mouth, fucked silly | F | bangs, face, hair | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+cum in mouth, fucked silly | F | bangs, face, hair | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
 cum in mouth, grabbing another's breast | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has cum in mouth, white semen on the tongue and lower lip, cheeks flushed.
 cum in mouth, half-closed eyes | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and has half-closed eyes, heavy lowered eyelids, calm face.
 cum in mouth, hand on another's head | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} has cum in mouth, white semen on the tongue and lower lip, cheeks flushed.
@@ -8567,13 +8567,13 @@ cum in mouth, hand on another's thigh | C | legs | two | green | hand on another
 cum in mouth, hands on another's head | U | - | two | green | {person} has both hands on another's head, on top of the head of {other}, and {person} has cum in mouth, white semen on the tongue and lower lip, cheeks flushed.
 cum in mouth, heart-shaped pupils | F | eyes | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
 cum in mouth, kneeling | B | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and is kneeling on both knees, body upright.
-cum in mouth, looking at penis | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and looking at penis, eyes lowered toward an erect penis held at chin height.
+cum in mouth, looking at penis | - | - | one | none | -
 cum in mouth, looking up | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and is looking up, head raised and eyes turned to the sky.
 cum in mouth, makeup | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and wears makeup, red lips, pink cheeks and colored eyelids.
 cum in mouth, naughty face | F | face | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 cum in mouth, nipple tweak | U | top | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 cum in mouth, oral invitation | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and makes oral invitation, mouth stretched wide open with tongue out toward the viewer in a lewd pose.
-cum in mouth, penis awe | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+cum in mouth, penis awe | - | - | one | none | -
 cum in mouth, rolling eyes | F | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and is rolling eyes, eyes turned up to one side, bored and annoyed.
 cum in mouth, spread legs | C | legs, top | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and has spread legs, sitting with thighs wide apart on a chair facing forward.
 cum in mouth, squatting | B | - | one | green | has cum in mouth, white semen on the tongue and lower lip, cheeks flushed, and is squatting low with bent knees, arms resting on the knees.
@@ -8649,7 +8649,7 @@ cumdrip through clothes | C | top, legs | one | green | has cumdrip through clot
 cumdrip through panties | C | legs | one | green | has cumdrip through panties, white fluid soaking through white panties at the crotch, with {short}.
 cumdump | C | top, legs | one | green | is a cumdump, slumped on the floor covered in white streaks of semen on face, chest and thighs.
 cummerbund | C | top | one | green | wears a cummerbund, a wide red pleated satin waist band with a white shirt and black trousers.
-cunnilingus | C | top, legs | two | green | cunnilingus, {person} kneels with face between the spread thighs of {other}, tongue on bare folds.
+cunnilingus | C | top, legs | two | none | cunnilingus, both nude, {other}'s face between {person}'s spread thighs, tongue on {person}'s pussy.
 cunnilingus gesture | F | - | one | green | makes cunnilingus gesture, tongue poking through a reversed peace sign held before the mouth.
 cunnilingus gesture, open mouth | F | - | one | green | makes cunnilingus gesture, tongue poking through a reversed peace sign held before the mouth, and has an open mouth, teeth and tongue showing, talking.
 cunnilingus gesture, v | U | - | one | green | makes cunnilingus gesture, tongue poking through a reversed peace sign held before the mouth, and makes a v sign, two fingers up beside the face, smiling.
@@ -8875,7 +8875,7 @@ darth vader (cosplay) | B | top, legs | one | green | wears darth vader (cosplay
 daruma doll | U | - | one | green | holds a red round daruma doll with a fierce face.
 dash store touhou collaboration | B | top, legs | one:f | green | wears dash store touhou collaboration, a modern track jacket and skirt combo with junko's gold-and-black orb motifs.
 dashed eyes | X | eyes | one | green | has dashed eyes, eyes with a short white line across each iris.
-dashed eyes, fucked silly | F | bangs, eyes, face, hair | one | green | has dashed eyes, eyes with a short white line across each iris, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+dashed eyes, fucked silly | - | - | one | none | -
 dashed eyes, heart-shaped pupils | F | eyes | one | green | has dashed eyes, eyes with a short white line across each iris, and has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
 dashed eyes, lying | B | eyes | one | green | has dashed eyes, eyes with a short white line across each iris, and is lying on the back on the floor, seen from above.
 dashed eyes, open mouth | F | eyes | one | green | has dashed eyes, eyes with a short white line across each iris, and has an open mouth, teeth and tongue showing, talking.
@@ -8927,7 +8927,7 @@ deep anal penetration | C | top, legs | two | none | deep anal penetration, side
 deep penetration | C | top, legs | one | none | deep penetration, hips flush together with only testicles visible outside the join.
 deep skin | U | top | one:f | green | shows deep skin, fingers sunk deep into soft belly flesh, leaving deep dimples on the pale stomach.
 deep wound | U | top | one | green | has a deep wound, a wide gash on the upper arm showing pink tissue inside.
-deepthroat | F | - | two | none | deepthroat, {person} with lips pressed to the base of {other}'s erect penis, throat bulging slightly, seen from the side.
+deepthroat | F | - | pov | none | is deepthroating, lips sealed at the base of the viewer's penis, almost no shaft left outside the mouth.
 deer antlers | U | hair, bangs | one | green | has deer antlers, branching brown antlers growing from the head above short {hair_color} hair.
 deer boy | U | - | one:m | green | is a deer boy, short brown antler nubs and soft deer ears on an adolescent male face.
 deer costume | B | top, legs, feet | one | green | wears a deer costume, a light brown deer suit with white spots and antlers.
@@ -9296,7 +9296,7 @@ dog tail | B | - | one | green | has a dog tail, a medium fluffy brown tail wagg
 dogeza | B | - | one | green | does a dogeza, kneeling with hands and forehead on the floor.
 dogeza, prostration | - | - | one | none | -
 dogfight | O | - | object | green | a dogfight, two old war planes chasing each other in the sky.
-doggystyle | C | top, legs | two | none | doggystyle, {person} on hands and knees in {sleep} while {other} kneels behind in {o_sleep}.
+doggystyle | C | top, legs | two | none | doggystyle, both nude, {person} on hands and knees while {other} kneels behind with hips joined.
 dogpile | B | - | group | green | lies at the bottom of a dogpile, a heap of laughing people.
 dohyo | B | - | one | none | stands beside a dohyo, a round sumo ring of clay and straw rope.
 doily | O | - | object | green | a round white lace doily.
@@ -9456,7 +9456,7 @@ double thumbs down | U | - | one | green | gives a double thumbs down, both thum
 double thumbs up | U | - | one | green | gives a double thumbs up, both thumbs raised, smiling.
 double v | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling.
 double v, fang | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling, and has one small sharp fang showing in an open smile.
-double v, fucked silly | U | bangs, face, hair | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling, and fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
+double v, fucked silly | - | - | one | none | -
 double v, grin | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling, and has a grin, a wide smile with all the teeth showing.
 double v, gyaru v | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling, and makes a gyaru v, a sideways turned V sign with the palm up, pushed at the camera.
 double v, hands up | U | - | one | green | makes a double v, two fingers up in a v with both hands beside the face, smiling, and has hands up, both open hands raised beside the head.
@@ -9802,7 +9802,7 @@ ear blush, hand on another's thigh | C | legs | two | green | hand on another's 
 ear blush, hand on another's waist | U | - | two | green | {person} has one hand on another's waist, standing side by side with {other}, and {person} has an ear blush, bright red ears, head turned to show one.
 ear blush, hands on another's face | U | - | two | green | {person} has both hands on another's face, holding the face of {other} gently, and {person} has an ear blush, bright red ears, head turned to show one.
 ear blush, heart-shaped pupils | F | eyes | one | green | has an ear blush, bright red ears, head turned to show one, and has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
-ear blush, looking at penis | F | - | one | green | has an ear blush, bright red ears, head turned to show one, and looking at penis, eyes lowered toward an erect penis held at chin height.
+ear blush, looking at penis | - | - | one | none | -
 ear blush, looking down | F | - | one | green | has an ear blush, bright red ears, head turned to show one, and is looking down, head bent and eyes lowered to the ground.
 ear blush, looking to the side | F | - | one | green | has an ear blush, bright red ears, head turned to show one, and is looking to the side, head straight and eyes turned to one side.
 ear blush, own hands together | U | - | one | green | has an ear blush, bright red ears, head turned to show one, and has own hands together, both palms and fingers touching in front of the chest.
@@ -11160,7 +11160,7 @@ feixianji (hairstyle) | U | hair, bangs, top, legs | one | green | has a feixian
 felching | C | top, legs | one | none | felching, tongue licking white drips from a spread vulva while kneeling close.
 felicia (darkstalkers) (cosplay) | C | top, legs, hair, bangs | one:f | green | felicia darkstalkers cosplay, long blue {hair_color} hair, cat ears and a white fur bikini with a tail.
 fell bullet (e.g.o) | U | - | one | green | holds fell bullet (e.g.o), a long grey rifle crackling with sickly green energy tendrils.
-fellatio | C | top, legs | two | none | fellatio, {person} kneeling with lips on the erect penis of {other} in a side view.
+fellatio | C | top, legs | pov | none | is giving fellatio, kneeling nude with lips around the viewer's erect penis, looking up at the viewer.
 fellatio gesture | F | - | one | green | makes a fellatio gesture, one hand circled at the open mouth with the tongue touching the finger ring.
 fellatio gesture, half-closed eyes | F | - | one | green | makes a fellatio gesture with half-closed eyes, hand circled at the open mouth and tongue touching the finger ring.
 fellatio gesture, handjob gesture | U | - | one | green | makes a fellatio gesture at the open mouth and a handjob gesture with the other hand curled in a loose ring.
@@ -11881,7 +11881,7 @@ foil | U | - | one | green | holds a shiny silver sheet of foil.
 fold-over boots | L | legs, feet | one | green | wears fold-over boots, brown boots with a wide upper edge folded down, with {short}.
 fold-over collar | U | top | one | green | wears a fold-over collar, a dark sweater with a wide fold-over collar turned down.
 fold-over gloves | U | - | one | green | wears fold-over gloves, black gloves with the cuffs folded back exposing fingers and palm backs.
-folded | C | top, legs | one | green | is folded, knees pulled back beside the head with ankles near the ears, body bent in half on white sheets.
+folded | C | top, legs | two | none | folded, both nude, {person} on {their} back with knees pushed to the chest while {other} is between the legs.
 folded braid | F | hair, bangs | one | green | has a folded braid, a plait of {hair_color} hair bent up and tied with a ribbon.
 folded chair | C | - | one | green | carries a folded chair, a flat metal chair, under one arm.
 folded clothes | O | - | object | green | folded clothes, a neat stack of shirts and pants on a wooden chair.
@@ -12374,29 +12374,29 @@ fubumicomet (hololive) | C | top, legs | group | green | fubumicomet (hololive),
 fuck-me clothes | C | top, legs | one:f | green | wears fuck-me clothes, black X-shaped pasties over the nipples and tiny black panties with printed text.
 fuck-me pasties | U | top | one | green | wears fuck-me pasties, black cross pasties with fuck me written in white on each nipple cover.
 fuck-me shirt | U | top | one | green | wears a fuck-me shirt, a plain black tee with bold white letters across the chest.
-fucked silly | F | face, hair, bangs | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
-fucked silly, full-face blush | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and has a full-face blush, the whole face bright red from the neck to the forehead.
-fucked silly, grabbing another's breast | U | top, face, hair, bangs | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
-fucked silly, half-closed eyes | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and has half-closed eyes, heavy lowered eyelids, calm face.
-fucked silly, hand on another's head | U | face, hair, bangs | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
-fucked silly, head back | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and has the head back, chin up and face to the sky.
-fucked silly, heart-shaped pupils | F | face, hair, bangs, eyes | one | green | fucked silly with unfocused half-open eyes and heart-shaped pink pupils, {hair_color} bangs messy on flushed cheeks.
-fucked silly, leg lift | B | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and does a leg lift, one straight leg raised to the side.
-fucked silly, lying | B | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and is lying on the back on the floor, seen from above.
-fucked silly, m legs | C | bangs, face, hair, legs, top | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and has m legs, lying on the back with knees bent outward and feet wide, legs forming an M shape toward the camera.
-fucked silly, makeup | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and wears makeup, red lips, pink cheeks and colored eyelids.
-fucked silly, naughty face | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
-fucked silly, nipple tweak | U | bangs, face, hair, top | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
-fucked silly, rolling eyes | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and is rolling eyes, eyes turned up to one side, bored and annoyed.
-fucked silly, spread legs | C | top, legs, face, hair, bangs | one | none | fucked silly with a dazed slack smile, sitting with thighs wide apart on a chair, {hair_color} bangs messy on flushed cheeks.
-fucked silly, straddling | B | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and sits astride with one leg on each side, hips lowered and thighs apart.
-fucked silly, strangling | U | top, face, hair, bangs | two | green | strangling, {person}'s hands wrapped tight around {other}'s throat from the front, {other} gasping, and {person} fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks.
-fucked silly, symbol-shaped pupils | F | face, hair, bangs, eyes | one | green | fucked silly with unfocused half-open eyes and bright spade-shaped pupils, {hair_color} bangs messy on flushed cheeks.
-fucked silly, tears | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and has tears, big drops running down both cheeks.
-fucked silly, torogao | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and torogao, half-lidded moist eyes and slack parted lips, flushed cheeks in quiet ecstasy.
+fucked silly | F | face, hair, bangs | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face.
+fucked silly, full-face blush | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and has a full-face blush, the whole face bright red from the neck to the forehead.
+fucked silly, grabbing another's breast | - | - | one | none | -
+fucked silly, half-closed eyes | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and has half-closed eyes, heavy lowered eyelids, calm face.
+fucked silly, hand on another's head | - | - | one | none | -
+fucked silly, head back | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and has the head back, chin up and face to the sky.
+fucked silly, heart-shaped pupils | - | - | one | none | -
+fucked silly, leg lift | B | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and does a leg lift, one straight leg raised to the side.
+fucked silly, lying | B | bangs, face, hair | one | green | lies flat on the back on the floor, seen from above, and looks fucked silly, tongue slack, heavy blush, messy {hair_color} bangs.
+fucked silly, m legs | C | bangs, face, hair, legs, top | one | green | lies nude in m legs, knees bent outward, with a fucked silly face, eyes unfocused, tongue slack, heavy blush.
+fucked silly, makeup | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and wears makeup, red lips, pink cheeks and colored eyelids.
+fucked silly, naughty face | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
+fucked silly, nipple tweak | U | bangs, face, hair, top | one | green | pinches {their} own bare nipple with two fingers, and looks fucked silly, eyes unfocused, tongue slack, heavy blush.
+fucked silly, rolling eyes | - | - | one | none | -
+fucked silly, spread legs | C | top, legs, face, hair, bangs | one | none | sits nude with thighs wide apart and a fucked silly face, eyes unfocused, tongue slack, heavy blush, messy bangs.
+fucked silly, straddling | - | - | one | none | -
+fucked silly, strangling | - | - | one | none | -
+fucked silly, symbol-shaped pupils | - | - | one | none | -
+fucked silly, tears | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and has tears, big drops running down both cheeks.
+fucked silly, torogao | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and torogao, half-lidded moist eyes and slack parted lips, flushed cheeks in quiet ecstasy.
 fucked silly, upside-down | U | face, hair, bangs | one | green | hangs upside-down fucked silly, unfocused half-open eyes and messy {hair_color} bangs falling toward the floor.
-fucked silly, wide spread legs | C | bangs, face, hair, legs, top | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and wide spread legs, lying on the back with thighs spread in a near split, knees bent outward.
-fucked silly, wide-eyed | F | bangs, face, hair | one | green | fucked silly, unfocused half-open eyes and a dazed slack smile, {hair_color} bangs messy on the cheeks, and is wide-eyed, both eyes open as far as they go.
+fucked silly, wide spread legs | C | bangs, face, hair, legs, top | one | green | lies nude with thighs spread wide and a fucked silly face, eyes unfocused, tongue slack, heavy blush.
+fucked silly, wide-eyed | F | bangs, face, hair | one | green | looks fucked silly after sex, eyes unfocused, tongue slack, heavy blush, messy {hair_color} bangs, dazed exhausted face, and is wide-eyed, both eyes open as far as they go.
 fudanshi | U | - | one:m | green | is fudanshi, an adult man clutching a yaoi manga book to the chest with a sheepish grin.
 fuji kiseki (umamusume) (cosplay) | C | top, legs | one:f | green | wears fuji kiseki (umamusume) (cosplay), a white and purple racing idol outfit with ear headband.
 fujimaru ritsuka (female) (cosplay) | C | top, legs | one:f | green | fujimaru ritsuka female cosplay, orange jacket over white shirt with chaldea logo.
@@ -12416,7 +12416,7 @@ full body | B | - | one | green | stands straight, full body from head to feet.
 full cleavage | U | top, legs | one:f | green | has full cleavage, a deep open neckline on a long red dress showing bare skin between both breasts from collarbone to sternum.
 full dancer pose | B | top, legs | one | green | is in full dancer pose, one leg lifted high behind the head, both hands gripping the raised ankle.
 full face makeup | F | face | one | green | has full face makeup, heavy foundation, bold eyeshadow, false lashes and bright lipstick on the whole face.
-full nelson | C | top, legs | two | none | full nelson, {person}'s arms hooked under {o_their} thighs with hands locked behind {o_their} neck while {other} is lifted off the bed.
+full nelson | - | - | one | none | -
 full page comic | U | - | one | none | full page comic, one large single illustration filling the sheet with no panel borders.
 full scorpion | B | - | one | green | is in a full scorpion pose, face on the floor with feet bent up over the head and back.
 full stomach | C | - | one | green | has a full stomach, leaning back and patting a round belly under the shirt.
@@ -12429,13 +12429,13 @@ full-face blush, hand on another's thigh | C | legs | two | green | hand on anot
 full-face blush, hands on own face | F | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and has hands on own face, both hands resting on the sides of the face.
 full-face blush, heart-shaped pupils | F | eyes | one | green | has a full-face blush bright red from neck to forehead, with bright pink heart-shaped pupils in both eyes.
 full-face blush, knees together feet apart | B | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and stands with knees together feet apart, shy.
-full-face blush, looking at penis | F | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and looking at penis, eyes lowered toward an erect penis held at chin height.
+full-face blush, looking at penis | - | - | one | none | -
 full-face blush, looking down | F | - | one | green | bends the head down with lowered eyes, the whole face bright red from the neck to the forehead.
 full-face blush, lying | B | - | one | white | lies flat on the back on the floor, seen from above, the whole face bright red.
 full-face blush, nipple tweak | U | top | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 full-face blush, no eyes | F | bangs, eyes, face, hair | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and has no eyes, {hair_color} bangs swept fully over the face with smooth blank skin where the eyes should be.
 full-face blush, o o | F | eyes | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and has an o o face, round wide open eyes with tiny pupils, stunned.
-full-face blush, penis awe | F | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+full-face blush, penis awe | - | - | one | none | -
 full-face blush, rolling eyes | F | - | one | green | has a full-face blush, the whole face bright red from the neck to the forehead, and is rolling eyes, eyes turned up to one side, bored and annoyed.
 full-face blush, spread legs | C | top, legs | one | none | has a full-face blush bright red on the cheeks, sitting with thighs wide apart on a chair facing forward.
 full-face blush, surprise kiss | U | - | two | green | {person} gives {other} a surprise kiss on the cheek, {other} with wide eyes and a red face, and {person} has a full-face blush, the whole face bright red from the neck to the forehead.
@@ -12866,7 +12866,7 @@ giraffe mask | F | face | one | green | wears a giraffe mask, a tall yellow mask
 giraffe print | C | top | one | green | wears a shirt with a giraffe print, brown patches on yellow cloth like a giraffe.
 giraffe tail | B | - | one | green | has a giraffe tail, a long thin tail with a dark brush tuft at the tip, seen from behind.
 girdle | C | legs | one:f | green | wears a girdle, a tight beige shaping belt cinched around the waist over bare thighs and panties.
-girl on top | C | top, legs | two | green | girl on top, {person} straddling {other} who lies flat on their back on the floor.
+girl on top | C | top, legs | two | none | girl on top, both nude, {person} straddling {other} who lies on {o_their} back, hips joined.
 girl sandwich | C | - | one | green | girl sandwich, {they} squeezed between two other adults pressing in close from both sides.
 girl scout | C | top, legs | one | blue | is dressed as a girl scout leader, an adult in a green shirt, a neck scarf and a sash with badges.
 girl staring at guy's chest (meme) | U | top | two | green | girl staring at guy's chest (meme), {person} stares wide-eyed at {o_their} muscular bare chest while {other} stands proud.
@@ -13283,8 +13283,8 @@ grabbed by tentacles | B | - | one | white | is grabbed by tentacles, thick purp
 grabber tool | C | - | one | green | holds a grabber tool, a long stick with a claw, picking up a can.
 grabbing | U | - | two | green | is grabbing, {person}'s right hand clutching {other}'s wrist firmly at arm's length.
 grabbing another's arm | U | - | two | green | {person} is grabbing another's arm, holding {other} back.
-grabbing another's ass | C | - | two | green | grabbing another's ass, {person} squeezes the rear of {other} with one hand on blue jeans from the side.
-grabbing another's breast | U | top | same | green | {person} squeezes one breast of {other} through a shirt.
+grabbing another's ass | - | - | one | none | -
+grabbing another's breast | - | - | one | none | -
 grabbing another's breast, half-closed eyes | U | top | same | green | {person} squeezes one breast of {other} through a shirt, eyes half-closed with the lids lowered halfway and the irises still visible.
 grabbing another's breast, hand on another's arm | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has one hand on another's arm, holding the upper arm of {other}.
 grabbing another's breast, hand on another's chest | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and hand on another's chest, {person}'s palm flat on {other}'s chest over a shirt.
@@ -13303,7 +13303,7 @@ grabbing another's breast, hug from behind | U | top | two | green | grabbing an
 grabbing another's breast, leg lift | B | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} does a leg lift, one straight leg raised to the side.
 grabbing another's breast, leg lock | C | legs, top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and leg lock, {person}'s legs wrapped around {other}'s waist from below, ankles locked behind the back.
 grabbing another's breast, looking at another | U | top | same | green | {person} squeezes one breast of {other} through a shirt, eyes turned to {other}.
-grabbing another's breast, looking at penis | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} looking at penis, eyes lowered toward an erect penis held at chin height.
+grabbing another's breast, looking at penis | - | - | one | none | -
 grabbing another's breast, lying | B | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} is lying on the back on the floor, seen from above.
 grabbing another's breast, nipple tweak | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 grabbing another's breast, no eyes | U | hair, bangs, eyes, face | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has no eyes, {hair_color} bangs swept fully over the face with smooth blank skin where the eyes should be.
@@ -13320,7 +13320,7 @@ grabbing another's breast, tears | U | top | two | green | grabbing another's br
 grabbing another's breast, torogao | U | face, top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} torogao, half-lidded moist eyes and slack parted lips, flushed cheeks in quiet ecstasy.
 grabbing another's breast, wavy mouth | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
 grabbing another's breast, wince | U | top | two | green | grabbing another's breast, {person}'s hand squeezing the breast of {other} through a shirt, and {person} has a wince, one eye squeezed shut and teeth together, in sudden pain.
-grabbing another's breasts | U | top | two | green | grabbing another's breasts, {person} cups both bare breasts of {other} with one hand on each from the front.
+grabbing another's breasts | - | - | one | none | -
 grabbing another's chin | U | - | two | green | {person} is grabbing another's chin, lifting the chin of {other} with two fingers.
 grabbing another's chin, half-closed eyes | U | - | two | green | {person} is grabbing another's chin, lifting the chin of {other} with two fingers, and {person} has half-closed eyes, heavy lowered eyelids, calm face.
 grabbing another's chin, hand on another's face | U | - | two | green | {person} is grabbing another's chin, lifting the chin of {other} with two fingers, and {person} has one hand on another's face, touching the face of {other} gently.
@@ -13341,15 +13341,15 @@ grabbing another's jacket | C | top | two | green | is grabbing another's jacket
 grabbing another's necktie | C | top | two | green | grabbing another's necktie, {person} yanks {other}'s red tie while faces are close.
 grabbing another's nose | F | - | two | green | grabbing another's nose, {person} pinches {other}'s nose between thumb and finger, both faces close.
 grabbing another's pectorals | U | top | two | green | grabbing another's pectorals, {person}'s hands squeezing {other}'s bare chest muscles over an open jacket.
-grabbing another's penis | C | top, legs | two | none | grabbing another's penis, {person}'s right hand wrapped around the base of {other}'s exposed erect penis without stroking.
+grabbing another's penis | C | top, legs | pov | none | is grabbing another's penis, nude below the waist, one hand wrapped around the viewer's erect penis.
 grabbing another's shirt | U | - | two | green | {person} is grabbing another's shirt, one angry fist in the cloth of the chest of {other}.
 grabbing another's skirt | C | legs | two | green | grabbing another's skirt, {person}'s hand yanking the hem of {other}'s black skirt upward.
 grabbing another's sleeve | U | - | two | green | {person} is grabbing another's sleeve, holding the arm cloth of {other} shyly.
 grabbing another's stomach bulge | C | top, legs | two | green | is grabbing another's stomach bulge, {person} pressing fingers into a rounded belly over {other}'s shirt at the navel.
 grabbing another's tail | U | - | two | green | grabbing another's tail, {person} clutching {other}'s long fluffy tail with one hand.
-grabbing another's testicles | C | top, legs | two | none | grabbing another's testicles, {person}'s hand squeezing {other}'s scrotum through underwear.
-grabbing another's thighs | C | legs | two | green | grabbing another's thighs, {person}'s both hands gripping the bare inner thighs of {other} from between the legs.
-grabbing another's tongue | F | - | one | green | does a tongue grab, holding the own tongue with two fingers, comic.
+grabbing another's testicles | - | - | one | none | -
+grabbing another's thighs | - | - | one | none | -
+grabbing another's tongue | - | - | one | none | -
 grabbing another's twintails | U | - | two | green | {person} is grabbing another's twintails, holding both hair tails of {other} like handles, comic.
 grabbing another's wing | U | - | two | green | grabbing another's wing, {person}'s hand gripping the base of {other}'s large white feathered wing from behind.
 grabbing both twintails | F | hair, bangs | one | green | is grabbing both twintails, one fist clenched around both {hair_color} pigtails at the back of the head.
@@ -13365,7 +13365,7 @@ grabbing own breast, hand on own chest | U | top | one:f | green | is grabbing o
 grabbing own breast, hands on own chest | U | top | one:f | green | is grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in, both flat hands crossed over the heart.
 grabbing own breast, heart-shaped pupils | U | top, eyes | one:f | green | is grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in, bright pink heart shapes in the pupils of both eyes.
 grabbing own breast, kneeling | B | top | one:f | green | kneels upright on both knees while grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in.
-grabbing own breast, looking at penis | U | top | one:f | green | is grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in, eyes lowered toward an erect penis held at chin height.
+grabbing own breast, looking at penis | - | - | one | none | -
 grabbing own breast, looking down | U | top | one:f | green | is grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in, head bent and eyes lowered to the ground.
 grabbing own breast, lying | B | top | one:f | green | lies on the back on the floor seen from above while grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in.
 grabbing own breast, m legs | C | top, legs | one:f | green | lies on the back with knees bent outward in an M shape while grabbing own breast, right hand squeezing a bare left breast from below with fingers sunk in.
@@ -14255,7 +14255,7 @@ half-closed eyes, light smile | F | - | one | green | has half-closed eyes and a
 half-closed eyes, looking afar | U | - | one | green | has half-closed eyes while looking afar, head raised and gaze fixed on the distant horizon.
 half-closed eyes, looking at another | U | - | two | green | {person} looks at {other} with half-closed eyes, heavy lowered lids, calm face.
 half-closed eyes, looking at object | U | - | one | green | has half-closed eyes while looking at object, gaze on a small golden key held in one hand.
-half-closed eyes, looking at penis | F | - | one | green | has half-closed eyes, looking at penis with gaze lowered toward an erect penis held at chin height.
+half-closed eyes, looking at penis | - | - | one | none | -
 half-closed eyes, looking down | F | - | one | green | has half-closed eyes, looking down with head bent and lids heavy over lowered eyes.
 half-closed eyes, lying | B | - | one | white | lies flat on the back on the floor, seen from above, with heavy half-closed eyes.
 half-closed eyes, m legs | C | top, legs | one | green | has half-closed eyes and m legs, lying on the back with knees bent outward and feet wide in an M shape.
@@ -14682,14 +14682,14 @@ hand on another's head, interlocked fingers | X | - | two | green | {person} has
 hand on another's head, kneeling | B | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is kneeling on both knees, body upright.
 hand on another's head, leg lock | C | legs, top | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and leg lock, {person}'s legs wrapped around {other}'s waist from below, ankles locked behind the back.
 hand on another's head, looking at another | U | - | two | green | {person} rests one hand on top of {other}'s head, looking at {other}.
-hand on another's head, looking at penis | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} looking at penis, eyes lowered toward an erect penis held at chin height.
+hand on another's head, looking at penis | - | - | one | none | -
 hand on another's head, looking down | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is looking down, head bent and eyes lowered to the ground.
 hand on another's head, looking up | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is looking up, head raised and eyes turned to the sky.
 hand on another's head, lying | B | - | two | green | {person} and {other} lie flat on their backs on the floor, bodies stretched out, seen from above, and {person} rests one hand on top of the head of {other}.
 hand on another's head, mutual hug | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and a mutual hug, {person} and {other} hold each other tight.
 hand on another's head, nipple tweak | U | legs, top | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
 hand on another's head, no eyes | U | bangs, eyes, face, hair | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} has no eyes, {hair_color} bangs swept fully over the face with smooth blank skin where the eyes should be.
-hand on another's head, penis awe | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+hand on another's head, penis awe | - | - | one | none | -
 hand on another's head, profile | U | - | two | green | {person} rests one hand on top of the head of {other}, face of {person} in strict profile seen exactly from the side, only one eye visible and the nose pointing sideways.
 hand on another's head, rolling eyes | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is rolling eyes, eyes turned up to one side, bored and annoyed.
 hand on another's head, scared | U | - | two | green | {person} has one hand on another's head, resting it on top of the head of {other}, and {person} is scared, eyes wide with tiny pupils, trembling mouth, hands near the face.
@@ -15170,7 +15170,7 @@ handcuff dangle | X | - | one | green | lets a pair of steel handcuffs hang from
 handcuffs | U | - | one | green | holds up a pair of silver police handcuffs in one hand.
 handheld electric fan | F | hair, bangs | one | green | holds a small handheld electric fan before the face, {hair_color} hair blowing.
 handheld metal detector | C | - | one | green | moves a handheld metal detector, a flat black stick.
-handjob | C | top, legs | two | none | handjob, {person}'s hand wrapped around the erect penis of {other} at hip level.
+handjob | C | top, legs | pov | none | is giving a handjob, nude below the waist, one hand wrapped around the viewer's erect penis at hip level.
 handjob gesture | U | - | one | green | makes a handjob gesture, right hand curled in a loose ring with three fingers out and mouth slightly open.
 handjob gesture (not ok) | U | - | one | green | makes handjob gesture (not ok), right fist loosely stroking up and down in front of the hip, not an ok sign.
 handjob gesture, naughty face | U | face | one | green | makes a handjob gesture with one hand curled in a loose ring and a naughty sly half-smirk with flushed cheeks.
@@ -16091,7 +16091,7 @@ heart-shaped pupils | X | eyes | one | green | has heart-shaped pupils, bright p
 heart-shaped pupils, holding another's legs | B | eyes | two | green | holding another's legs, {person} gripping both of {other}'s ankles and lifting {o_their} legs spread apart, and {person} has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
 heart-shaped pupils, interlocked fingers | F | eyes | two | green | {person} and {other} hold hands with interlocked fingers, close view of the two hands, and {person} has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
 heart-shaped pupils, leg lock | C | eyes, legs, top | two | none | leg lock, {person}'s legs wrapped around {other}'s waist from below, ankles locked behind the back, and {person} has heart-shaped pupils, bright pink heart shapes in the middle of both eyes.
-heart-shaped pupils, looking at penis | F | eyes | one | green | has bright pink heart-shaped pupils, eyes lowered toward an erect penis held at chin height.
+heart-shaped pupils, looking at penis | - | - | one | none | -
 heart-shaped pupils, lying | B | eyes | one | green | lies on the back on the floor with bright pink heart-shaped pupils and a dazed happy look.
 heart-shaped pupils, m legs | C | top, legs | one | green | lies on the back with m legs, knees bent outward and bright pink heart-shaped pupils.
 heart-shaped pupils, mismatched pupils | - | - | one | none | -
@@ -16101,7 +16101,7 @@ heart-shaped pupils, nipple tweak | U | top | one:f | green | has bright pink he
 heart-shaped pupils, ok sign | U | eyes | one | green | has bright pink heart-shaped pupils and makes an ok sign with thumb and forefinger joined in a ring.
 heart-shaped pupils, oral invitation | F | eyes | one | green | has bright pink heart-shaped pupils with mouth stretched wide open and tongue out in a lewd pose.
 heart-shaped pupils, paw pose | U | eyes | one | green | has bright pink heart-shaped pupils and makes a paw pose with both hands curled like cat paws by the face.
-heart-shaped pupils, penis awe | F | eyes | one | green | has bright pink heart-shaped pupils, wide sparkling eyes staring up at a large erect penis near the face.
+heart-shaped pupils, penis awe | - | - | one | none | -
 heart-shaped pupils, pink eyes | F | eyes | one | green | has bright pink heart-shaped pupils inside wide open pink eyes.
 heart-shaped pupils, pink pupils | - | - | one | none | -
 heart-shaped pupils, rolling eyes | F | eyes | one | green | has bright pink heart-shaped pupils with eyes rolled up to one side, bored and annoyed.
@@ -18056,7 +18056,7 @@ inverted cross | U | top | one | green | wears an inverted cross, an upside-down
 inverted cross earrings | F | - | one | green | wears inverted cross earrings, black upside-down crosses hanging from the ears.
 inverted cross necklace | U | top | one | green | wears an inverted cross necklace, a silver upside-down cross hanging on the chest, with {open_neck}.
 inverted eyelashes | F | eyes | one | green | has very light white lashes on dark painted lids, inverted eyelashes.
-inverted nipples | X | top | one:f | green | has inverted nipples, small dimpled nipples sunk flush into bare areolae on both breasts in a close chest view.
+inverted nipples | - | - | one | none | -
 invisibility cloak | U | - | one | green | wears an invisibility cloak, only the head can be seen floating.
 invisible | B | - | one | green | is invisible, fully transparent with only a faint outline of {their} clothes floating in the air.
 invisible chair | B | - | one | green | is seen from the side, sitting upright on an invisible chair, thighs level, knees bent at a right angle, feet flat on the ground, nothing under {them}.
@@ -18124,7 +18124,7 @@ ironing board | C | - | one | green | stands at an ironing board with a white sh
 ironmouse outfit art contest | - | - | one | none | -
 ironwork | C | - | one | none | stands before a gate of curled black ironwork.
 irony | C | top, legs | one | green | shows irony, a knight in full armor slipping on a banana peel while swinging a heroic sword overhead.
-irrumatio | F | - | two | none | irrumatio, {other} gripping {person}'s head while thrusting an erect penis into {person}'s open mouth.
+irrumatio | - | - | one | none | -
 iryou kei | C | top, legs | one | green | wears iryou kei, a visual-kei outfit with white nurse crosses, bandages and syringe motifs on black fabric.
 isbn | - | - | one | none | -
 ishidaki | B | legs | one | white | suffers ishidaki, kneeling on a ridged wooden board with heavy stone weights piled on the bare thighs.
@@ -18713,12 +18713,12 @@ kneeless merfolk | B | top, legs | one | none | kneeless merfolk in {swim}, fish
 kneeling | B | - | one | green | is kneeling on both knees, body upright.
 kneeling on liquid | B | - | one | none | kneels on a still water surface with rings around, kneeling on liquid.
 kneeling, leaning forward | B | - | one | green | is kneeling on both knees, body upright, and is leaning forward, upper body bent to the camera, hands on the knees.
-kneeling, looking at penis | B | - | one | green | is kneeling on both knees, body upright, and looking at penis, eyes lowered toward an erect penis held at chin height.
+kneeling, looking at penis | - | - | one | none | -
 kneeling, looking back | B | - | one | green | is kneeling on both knees, body upright, and is looking back, turned away and looking over one shoulder.
 kneeling, naughty face | B | face | one | green | is kneeling on both knees, body upright, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
 kneeling, on one knee | - | - | one | none | -
 kneeling, paw pose | B | - | one | green | is kneeling on both knees, body upright, and makes a paw pose, both hands curled like cat paws beside the face.
-kneeling, penis awe | B | - | one | green | is kneeling on both knees, body upright, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+kneeling, penis awe | - | - | one | none | -
 kneeling, rabbit pose | B | - | one | green | is kneeling on both knees, body upright, and makes a rabbit pose, both hands held up on top of the head like rabbit ears.
 kneeling, rolling eyes | B | - | one | green | is kneeling on both knees, body upright, and is rolling eyes, eyes turned up to one side, bored and annoyed.
 kneeling, seductive smile | B | - | one | green | is kneeling on both knees, body upright, and has a seductive smile, half-closed eyes and a slow curved grin with lips slightly parted.
@@ -19612,14 +19612,14 @@ licking own tail | C | top, legs | one | green | licking own tail, head turned b
 licking panties | C | legs | one:f | green | is licking panties, tongue pressed against white panties still worn on the crotch.
 licking paw | F | hair, bangs | one | green | has cat ears and is licking paw, a furry cat glove at the mouth.
 licking pectoral | U | top | two | green | is licking pectoral, {person}'s tongue flat on {other}'s bare chest while {other} stands with hands on hips.
-licking penis | F | - | two | green | licking penis, {person} extends the tongue along the underside of {other}'s erect shaft near the tip, eyes upturned.
+licking penis | F | - | pov | green | is licking penis, tongue along the viewer's erect shaft, the penis coming from the bottom of the frame.
 licking screen | F | - | one | green | is licking screen, tongue pressed flat against the picture plane leaving a wet smear on the glass side.
 licking self | F | - | one | green | is licking self, tongue stretched up to lick the corner of the own mouth with eyes half closed.
 licking shoulder | U | - | two | green | licking shoulder, {person} presses tongue to {other}'s bare shoulder from behind.
 licking stomach | U | top | one | green | licking stomach, tongue flat on bare belly below the navel while hands rest at the sides.
 licking tears | F | - | two | green | {person} is licking tears, tongue catching a tear trail on {other}'s cheek.
 licking tentacle | F | - | one | green | is licking tentacle, tongue out along a slimy purple tentacle held in one hand near the mouth.
-licking testicle | C | top, legs | two | green | licking testicle, {person}'s tongue on {o_their} testicle while {other}'s erect shaft hangs above the face.
+licking testicle | - | - | one | none | -
 licking thigh | L | legs | two | green | licking thigh, {person}'s tongue dragged along the inner thigh of {other}'s bare right leg from the knee up.
 licking tip | F | - | one | none | licking tip, tongue flat against the head of an erect penis in a close side view.
 licking weapon | F | - | one | green | licks a weapon, tongue flat along a silver katana blade held horizontal in both hands near the mouth.
@@ -19718,7 +19718,7 @@ lime hair ornament | F | hair, bangs | one | blue | wears a lime hair ornament, 
 limiter (tsukumo sana) | U | - | one | green | wears limiter (tsukumo sana), a thin light purple coil sticking up from the crown of the head like a spring ahoge.
 limp wrist | U | - | one | green | makes a limp wrist, one hand hanging loosely from a raised arm.
 lindem baum uniform | C | top, legs | one | green | wears the lindem baum uniform, worn by an adult as a costume.
-linea alba | U | top | one | green | linea alba, a faint vertical line down the center of a bare toned stomach.
+linea alba | - | - | one | none | -
 linea nigra | U | top | one:f | green | has a linea nigra, a dark vertical line running down a slightly rounded bare belly.
 linea semilunaris | U | top, legs | one | green | has linea semilunaris, two faint curved lines on the lower abdomen flanking the navel on bare skin with waistband pulled low.
 linear hatching | U | - | one | none | is drawn in ink and shaded with many parallel thin lines, linear hatching.
@@ -19968,7 +19968,7 @@ looking ahead, wide-eyed | F | - | one | green | is looking ahead, face toward t
 looking around | U | - | one | green | is looking around, one hand at the brow, head turned, searching.
 looking at animal | B | - | one | green | is looking at animal, bent down to a small white cat.
 looking at another | U | - | two | green | {person} is looking at another, eyes turned to {other}, who looks straight ahead.
-looking at another, looking at penis | U | - | two | green | {person} looks at {other} while eyes stay lowered toward an erect penis held at chin height between them.
+looking at another, looking at penis | - | - | one | none | -
 looking at another, looking down | U | - | two | green | {person} looks down at {other}, head bent, eyes on {other} standing close.
 looking at another, looking up | U | - | two | green | {person} looks up at {other}, head raised, eyes on {other}.
 looking at another, mutual hug | U | - | two | green | {person} and {other} hold each other in a mutual hug, eyes meeting over the shoulder.
@@ -20034,25 +20034,25 @@ looking at object, white pupils | U | eyes | one | green | is looking at object,
 looking at object, wide-eyed | U | - | one | green | is looking at object, eyes on a small golden key held in one hand, and is wide-eyed, both eyes open as far as they go.
 looking at panties | C | legs | one:m | green | is looking at panties, eyes directed down at white panties peeking under a lifted black skirt in front view.
 looking at pectorals | U | top | two | green | looking at pectorals, {person} staring directly at {other}'s muscular bare chest while standing face to face.
-looking at penis | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height.
-looking at penis, looking down | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is looking down, head bent and eyes lowered to the ground.
-looking at penis, looking up | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is looking up, head raised and eyes turned to the sky.
-looking at penis, lying | B | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is lying on the back on the floor, seen from above.
-looking at penis, m legs | C | legs, top | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and has m legs, lying on the back with knees bent outward and feet wide, legs forming an M shape toward the camera.
-looking at penis, naughty face | F | face | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and makes a naughty face, a sly half-smirk with one raised eyebrow and flushed cheeks.
-looking at penis, nervous | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is nervous, a stiff smile, eyes to one side and drops of sweat.
-looking at penis, nipple tweak | U | top | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and gets a nipple tweak, two fingers of the left hand pinching the right bare nipple and rolling the tip.
-looking at penis, penis awe | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
-looking at penis, seiza | B | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and sits in seiza, kneeling upright on the heels with the hands on the thighs.
-looking at penis, spread legs | C | top, legs | one | none | has spread legs sitting on a chair facing forward, thighs wide apart, eyes lowered toward an erect penis held at chin height.
-looking at penis, squatting | B | - | one | green | is squatting low with bent knees, looking at penis, eyes lowered toward an erect penis held at chin height.
-looking at penis, straddling | B | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and sits astride with one leg on each side, hips lowered and thighs apart.
-looking at penis, surprised | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is surprised, eyes wide and mouth open, eyebrows high.
-looking at penis, symbol-shaped pupils | F | eyes | one | green | looking at penis, eyes lowered toward an erect penis at chin height, with pupils shaped like bright spades.
-looking at penis, tareme | F | eyes | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and has tareme, soft drooping eyes with the outer corners pointing down.
-looking at penis, tsurime | F | eyes | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and has tsurime, sharp eyes with the outer corners pointing up.
-looking at penis, wavy mouth | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-looking at penis, wide-eyed | F | - | one | green | looking at penis, eyes lowered toward an erect penis held at chin height, and is wide-eyed, both eyes open as far as they go.
+looking at penis | - | - | one | none | -
+looking at penis, looking down | - | - | one | none | -
+looking at penis, looking up | - | - | one | none | -
+looking at penis, lying | - | - | one | none | -
+looking at penis, m legs | - | - | one | none | -
+looking at penis, naughty face | - | - | one | none | -
+looking at penis, nervous | - | - | one | none | -
+looking at penis, nipple tweak | - | - | one | none | -
+looking at penis, penis awe | - | - | one | none | -
+looking at penis, seiza | - | - | one | none | -
+looking at penis, spread legs | - | - | one | none | -
+looking at penis, squatting | - | - | one | none | -
+looking at penis, straddling | - | - | one | none | -
+looking at penis, surprised | - | - | one | none | -
+looking at penis, symbol-shaped pupils | - | - | one | none | -
+looking at penis, tareme | - | - | one | none | -
+looking at penis, tsurime | - | - | one | none | -
+looking at penis, wavy mouth | - | - | one | none | -
+looking at penis, wide-eyed | - | - | one | none | -
 looking at phone | U | - | one | green | is looking at phone, eyes on a mobile phone held in one hand.
 looking at phone, looking down | U | - | one | green | is looking at phone, eyes on a mobile phone held in one hand, and is looking down, head bent and eyes lowered to the ground.
 looking at phone, lying | B | - | one | white | lies on the back on the floor, seen from above, holding a mobile phone over the face with both hands and looking at it.
@@ -20093,7 +20093,7 @@ looking down, no eyes | - | - | one | none | -
 looking down, no pupils | F | eyes | one | green | is looking down, head bent and eyes lowered to the ground, and has no pupils, both eyes with a plain iris and no pupil in either eye.
 looking down, open hand | U | - | one | green | is looking down, head bent and eyes lowered to the ground, and holds up one open hand, palm forward and fingers straight.
 looking down, open hands | U | - | one | green | is looking down, head bent and eyes lowered to the ground, and shows both open hands with the fingers apart in front of the chest.
-looking down, penis awe | F | - | one | green | is looking down, head bent and eyes lowered to the ground, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+looking down, penis awe | - | - | one | none | -
 looking down, pointing at another | U | - | two | green | {person} is pointing at another, one finger stretched to {other}, who looks surprised, and {person} is looking down, head bent and eyes lowered to the ground.
 looking down, profile | F | - | one | green | is looking down, head bent and eyes lowered to the ground, and shows the face in profile, seen exactly from the side.
 looking down, reaching towards another | U | - | two | green | {person} is reaching towards another, one arm stretched to {other}, who walks away, and {person} is looking down, head bent and eyes lowered to the ground.
@@ -20152,7 +20152,7 @@ looking up, no pupils | F | eyes | one | green | is looking up, head raised and 
 looking up, open hand | U | - | one | green | is looking up, head raised and eyes turned to the sky, and holds up one open hand, palm forward and fingers straight.
 looking up, open hands | U | - | one | green | is looking up, head raised and eyes turned to the sky, and shows both open hands with the fingers apart in front of the chest.
 looking up, own hands clasped | U | - | one | green | is looking up, head raised and eyes turned to the sky, and has own hands clasped, both hands joined with the fingers interlaced in front of the chest.
-looking up, penis awe | F | - | one | green | is looking up, head raised and eyes turned to the sky, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+looking up, penis awe | - | - | one | none | -
 looking up, pointing up | U | - | one | green | is looking up, head raised and eyes turned to the sky, and is pointing up, one arm raised with one finger to the sky.
 looking up, profile | F | - | one | green | is looking up, head raised and eyes turned to the sky, and shows the face in profile, seen exactly from the side.
 looking up, reaching | U | - | one | green | is looking up, head raised and eyes turned to the sky, and is reaching, one arm stretched up to something above.
@@ -20645,7 +20645,7 @@ maternity dress | C | top, legs | one | green | wears a maternity dress, a loose
 math | U | - | one | blue | solves a math problem on a green board with numbers.
 math lady (meme) | U | - | one:f | green | shows math lady (meme), forehead furrowed and eyes darting upward with floating math symbols sketched around {their} head.
 mating (animal) | O | - | object | green | mating animals, two dogs coupled together in a grassy yard side view.
-mating press | C | top, legs | two | none | mating press, {person} pinned on the back with knees by the chest while a larger {other} covers {them} from above.
+mating press | C | top, legs | two | none | mating press, both nude, {person} on {their} back with knees by the chest while {other} covers {them} from above, hips joined.
 mating season | C | top, legs | one | green | mating season, flushed cheeks, sweat, and heavy breath while animal ears twitch alert.
 matis (nikke) | C | top, legs | group | green | matis (nikke), three futuristic heroines in white and blue combat suits posing together.
 matou family (fate) | C | top, legs | group | green | matou family (fate), several characters together in dark western clothes with worm crest motifs.
@@ -21075,7 +21075,7 @@ missing poster | U | - | one | green | holds a missing poster, a paper with a ca
 missing tail | B | - | one | green | has missing tail, a wolf-eared costume with an empty spot at the base of the spine.
 missing tooth | F | - | one | green | smiles with a missing tooth, a dark gap in the front teeth.
 missing wings | B | - | one | green | has missing wings, shoulder blades bare where large angel wings would normally be.
-missionary | C | top, legs | two | none | missionary, {person} lying on back with legs spread while {other} lies on top facing {them}.
+missionary | C | top, legs | two | none | missionary, both nude, {person} lying on {their} back with legs spread while {other} lies on top facing {them}, hips joined.
 mistletoe hair ornament | F | hair, bangs | one:f | green | has mistletoe hair ornament, a sprig of green leaves and white berries clipped in {hair_color} bangs.
 misty (pokemon) (cosplay) | C | top, legs | one | green | wears misty (pokemon) (cosplay), an orange side-tie crop top, denim shorts and suspenders with a yellow beanie.
 misunderstanding | U | - | two | green | a misunderstanding, {person} waves both hands and explains to {other}, who looks shocked.
@@ -21954,7 +21954,7 @@ nervous system | B | - | one | green | shows nervous system, translucent skin re
 nervous tama-chan pose | B | - | one:f | green | has nervous tama-chan pose, hollow stiff smile with empty eyes and awkward upright posture.
 nervous, nervous smile | F | - | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and has a nervous smile, a stiff smile with a drop of sweat, eyebrows raised in the middle.
 nervous, own hands together | U | - | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and has own hands together, both palms and fingers touching in front of the chest.
-nervous, penis awe | F | - | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
+nervous, penis awe | - | - | one | none | -
 nervous, scared | F | - | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and is scared, eyes wide with tiny pupils, trembling mouth, hands near the face.
 nervous, shaded face | F | eyes | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear.
 nervous, shy | F | - | one | green | is nervous, a stiff smile, eyes to one side and drops of sweat, and is shy, head lowered, red cheeks, looking up with a small smile.
@@ -22547,9 +22547,9 @@ ohananomitsu high school uniform | C | top, legs | one | green | wears the ohana
 ohananomitsu middle school uniform | C | top, legs | one | green | wears ohananomitsu middle school uniform, a white blouse, red ribbon and navy pleated skirt with knee socks.
 ohhoai | F | face | one:f | green | makes ohhoai, tongue out, one eye half-closed and the other wide with heart-shaped pupil in orgasmic blush.
 ohikaenasutte | U | - | one | green | makes ohikaenasutte, bows low with one hand raised in the old yakuza greeting toward someone off frame.
-ohogao | F | - | one | green | makes an ohogao, one hand at the mouth with a proud haughty laugh.
-ohogao, rolling eyes | F | - | one | green | makes an ohogao, one hand at the mouth with a proud haughty laugh, and is rolling eyes, eyes turned up to one side, bored and annoyed.
-ohogao, spread legs | C | legs, top | one | none | makes an ohogao, one hand at the mouth with a proud haughty laugh, and has spread legs, sitting with thighs wide apart on a chair facing forward.
+ohogao | - | - | one | none | -
+ohogao, rolling eyes | - | - | one | none | -
+ohogao, spread legs | - | - | one | none | -
 oikawa shizuku (cosplay) | C | top, legs | one:f | green | wears oikawa shizuku (cosplay), a blue school idol uniform with long brown braid and a gentle smile.
 oil-paper umbrella | U | - | one | green | holds an oil-paper umbrella, an open red japanese paper umbrella with many thin bamboo ribs, resting on one shoulder.
 oiled | C | top, legs | one | green | is oiled, skin shining with body oil on bare chest and arms under studio light.
@@ -23349,7 +23349,7 @@ painting fingernails | U | - | one | green | is painting {their} fingernails, on
 painting toenails | L | legs, feet | one | white | is painting toenails, the nails of the own bare feet red, sitting on the floor with the knees together, in jeans rolled up to the calves.
 pairing name | - | - | one | none | -
 paisley | U | - | one | green | wears a paisley, a red cloth around the neck with the paisley pattern of curved drops.
-paizuri | U | top | one | green | paizuri, a penis between bare breasts, both hands pressing the breasts together around the shaft.
+paizuri | U | top | pov | green | is giving paizuri, the viewer's erect penis lying between the bare breasts, only the shaft in the frame.
 paizuri gesture | U | top | one | green | makes a paizuri gesture, both hands cupped under the breasts pushing them together toward the camera.
 paizuri invitation | U | top | one:f | green | paizuri invitation, an unbuttoned shirt showing deep cleavage with a teasing wink toward the viewer.
 paizuri on lap | U | top | two | none | paizuri on lap, {person} pressing breasts around a penis while {other} sits beneath {them} on a chair.
@@ -23777,17 +23777,17 @@ penguin tail | B | legs | one:f | green | has penguin tail, a short stiff black 
 penguins performance project (kemono friends) | C | top, legs | group | green | penguins performance project, five penguin idol girls in matching idol outfits on stage.
 penis | C | top, legs | one:m | green | has a penis, a flaccid penis visible between bare thighs.
 penis and testicles touching | C | top, legs | two | none | penis and testicles touching, {person}'s penis pressed against {other}'s scrotum in a close crotch view.
-penis awe | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face.
-penis awe, rolling eyes | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and is rolling eyes, eyes turned up to one side, bored and annoyed.
-penis awe, scared | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and is scared, eyes wide with tiny pupils, trembling mouth, hands near the face.
-penis awe, seiza | B | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and sits in seiza, kneeling upright on the heels with the hands on the thighs.
-penis awe, spread legs | C | legs, top | one | none | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and has spread legs, sitting with thighs wide apart on a chair facing forward.
-penis awe, squatting | B | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and is squatting low with bent knees, arms resting on the knees.
-penis awe, straddling | B | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and sits astride with one leg on each side, hips lowered and thighs apart.
-penis awe, surprised | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and is surprised, eyes wide and mouth open, eyebrows high.
-penis awe, symbol-shaped pupils | F | eyes | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and has symbol-shaped pupils, pupils in the shape of bright spades.
-penis awe, wavy mouth | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-penis awe, wide-eyed | F | - | one | green | penis awe, wide sparkling eyes staring up at a large erect penis close to the face, and is wide-eyed, both eyes open as far as they go.
+penis awe | F | - | pov | green | has penis awe, eyes wide and locked on the viewer's erect penis, mouth open in shock, not looking at the viewer.
+penis awe, rolling eyes | - | - | one | none | -
+penis awe, scared | - | - | one | none | -
+penis awe, seiza | - | - | one | none | -
+penis awe, spread legs | - | - | one | none | -
+penis awe, squatting | - | - | one | none | -
+penis awe, straddling | - | - | one | none | -
+penis awe, surprised | - | - | one | none | -
+penis awe, symbol-shaped pupils | - | - | one | none | -
+penis awe, wavy mouth | - | - | one | none | -
+penis awe, wide-eyed | - | - | one | none | -
 penis bow | C | top, legs | one:m | green | penis bow, a red ribbon tied in a bow around an erect penis shaft at the base.
 penis chart | U | top, legs | one | none | a penis chart, a poster with several labeled cartoon penis silhouettes lined up by size on a wall.
 penis doodle | U | top | one | green | has penis doodle, a crude ballpoint sketch of a penis scribbled on the back of one hand held up to the camera.
@@ -23796,7 +23796,7 @@ penis face | X | - | one | none | penis face, an erect penis with crude eyes and
 penis focus | X | top, legs | one:m | none | penis focus, a close view of an erect penis filling most of the frame.
 penis growth | C | top, legs | one:f | green | penis growth, a new erect penis sprouting from the groin where none was before with surprised hands hovering.
 penis head | F | face | one:m | green | has penis head, an erect penis replacing the head on top of the neck, surreal.
-penis hug | C | top, legs | one | green | penis hug, both arms wrapped around a thick erect penis pressed against the cheek.
+penis hug | - | - | one | none | -
 penis in another's panties | C | top, legs | two | green | {person} has penis in another's panties, shaft tucked inside {other}'s white panties at the hips.
 penis in another's thighhigh | C | legs | two | green | penis in another's thighhigh, {person}'s erect penis slipped into {other}'s black thigh-high stocking while it is worn.
 penis in footwear | C | top, legs | one:m | green | penis in footwear, an erect penis stuffed inside a black leather boot, tip peeking at the top.
@@ -23806,18 +23806,18 @@ penis in swimsuit | C | top, legs | one:m | green | has penis in swimsuit, a pen
 penis in unworn legwear | C | top, legs | one:m | green | has penis in unworn legwear, an erect penis inside a loose black thighhigh not worn on the leg, gripped in one hand.
 penis measuring | C | top, legs | two | green | penis measuring, {other} holding a wooden ruler along {person}'s erect penis while {person} looks down.
 penis milking | C | top, legs | one:m | none | penis milking, gloved hands rhythmically stroking an erect penis into a clear cup, milk-like fluid dripping.
-penis on ass | C | legs | two | green | has a penis on ass, {person} pressing an erect shaft lengthwise along {other}'s bare rear from behind.
-penis on cheek | F | - | one | green | has penis on cheek, an erect penis resting along the side of the face, tip near the ear.
-penis on face | F | - | one | green | penis on face, long penis resting sideways across one cheek toward the lips.
+penis on ass | C | top, legs | pov | none | has penis on ass, nude, the viewer's erect penis lying along the bare rear, not entering.
+penis on cheek | F | - | pov | green | has penis on cheek, the viewer's erect penis lying along the cheek, only the shaft in the frame.
+penis on face | F | - | pov | green | has penis on face, the viewer's erect penis resting sideways across the cheek toward the lips.
 penis on head | U | - | one | green | has penis on head, an erect penis resting lengthwise across the top of the head, tip past the forehead.
-penis on pussy | C | top, legs | one | green | penis on pussy, an erect penis resting flat on top of exposed labia, both bodies pressed together.
+penis on pussy | C | top, legs | pov | none | has penis on pussy, nude, the whole shaft of the viewer's erect penis lying flat and fully visible on the exposed labia.
 penis on shoulder | U | top | one:m | green | penis on shoulder, an erect penis resting across the right shoulder, shaft pressed against the neck from behind.
-penis on stomach | C | top, legs | two | none | penis on stomach, {other}'s erect penis resting flat on {person}'s bare belly below the navel.
-penis on tongue | F | - | one | green | has penis on tongue, the tip of an erect shaft resting on an outstretched tongue with lips parted.
+penis on stomach | - | - | one | none | -
+penis on tongue | F | - | pov | green | has penis on tongue, the tip of the viewer's erect penis resting on the outstretched tongue.
 penis ornament | C | top, legs | one:m | green | has penis ornament, a small shiny bell or charm hanging from an erect penis by a ribbon.
 penis out | C | top, legs | one:m | green | has penis out, an erect shaft pushed over the elastic waistband of grey briefs above the hips.
 penis out of frame | C | top, legs | one:m | green | has penis out of frame, erect shaft cropped at the image edge with only the base and testicles visible at center.
-penis over breasts | U | top | two | none | penis over breasts, {other}'s erect penis resting across {person}'s bare breasts while {person}'s hands press them together.
+penis over breasts | U | top | pov | none | has penis over breasts, the viewer's erect penis resting across the bare breasts while both hands press them together.
 penis over eyes | F | eyes | one | green | has a penis over eyes, an erect brown penis laid horizontally across both closed eyelids.
 penis over one eye | F | - | one | green | has penis over one eye, an erect penis lying horizontally covering the right eye while the left eye peeks out.
 penis peek | C | legs | one:m | green | has penis peek, grey briefs tugged low showing the base of the shaft and part of the testicles.
@@ -23828,7 +23828,7 @@ penis rest | C | legs | one:m | green | shows penis rest, a soft shaft lying acr
 penis ribbon | C | top, legs | one:m | green | has penis ribbon, a red ribbon tied in a bow around the base of an erect shaft.
 penis shadow | F | - | one | green | has a penis shadow, a long phallic shadow cast across {their} cheek from an unseen shaft above.
 penis sheath | X | legs | one:m | green | wears penis sheath, a brown leather tube case strapped around the hips covering the shaft while leaving the balls bare below.
-penis size difference | C | top, legs | two | none | penis size difference, {person}'s huge erect penis beside {other}'s much smaller one while both stand nude shoulder to shoulder.
+penis size difference | - | - | one | none | -
 penis slip | C | top, legs | one:m | green | has a penis slip, the tip of an erect penis peeking past the waistband of loosened jeans.
 penis tattoo | X | top, legs | one:m | green | penis tattoo, small black ink design wrapped around the shaft of an erect penis.
 penis tentacle | C | top, legs | one | none | has a penis tentacle, a thick pink tentacle with a glans-shaped tip curling toward the crotch.
@@ -23840,7 +23840,7 @@ penis under mask | F | face | one | none | penis under mask, an erect penis tuck
 penis wrap | C | top, legs | one:m | green | has a penis wrap, a red ribbon coiled tightly around an erect shaft from base to tip.
 penis-shaped earrings | F | - | one | green | wears penis-shaped earrings, two small pink phallic charms hanging from both earlobes.
 penis-shaped jewelry | U | top | one | green | wears penis-shaped jewelry, tiny pink phallus charms dangling from earlobes.
-penises touching | C | top, legs | two | green | shows penises touching, {person} and {other} bare hips pressed so two erect penises rub side by side.
+penises touching | - | - | one | none | -
 penitence (e.g.o) | B | - | one | green | wields penitence (e.g.o), a giant black crucifix-shaped weapon with glowing red eye motifs.
 penny loafers | L | feet | one | green | wears penny loafers, brown leather slip-on shoes with a strip with a slot across the top.
 pennywise in the sewer (meme) | B | - | one | none | pennywise in the sewer (meme), a clown face grinning up from a storm drain in a rainy street.
@@ -24002,7 +24002,7 @@ pile of coins | B | - | one | green | sits on a big golden pile of coins.
 pile of corpses | O | - | object | none | a pile of corpses, many pale bodies heaped together in a grey battlefield with no living figures in frame.
 pile of money | B | - | one | white | sits on a big pile of money, green bills.
 pile of skulls | B | - | one | none | sits on a pile of skulls, many white old bones.
-piledriver (sex) | C | top, legs | two | green | piledriver (sex), {other} upside-down with legs folded while {person} holds {o_their} hips from above on white sheets.
+piledriver (sex) | C | top, legs | two | none | piledriver, both nude, {person} folded with hips raised and head down while {other} penetrates from above.
 piledriver (wrestling) | B | - | two | none | piledriver (wrestling), {person} upside-down with head between {other}'s thighs as {other} sits driving {them} down.
 pill | U | - | one | green | holds a red and white pill between two fingers.
 pill earrings | F | - | one | green | wears pill earrings, red and white medicine capsules hanging from the ears.
@@ -25020,7 +25020,7 @@ projectile trail | C | - | one | blue | throws a knife that leaves a white proje
 prolapse | C | legs | one | green | shows prolapse, pink tissue bulging outward from between spread buttocks, with {short}.
 prologue rouge (idolmaster) | C | top, legs | one | green | wears prologue rouge (idolmaster), a red and white idol stage dress with frilled shoulders and gloves.
 promotions (meme) | B | - | one | green | does promotions (meme), arms spread wide overhead in a triumphant cheering pose.
-prone bone | C | top, legs | two | none | prone bone, {person} lying flat on the stomach while {other} presses down from above on the back.
+prone bone | C | top, legs | two | none | prone bone, both nude, {person} lying flat on the stomach while {other} lies on {person}'s back, hips joined.
 prone masturbation | C | top, legs | one:m | none | prone masturbation, lying face down on a bed rubbing an erect penis against the mattress.
 propeller hair ornament | F | hair, bangs | one | green | wears a propeller hair ornament, a hairclip shaped like a small red propeller in {their} {hair_color} hair.
 propeller hat | F | - | one | green | wears a propeller hat, a colorful cap with a small propeller on top.
@@ -26013,7 +26013,7 @@ revenge | F | - | one | green | swears revenge, a dark smile and a clenched fist
 reverse amazon position | C | top, legs | two | none | reverse amazon position, {person} straddles {other} facing away while {other} lies on their back beneath.
 reverse bikini armor | C | top, legs | one:f | green | wears reverse bikini armor, grey metal plates on arms and legs but bare breasts and bare crotch exposed.
 reverse bunnysuit | C | top, legs | one | green | reverse bunnysuit, bare torso with black sleeve cuffs and leg bands like a hollow bunny suit.
-reverse cowgirl position | C | top, legs | one | none | reverse cowgirl position, straddling a partner while facing away, hips lowered on their lap.
+reverse cowgirl position | C | top, legs | two | none | reverse cowgirl, both nude, {person} straddling {other} facing away, hips lowered and joined.
 reverse fellatio | F | - | two | green | shows reverse fellatio, {person} lying upside-down taking {other}'s erect penis into {their} throat.
 reverse footjob | C | top, legs | one | none | reverse footjob, lying face down and rubbing soles up against a penis from below.
 reverse forced cunnilingus | C | top, legs | two | none | reverse forced cunnilingus, {person} pinning {other}'s head between thighs while {person} licks downward in control.
@@ -26035,7 +26035,7 @@ reverse spitroast | C | top, legs | group | none | reverse spitroast, one person
 reverse squatting cowgirl position | B | top, legs | two | none | reverse squatting cowgirl position, {person} squatting facing away with feet on the floor astride {other} below.
 reverse suspended congress | C | top, legs | one | none | reverse suspended congress, lifted off the ground facing away while penetrated from behind.
 reverse trap | U | hair, bangs | one:f | green | is a reverse trap, short cropped {hair_color} hair and a flat chest hidden under a men's collared shirt and loose trousers.
-reverse upright straddle | C | top, legs | two | none | reverse upright straddle, {person} sitting on {other}'s lap facing away, both upright in {sleep} and {o_sleep} on a bed.
+reverse upright straddle | C | top, legs | two | none | reverse upright straddle, both nude, {person} sitting on {other}'s lap facing away, bodies upright.
 reverse-jointed legs | B | legs, feet | one | green | has reverse-jointed legs, mechanical legs that bend backward like a bird.
 reversible couple | C | top, legs | two | none | reversible couple, {person} pinning {other} down, then the same pair with roles swapped.
 revy (black lagoon) (cosplay) | B | top, legs | one:f | green | is in revy (black lagoon) cosplay, denim hot pants, black crop top and twin pistols held low at the hips.
@@ -27052,11 +27052,11 @@ sewing kit | U | - | one | green | holds a sewing kit, a small box with threads,
 sewing machine | U | - | one | green | works at a black old sewing machine with blue cloth.
 sewing needle | X | - | one | green | holds a thin sewing needle with red thread.
 sewing pin | O | - | object | green | a sewing pin, a slender silver pin with a round glass head stuck through folded blue fabric.
-sex | C | top, legs | two | none | sex, {person} and {other} joined at the hips in missionary on white sheets.
+sex | C | top, legs | two | none | sex, both nude, {person} and {other} joined at the hips in intercourse on white sheets.
 sex battle | C | top, legs | two | none | sex battle, {person} and {other} grappling on a mat, one pinning the other in a lewd hold.
 sex doll | B | - | one | green | holds a sex doll, a pale lifeless mannequin torso with breast and hip shapes, cradled in both arms.
 sex ed | C | top, legs | two | green | sex ed, {person} points at a simple body diagram on a board while {other} listens with a embarrassed blush.
-sex from behind | C | top, legs | two | none | sex from behind, {person} bent forward in {sleep} while {other} stands behind in {o_sleep}.
+sex from behind | C | top, legs | two | none | sex from behind, both nude, {person} bent forward while {other} holds the hips from behind, joined.
 sex hair | U | hair, bangs | one | green | has sex hair, sweaty {hair_color} strands stuck to {their} forehead and cheeks after exertion.
 sex invitation | U | - | one | green | sex invitation, beckons with one curled finger and heavy-lidded smile while leaning forward.
 sex machine | C | top, legs | one:f | none | sex machine, strapped to a metal bench with a piston dildo between spread legs.
@@ -27744,7 +27744,7 @@ single head wing | F | hair, bangs | one | green | has a single head wing, one s
 single hiphigh | C | legs | one:f | green | wears single hiphigh, one black hiphigh stocking on the right leg only, left thigh bare.
 single horizontal stripe | U | top | one | green | wears a white sweater with a single horizontal stripe, one wide red band across the chest.
 single horn | F | - | one | green | has a single horn, one straight horn in the middle of the forehead.
-single inverted nipple | U | top | one:f | green | has a single inverted nipple, one nipple sunken inward while the other breast shows a normal nipple.
+single inverted nipple | - | - | one | none | -
 single knee boot | L | legs, feet | one | green | has a single knee boot, one high black boot and one bare foot, with {short}.
 single knee pad | B | legs | one | green | wears a single knee pad, one black sports guard strapped on one knee only, with {short}.
 single kneehigh | L | legs, feet | one | green | wears a single kneehigh, one black sock up to the knee on one leg, the other leg bare, with {short}.
@@ -28150,7 +28150,7 @@ smelling flower | F | - | one | green | smelling flower, eyes closed, holding a 
 smelling hair | F | hair, bangs | two | green | smelling hair, {person} presses nose into {other}'s long hair with eyes closed and no lips touching.
 smelling male underwear | F | - | one | green | smelling male underwear, holding grey boxer briefs to the nose with both hands, eyes half closed.
 smelling pantyhose | C | top, legs | one | green | is smelling pantyhose, holding beige nylon tights to the nose with both hands at chest height.
-smelling penis | F | - | two | none | smelling penis, {person}'s nose pressed close to {other}'s erect penis with wavy stink lines rising.
+smelling penis | F | - | pov | none | is smelling penis, nose pressed against the shaft of the viewer's erect penis, eyes half closed.
 smelling pussy | C | top, legs | two | green | smelling pussy, {person} kneeling with nose close to {other}'s panties at the hips.
 smelling shoe | U | - | one | green | is smelling shoe, pinching one sneaker to the nose and eyes closed while kneeling on the floor.
 smelling tissue | F | - | one | green | is smelling tissue, holding a crumpled used tissue to the nose with curious eyes.
@@ -28550,7 +28550,7 @@ spirit (super smash bros.) | U | - | one | blue | holds a spirit (super smash br
 spirit blossom (league) | C | top, legs | one | green | wears spirit blossom (league), flowing white and pink ghost-themed robes with petal patterns and wide sleeves.
 spirits | U | - | one | none | is surrounded by small white floating spirits with simple faces.
 spit take | F | - | one | green | does a spit take, spraying a drink out in shock.
-spitroast | C | top, legs | two | none | spitroast, {person} on all fours with {other}'s penis in the mouth and a second penis entering from behind.
+spitroast | - | - | one | none | -
 spitting | F | - | one | green | is spitting out water in a funny surprise.
 spitting blood | F | - | one | green | spitting blood, red droplets spraying from parted lips onto the chin.
 spitting in another's mouth | F | - | two | none | spitting in another's mouth, {person} leaning in to spit into {other}'s open mouth, faces close.
@@ -28606,7 +28606,7 @@ spooky dance | C | - | one | green | does the spooky dance, stiff zombie-like st
 spool | X | - | one | green | holds a wooden spool with red thread.
 spoon bending | U | - | one | green | does spoon bending, staring at a curved metal spoon.
 spoon hair ornament | F | hair, bangs | one | green | wears a spoon hair ornament, a hairclip shaped like a silver spoon in {their} {hair_color} hair.
-spooning | C | top, legs | two | none | spooning, {person} curled behind {other} on their sides under a rumpled blanket, bodies nested front to back.
+spooning | C | top, legs | two | none | spooning sex, both nude, {person} and {other} on their sides, {other} behind {person}, hips joined.
 sports bikini | C | top, legs | one | green | wears a sports bikini, a sporty two-piece swimsuit with wide straps, standing straight with relaxed arms.
 sports bra | U | top | one:f | green | wears a sports bra, tight grey sports bra exposing the midriff above black leggings.
 sports bra lift | U | top | one:f | green | sports bra lift, grey sports bra pulled up above the breasts, bare chest exposed, arms raised.
@@ -28700,7 +28700,7 @@ square tattoo | U | top | one | green | has a square tattoo, a small black squar
 square-end necktie | U | top | one | green | wears a square-end necktie, a narrow knitted tie with a straight flat end over a white shirt.
 squat (exercise) | B | top, legs, feet | one | green | does a squat (exercise) with a bar on the shoulders, in {sport}.
 squatting | B | - | one | green | is squatting low with bent knees, arms resting on the knees.
-squatting cowgirl position | C | top, legs | one | none | squatting cowgirl position, squatting astride a partner with feet flat on the mattress.
+squatting cowgirl position | B | top, legs, feet | two | none | shows squatting cowgirl, both nude and barefoot, {person} squatting over {other}'s hips, joined.
 squatting on person | C | - | two | green | {person} is squatting on person, both feet planted on {other}'s chest while {other} lies flat on the floor.
 squatting, straddling | B | - | one | green | is squatting low with bent knees, arms resting on the knees, and sits astride with one leg on each side, hips lowered and thighs apart.
 squatting, torogao | B | face | one | green | is squatting low with bent knees, arms resting on the knees, and torogao, half-lidded moist eyes and slack parted lips, flushed cheeks in quiet ecstasy.
@@ -28816,7 +28816,7 @@ standing on three legs | B | - | one | white | standing on three legs, a four-le
 standing on torii | B | - | one | none | is standing on torii, on the top beam of a red shrine gate.
 standing on weapon | B | - | one | none | is standing on weapon, on top of a giant axe set in the ground.
 standing restraints | B | top, legs | one | green | standing restraints, metal cuffs on wrists and ankles chained to a vertical frame, body held upright standing.
-standing sex | C | top, legs | two | green | standing sex, {person} bends forward against a wall while {other} holds {o_them} at the hips from behind, feet on the floor.
+standing sex | C | top, legs | two | none | standing sex, both nude, {person} against a wall while {other} holds the hips from behind, joined.
 standing split | B | legs, feet | one | green | does a standing split like a gymnast, balancing on one straight leg, the other leg pointing straight up at the sky, whole body small in the picture, in sports leggings.
 standing split, v | B | feet, legs | one | green | does a standing split like a gymnast, balancing on one straight leg, the other leg pointing straight up at the sky, whole body small in the picture, in sports leggings, and makes a v sign, two fingers up beside the face, smiling.
 standing up | B | - | one | green | is standing up, from a chair with both hands on the arm rests.
@@ -29476,7 +29476,7 @@ surrounded by hands | U | - | one | green | is surrounded by hands reaching from
 surrounded by penises | C | top, legs | one | green | is surrounded by penises, many erect penises pointing inward around {their} face and shoulders from off-screen bodies.
 susohiki | B | top, legs | one:f | green | wears a susohiki, an extra-long trailing kimono hem dragging across the floor behind each step.
 suspended cage | B | - | one | none | suspended cage, a person inside a metal cage hanging from chains above a stone floor.
-suspended congress | B | - | two | none | suspended congress, {other} lifting {person} off the ground while penetrating from below, legs wrapped around hips.
+suspended congress | C | top, legs | two | none | suspended congress, both nude, {other} standing and holding {person} up with {person}'s legs around {o_their} waist, joined.
 suspender corset | C | top, legs | one | green | wears a suspender corset, black lace corset with shoulder straps clipping to matching stockings.
 suspender pants | C | top, legs | one | green | wears suspender pants, brown trousers with straps over a white shirt.
 suspender shorts | C | top, legs | one | green | wears suspender shorts, brown shorts held by two straps over the shoulders of a white shirt.
@@ -30108,7 +30108,7 @@ testicle weights | C | top, legs | one:m | green | has testicle weights, heavy m
 testicles | C | top, legs | one:m | green | shows testicles, a sack beneath the penis on bare hips.
 testicles cross-section | X | - | one:m | green | testicles cross-section, diagram cutaway of scrotum interior showing testicle anatomy in medical cross section.
 testicles on face | F | face | one | none | testicles on face, a scrotum resting against cheeks and nose in close view.
-testicles touching | C | top, legs | two | none | testicles touching, the erect penises of {person} and {other} pressed together so their testicles touch at the base.
+testicles touching | - | - | one | none | -
 testosterone | X | - | one | green | holds testosterone, a small glass vial marked T and a syringe in the left hand at waist level.
 tether | B | top, legs | one | none | has a tether, a thin safety line stretched from a spacesuit harness into open black space.
 tethered | B | - | one | green | is tethered, a chain leash clipped to a collar and locked to a floor ring.
@@ -30521,7 +30521,7 @@ top of moe 2021 | - | - | one | none | -
 top of moe 2022 | C | top, legs | one:f | green | wears top of moe 2022 style, wet clingy white shirt and see-through skirt for the contest theme.
 top pull | U | top | one | green | top pull, both hands gripping the neckline of a grey shirt and yanking it down to expose collarbones and upper chest.
 top! clover (idolmaster) | C | top, legs | one:f | green | wears top! clover (idolmaster), a clover-motif idol outfit with green accents and puffy sleeves.
-top-down bottom-up | C | top, legs | one | none | is top-down bottom-up, face flat on white sheets with hips raised high and knees bent beneath.
+top-down bottom-up | C | top, legs | two | none | top-down bottom-up, both nude, {person} on all fours with chest down and hips up, {other} behind.
 top-load washing machine | C | - | one | none | puts clothes in a white top-load washing machine from above.
 top/bottom dynamic annotated | C | top, legs | two | green | top/bottom dynamic annotated, {person} labeled top and {other} labeled bottom in small text beside each figure.
 topknot | F | hair, bangs | one | green | has a topknot, {hair_color} hair tied in a small tight knot on top of the head.
@@ -31487,7 +31487,7 @@ unwrapping | U | - | one | green | is unwrapping, a gift, red paper torn open.
 unzipped | U | top | one:f | green | wears an unzipped jacket, a black zip-front top with the zipper pulled all the way down showing a red bra beneath.
 unzipping | C | top | one | green | is unzipping a jacket, right hand pulling the metal zipper tab down the front of a blue coat.
 unzipping another's clothes | C | top | two | green | unzipping another's clothes, {person} pulling down the zipper of {other}'s blue jacket at the chest with one hand.
-unzipping with mouth | F | - | two | green | unzipping with mouth, {person} gripping {other}'s pants zipper tab with teeth about to pull down.
+unzipping with mouth | - | - | one | none | -
 up sleeve | U | top | one | green | up sleeve, a baggy shirt sleeve falling open at the shoulder to reveal the armpit, with {sleeveless} underneath.
 updo | F | hair, bangs | one | green | has an updo, {hair_color} hair gathered and pinned up elegantly, neck bare.
 upper body | U | - | one | green | stands calmly, upper body from the head to the waist.
@@ -31496,7 +31496,7 @@ uppercut | U | - | one | green | throws an uppercut, one fist swinging up under 
 upright 69 | C | top, legs | two | none | upright 69, {person} and {other} standing pressed mouth to crotch in a vertical sixty-nine hold.
 upright ahoge | F | hair, bangs | one | green | has an upright ahoge, one lock of {hair_color} hair standing straight up like a stick.
 upright restraints | B | top, legs | one | green | is in upright restraints, wrists chained high above the head to a post while standing on tiptoe in torn clothes.
-upright straddle | C | top, legs | two | none | upright straddle, {person} sitting on {other}'s lap facing {them}, both upright on a chair with arms around shoulders.
+upright straddle | C | top, legs | two | none | upright straddle, both nude, {person} sitting on {other}'s lap facing {o_them}, both upright, hips joined.
 uproar (holostars) | C | top, legs | group | none | uproar (holostars), four male VTuber avatars in matching concert jackets posed together.
 upshirt | U | top | one | green | upshirt, lifting the hem of a grey shirt with the left hand, underboob and bare belly visible from below.
 upshorts | C | legs | one | green | has an upshorts view, camera from below catching white panties under loose grey shorts, with {short}.
@@ -31595,7 +31595,7 @@ vacuum bed | C | top, legs | one | none | is in a vacuum bed, body flattened ins
 vacuum cleaner | C | - | one | none | cleans a carpet with a red vacuum cleaner.
 vacuum tube | X | - | one | green | holds a glass vacuum tube with a glowing wire inside.
 vagina dentata | X | top, legs | one:f | green | has vagina dentata, sharp tiny teeth visible inside parted labia in a close frontal view.
-vaginal | C | top, legs | one:f | none | vaginal, a dildo inserted in the vagina while lying on a bed with knees up.
+vaginal | C | top, legs | two | none | shows vaginal sex, both nude, {other}'s penis coming from {other} and inserted in {person}'s vagina.
 vaginal object insertion | C | top, legs | one:f | green | shows vaginal object insertion, a smooth pink dildo halfway inserted between spread bare thighs while {they} lie back.
 vaginal prolapse | C | legs | one:f | green | shows vaginal prolapse, pink cervix protruding past swollen labia while standing with spread legs, with {short}.
 vaginoplasty | C | top, legs | one:f | green | shows vaginoplasty, a healed vulva on bare hips with faint surgical scars along the crease.

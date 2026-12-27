@@ -31,7 +31,7 @@ KEYS = ("tag", "frame", "gives", "who", "background", "sentence")
 FRAMES = {"F": "portrait", "U": "upper body", "C": "cowboy shot", "B": "full body", "L": "lower body",
           "X": "close-up", "O": "no humans"}
 PARTS = {"hair", "bangs", "beard", "eyes", "face", "top", "legs", "feet"}
-KINDS = {"one", "two", "same", "group", "object"}
+KINDS = {"one", "two", "same", "pov", "group", "object"}
 GROUNDS = {"green": "saturated, pure emerald green, like a film green screen",
            "blue": "saturated, pure bright blue, like a film blue screen",
            "white": "pure white"}
@@ -40,6 +40,8 @@ CUT = {"green", "blue"}
 #: The frames that show the floor, with the shadow of the person on it.
 FLOOR = {"B", "L"}
 NONE = "-"
+#: Said in a sentence of two, both lose the everyday clothes.
+UNDRESSED = re.compile(r"\b(nude|naked|no clothes)\b", re.I)
 
 #: Slots: what a sentence can ask of the person, of two people, and to wear.
 PRONOUNS = {"f": {"they": "she", "them": "her", "their": "her"}, "m": {"they": "he", "them": "him", "their": "his"}}
@@ -146,13 +148,13 @@ def problem(item: dict[str, str]) -> str | None:
     if len({person(name)["sex"] if name not in SEXES else name for name in only}) != 1 and (
             found := FIXED.search(own)):
         return f"{found[0]!r} is not true of everyone: use a slot"
-    if kind == "one" and asks & PAIR or kind != "one" and not {"person", "other"} <= asks:
+    if kind in ("one", "pov") and asks & PAIR or kind not in ("one", "pov") and not {"person", "other"} <= asks:
         return "a picture of two needs {person} and {other}, and one of one cannot have them"
     if asks & (TOPS | PLACES) and "top" not in gone:
         return "two tops: `top` has to give way"
     if (asks & {"short"} or asks & (PLACES - {"warm"}) and item["frame"] in "UCB") and "legs" not in gone:
         return "two pairs of trousers: `legs` has to give way"
-    if kind == "one":
+    if kind in ("one", "pov"):
         if item["frame"] in "UCB" and "legs" not in gone and (found := LOWER.search(own)):
             return f"{found[0]!r} over the trousers: `legs` has to give way"
         for part in ("hair", "bangs"):   # one of the six is bald and three have no bangs
@@ -165,7 +167,7 @@ def out_of_place(item: dict[str, str], own: str) -> str | None:
     """Everyday clothes where nobody would wear them."""
     if item["frame"] not in "FUCB" or set(item["tag"].split(", ")) & set(settings()["places"]["everyday"]):
         return None
-    if item["who"].startswith("one"):
+    if item["who"].startswith("one") or item["who"] == "pov":
         dressed = "top" in gives(item)
     else:   # "in sports clothes" is of both
         dressed = any({place, f"o_{place}"} <= slots(item) for place in PLACES) or "clothes" in own
@@ -214,6 +216,26 @@ def described(who: dict, gone: set[str], frame: str) -> str:
         f", wearing {wear}" if wear else "")
 
 
+def sexual(item: dict[str, str]) -> bool:
+    """Whether the picture is of a sexual tag. A pair is sexual when either of its tags is."""
+    known = tags()
+    names = item["tag"].split(", ")
+    said = item["sentence"].lower()
+    return any(
+        known.get(name, {}).get("sexual")
+        or "ohogao" in name
+        or "penis" in name
+        or "testicle" in name
+        for name in names
+    ) or bool(re.search(r"\b(penis|nude|naked|sex)\b", said))
+
+
+def quality(item: dict[str, str]) -> str:
+    """The quality tags of the prompt. Sexual pictures ask for `explicit`, not `safe`."""
+    said = settings()["model"]["quality"]
+    return re.sub(r"\bsafe\b", "explicit", said) if sexual(item) else said
+
+
 def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
     """What is sent to the model for a line and a person. `ground` takes the place of the line's background."""
     who, kind, frame, gone = person(name), item["who"].partition(":")[0], item["frame"], gives(item)
@@ -225,19 +247,20 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
              if tag in who and part not in gone and frame not in "LX"]
     tags = {"one": ", ".join([who["tags"], *looks]), "two": "1girl, 1boy, adult",
             "same": ("2girls" if who["sex"] == "f" else "2boys") + ", adult",
+            "pov": ", ".join([who["tags"], *looks, "pov"]),
             "group": "multiple others, adult", "object": ""}[kind]
-    if kind == "one":
+    if kind in ("one", "pov"):
         body = f"{described(who, gone, frame)}, {said}"
     elif kind in ("two", "same"):
         # The clothes of the other person only give way when the sentence says what they are.
-        others = gone if any(f"o_{place}" in slots(item) for place in PLACES) else set()
+        others = gone if any(f"o_{place}" in slots(item) for place in PLACES) or UNDRESSED.search(said) else set()
         body = (f"{said} {capital(who['noun'])} is {described(who, gone, frame)}. "
                 f"{capital(beside['noun'])} is {described(beside, others, frame)}.")
     else:
         body = said
     ground = ground or item["background"]
     flat = f"simple background, {ground} background" if ground in GROUNDS else ""
-    first = ", ".join(part for part in (settings()["model"]["quality"], tags, item["tag"], FRAMES[frame], flat) if part)
+    first = ", ".join(part for part in (quality(item), tags, item["tag"], FRAMES[frame], flat) if part)
     return f"{first}\n\n{capital(body)}" + (
         f" The whole background is one flat, {GROUNDS[ground]}.\n\n"
         f"flat background, {ground} {'screen' if ground in CUT else 'background'}, {FRAMES[frame]}" if flat else "")
