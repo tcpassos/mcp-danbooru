@@ -50,7 +50,7 @@ Read [references/writing-sentences.md](references/writing-sentences.md) before w
 
 1. Write the lines to a file such as `build/sentences.txt`.
 2. `uv run tagbook sentences add build/sentences.txt`. If any line is wrong it says why and adds none: correct them and run it again.
-3. Read two or three whole prompts: `uv run tagbook sentences prompt "<tag>"`.
+3. Read two or three whole prompts: `uv run tagbook sentences prompt "<tag>"`. A `pov` prompt has `1girl, pov` and does not describe the man: only his penis, or a hand, comes from the viewer.
 
 When the owner wants pictures for tags or pairs marked `-`, take the list with `uv run tagbook show --where no-picture --group <group>`, write their sentences in it and `add` it. `uv run tagbook sentences remove`, with names or the same filters (try `--dry-run`), only takes the `-` off: a tag then waits for a sentence, and a pair is drawn from the lines of its tags, which is how it may have come out wrong before.
 
@@ -81,6 +81,7 @@ The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the
 2. **Is it who it should be?** The person of the line with their own face and hair, except for what gives way, or for `object` only the thing, with nobody. A print, a code or a sign easily brings in a character of its own.
 3. **Is the body right?** Count the arms and the legs, and the people when the tag says how many. Look at the hands when the tag is about them.
 4. **Is it well cut?** No clothes, legs or glass through which the purple of the sheet shows, no green or blue of the ground left, and the thing the tag names is not cut by the edge.
+5. **Of a sexual tag:** the act or the part is visible, clothes do not hide it unless the tag is about clothes, a penis does not come from the woman unless the tag is futanari, and `another's` is on the other person. Of a `pov` line, only the drawn person is in the picture, with the penis or a hand from the viewer.
 
 When a sheet is too small to tell, open the picture: `pictures/<person>/<first letter>/` has it cut, and `pictures/<person>/original/` as it was drawn. Things and groups are of the person `anyone`. A detail that takes nothing from the tag, such as a finger in the back, is not a mistake.
 
