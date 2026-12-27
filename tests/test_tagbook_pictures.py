@@ -57,6 +57,7 @@ def test_every_sentence_makes_a_prompt_for_every_person(person):
     ("old | F | - | one:grandpa | green | is old.", "who cannot be 'one:grandpa'"),
     ("hug | U | - | two:f | green | {person} hugs {other}.", "who cannot be 'two:f'"),
     ("old | F | - | one:old-woman,old-man | green | is an old man.", "'man' is not true of everyone"),
+    ("hug, looking at another | U | - | two | green | hugs another adult.", "{person} and {other}"),
 ])
 def test_a_wrong_line_says_why(text, what):
     assert what in sentences.problem(line(text))
@@ -70,6 +71,7 @@ def test_a_wrong_line_says_why(text, what):
     "sex | - | - | one | none | -",
     "old woman | F | - | one:old-woman | green | is an old woman.",
     "old | F | - | one:old-woman, old-man | green | is very old.",
+    "hug, looking at another | U | - | two | green | {person} hugs {other}, looking at {other}.",
 ])
 def test_a_right_line_passes(text):
     assert sentences.problem(line(text)) is None
@@ -578,7 +580,11 @@ def test_two_tags_are_drawn_together_from_the_lines_of_both(run, kept, capsys):
     assert run("--dry-run") == 0 and "the sentence changed: 1 (hat, scarf)" in capsys.readouterr().out
     add(kept, "hat, scarf | - | - | one | none | -\n")
     assert run() == 0 and set(pictures.manifest()["young-woman"]) == {"hat", "scarf"}
-    assert add(kept, "hat, scarf | U | - | group | green | wears a red hat.\n") == 1
+    assert add(kept, "hat, scarf | U | - | two | green | {person} wears a red hat beside {other}.\n") == 0
+    capsys.readouterr()
+    assert main(["sentences", "prompt", "hat, scarf"]) == 0
+    assert "1girl, 1boy, adult" in capsys.readouterr().out
+    add(kept, "hat, scarf | - | - | one | none | -\n")
     assert add(kept, "beard, hat | U | - | one | green | wears a red hat.\n") == 1   # the page does not suggest it
 
 
