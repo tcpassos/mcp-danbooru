@@ -162,6 +162,9 @@ def parser() -> argparse.ArgumentParser:
     drawing.add_argument("--top", type=int, metavar="N",
                          help="instead of names: of the N with the most posts, those with no picture; run it again to go on")
     drawing.add_argument("--dry-run", action="store_true", help="only say which; it needs no ComfyUI")
+    drawing.add_argument("--seed", type=int, default=0, metavar="N", help="with names: another number gives another picture")
+    drawing.add_argument("--remove", action="store_true",
+                         help="take the named ones off the page, with their faces and backs, when none came out right")
     viewing = what.add_parser("views", help="draw the face and the back, for the sheets, of the characters with a picture")
     viewing.add_argument("names", nargs="*", metavar="NAME", help="these again; when none is given, all that lack one")
     viewing.add_argument("--only", choices=["face", "back"], help="only this one")
@@ -247,6 +250,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "characters" and args.what == "draw":
             if bool(args.names) == (args.top is not None):
                 asked.error("names, or --top")
+            if args.top is not None and (args.seed or args.remove):
+                asked.error("--seed and --remove go with names")
+            if args.seed and args.remove:
+                asked.error("--seed or --remove")
             if args.top is not None and args.top < 1:
                 asked.error("--top is 1 or more")
         if args.command == "show" and bool(args.names) == bool(args.where):

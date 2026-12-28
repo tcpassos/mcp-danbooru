@@ -418,27 +418,45 @@ def most_used(known: list[dict], count: int) -> list[str]:
 
 def draw(args) -> int:
     """The named ones, though they have a picture, or those of the `--top` that have none."""
-    from . import dates
+    from . import batch, dates
 
     found = records()
     known, made = {one["name"].replace("_", " "): one for one in reversed(found)}, drawn()
     if args.top:
-        names = [name for name in most_used(found, args.top) if name not in made]
+        left = batch.came()   # what was left out or taken off is only drawn again by its name
+        names = [name for name in most_used(found, args.top) if name not in made and not left.get(name, {}).get("front")]
     else:
         names = list(dict.fromkeys(name.replace("_", " ").lower() for name in args.names))
     if unknown := [name for name in names if name not in known]:
         raise Wrong(f"no character called {', '.join(unknown)}")
+    if args.remove:
+        if none := [name for name in names if name not in made]:
+            raise Wrong(f"no picture of {', '.join(none)}")
+        if not args.dry_run:
+            batch.take_off(names, ["front"])   # first: a batch would draw it again
+            gone = [file for name in names for file in files_of(made.pop(name))]
+            note(made)
+            for file in gone:
+                (FOLDER / file).unlink(missing_ok=True)
+            dates.fill()
+        print(f"{'would leave' if args.dry_run else 'left'} the page: {', '.join(names)}")
+        return 0
     print(f"{len(names)} to draw, about {len(names) * 9 / 60:.0f} minutes on an RTX 3070"
           f"{': ' + ', '.join(names[:8]) + (', ...' if len(names) > 8 else '') if names else ''}")
     if args.dry_run or not names:
         return 0
-    comfy, failed, in_a_row = Comfy(args.url), [], 0
+    comfy, failed, again, in_a_row = Comfy(args.url), [], [], 0
     files = ready(comfy)
     for number, name in enumerate(names, 1):
         try:
-            picture = comfy.draw(prompt(known[name]), int(digest(name)[:8], 16), files, SIZE)
-            write_whole(original_of(name), picture)
+            picture = comfy.draw(prompt(known[name]), int(digest(name)[:8], 16) + args.seed, files, SIZE)
+            views_before = [view for view in VIEWS if view in made.get(name, {})]
             keep(comfy, name, picture, made)
+            write_whole(original_of(name), picture)   # after: one that cannot be cut leaves the one of before
+            for view in views_before:   # of the other front
+                (FOLDER / view / f"{made[name]['file']}.avif").unlink(missing_ok=True)
+            again += [name] if views_before else []
+            batch.put_back(name, "front")
             dates.drawn_now(name)
         except Refused as exc:
             print(f"{name}: {exc}", file=sys.stderr)
@@ -450,6 +468,9 @@ def draw(args) -> int:
         in_a_row = 0
         print(f"{number}/{len(names)} {name}")
     dates.fill()
+    if again:
+        print("their faces and backs were of the picture of before, and left. To draw them: `tagbook characters views "
+              f"{' '.join(json.dumps(name, ensure_ascii=False) for name in again)}`")
     print(f"{len(names) - len(failed)} drawn, {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
     return int(bool(failed))
 
@@ -543,6 +564,7 @@ def views(args) -> int:
             picture = draw_view(comfy, files, known[name], view, original_of(name).read_bytes(), int(digest(name)[:8], 16) + args.seed)
             write_whole(original_of(name, view), picture)
             keep_view(comfy, name, view, picture, made)
+            batch.put_back(name, view)
         except Refused as exc:
             print(f"{name}, {view}: {exc}", file=sys.stderr)
             failed.append(f"{name} ({view})")

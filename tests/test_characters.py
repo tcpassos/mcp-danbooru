@@ -291,7 +291,8 @@ def test_a_view_is_asked_for_in_place_of_the_front():
 
 
 def test_a_wrong_way_to_ask_is_told(studio, capsys):
-    for wrong in ([], ["miku", "--top", "2"], ["--top", "0"]):
+    for wrong in ([], ["miku", "--top", "2"], ["--top", "0"], ["--top", "2", "--seed", "1"], ["--top", "2", "--remove"],
+                  ["miku", "--seed", "1", "--remove"]):
         with pytest.raises(SystemExit):
             main(["characters", "draw", *wrong])
     assert main(["characters", "draw", "nobody"]) == 1 and "no character called nobody" in capsys.readouterr().err
@@ -306,3 +307,55 @@ def test_the_data_is_old_when_it_is_not_what_would_be_written(tmp_path, monkeypa
     assert main(["characters", "data"]) == 0 and characters.stale() is False
     monkeypatch.setattr(characters, "table", lambda: {"rows": [1], "series": []})
     assert characters.stale() is True
+
+
+def test_another_number_draws_another_front_and_the_views_of_the_one_before_leave(studio, monkeypatch, capsys):
+    seeds = []
+
+    def drawing(comfy, prompt, seed, *rest):
+        seeds.append(seed)
+        return b"picture %d" % len(seeds)
+
+    def keep(comfy, name, picture, made):
+        if picture in studio.refuses:
+            raise characters.Refused("badly cut")
+        made[name] = {"file": name}
+        characters.note(made)
+
+    monkeypatch.setattr(characters.Comfy, "draw", drawing)
+    monkeypatch.setattr(characters, "keep", keep)
+    assert main(["characters", "draw", "miku"]) == 0
+    made = characters.drawn()
+    made["miku"]["face"] = 1
+    characters.note(made)
+    face = characters.FOLDER / "face" / "miku.avif"
+    characters.write_whole(face, b"face")
+    studio.refuses = {b"picture 2"}   # cannot be cut: all of before stays
+    assert main(["characters", "draw", "miku", "--seed", "1"]) == 1
+    assert characters.original_of("miku").read_bytes() == b"picture 1" and face.is_file() and "face" in characters.drawn()["miku"]
+    capsys.readouterr()
+    assert main(["characters", "draw", "miku", "--seed", "2"]) == 0
+    assert [seed - seeds[0] for seed in seeds] == [0, 1, 2]
+    assert characters.original_of("miku").read_bytes() == b"picture 3" and not face.exists()
+    assert characters.drawn() == {"miku": {"file": "miku"}} and 'characters views "miku"' in capsys.readouterr().out
+
+
+def test_a_front_taken_off_only_comes_back_by_its_name(studio, monkeypatch, capsys):
+    from tagbook_tools import batch, dates
+
+    assert main(["characters", "draw", "miku", "reimu"]) == 0
+    characters.note({name: {"file": name, "face": 1} for name in ("miku", "reimu")})
+    files = {name: [characters.FOLDER / file for file in characters.files_of(entry)] for name, entry in characters.drawn().items()}
+    for file in sum(files.values(), []):
+        characters.write_whole(file, b"picture")
+    asked = len(studio.asked)
+    assert main(["characters", "draw", "miku", "--remove", "--dry-run"]) == 0 and "miku" in characters.drawn()
+    assert main(["characters", "draw", "miku", "marisa", "--remove"]) == 1 and "no picture of marisa" in capsys.readouterr().err
+    assert "miku" in characters.drawn() and not batch.came()
+    assert main(["characters", "draw", "miku", "--remove"]) == 0 and len(studio.asked) == asked
+    assert set(characters.drawn()) == {"reimu"} and set(dates.read()) == {"reimu"}
+    assert not any(file.exists() for file in files["miku"]) and all(file.is_file() for file in files["reimu"])
+    assert characters.original_of("miku").is_file()
+    assert batch.lacking("miku", characters.drawn(), batch.came(), ["front", "face", "back"]) == []
+    assert main(["characters", "draw", "--top", "2"]) == 0 and len(studio.asked) == asked
+    assert main(["characters", "draw", "miku"]) == 0 and "miku" in characters.drawn() and not batch.came()["miku"]

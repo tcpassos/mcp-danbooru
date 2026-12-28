@@ -39,6 +39,13 @@ def take_off(names: list[str], views: list[str]) -> None:
     write_whole(record(), json.dumps(done, ensure_ascii=False, indent=0).encode())
 
 
+def put_back(name: str, view: str) -> None:
+    """One drawn by its name is on the page again, whatever was written down of it."""
+    done = came()
+    if done.get(name, {}).pop(view, None):
+        write_whole(record(), json.dumps(done, ensure_ascii=False, indent=0).encode())
+
+
 def lacking(name: str, made: dict, done: dict, views: list[str]) -> list[str]:
     """Which of these views are still to draw. Not one there is, nor one that was left out or taken off. The others are
     drawn from the front, so without it there are none."""
