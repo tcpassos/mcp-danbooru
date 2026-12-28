@@ -35,11 +35,11 @@ for (const e of document.querySelectorAll('[data-hint]')) e.placeholder = T(e.da
 let DATA = !chat && ['localhost', '127.0.0.1'].includes(location.hostname) ? 'data/' : document.querySelector('meta[name=dataset]').content;
 const pin = headers => { const at = headers.get('x-repo-commit'); if (at) DATA = DATA.replace(/\/resolve\/main\/$/, `/resolve/${at}/`); };
 async function insist() {
-  for (;;) try { const all = await read(`${DATA}characters.json`, pin); return [all, await read(`${DATA}pictures.json`).catch(() => ({}))]; } catch {
+  for (;;) try { const all = await read(`${DATA}characters.json`, pin); return [all, ...await Promise.all([read(`${DATA}pictures.json`).catch(() => ({})), read(`${DATA}recent.json`).catch(() => [])])]; } catch {
     $('empty').hidden = false; await new Promise(go => $('empty').replaceChildren(el('p', {textContent: T('page.failed')}), press({className: 'slab', onclick: go}, T('page.again')), chat ? el('a', {className: 'slab', href: document.querySelector('link[rel=canonical]').href, target: '_blank', rel: 'noopener', textContent: T('page.elsewhere')}) : '')); $('empty').hidden = true;
   }
 }
-const [{series: SERIES, tags: TAGS, filters, posts: POSTS, rows}, PICTURES] = await insist();
+const [{series: SERIES, tags: TAGS, filters, posts: POSTS, rows}, PICTURES, recent] = await insist(), RECENT = new Set(recent);
 const plain = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // What the filters offer comes with the data. Only the shade of a color is said here: a color with none is offered by its name.
 const COLORS = {black: '#2c2c35', white: '#f4f4f8', grey: '#a9adb9', blonde: '#f7d470', orange: '#f58f35', brown: '#8a5a40', red: '#d6323c', pink: '#f79bbb', purple: '#9668d0', blue: '#4a80e6', aqua: '#4ccbd0', green: '#4bab64', yellow: '#fac81e'};
@@ -360,7 +360,7 @@ function sheet(one) {
   const note = el('div', {className: 'note'}), seen = view => {
     const text = T(!one.picture ? 'sheet.no_picture' : !one.picture.back ? 'sheet.only_front' : view === 'back' ? 'sheet.guess' : 'sheet.made');
     const link = one.picture && (view === 'back' || !one.picture.back) && el('a', {href: danbooru(one, ' from_behind'), target: '_blank', rel: 'noopener'}, T('sheet.see_back'), icon(AWAY));
-    note.replaceChildren(el('p', {}, text, ' ', link || ''));
+    note.replaceChildren(el('p', {}, text, ' ', one.picture && RECENT.has(one.name) ? `${T('sheet.recent')} ` : '', link || ''));
   };
   const stage = () => { seen('front'); return el('div', {className: 'stage'}, color(el('span', {className: 'cry', ariaHidden: 'true', textContent: title(one.name)[0]}), '--n', String(Math.max(5, title(one.name)[0].length))), figure(one, {size: 'large', alt: T('sheet.front', {name: one.name}), tags: true})); };
   const others = cast(one);

@@ -65,6 +65,12 @@ url = "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad
 sha256 = "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
 gigabytes = 0.25
 
+[characters]
+# Until when the model says it knows the characters of Danbooru, and the day somebody looked. `characters batch` only shows
+# this, so that whoever draws looks whether the model has a newer version: the day it uses is the one of --known-until.
+# This one is still being trained, and did not know one of May 2026 (kit bodega). Anima itself says 2025-09-30.
+known_until = {model = "Anima 2.9B", day = "2026-07-31", looked = "2026-12-28", card = "https://huggingface.co/Gazingstars123/Anima-2.9B"}
+
 # What the pictures of the characters need besides (`tagbook characters`): the adapter that keeps a
 # character in another picture, its node, and the model that takes the ground away.
 [characters.files.reference]

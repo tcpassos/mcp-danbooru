@@ -13,6 +13,11 @@ DESCRIPTION = """Keeps the tags of the repository and the Tagbook up to date.
 Start with `tagbook status`: it changes nothing, and ends with the next step."""
 
 
+def day(text: str) -> str:
+    from datetime import date
+    return date.fromisoformat(text).isoformat()
+
+
 def status(args) -> int:
     from . import status
     return status.run()
@@ -170,6 +175,11 @@ def parser() -> argparse.ArgumentParser:
                       help="only these; run it again with others to add them (all three)")
     many.add_argument("--people", action="store_true",
                       help="only those the data knows to be a girl or a boy: robots and creatures often come out wrong")
+    many.add_argument("--known-until", type=day, metavar="YYYY-MM-DD",
+                      help="needed: until when the model knows the characters. Who came to Danbooru later is passed over. "
+                           "Without it, the command says what the model declares")
+    many.add_argument("--redraw-recent", action="store_true",
+                      help="only draw again those a model drew without knowing them, and that the one of now knows, by --known-until")
     many.add_argument("--pod", action="store_true", help="use the pods of `tagbook pods`")
     many.add_argument("--url", action="append", help="ComfyUI's address; more than one with more of these")
     many.add_argument("--minutes", type=float, default=600, metavar="M", help="stop after this long (%(default)s)")
@@ -228,8 +238,12 @@ def main(argv: list[str] | None = None) -> int:
             asked.error("--again needs --only")
         if (args.command == "draw" or args.command == "characters" and args.what == "batch") and args.pod and args.url:
             asked.error("--pod or --url, not both")
-        if args.command == "characters" and args.what == "batch" and args.top < 1:
-            asked.error("--top is 1 or more")
+        if args.command == "characters" and args.what == "batch":
+            if args.top < 1:
+                asked.error("--top is 1 or more")
+            if not args.known_until:
+                from . import dates
+                asked.error(f"say with --known-until YYYY-MM-DD until when the model knows the characters.\n{dates.reminder()}")
         if args.command == "characters" and args.what == "draw":
             if bool(args.names) == (args.top is not None):
                 asked.error("names, or --top")

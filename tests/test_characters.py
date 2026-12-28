@@ -211,6 +211,7 @@ def studio(tmp_path, monkeypatch):
         made[name] = {}
         characters.write_whole(characters.PICTURES, json.dumps(made).encode())
 
+    monkeypatch.setattr(characters, "FOLDER", tmp_path)
     monkeypatch.setattr(characters, "PICTURES", tmp_path / "pictures.json")
     monkeypatch.setattr(characters, "ORIGINALS", tmp_path / "originals")
     monkeypatch.setattr(characters, "records", lambda: known)
@@ -297,6 +298,8 @@ def test_a_wrong_way_to_ask_is_told(studio, capsys):
 
 
 def test_the_data_is_old_when_it_is_not_what_would_be_written(tmp_path, monkeypatch):
+    monkeypatch.setattr(characters, "FOLDER", tmp_path)
+    monkeypatch.setattr(characters, "PICTURES", tmp_path / "pictures.json")
     monkeypatch.setattr(characters, "LIST", tmp_path / "characters.json")
     monkeypatch.setattr(characters, "table", lambda: {"rows": [], "series": []})
     assert characters.stale() is None

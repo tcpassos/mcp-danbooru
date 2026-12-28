@@ -147,7 +147,7 @@ def test_the_data_goes_to_the_dataset_and_the_page_without_it_to_the_space(there
     assert main(["characters", "publish", "--dry-run"]) == 0 and not there.dataset and not there.made
     assert main(["characters", "publish", "--yes"]) == 0
     assert set(there.space) == {"index.html"} and there.made == ["dataset", "space"]
-    assert set(there.dataset) == {"README.md", "characters.json", "pictures.json", "small/miku.avif", "large/miku.avif", "face/miku.avif"}
+    assert set(there.dataset) == {"README.md", "characters.json", "pictures.json", "made.json", "recent.json", "small/miku.avif", "large/miku.avif", "face/miku.avif"}
     capsys.readouterr()
     assert main(["characters", "publish", "--yes"]) == 0 and "nothing to send" in capsys.readouterr().out
 

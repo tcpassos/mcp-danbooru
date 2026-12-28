@@ -61,6 +61,7 @@
   "sheet.made": "Pictures made by AI.",
   "sheet.guess": "The back is a guess of the AI.",
   "sheet.only_front": "Picture made by AI, only from the front.",
+  "sheet.recent": "New character: the AI only had the tags to go by.",
   "sheet.see_back": "See the back on Danbooru",
   "sheet.rank": "#{n} on Danbooru",
   "sheet.version_of": "Version of {name}",

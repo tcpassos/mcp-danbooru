@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import re
 import threading
 from collections import Counter
@@ -11,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from PIL import Image
-from tagbook_tools import batch, characters, judge
+from tagbook_tools import batch, characters, dates, judge
 from tagbook_tools.cli import main
 
 
@@ -67,7 +68,7 @@ def studio(tmp_path, monkeypatch):
             made[name][view] = 1
             characters.note(made)
 
-    for name, value in {"PICTURES": tmp_path / "pictures.json", "ORIGINALS": tmp_path / "originals", "records": lambda: known,
+    for name, value in {"PICTURES": tmp_path / "pictures.json", "FOLDER": tmp_path, "ORIGINALS": tmp_path / "originals", "records": lambda: known,
                         "prompt": lambda one: one["name"], "reference": lambda comfy: "", "remover": lambda comfy: None, "keep": keep,
                         "keep_view": keep_view, "mask": open_mask, "open_mask": lambda comfy, picture, there: there,
                         "draw_view": lambda comfy, files, one, view, front, seed: drawing(comfy, one["name"], view, seed)}.items():
@@ -76,10 +77,13 @@ def studio(tmp_path, monkeypatch):
     monkeypatch.setattr(batch, "ready", lambda comfy: {})
     monkeypatch.setattr(Image, "open", lambda held: SimpleNamespace(size=(80, 120)))
     monkeypatch.setattr("tagbook_tools.pictures.time.sleep", lambda seconds: None)
+    came = {"youmu": "2026-05-16", "sakuya": "2026-11-20"}   # to Danbooru
+    monkeypatch.setattr(dates, "too_new", lambda name, day: came.get(name, "2013-01-01") > day)
     return studio
 
 
 def draw(*more: str) -> int:
+    more = more if "--known-until" in more else ("--known-until", "2030-01-01", *more)
     return main(["characters", "batch", "--top", "5", "--url", "http://one", "--url", "http://two", *more])
 
 
@@ -167,3 +171,44 @@ def test_a_wrong_way_to_ask_is_told(studio):
     for wrong in (["--top", "0"], ["--top", "2", "--pod", "--url", "http://one"], ["--top", "2", "--views", "side"], []):
         with pytest.raises(SystemExit):
             main(["characters", "batch", *wrong])
+
+
+def test_who_the_model_does_not_know_is_passed_over(studio, capsys):
+    assert draw("--views", "front", "--known-until", "2026-07-31") == 0
+    assert set(characters.drawn()) == {"miku", "reimu", "marisa", "youmu"}
+    assert "1 passed over, new on Danbooru after 2026-07-31" in capsys.readouterr().out
+    for wrong in (["--known-until", "soon"], []):
+        with pytest.raises(SystemExit):
+            main(["characters", "batch", "--top", "5", *wrong])
+    assert dates.reminder() in capsys.readouterr().err and "2.9B" in dates.reminder()
+
+
+def test_the_recent_are_drawn_again_when_a_model_knows_them(studio, capsys):
+    assert draw("--views", "front", "face") == 0
+    dates.write({name: [day, model, "2025-09-30"] for name, (day, model, _) in dates.read().items()})   # an older model
+    assert dates.fill() and json.loads(dates.recent_file().read_text()) == ["sakuya", "youmu"]
+    assert dates.read()["youmu"][2] == "2025-09-30" and set(dates.read()) == set(characters.drawn())
+    before, files = len(studio.asked), {name: file.read_bytes() for name in ("made.json", "recent.json")
+                                        if (file := characters.FOLDER / name).is_file()}
+    again = ("--redraw-recent", "--known-until", "2026-09-30")
+    assert draw("--redraw-recent", "--known-until", "2025-09-30") == 0 and len(studio.asked) == before   # the model is the same
+    capsys.readouterr()
+    assert draw(*again, "--dry-run") == 0 and "1 characters to draw again" in capsys.readouterr().out
+    assert len(studio.asked) == before and all((characters.FOLDER / name).read_bytes() == data for name, data in files.items())
+    # One that is badly cut leaves the picture of before.
+    studio.faults = {("youmu", "front"): 9}
+    assert draw(*again) == 0 and "youmu" in characters.drawn() and "youmu" in json.loads(dates.recent_file().read_text())
+    assert not batch.came()["youmu"].get("front")
+    studio.faults, before = {}, len(studio.asked)
+    assert draw(*again) == 0 and studio.asked[before:] == [("youmu", "front"), ("youmu", "face")]
+    assert set(characters.drawn()["youmu"]) == {"file", "face"} and dates.read()["youmu"][2] == "2026-09-30"
+    assert json.loads(dates.recent_file().read_text()) == ["sakuya"]
+    assert draw(*again) == 0 and len(studio.asked) == before + 2
+
+
+def test_a_picture_with_no_day_has_the_one_of_its_original(studio):
+    characters.note({"miku": {"file": "miku"}, "reimu": {"file": "reimu"}, "marisa": {"file": "marisa"}})
+    characters.write_whole(characters.original_of("miku"), b"drawn")
+    os.utime(characters.original_of("miku"), (1782000000, 1782000000))
+    dates.fill({"reimu": ["2026-01-02", "another model", "2026-01-01"]})
+    assert dates.read()["miku"][0].startswith("2026-06-2") and dates.read()["reimu"][1] == "another model" and "marisa" not in dates.read()

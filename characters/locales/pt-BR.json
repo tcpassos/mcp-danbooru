@@ -61,6 +61,7 @@
   "sheet.made": "Imagens geradas por IA.",
   "sheet.guess": "As costas são um palpite da IA.",
   "sheet.only_front": "Imagem gerada por IA, só de frente.",
+  "sheet.recent": "Personagem recente: a IA só tinha as tags como base.",
   "sheet.see_back": "Ver costas no Danbooru",
   "sheet.rank": "{n}º no Danbooru",
   "sheet.version_of": "Versão de {name}",

@@ -49,6 +49,7 @@ What the page [Danbooru Characters](https://huggingface.co/spaces/{space}) reads
 - `characters.json`: every character with its posts, series, looks and clothes, from [booru-characters](https://huggingface.co/datasets/Sn0w123/booru-characters) by Sn0w123, by the names Danbooru has today.
 - `pictures.json` and the folders `small`, `large`, `face` and `back`: pictures of the most used characters, drawn by AI ({model}). They show what the tags say and are not official art; the backs are a guess of the model, drawn with [Anima Role Ref KV](https://huggingface.co/AnticPan/Anima-Role-Ref-KV).
 - `about`: who the characters are, in the first sentences of their pages of the [Danbooru wiki](https://danbooru.donmai.us/wiki_pages). The texts belong to its contributors.
+- `made.json`: the day each front was drawn and the model that drew it, with the day until when it knows the characters. `recent.json`: those that came to Danbooru later, drawn from their tags alone.
 - `originals`: the same pictures as they came from the model, with their ground, to draw the other views from and to cut again.
 
 The characters belong to their owners. The scripts that make all this are in [mcp-danbooru](https://github.com/tcpassos/mcp-danbooru): change it there, not here.
@@ -394,8 +395,11 @@ def stale() -> bool | None:
 
 
 def data(args) -> int:
+    from . import dates
+
     write_whole(LIST, made := written())
     write_whole(LIST.parent / "README.md", CARD.format(space=SPACE, model=settings()["model"]["name"]).encode())
+    dates.fill()
     found = json.loads(made)
     print(f"{len(found['rows'])} characters, {len(found['series'])} series, {len(made) / 1e6:.1f} MB")
     return 0
@@ -414,6 +418,8 @@ def most_used(known: list[dict], count: int) -> list[str]:
 
 def draw(args) -> int:
     """The named ones, though they have a picture, or those of the `--top` that have none."""
+    from . import dates
+
     found = records()
     known, made = {one["name"].replace("_", " "): one for one in reversed(found)}, drawn()
     if args.top:
@@ -433,6 +439,7 @@ def draw(args) -> int:
             picture = comfy.draw(prompt(known[name]), int(digest(name)[:8], 16), files, SIZE)
             write_whole(original_of(name), picture)
             keep(comfy, name, picture, made)
+            dates.drawn_now(name)
         except Refused as exc:
             print(f"{name}: {exc}", file=sys.stderr)
             failed.append(name)
@@ -442,6 +449,7 @@ def draw(args) -> int:
             continue
         in_a_row = 0
         print(f"{number}/{len(names)} {name}")
+    dates.fill()
     print(f"{len(names) - len(failed)} drawn, {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
     return int(bool(failed))
 
@@ -623,13 +631,14 @@ def send(args) -> int:
     from huggingface_hub import HfApi
     from huggingface_hub.errors import HfHubHTTPError
 
-    from . import originals, publish
+    from . import dates, originals, publish
 
     if stale() is not False or not (LIST.parent / "README.md").is_file():
         raise Wrong("the list of the characters is not up to date: run `tagbook characters data`")
     made = drawn()
     if lacking := [name for name, entry in made.items() if not all((FOLDER / file).is_file() for file in files_of(entry))]:
         raise Wrong(f"{len(lacking)} have a picture that is not in {FOLDER}: {', '.join(lacking[:8])}")
+    dates.fill()   # also with --dry-run: it is what goes
     api = HfApi()
     try:
         changed = []

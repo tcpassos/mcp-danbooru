@@ -10,7 +10,7 @@ from __future__ import annotations
 import io
 import json
 
-from . import characters, judge
+from . import characters, dates, judge
 from .pictures import Comfy, digest, machines, ready, shared, write_whole
 
 #: How many seeds each view gets.
@@ -53,20 +53,35 @@ def run(args) -> int:
     found, made, done = characters.records(), characters.drawn(), came()
     known = {one["name"].replace("_", " "): one for one in reversed(found)}
     names = characters.most_used(found, args.top)
+    until = args.known_until
+    print(dates.reminder())
+    # Those to draw again, with the views they have now: a front that was drawn again has none.
+    recent = {name: [view for view in SEEDS if view == "front" or view in made[name]]
+              for name in dates.fill(only_look=True)} if args.redraw_recent else {}
+
+    def still(name: str) -> list[str]:
+        """What is still to draw of it: what it lacks or, of one to draw again, the front and the views it has."""
+        if not args.redraw_recent:
+            return lacking(name, made, done, args.views)
+        return recent.get(name, [])
+
+    everyone, names = names, [name for name in names if not dates.too_new(name, until)]
+    if other := sum(bool(still(name)) for name in set(everyone) - set(names)):
+        print(f"{other} passed over, new on Danbooru after {until}")
     if args.people:   # with little known about it, a robot or a Pokemon comes out as something else
         everyone, names = names, [name for name in names if characters.gender(known[name])]
-        if other := sum(bool(lacking(name, made, done, args.views)) for name in set(everyone) - set(names)):
+        if other := sum(bool(still(name)) for name in set(everyone) - set(names)):
             print(f"{other} passed over, not known to be a girl or a boy")
-    needs = {name: some for name in names if (some := lacking(name, made, done, args.views))}
+    needs = {name: some for name in names if (some := still(name))}
     # The others are drawn from the picture of the front as it came, which is only where it was drawn.
-    if far := [name for name in needs if name in made and not characters.original_of(name).is_file()]:
+    if far := [name for name in needs if name in made and not args.redraw_recent and not characters.original_of(name).is_file()]:
         print(f"{len(far)} left as they are, the originals of their fronts are not in {characters.ORIGINALS}")
     todo = [name for name in needs if name not in set(far)]
     count = {view: sum(view in needs[name] for name in todo) for view in SEEDS}
     if "front" not in args.views and (none := sum(name not in made for name in names)):
         print(f"{none} have no front yet, and the other views are drawn from it")
     working = len(machines(args)) if not args.dry_run else args.cards
-    print(f"{len(todo)} characters to draw, about {sum(count[view] * SECONDS[view] for view in SEEDS) / 60 / working:.0f} minutes on "
+    print(f"{len(todo)} characters to draw{' again' if args.redraw_recent else ''}, about {sum(count[view] * SECONDS[view] for view in SEEDS) / 60 / working:.0f} minutes on "
           f"{working} RTX 4090{': ' + ', '.join(todo[:8]) + (', ...' if len(todo) > 8 else '') if todo else ''}")
     if todo:
         print(", ".join(f"{number} {view}" for view, number in count.items() if number))
@@ -85,11 +100,18 @@ def run(args) -> int:
 
     def one(comfy: Comfy, files: dict[str, str], name: str) -> dict[str, str]:
         came_of = {}
-        for view in lacking(name, made, done, args.views):   # again here: another machine may have begun it
+        for view in still(name):   # again here: another machine may have begun it
             came_of[view] = draw(comfy, files, known[name], name, view, made)
-            write(name, view, came_of[view])
+            if not args.redraw_recent:   # there, the picture of before stays when none is right
+                write(name, view, came_of[view])
+            if view == "front" and not came_of[view]:
+                dates.drawn_now(name, until)
             if view == "front" and came_of[view]:
                 break
+            if args.redraw_recent and came_of[view]:   # the view of before is of another front
+                write(name, view, came_of[view])
+                (characters.FOLDER / view / f"{made[name]['file']}.avif").unlink(missing_ok=True)
+        recent.pop(name, None)
         return came_of
 
     drawn, failed, left = 0, [], {}
@@ -106,9 +128,10 @@ def run(args) -> int:
             print(f"{number}/{len(todo)} {name}: {seconds:.0f} s{''.join(f'; no {view}: {said}' for view, said in why.items())}")
     except KeyboardInterrupt:
         print("stopped")
+    dates.fill()
     print(f"{drawn} characters drawn{''.join(f', {len(names)} without {view}' for view, names in left.items())}, {len(failed)} failed"
           f"{': ' + ', '.join(failed) if failed else ''}")
-    if waited := sum(bool(lacking(name, made, done, args.views)) for name in todo):
+    if waited := sum(bool(still(name)) for name in todo):
         print(f"{waited} left: run it again to go on")
     if args.pod:
         print("The pods still cost money: `tagbook pods stop`")

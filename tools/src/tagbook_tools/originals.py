@@ -12,7 +12,7 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import batch, characters
+from . import batch, characters, dates
 from .errors import Wrong
 from .pictures import write_whole
 
@@ -79,7 +79,7 @@ def fetch(args) -> int:
             return json.loads(bring(name).read_text(encoding="utf-8")) if name in files else {}
 
         there, record = read(characters.PICTURES.name), f"{THERE}/{batch.record().name}"
-        made, came, theirs = characters.drawn(), batch.came(), read(record)
+        made, came, theirs, days = characters.drawn(), batch.came(), read(record), dates.unpacked(read("made.json"))
         joined, other = {}, []
         for name, entry in there.items():
             here, why = made.get(name), came.get(name, {})
@@ -121,6 +121,7 @@ def fetch(args) -> int:
         raise Wrong(f"Hugging Face: {exc}. Run it again to go on") from exc
     # Only now: a list with files that did not come would open an empty sheet.
     characters.note(made | joined)
+    dates.fill({name: one for name, one in days.items() if name not in made})
     if theirs:
         write_whole(batch.record(), json.dumps({name: theirs.get(name, {}) | came.get(name, {}) for name in theirs | came},
                                                ensure_ascii=False, indent=0).encode())
