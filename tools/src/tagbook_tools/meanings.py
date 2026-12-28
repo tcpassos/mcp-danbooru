@@ -181,14 +181,18 @@ def says_something(text: str) -> bool:
 _BARE = re.compile(r"(?:see|either|(?:ambiguous|deprecated)(?: tag)?)\W*", re.I)
 
 
-def shorten(text: str) -> str:
-    """The start of a wiki text, on one line and cut at a word."""
+def tidy(text: str) -> str:
+    """A wiki text on one line, without its markup, links and pictures."""
     text = _REST.split(_LEAD.sub("", text), maxsplit=1)[0]
     text = _LINKED_MD.sub(r"\1", _LINKED.sub(r"\1", _HTML.sub("", _MARKUP.sub("", text))))
     text = _POSTS.sub("", _FOREIGN.sub("", _SEARCH.sub(r"\1", text)))
     text = _DANGLING.sub("", re.sub(r"\s*\(\s*\)| (?=[,.;](?:\s|$))", "", " ".join(text.split())))
-    if _BARE.fullmatch(text):
-        return ""
+    return "" if _BARE.fullmatch(text) else text
+
+
+def shorten(text: str) -> str:
+    """The start of a wiki text, on one line and cut at a word."""
+    text = tidy(text)
     return text if len(text) <= DESC_MAX else text[:DESC_MAX].rsplit(" ", 1)[0] + "..."
 
 

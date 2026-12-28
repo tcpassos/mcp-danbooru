@@ -254,3 +254,15 @@ def test_another_computer_brings_what_it_lacks_and_loses_nothing(there, monkeypa
     assert batch.came() == {"sakuya": {"front": "taken off"}, "reimu": {"face": "taken off"}}
     capsys.readouterr()
     assert main(["characters", "fetch"]) == 0 and "0 characters and 0 files" in capsys.readouterr().out
+
+
+def test_the_texts_of_the_wiki_go_and_come_and_are_not_lost(there, capsys):
+    text = characters.FOLDER / "about" / "78.json"
+    characters.write_whole(text, b'{"hatsune miku":"A singer."}')
+    assert main(["characters", "publish", "--yes"]) == 0 and "about/78.json" in there.dataset
+    text.unlink()
+    text.parent.rmdir()
+    assert main(["characters", "publish", "--yes"]) == 1 and "about/78.json" in there.dataset
+    assert "characters fetch" in capsys.readouterr().err
+    original("miku")
+    assert main(["characters", "fetch"]) == 0 and text.read_bytes() == there.dataset["about/78.json"]

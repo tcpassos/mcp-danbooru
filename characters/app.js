@@ -92,7 +92,7 @@ const DEALT = 'done';
 // A small button that copies, and says so with its picture for a moment.
 const copier = (props, one, text) => press({...props, onclick: async e => { const b = e.currentTarget, done = await copy(one, text); b.replaceChildren(icon(done ? CHECK : CROSS)); b.classList.toggle(DEALT, done); say(T(done ? 'sheet.copied' : 'sheet.not_copied')); b.focus(); setTimeout(() => { b.replaceChildren(icon(COPY)); b.classList.remove(DEALT); }, 1600); }}, icon(COPY));
 function card(one) {
-  const more = want.apart ? 0 : one.versions.length, copies = copier({className: 'copy', ariaLabel: T('card.copy', {name: one.name}), title: T('sheet.copy')}, one);
+  const more = one.versions.length, copies = copier({className: 'copy', ariaLabel: T('card.copy', {name: one.name}), title: T('sheet.copy')}, one);
   return color(el('li', {className: 'card'},
     el('a', {href: address(one)}, el('span', {className: 'panel'}, figure(one, {tags: true})), el('span', {className: 'name', lang: 'en'}, el('b', {}, ...title(one.name)), el('span', {className: 'of', textContent: one.series.length ? SERIES[one.series[0]] : ''})),
       more > 0 && el('span', {className: 'count', textContent: count('versions', more)})), !chat && copies), '--c', accent(one));
@@ -100,7 +100,7 @@ function card(one) {
 
 /* ---- the filters. Of a color, a series or a length, any of the chosen ones will do; of the other tags, all of them ---- */
 const ANY_OF = ['series', 'hair', 'eyes', 'length', 'gender', 'step'];
-const fresh = () => ({text: '', series: new Set(), hair: new Set(), eyes: new Set(), length: new Set(), gender: new Set(), tags: new Set(), step: new Set(), picture: false, apart: false, sort: 'popular'});
+const fresh = () => ({text: '', series: new Set(), hair: new Set(), eyes: new Set(), length: new Set(), gender: new Set(), tags: new Set(), step: new Set(), sort: 'popular'});
 let want = fresh(), found = [], shown = 0, tally = {}, seed = 1;
 const TRAITS = Object.values(OFFER).flat().sort((a, b) => HOW.get(b) - HOW.get(a));
 const START = text => text.split(' ').filter(Boolean), holds = (words, parts) => parts.every(word => ` ${words}`.includes(` ${word}`));
@@ -108,7 +108,7 @@ const START = text => text.split(' ').filter(Boolean), holds = (words, parts) =>
 function search() {
   const asked = plain(want.text), parts = START(asked), need = [...want.tags], failed = new Uint8Array(ALL.length), only = new Array(ALL.length);
   for (const one of ALL) {
-    let fails = +(want.picture && !one.picture) + +!parts.every(word => one.text.includes(` ${word}`)); if (fails) fails = 9;
+    let fails = parts.every(word => one.text.includes(` ${word}`)) ? 0 : 9;
     for (const tag of need) if (!one.tags.has(tag)) fails = 9;
     for (const part of ANY_OF) if (want[part].size && !one[part].some(x => want[part].has(x))) { fails++; only[one.id] = part; }
     failed[one.id] = Math.min(fails, 9);
@@ -118,11 +118,11 @@ function search() {
   const passes = (id, part) => failed[id] === 0 || failed[id] === 1 && only[id] === part;
   for (const one of ALL) {
     if (failed[one.id] > 1) continue;
-    const above = !want.apart && one.main >= 0 ? main(one) : null;
+    const above = one.main >= 0 ? main(one) : null;
     for (const part of ANY_OF) if (passes(one.id, part)) { const under = above && passes(above.id, part); for (const x of one[part]) if (!under || !above[part].includes(x)) tally[part].set(x, (tally[part].get(x) ?? 0) + 1); }
     if (!failed[one.id]) { const under = above && !failed[above.id]; for (const tag of one.tags) if (!under || !above.tags.has(tag)) tally.tags.set(tag, (tally.tags.get(tag) ?? 0) + 1); }
   }
-  found = ALL.filter(one => !failed[one.id] && (want.apart || one.main < 0 || failed[one.main]));
+  found = ALL.filter(one => !failed[one.id] && (one.main < 0 || failed[one.main]));
   const rank = one => !asked ? 0 : one.words === asked ? 0 : one.words.startsWith(asked) ? 1 : holds(one.words, parts) ? 2 : 3;
   const by = {popular: (a, b) => rank(a) - rank(b) || a.id - b.id, name: (a, b) => a.name.localeCompare(b.name, 'en'), versions: (a, b) => b.versions.length - a.versions.length || a.id - b.id, shuffle: (a, b) => toss(a.id) - toss(b.id)}[want.sort];
   if (asked || want.sort !== 'popular') found.sort(by);
@@ -136,20 +136,20 @@ function chosen() {
   const drop = (part, x) => () => { want[part].delete(x); change(); };
   return [...want.text ? [[`“${want.text}”`, () => { want.text = $('find').value = ''; change(); }]] : [], ...[...want.series].map(s => [SERIES[s], drop('series', s)]),
     ...[...want.hair].map(x => [`${x} hair`, drop('hair', x), COLORS[x]]), ...[...want.eyes].map(x => [`${x} eyes`, drop('eyes', x), COLORS[x]]), ...[...want.length].map(x => [x, drop('length', x)]), ...[...want.tags].map(x => [x, drop('tags', x)]),
-    ...[...want.gender].map(x => [T(x === 'boy' ? 'filter.boy' : 'filter.girl'), drop('gender', x)]), ...[...want.step].map(n => [T('filter.posts_from', {n: number(n)}), drop('step', n)]), ...want.picture ? [[T('filter.picture'), () => { want.picture = false; change(); }]] : []];
+    ...[...want.gender].map(x => [T(x === 'boy' ? 'filter.boy' : 'filter.girl'), drop('gender', x)]), ...[...want.step].map(n => [T('filter.posts_from', {n: number(n)}), drop('step', n)])];
 }
 const PLAIN = ['hair', 'eyes', 'length', 'gender', 'tags'];
 function write() {
   if (chat) return;
   const q = new URLSearchParams(); if (want.text) q.set('q', want.text); if (want.series.size) q.set('series', [...want.series].map(s => SERIES[s]).join('|'));
-  for (const part of PLAIN) if (want[part].size) q.set(part, [...want[part]].join('|')); if (want.step.size) q.set('posts', [...want.step][0]); if (want.picture) q.set('picture', 1); if (want.apart) q.set('versions', 1); if (want.sort !== 'popular') q.set('sort', want.sort);
+  for (const part of PLAIN) if (want[part].size) q.set(part, [...want[part]].join('|')); if (want.step.size) q.set('posts', [...want.step][0]); if (want.sort !== 'popular') q.set('sort', want.sort);
   history.replaceState(null, '', `${location.pathname}${q.size ? `?${q}` : ''}${location.hash}`);
 }
 function recall(query) {
   const q = new URLSearchParams(query), list = part => (q.get(part) ?? '').split('|').filter(Boolean); want = fresh();
   want.text = q.get('q') ?? ''; want.series = new Set(list('series').map(name => SERIES.indexOf(name)).filter(s => s >= 0)); want.hair = new Set(list('hair').filter(x => COLORS[x])); want.eyes = new Set(list('eyes').filter(x => COLORS[x]));
   want.length = new Set(list('length').filter(x => LENGTHS.has(x))); want.gender = new Set(list('gender').filter(x => x === 'boy' || x === 'girl')); want.tags = new Set(list('tags').filter(tag => TAGS.includes(tag)));
-  want.step = new Set(POSTS.filter(n => n === +q.get('posts'))); want.picture = q.has('picture'); want.apart = q.has('versions'); if (Object.hasOwn(SORTS, q.get('sort'))) want.sort = q.get('sort'); $('find').value = want.text;
+  want.step = new Set(POSTS.filter(n => n === +q.get('posts'))); if (Object.hasOwn(SORTS, q.get('sort'))) want.sort = q.get('sort'); $('find').value = want.text;
 }
 function change({stay = false} = {}) {
   search(); write(); paint(); const chips = chosen();
@@ -161,7 +161,7 @@ function change({stay = false} = {}) {
   // To the first result, when the reader was further down.
   if (!stay) { const at = $('body').getBoundingClientRect().top + scrollY - $('top').offsetHeight; if (scrollY > at) scrollTo(0, at); }
 }
-function clear() { const {sort, apart} = want; want = {...fresh(), sort, apart}; $('find').value = ''; change(); $('find').focus({preventScroll: true}); }
+function clear() { const {sort} = want; want = {...fresh(), sort}; $('find').value = ''; change(); $('find').focus({preventScroll: true}); }
 const SORTS = {popular: T('sort.popular'), name: T('sort.name'), versions: T('sort.versions'), shuffle: T('sort.shuffle')};
 // The list of orders is ours, not the one of the system: a button and a listbox, with the keys of one.
 const orders = Object.entries(SORTS).map(([value, name]) => el('li', {role: 'option', id: `by-${value}`, onclick: () => order(value)}, el('span', {textContent: name}), icon(CHECK)));
@@ -210,7 +210,6 @@ function finder(part, list, {hint, name = x => x, words = plain, few = FEW} = {}
   };
   painters.push(fill); return [field, box, more].filter(Boolean);
 }
-const check = (part, text) => { const input = el('input', {type: 'checkbox', onchange: () => { want[part] = input.checked; change(); }}); painters.push(() => { input.checked = want[part]; }); return el('label', {className: 'check'}, input, el('i', {}, icon(CHECK)), text); };
 // The colors with a shade are swatches; the others of the same group of the wiki, a list below them.
 const others = part => OFFER[part].filter(tag => !shade(tag));
 const colored = (part, text) => { const list = others(part); return group(text, true, () => uses(part)() + among(list)(), swatches(part), ...finder('tags', list, {few: 3})); };
@@ -220,8 +219,7 @@ $('filters').append(
     group(T('filter.series'), true, uses('series'), ...finder('series', SERIES.map((_, i) => i), {hint: T('filter.find_series'), name: s => SERIES[s], words: s => seriesWords[s], few: 5})),
     colored('hair', T('filter.hair')), colored('eyes', T('filter.eyes')),
     group(T('filter.length'), false, uses('length'), options('length', OFFER.length.map(x => [x, x.replace(/ hair$/, '')]))), tagged('style', T('filter.style'), T('filter.find_style')), tagged('feature', T('filter.feature'), T('filter.find_feature')), tagged('clothes', T('filter.clothes'), T('filter.find_clothes')),
-    group(T('filter.gender'), false, uses('gender'), options('gender', [['girl', T('filter.girl')], ['boy', T('filter.boy')]])), group(T('filter.posts'), false, uses('step'), options('step', POSTS.map(n => [n, T('filter.posts_from', {n: number(n)})]))),
-    group(T('filter.show'), true, () => want.picture + want.apart, check('picture', T('filter.picture')), check('apart', T('filter.apart')))),
+    group(T('filter.gender'), false, uses('gender'), options('gender', [['girl', T('filter.girl')], ['boy', T('filter.boy')]])), group(T('filter.posts'), false, uses('step'), options('step', POSTS.map(n => [n, T('filter.posts_from', {n: number(n)})])))),
   el('div', {className: 'done'}, press({onclick: () => tune(false)}, T('filter.close')), press({className: 'slab', onclick: () => tune(false)}, T('filter.see'))));
 function tune(open) { $('tune').ariaExpanded = String(open); document.documentElement.classList.toggle('tuning', open); for (const e of [$('top'), $('sheet'), document.querySelector('#body>main')]) e.inert = open; if (open) $('filters').querySelector('summary').focus(); else $('tune').focus({preventScroll: true}); }
 $('tune').onclick = () => tune(true); narrow.addEventListener('change', () => { if ($('tune').ariaExpanded === 'true') tune(false); });
@@ -296,6 +294,19 @@ function cast(one, n = 8) {
   return some;
 }
 const danbooru = (one, more = '') => `https://danbooru.donmai.us/posts?tags=${encodeURIComponent(`${one.name.replaceAll(' ', '_')}${more} rating:general`)}`;
+// Who a character is, from the Danbooru wiki: in files apart, each with some of them, by the same sum as in about.py. Many have none.
+const ABOUT = new Map(), PARTS = 128;
+function about(one) {
+  const part = [...one.name].reduce((sum, x) => sum + x.codePointAt(0), 0) % PARTS, e = el('p', {className: 'about', hidden: true});
+  if (!ABOUT.has(part)) ABOUT.set(part, read(`${DATA}about/${part}.json`).catch(() => { ABOUT.delete(part); return {}; }));
+  ABOUT.get(part).then(texts => {
+    if (!Object.hasOwn(texts, one.name)) return;
+    // Its mirror for everyone: the page of the wiki has pictures.
+    const link = el('a', {href: `https://safebooru.donmai.us/wiki_pages/${encodeURIComponent(one.name.replaceAll(' ', '_'))}`, target: '_blank', rel: 'noopener'}, T('sheet.wiki'), icon(AWAY));
+    e.append(el('span', {lang: 'en', textContent: texts[one.name]}), ' ', link); e.hidden = false;
+  });
+  return e;
+}
 let unrolled = false;   // the prompt of the bar, from one character to the next
 // The views of a character: the one chosen stands large over the panels, and the others are buttons in them. `seen` is told which.
 function views(one, seen) {
@@ -359,7 +370,7 @@ function sheet(one) {
       el('div', {className: 'left'}, one.picture?.face ? views(one, seen) : stage(), note),
       el('div', {className: 'facts'},
         el('header', {className: 'head'}, main(one) !== one && el('a', {className: 'root', href: address(main(one)), textContent: T('sheet.version_of', {name: main(one).name})}), el('div', {className: 'titled'}, el('h1', {lang: 'en', tabIndex: -1}, ...title(one.name)), copier({className: 'take', ariaLabel: T('sheet.copy_name'), title: T('sheet.copy_name')}, one, one.name)),
-          el('p', {className: 'from'}, ...one.series.map(s => press({lang: 'en', onclick: () => ofSeries(s)}, SERIES[s])), el('span', {textContent: count('posts', one.posts)}), el('span', {textContent: T('sheet.rank', {n: number(one.id + 1)})}))),
+          el('p', {className: 'from'}, ...one.series.map(s => press({lang: 'en', onclick: () => ofSeries(s)}, SERIES[s])), el('span', {textContent: count('posts', one.posts)}), el('span', {textContent: T('sheet.rank', {n: number(one.id + 1)})})), about(one)),
         versions, tags(T('sheet.looks'), one.looks, T('sheet.no_looks')), tags(T('sheet.clothes'), one.clothes, T('sheet.no_clothes'), T('sheet.mixed')),
         bar = el('section', {className: 'prompt'}, el('h2', {textContent: T('sheet.prompt')}), said, el('div', {}, roll, clip, el('a', {href: danbooru(one), target: '_blank', rel: 'noopener'}, T('sheet.danbooru'), icon(AWAY)))))),
     others.length ? el('section', {className: 'cast'}, el('h2', {textContent: T('sheet.cast')}), el('ul', {}, ...others.map(card))) : '');

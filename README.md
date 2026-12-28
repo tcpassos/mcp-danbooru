@@ -72,7 +72,7 @@ It changes nothing. It says what is out of date, and ends with the next step.
 | `tagbook build` | applies the rules and makes the data of the page, without asking Danbooru anything | 9 GB of memory | 2 minutes |
 | `tagbook sentences` | lists the tags with no sentence; `add`, `remove`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
 | `tagbook draw` | draws the missing pictures | ComfyUI | 9 s a picture on an RTX 3070 |
-| `tagbook characters` | `data` makes the list and the filters of the page of the characters, `draw`, `views`, `batch` and `cut` its pictures, `serve` opens it, `publish` sends it to Hugging Face | ComfyUI for the pictures | seconds; 9 s a picture on an RTX 3070, and 28 s its views |
+| `tagbook characters` | `data` makes the list and the filters of the page of the characters, `about` reads in the wiki who they are, `draw`, `views`, `batch` and `cut` its pictures, `serve` opens it, `publish` sends it to Hugging Face | ComfyUI for the pictures | seconds; 9 s a picture on an RTX 3070, and 28 s its views |
 | `tagbook publish` | shows what changes on Hugging Face, asks, and sends the pictures and the page | an account that can write there | minutes |
 
 Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook model` puts the model of the pictures in a ComfyUI. `--help` explains each one. In `tags`, `build`, `draw`, `characters draw`, `characters batch`, `characters publish`, `publish` and `model`, `--dry-run` only says what would change.
@@ -96,6 +96,7 @@ Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook
   ```
 
   From `start` to `stop` it costs money. `--hours` is when the pods delete themselves, and `--up-to-dollars` the most you accept: when it could cost more, nothing is rented. It needs `RUNPOD_API_KEY`, and the login of Hugging Face to publish.
+- **To say who the characters are:** `characters about` reads their pages of the Danbooru wiki, in about five minutes, and writes the first sentences of each for the sheets. It keeps what it read in `build/about.json`; `--again` reads all anew. Sentences the wiki marks as spoilers do not enter, nor those with a word of a list (`about.py`) on sex or the body, which is no more than a list. The texts are of the contributors of the wiki, and the sheet has the link to the page of each.
 - **To publish the characters:** `characters publish --dry-run` says what changes, and `characters publish` asks and sends `characters/data` to a [dataset](https://huggingface.co/datasets/tcpassos/danbooru-characters) and the page, `characters/`, to a [Space](https://huggingface.co/spaces/tcpassos/danbooru-characters). It makes both the first time. Many new pictures go in parts, before the list that makes the page show them: if it fails, the same command goes on. The originals of what is on the page go last, to `originals/`, and what was left out or taken off does not go. On another computer, `characters fetch` brings all that it lacks and replaces nothing; draw on one computer at a time, for the lists do not join. The pictures are not in git, so send from the computer that has them all: it stops when the dataset has one that is not here.
 
 Three files are written by hand, all in `tagbook/`: `rules.toml` says which tags enter, `sentences.txt` how each one is drawn, and `pictures.toml` who is drawn, with which model and which pairs. The commands write the others, there and in `data/`.
@@ -192,7 +193,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 ### Option A — run directly with `uvx` (recommended)
 
 ```bash
-uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.6.0 mcp-danbooru
+uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.7.0 mcp-danbooru
 ```
 
 ### Option B — install from source
@@ -217,7 +218,7 @@ Add the server to your MCP client config (e.g. Claude Desktop `claude_desktop_co
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/tcpassos/mcp-danbooru@v0.6.0",
+        "git+https://github.com/tcpassos/mcp-danbooru@v0.7.0",
         "mcp-danbooru"
       ]
     }

@@ -150,6 +150,8 @@ def parser() -> argparse.ArgumentParser:
     one = command(characters, "the page of the characters: its data and its pictures")
     what = one.add_subparsers(dest="what", required=True, metavar="what")
     what.add_parser("data", help="write the list of the characters and the filters, from the files here: seconds")
+    telling = what.add_parser("about", help="read in the Danbooru wiki who the characters are, for the sheets: some minutes")
+    telling.add_argument("--again", action="store_true", help="also those already read: the wiki changes")
     drawing = what.add_parser("draw", help="draw characters with ComfyUI: those named, or the most used with no picture")
     drawing.add_argument("names", nargs="*", metavar="NAME", help="drawn again when it has a picture")
     drawing.add_argument("--top", type=int, metavar="N",

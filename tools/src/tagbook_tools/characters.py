@@ -48,6 +48,7 @@ What the page [Danbooru Characters](https://huggingface.co/spaces/{space}) reads
 
 - `characters.json`: every character with its posts, series, looks and clothes, from [booru-characters](https://huggingface.co/datasets/Sn0w123/booru-characters) by Sn0w123, by the names Danbooru has today.
 - `pictures.json` and the folders `small`, `large`, `face` and `back`: pictures of the most used characters, drawn by AI ({model}). They show what the tags say and are not official art; the backs are a guess of the model, drawn with [Anima Role Ref KV](https://huggingface.co/AnticPan/Anima-Role-Ref-KV).
+- `about`: who the characters are, in the first sentences of their pages of the [Danbooru wiki](https://danbooru.donmai.us/wiki_pages). The texts belong to its contributors.
 - `originals`: the same pictures as they came from the model, with their ground, to draw the other views from and to cut again.
 
 The characters belong to their owners. The scripts that make all this are in [mcp-danbooru](https://github.com/tcpassos/mcp-danbooru): change it there, not here.
@@ -640,6 +641,9 @@ def send(args) -> int:
         new, gone_too = originals.changes(publish.Place("originals", ORIGINALS, DATASET, "dataset").there(api), made)
         if new or gone_too:
             print(f"originals: {len(new) + len(gone_too)} files change in dataset {DATASET}, {sum(file.stat().st_size for file in new.values()) / 1e6:.0f} MB to send")
+        if (changed or new or gone_too) and not (FOLDER / "about").is_dir() and any(name.startswith("about/") for name in publish.Place(
+                "data", FOLDER, DATASET, "dataset").there(api)):
+            raise Wrong("the texts on who the characters are would be taken away: run `tagbook characters fetch`, or `characters about`")
         if not changed and not new and not gone_too:
             print("nothing to send")
             return 0
@@ -711,10 +715,10 @@ def serve(args) -> int:
 
 
 def run(args) -> int:
-    from . import batch, originals
+    from . import about, batch, originals
 
     try:
-        return {"data": data, "fetch": originals.fetch, "batch": batch.run, "draw": draw, "views": views, "cut": cut_again, "serve": serve, "publish": send}[args.what](args)
+        return {"data": data, "about": about.run, "fetch": originals.fetch, "batch": batch.run, "draw": draw, "views": views, "cut": cut_again, "serve": serve, "publish": send}[args.what](args)
     except FileNotFoundError:
         raise
     except Refused as exc:

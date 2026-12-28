@@ -95,6 +95,7 @@ def fetch(args) -> int:
         for name, entry in joined.items():
             wanted |= {file: characters.FOLDER / file for file in characters.files_of(entry)}
             wanted |= {place_of(name, view): characters.original_of(name, view) for view in views_of(entry)}
+        wanted |= {name: characters.FOLDER / name for name in files if name.startswith("about/")}
         lacking = {name: file for name, file in wanted.items() if not file.is_file()}
         missing = [name for name in lacking if name not in files]
         lacking = {name: file for name, file in lacking.items() if name in files}
