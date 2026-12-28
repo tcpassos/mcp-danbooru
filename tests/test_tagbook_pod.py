@@ -78,6 +78,20 @@ def test_a_file_is_downloaded_checked_and_renumbered_once(served, capsys):
     assert "there: x-40.safetensors" in capsys.readouterr().out
 
 
+def test_the_node_comes_whole_or_not_at_all(served):
+    folder, url = served
+    (folder / "a.py").write_bytes(b"a")
+    node = {"name": "node", "url": f"{url}/", "files": {"a.py": hashlib.sha256(b"a").hexdigest(), "b.py": "0" * 64}}
+    (folder / "b.py").write_bytes(b"b")
+    with pytest.raises(Wrong, match="another sha256"):
+        model.install_node(node, folder / "nodes", dry_run=False)
+    assert not (folder / "nodes" / "node").exists()
+    node["files"]["b.py"] = hashlib.sha256(b"b").hexdigest()
+    model.install_node(node, folder / "nodes", dry_run=False)
+    assert [each.name for each in (folder / "nodes").iterdir()] == ["node"]
+    assert sorted(each.name for each in (folder / "nodes" / "node").iterdir()) == ["a.py", "b.py"]
+
+
 def test_another_file_under_that_address_is_not_kept(served):
     folder, url = served
     (folder / "x").write_bytes(b"other")
@@ -101,10 +115,18 @@ class Runpod:
     def __init__(self):
         self.pods = [{"id": "theirs", "name": "something else", "costPerHr": 1}]
         self.price, self.given, self.stock = .8, .8, 9
+        self.community, self.clouds = 0, []   # how many it has there, at half the price
         self.lost = self.stuck = 0   # creates with no answer, deletes that fail
 
     def ask(self, query, **variables):
         if "podFindAndDeployOnDemand" in query:
+            self.clouds.append(variables["input"]["cloudType"])
+            if self.clouds[-1] == "COMMUNITY":
+                if not self.community:
+                    raise pod.Refusal("there are no instances available")
+                self.community -= 1
+                self.pods.append({"id": f"p{len(self.pods)}", "name": variables["input"]["name"], "costPerHr": .4})
+                return {"podFindAndDeployOnDemand": self.pods[-1]}
             if not self.stock:
                 return {"podFindAndDeployOnDemand": None}
             self.stock -= 1
@@ -122,7 +144,7 @@ class Runpod:
             self.pods = [each for each in self.pods if each["id"] != variables["id"]]
             return {"podTerminate": None}
         if "gpuTypes" in query:
-            return {"gpuTypes": [{"lowestPrice": {"uninterruptablePrice": self.price, "stockStatus": "High"}}]}
+            return {"gpuTypes": [{"lowestPrice": {"uninterruptablePrice": self.price if variables["secure"] else .4, "stockStatus": "High"}}]}
         return {"myself": {"clientBalance": 20, "currentSpendPerHr": 0, "pods": self.pods}}
 
 
@@ -185,6 +207,15 @@ def test_nothing_is_rented_above_what_was_agreed(runpod, capsys):
 def test_one_that_costs_more_than_it_said_is_deleted(runpod):
     runpod.given = 2
     assert start() == 1 and [each["id"] for each in runpod.pods] == ["theirs"]
+
+
+def test_the_cheap_ones_come_first_and_the_others_complete_them(runpod, capsys):
+    runpod.community = 1
+    assert start("--community") == 0 and runpod.clouds == ["COMMUNITY", "COMMUNITY", "SECURE"]
+    assert "2 of 2 rented" in capsys.readouterr().out
+    assert main(["pods", "stop"]) == 0
+    runpod.price = .9   # though the cheap ones would do, all can come from the others
+    assert start("--community") == 1 and len(runpod.pods) == 1
 
 
 def test_fewer_than_asked_are_used(runpod, capsys):
@@ -263,7 +294,7 @@ def test_the_door_opens_with_the_token_and_only_to_what_drawing_needs(door):
     assert door("/prompt", b"x") == (200, b"/prompt x") and door("/prompt", b"bad") == (400, b"/prompt bad")
     assert door("/view?filename=a") == (200, b"/view?filename=a ")
     assert door("/prompt", b"x", token="")[0] == 403 and door("/state", token="other")[0] == 403
-    assert door("/upload/image", b"x")[0] == 404 and door("/")[0] == 404
+    assert door("/upload/image", b"x")[0] == 200 and door("/")[0] == 404 and door("/free", b"x")[0] == 404
     pod_server.state["is"] = "starting"
     assert door("/prompt", b"x")[0] == 404 and json.loads(door("/state")[1])["is"] == "starting"
 
@@ -273,6 +304,13 @@ def test_only_who_has_the_token_keeps_the_pod_awake(door):
     assert pod_server.state["asked"] == 0
     door("/state")
     assert pod_server.state["asked"] > 0
+
+
+def test_the_pod_uses_the_cores_it_has_and_not_the_ones_it_sees(tmp_path):
+    (tmp_path / "max").write_text("1275000 100000\n")
+    assert pod_server.cores(tmp_path / "max") == 12
+    (tmp_path / "max").write_text("max 100000\n")
+    assert 1 <= pod_server.cores(tmp_path / "max") <= 16 and 1 <= pod_server.cores(tmp_path / "none") <= 16
 
 
 class Ended(BaseException):

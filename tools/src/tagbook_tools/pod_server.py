@@ -27,7 +27,7 @@ PORT, COMFY = 8000, "http://127.0.0.1:8188"
 #: Minutes: with no request, and for the log of a failure to be read.
 IDLE, FAILED = 20, 5
 #: What drawing needs, and no more: ComfyUI also has ways to change the machine.
-OPEN = ("/system_stats", "/object_info/", "/prompt", "/queue", "/history/", "/view?")
+OPEN = ("/system_stats", "/object_info/", "/prompt", "/queue", "/history/", "/view?", "/upload/image")
 
 log: deque[str] = deque(maxlen=30)
 state = {"is": "starting", "asked": time.monotonic()}
@@ -66,7 +66,8 @@ class Door(http.server.BaseHTTPRequestHandler):
         if state["is"] != "ready" or not self.path.startswith(OPEN):
             return self.answer(404, b"not ready, or not something drawing needs")
         try:
-            request = urllib.request.Request(COMFY + self.path, body, {"Content-Type": "application/json"})
+            request = urllib.request.Request(COMFY + self.path, body, {
+                "Content-Type": self.headers.get("Content-Type") or "application/json"})
             with urllib.request.urlopen(request, timeout=90) as found:
                 return self.answer(found.status, found.read())
         except urllib.error.HTTPError as exc:
@@ -77,6 +78,16 @@ class Door(http.server.BaseHTTPRequestHandler):
     do_POST = do_GET
 
 
+def cores(limit: Path = Path("/sys/fs/cgroup/cpu.max")) -> int:
+    """How many cores this pod can use. The machine shows all of its own, which other pods use too, and a program that
+    starts a thread for each is held back so much that it takes minutes for seconds of work."""
+    try:
+        quota, period = limit.read_text().split()
+        return max(1, int(quota) // int(period))
+    except (OSError, ValueError):   # no limit is written there
+        return min(os.cpu_count() or 1, 16)
+
+
 def prepare(comfyui: Path) -> subprocess.Popen:
     """ComfyUI, running with its model."""
     repo = Path(__file__).resolve().parents[1]
@@ -84,7 +95,7 @@ def prepare(comfyui: Path) -> subprocess.Popen:
         "https://github.com/Comfy-Org/ComfyUI.git", str(comfyui))
     say("ComfyUI is here; installing what it uses, and the model")
     models = subprocess.Popen([sys.executable, "-u", "-m", f"{__package__}.model", str(comfyui),
-                               str(repo / "pictures.toml")], cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                               str(repo / "pictures.toml"), "characters"], cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     # The image has the torch of its card: pip must not put another over it.
     kept = comfyui / "kept.txt"
     kept.write_text("".join(f"{each.name}=={each.version}\n" for each in metadata.distributions()
@@ -97,7 +108,9 @@ def prepare(comfyui: Path) -> subprocess.Popen:
     say("starting ComfyUI")
     out = (comfyui / "log.txt").open("w")
     started = subprocess.Popen([sys.executable, "main.py", "--listen", "127.0.0.1", "--port", COMFY.rsplit(":", 1)[1],
-                                "--disable-auto-launch"], cwd=comfyui, stdout=out, stderr=subprocess.STDOUT)
+                                # Several kinds of work take turns here: the models stay loaded from one to the next.
+                                "--disable-auto-launch", "--cache-lru", "60"], cwd=comfyui, stdout=out, stderr=subprocess.STDOUT,
+                               env=os.environ | dict.fromkeys(("OMP_NUM_THREADS", "MKL_NUM_THREADS"), str(cores())))
     for _ in range(180):
         try:
             urllib.request.urlopen(f"{COMFY}/system_stats", timeout=5).close()

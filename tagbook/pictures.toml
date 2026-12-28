@@ -65,6 +65,35 @@ url = "https://huggingface.co/circlestone-labs/Anima/resolve/1bb9a04f43992ebb2ad
 sha256 = "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
 gigabytes = 0.25
 
+# What the pictures of the characters need besides (`tagbook characters`): the adapter that keeps a
+# character in another picture, its node, and the model that takes the ground away.
+[characters.files.reference]
+name = "anima-role-ref-kv-v2.0.safetensors"    # not for commercial use: LICENSE-MODEL.txt there
+folder = "loras"
+url = "https://huggingface.co/AnticPan/Anima-Role-Ref-KV/resolve/54fa54cf949b3cba9f07dd015c8da570e406cdba/comfy/anima-role-ref-kv-v2.0.safetensors"
+sha256 = "94194fdcaa2664f33f3c6ecb4ad41884c7d11061534f7e429bccf6e37bfb5b7b"
+gigabytes = 0.26
+
+[characters.files.remover]
+name = "birefnet.safetensors"
+folder = "background_removal"
+url = "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors"
+sha256 = "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154"
+gigabytes = 0.44
+
+[characters.node]
+name = "anima-role-ref-kv"
+url = "https://huggingface.co/AnticPan/Anima-Role-Ref-KV/resolve/54fa54cf949b3cba9f07dd015c8da570e406cdba/comfyui/"
+
+[characters.node.files]
+"__init__.py" = "435c1c3c8bdf5121206fabba915a1623149715ce29deff0b0dd1fbe0f61e046a"
+"anima29_expansion.json" = "b2a10a87f3cb4585e3729c4e9278d111d6bb84d636803198b26e562cca92da0b"
+"apply.py" = "d061ba6e63fff368c90610b7239b287faf6ad7480f24f534b8e13a4348f295b2"
+"hook.py" = "ea9db3ee932e8be0cede6dbc6d71ea506a9f6e3bc98eb06637bf8b116ac1a2f8"
+"native.py" = "fe77d1302a8f87f6768954d95832583ce5a304ae1ff6e121bdc7008e15bc2ec4"
+"nodes.py" = "2caee4629527b94364b2b139f05e39da979286d03a3150d59de31377236110b1"
+"state.py" = "71c23d533858013b9dce1fcf16a40a82d7a0cb65b873948a9406766efaaa0026"
+
 # The machine `tagbook pods` rents on Runpod.
 [pod]
 card = "NVIDIA GeForce RTX 4090"

@@ -9,6 +9,7 @@ import asyncio
 from collections.abc import Iterable
 from datetime import date
 from typing import Annotated
+from urllib.parse import urlencode
 
 try:
     # Installed as package (e.g. via pip install -e .)
@@ -71,6 +72,7 @@ mcp = FastMCP(
         "   when you want to mix looks from different characters.\n"
         "5. get_character_variants(name) — list alternate versions of a character.\n"
         "6. list_series_characters(series) — list all characters from a franchise.\n"
+        "7. open_characters(name, traits, series) — opens a page where the person sees the characters and chooses.\n"
         "\n"
         "OUTPUT FORMAT:\n"
         "  character_tag: <exact danbooru tag to use in the prompt>\n"
@@ -645,6 +647,104 @@ def open_tagbook(ctx: Context, idea: Annotated[str, BeforeValidator(lambda idea:
                 "They can copy the tags they choose there and paste them here."]
     return CallToolResult(content=[TextContent(type="text", text="\n".join(said + notes))],
                           structuredContent={"tags": chosen, "idea": idea})
+
+
+#: How many series open_characters looks in when several have the words it was given.
+_SERIES_MAX = 8
+
+
+@mcp.resource(tagbook_page.CHARACTERS_URI, name="characters", title="Characters", mime_type=tagbook_page.MIME,
+              description="Danbooru characters, each with a reference sheet",
+              meta=tagbook_page.resource_meta(tagbook_page.CHARACTERS))
+def characters_page() -> str:
+    return tagbook_page.html(tagbook_page.CHARACTERS)
+
+
+def _series_named(words: str) -> list[str]:
+    """The series with these words, by the names the page has: the one called just so, or the largest ones."""
+    asked = _normalize(_renamed(words, "series")).split()
+    found = [key for key in _SERIES_INDEX if asked and set(asked) <= set(key.split())]
+    found = [key for key in found if key.split() == asked] or sorted(found, key=lambda key: -len(_SERIES_INDEX[key]))
+    return [next(name for name in map(_display_name, _BY_NAME[_SERIES_INDEX[key][0]]["copyright"]) if _normalize(name) == key)
+            for key in found[:_SERIES_MAX]]
+
+
+@mcp.tool(title="Characters", meta={"ui": {"resourceUri": tagbook_page.CHARACTERS_URI}})
+def open_characters(ctx: Context, name: Annotated[str, BeforeValidator(lambda name: name or "")] = "",
+                    traits: Annotated[list[str], BeforeValidator(_tag_list)] = [],
+                    series: Annotated[str, BeforeValidator(lambda series: series or "")] = "") -> CallToolResult:
+    """Open the page of the characters, where the person sees Danbooru's characters, filters them
+    and opens the reference sheet of each: pictures, looks, clothes, versions and a prompt.
+
+    Use it when the person wants to see a character or to choose one by looking ("show me Ganyu",
+    "which blue haired girls are there in Genshin?"). Not when you only need the tags of a
+    character: get_character_tags gives them.
+
+    What the person chooses comes as their next message, with the prompt of the character in it.
+    Go on with that, without opening the page again.
+
+    Args:
+        name: A character, to open its sheet, or part of a name, to list those that have it.
+        traits: Danbooru tags that all of them must have, such as "blue hair", "cat ears" or "1girl".
+        series: The franchise they are from, such as "touhou" or "genshin impact".
+    """
+    name, series = " ".join(name.split()), " ".join(series.split())
+    query, notes, sets = {}, [], []
+    one = _resolve(name) if name else None
+    if name and not one:
+        found = _intersect(_INDEX, _normalize(name.replace("_", " ")).split()) or set()
+        if len(found) == 1:
+            one = _BY_NAME[found.pop()]
+        elif found:
+            query["q"] = name
+            sets.append(found)
+        else:
+            notes.append(f"No character is called '{name}'.")
+    if one:
+        query = {"name": one["name"]}
+    else:
+        if series:
+            if names := _series_named(series):
+                query["series"] = "|".join(names)
+                sets.append({who for each in names for who in _SERIES_INDEX[_normalize(each)]})
+            else:
+                notes.append(f"No series is called '{series}'.")
+        tags = []
+        for trait in dict.fromkeys(vocab.normalize(_renamed(trait, "general")) for trait in traits[:20]):
+            if having := _TRAIT_INDEX.get(_normalize(trait)):
+                sets.append(set(having))
+                if trait in ("1girl", "1boy"):
+                    query["gender"] = trait[1:]
+                else:
+                    tags.append(trait)
+            else:
+                near = sorted((key for key in _TRAIT_INDEX if set(trait.split()) <= set(key.split())), key=lambda key: -len(_TRAIT_INDEX[key]))
+                notes.append(f"No character has the trait '{trait}'" + (f"; there is {', '.join(near[:5])}." if near else "."))
+        if tags:
+            query["tags"] = "|".join(tags)
+        if sets and not set.intersection(*sets):
+            notes.append("No character has all of that together, so the page opens with none: tell the person.")
+
+    if one:
+        at = f"at {_character_tag(one)}"
+    else:
+        said_of = [f"{what} {value.replace('|', ', ')}" for what, value in (
+            ("the name", query.get("q")), ("the series", query.get("series")), ("the gender", query.get("gender")),
+            ("the traits", query.get("tags"))) if value]
+        at = f"at the characters with {'; '.join(said_of)}" if said_of else "at its first page"
+    text = urlencode(query)
+    link = tagbook_page.characters_address(text)
+    if _shows_pages(ctx):
+        said = [f"The page of the characters is open for the person {at}.",
+                "They choose there, and their choice comes as their next message. Tell them so in "
+                "one sentence and wait: do not list the characters or choose for them.",
+                f"Only if they say that nothing opened, give them this link: {link}"]
+    else:
+        said = [f"This chat program does not show the page of the characters. Give the person this link, which "
+                f"opens it {at}", link,
+                "They can copy the prompt of the character they choose there and paste it here."]
+    return CallToolResult(content=[TextContent(type="text", text="\n".join(said + notes))],
+                          structuredContent={"query": text})
 
 
 @mcp.tool()

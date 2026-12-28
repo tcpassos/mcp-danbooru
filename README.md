@@ -72,13 +72,31 @@ It changes nothing. It says what is out of date, and ends with the next step.
 | `tagbook build` | applies the rules and makes the data of the page, without asking Danbooru anything | 9 GB of memory | 2 minutes |
 | `tagbook sentences` | lists the tags with no sentence; `add`, `remove`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
 | `tagbook draw` | draws the missing pictures | ComfyUI | 9 s a picture on an RTX 3070 |
+| `tagbook characters` | `data` makes the list and the filters of the page of the characters, `draw`, `views`, `batch` and `cut` its pictures, `serve` opens it, `publish` sends it to Hugging Face | ComfyUI for the pictures | seconds; 9 s a picture on an RTX 3070, and 28 s its views |
 | `tagbook publish` | shows what changes on Hugging Face, asks, and sends the pictures and the page | an account that can write there | minutes |
 
-Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook model` puts the model of the pictures in a ComfyUI. `--help` explains each one. In `tags`, `build`, `draw`, `publish` and `model`, `--dry-run` only says what would change.
+Two more are for now and then: `tagbook pods` rents graphics cards, and `tagbook model` puts the model of the pictures in a ComfyUI. `--help` explains each one. In `tags`, `build`, `draw`, `characters draw`, `characters batch`, `characters publish`, `publish` and `model`, `--dry-run` only says what would change.
 
 - **To update the tags:** `tags`, `build`, `publish`.
 - **To change a rule:** edit `tagbook/rules.toml`, look at who enters and leaves with `build --dry-run`, then `build`, `draw`, which also takes the pictures of the tags that left off the list, and `publish`.
 - **To draw new tags:** write their sentences, then `draw`, `build` and `publish`.
+- **To draw characters:** `characters draw --top 500` draws, of the 500 with the most posts, those with no picture. Stopped, the same command goes on. A name, as in `characters draw "hakurei reimu"`, draws that one again. `characters views` then draws the face and the back of all that lack them, for the sheets. The face is the one of the front drawn over larger; the back is a guess of the model, so look at each: `views "hakurei reimu" --only back --seed 1` tries another, and `--remove` takes it off the page. The backs need the custom node `AnimaRoleRefKVApply` and `anima-role-ref-kv-v2.0.safetensors`, whose license is not for commercial use. `characters serve` opens the page on this computer, with what is in `characters/data`. The ground is taken off each picture as it is drawn, also between locks of hair; `characters cut`, with names or for all, does only that again from the pictures in `build/characters`.
+- **To draw many characters:** `characters batch --top 1000` draws the front, the face and the back that are lacking, on several machines at once: each `--url`, or with `--pod` the cards of `tagbook pods`. `--views front face`, or `--views front`, draws only these, and the same command with others adds them another day; what there is stays as it is. `--people` passes over those the data does not know to be a girl or a boy, such as robots and Pokémon, which often come out wrong when they are little known. The face and the back are drawn from the original of the front, so keep `build/characters`. Nobody looks at them. Only the cutting is checked (`judge.py`): one where the character is not whole, is not alone or did not come off the ground is drawn again with another seed, up to three times, and then left out. It does not see what the picture shows, such as clothes that are too tight: look at some before publishing, and take off the wrong ones with `characters views NAME --only back --remove`. `build/characters/left out` has what it refused and `build/characters/batch.json` why. Stopped, the same command goes on. To rent the cards: `pods start --community` takes the cheaper machines of other people first, which can stop at any time, and the usual ones when there are no more.
+- **From rented cards to the Space**, in order:
+
+  ```
+  uv run tagbook pods price --cards 4 --hours 2.5 --community
+  uv run tagbook pods start --cards 4 --hours 2.5 --up-to-dollars 10 --community
+  uv run tagbook pods status                              # again until all are ready, some 10 minutes
+  uv run tagbook characters batch --top 1000 --pod        # stopped, the same command goes on
+  uv run tagbook pods stop                                # always, also when something went wrong
+  uv run tagbook characters serve                         # look at some of them
+  uv run tagbook characters publish --dry-run
+  uv run tagbook characters publish                       # asks, and sends the pictures and the page
+  ```
+
+  From `start` to `stop` it costs money. `--hours` is when the pods delete themselves, and `--up-to-dollars` the most you accept: when it could cost more, nothing is rented. It needs `RUNPOD_API_KEY`, and the login of Hugging Face to publish.
+- **To publish the characters:** `characters publish --dry-run` says what changes, and `characters publish` asks and sends `characters/data` to a [dataset](https://huggingface.co/datasets/tcpassos/danbooru-characters) and the page, `characters/`, to a [Space](https://huggingface.co/spaces/tcpassos/danbooru-characters). It makes both the first time. The pictures are not in git, so send from the computer that has them all: it stops when the dataset has one that is not here.
 
 Three files are written by hand, all in `tagbook/`: `rules.toml` says which tags enter, `sentences.txt` how each one is drawn, and `pictures.toml` who is drawn, with which model and which pairs. The commands write the others, there and in `data/`.
 
@@ -98,7 +116,7 @@ A new tag shows its meaning and no picture, until one is drawn. A renamed one ke
 
 The page itself is [`page/`](page), plain HTML, CSS and JavaScript with no build step. It reads this data and the pictures from the dataset on Hugging Face that its `<meta name="dataset">` names, and is a static Space there: [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook).
 
-**In a chat**, `open_tagbook` opens the same page as an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview): the package has `page/` inside, and `src/mcp_danbooru/tagbook_page.py` puts its files in one HTML document, with `page/chat.js`, which talks to the chat program. The page takes the chat's language and sends the choice to it. The data and the pictures come from the dataset, which the page's content policy names. Where the program does not let them load, the page gives the link to the public one.
+**In a chat**, `open_tagbook` opens the same page as an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview): the package has `page/` inside, and `src/mcp_danbooru/tagbook_page.py` puts its files in one HTML document, with `page/chat.js`, which talks to the chat program. The page takes the chat's language and sends the choice to it. The data and the pictures come from the dataset, which the page's content policy names. Where the program does not let them load, the page gives the link to the public one. `open_characters` does the same with `characters/`, and works once the characters are published.
 
 **Which tags enter the page** is decided by [`tagbook/rules.toml`](tagbook/rules.toml), a list of rules in one format:
 
@@ -137,7 +155,7 @@ To give them a sentence instead, save that list to a file, write the sentences i
 
 With no line, a tag waits for a sentence and a pair is drawn from the lines of its two tags, when both have one. The other lists of `--where` are `in-page`, `to-draw`, `cannot-draw` (suggested pairs that their lines do not let be drawn, and why) and `left-out` (tags the rules leave out, and by which).
 
-The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` uses them.
+The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it, with `--characters` also what the pictures of the characters need. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` and `characters batch --pod` use them.
 
 Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` writes, keeps what each picture was made of. The pictures go to `pictures/`, which is not in git, and `tagbook publish` sends the new ones to the [dataset on Hugging Face](https://huggingface.co/datasets/tcpassos/danbooru-tag-pictures). A sexual tag is drawn like any other, with `explicit` in the prompt instead of `safe`. A male sex tag that does not take the woman as its target is left for a man, and has no picture while only she is drawn. When the tag is a penis on her and the man's face is not the tag, the picture is from his eyes: only she is seen, with the penis from the viewer.
 
@@ -158,6 +176,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 | `search_tags(query, kind, limit)` | Finds tags whose names hold the query words, most common first, optionally narrowed to a category or a kind (appearance, garment, pose, expression, framing, lighting, background, ...). |
 | `suggest_tags(concept, max_results, kind)` | Finds the tags for an idea in plain English (e.g. `"holding back tears"`), by meaning, optionally preferring one kind. Each comes with its post count and what it means. |
 | `open_tagbook(idea, tags)` | Opens the [Tagbook](https://huggingface.co/spaces/tcpassos/tagbook) in the conversation, at the tags for an idea, for the person to see a picture of each and choose. The choice comes back as a message. Without MCP Apps, it gives the link. |
+| `open_characters(name, traits, series)` | Opens the page of the characters in the conversation, at the sheet of one or at those with the given traits and series, for the person to choose by looking. The prompt of the chosen one comes back as a message. Without MCP Apps, it gives the link. |
 | `browse_tags(group, section, tag)` | Looks through Danbooru's tag groups: every group, the sections of one, the tags of a section with their levels, or what a tag means, where it is filed and the tags below it. |
 | `get_related_tags(tags, ...)` | Returns Danbooru tags that co-occur with the input tag(s), most posts in common first. |
 
@@ -173,7 +192,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 ### Option A — run directly with `uvx` (recommended)
 
 ```bash
-uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.5.0 mcp-danbooru
+uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.6.0 mcp-danbooru
 ```
 
 ### Option B — install from source
@@ -198,7 +217,7 @@ Add the server to your MCP client config (e.g. Claude Desktop `claude_desktop_co
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/tcpassos/mcp-danbooru@v0.5.0",
+        "git+https://github.com/tcpassos/mcp-danbooru@v0.6.0",
         "mcp-danbooru"
       ]
     }

@@ -153,6 +153,7 @@ class Place:
     repo: str
     kind: str
     below: str = ""
+    leave: str = ""   # a folder in it that does not go
 
     def changed(self, api) -> int:
         """How many files are not the same there. By the digests that Hugging Face lists: nothing is
@@ -168,7 +169,8 @@ class Place:
         except (EntryNotFoundError, RepositoryNotFoundError):
             pass
         here = {file.relative_to(self.folder).as_posix(): file.read_bytes()
-                for file in self.folder.rglob("*") if file.is_file()}
+                for file in self.folder.rglob("*")
+                if file.is_file() and file.relative_to(self.folder).parts[0] != self.leave}
         same = sum(there.get(name) in (hashlib.sha256(data).hexdigest(),
                                        hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())   # as git names it
                    for name, data in here.items())
@@ -190,20 +192,27 @@ def has_pictures(api) -> str:
 
 
 def send_page(api, changed: list[Place]) -> None:
-    at = has_pictures(api)
+    send(api, changed, "the Tagbook", has_pictures(api))
+    print(f"https://huggingface.co/spaces/{settings()['space']}")
+
+
+def send(api, changed: list[Place], whole: str, at: str | None) -> None:
+    """`at` is the commit the dataset has to be at still, when there is one."""
     done = "nothing was sent"
     try:
         for place in changed:
             if place.kind == "space":
                 api.create_repo(place.repo, repo_type="space", space_sdk="static", exist_ok=True)
+            elif not at:
+                api.create_repo(place.repo, repo_type="dataset", exist_ok=True)
             print(f"{place.name}:", api.upload_folder(
                 repo_id=place.repo, repo_type=place.kind, folder_path=place.folder, path_in_repo=place.below or None,
-                delete_patterns="*", commit_message=f"Update the {place.name} of the Tagbook",
-                parent_commit=at if place.kind == "dataset" else None).commit_url)
+                delete_patterns="*", commit_message=f"Update the {place.name} of {whole}",
+                parent_commit=at if place.kind == "dataset" else None,
+                **({"ignore_patterns": f"{place.leave}/*"} if place.leave else {})).commit_url)
             done = f"the {place.name} was sent and the rest was not"
     except Exception as exc:   # the library and its transfer raise their own kinds, and plain ones
         raise Wrong(f"{done}: {exc.__cause__ or exc}. {HINT} Then run it again") from exc
-    print(f"https://huggingface.co/spaces/{settings()['space']}")
 
 
 # --------------------------------------------------------------------------- the command
@@ -222,9 +231,16 @@ def run(args) -> int:
         raise Wrong(f"Hugging Face: {exc}") from exc
 
 
-def _run(args, api, ask: Callable[[], str]) -> int:
+def signed_in(api) -> None:
     from huggingface_hub.errors import HfHubHTTPError, LocalTokenNotFoundError
 
+    try:
+        api.whoami()
+    except (LocalTokenNotFoundError, HfHubHTTPError) as exc:
+        raise Wrong(f"no Hugging Face account here: the owner runs `hf auth login` or sets HF_TOKEN ({exc})") from exc
+
+
+def _run(args, api, ask: Callable[[], str]) -> int:
     #: Whether it can end in something being sent: with nobody to answer, only --yes does.
     sends = not args.dry_run and (args.yes or sys.stdin.isatty())
     found, changed = None, []
@@ -264,10 +280,7 @@ def _run(args, api, ask: Callable[[], str]) -> int:
     if not args.yes and ask().strip().lower() not in ("y", "yes"):
         print("nothing was sent")
         return 0
-    try:
-        api.whoami()
-    except (LocalTokenNotFoundError, HfHubHTTPError) as exc:
-        raise Wrong(f"no Hugging Face account here: the owner runs `hf auth login` or sets HF_TOKEN ({exc})") from exc
+    signed_in(api)
     if found:
         send_pictures(api, found, args.folder)
         print(f"commit {KEPT.name}/{LAST.name} with {LIST}, and take them to the main branch soon")

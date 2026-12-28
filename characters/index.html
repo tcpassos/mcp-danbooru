@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Characters</title>
+<meta name="description" content="The characters of Danbooru, each with a reference sheet: colors, looks, clothes and versions.">
+<meta name="languages" content="en pt-BR">
+<meta name="dataset" content="https://huggingface.co/datasets/tcpassos/danbooru-characters/resolve/main/">
+<link rel="canonical" href="https://huggingface.co/spaces/tcpassos/danbooru-characters">
+<link rel="preconnect" href="https://huggingface.co" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="browse">
+  <header id="top">
+    <h1><button type="button" id="home" data-text="page.title">Characters</button></h1>
+    <div id="search">
+      <input id="find" type="search" role="combobox" aria-expanded="false" aria-controls="hints" aria-autocomplete="list" data-hint="search.hint" data-label="search.label" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div id="hints" role="listbox" data-label="search.hints" hidden></div>
+    </div>
+  </header>
+  <div id="body">
+    <aside id="filters" data-label="filter.label"></aside>
+    <main>
+      <section id="cover" aria-labelledby="whose" hidden></section>
+      <div id="bar">
+        <button type="button" id="tune" aria-expanded="false" aria-controls="filters"></button>
+        <p id="count" role="status"></p>
+        <div id="order"><span id="by" data-text="sort.label">Sort by</span><button type="button" id="sort" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="orders" aria-labelledby="by sort"></button><ul id="orders" role="listbox" aria-labelledby="by" hidden></ul></div>
+        <ul id="chosen" data-label="filter.chosen"></ul>
+      </div>
+      <ul id="grid"></ul><div id="more"></div><div id="empty" hidden></div>
+    </main>
+  </div>
+</div>
+<div id="sheet" hidden></div>
+<p id="live" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
