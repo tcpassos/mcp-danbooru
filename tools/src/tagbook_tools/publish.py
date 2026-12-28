@@ -154,27 +154,37 @@ class Place:
     kind: str
     below: str = ""
     leave: str = ""   # a folder in it that does not go
+    apart: str = ""   # a folder there that is not of this copy: it is neither compared nor taken away
 
-    def changed(self, api) -> int:
-        """How many files are not the same there. By the digests that Hugging Face lists: nothing is
-        downloaded."""
+    def there(self, api) -> dict[str, str]:
+        """The files there and their digests, as Hugging Face lists them: nothing is downloaded."""
         from huggingface_hub import RepoFile
         from huggingface_hub.errors import EntryNotFoundError, RepositoryNotFoundError
 
         there = {}
         try:
             for file in api.list_repo_tree(self.repo, self.below or None, recursive=True, repo_type=self.kind):
-                if isinstance(file, RepoFile) and file.path != ".gitattributes":   # Hugging Face's own
+                if isinstance(file, RepoFile) and file.path != ".gitattributes" and not (   # Hugging Face's own
+                        self.apart and file.path.startswith(f"{self.apart}/")):
                     there[file.path.removeprefix(f"{self.below}/")] = file.lfs.sha256 if file.lfs else file.blob_id
         except (EntryNotFoundError, RepositoryNotFoundError):
             pass
+        return there
+
+    def changed(self, api) -> int:
+        """How many files are not the same there."""
+        return self.compared(api)[0]
+
+    def compared(self, api) -> tuple[int, list[str]]:
+        """The same, and those there that are not here."""
+        there = self.there(api)
         here = {file.relative_to(self.folder).as_posix(): file.read_bytes()
                 for file in self.folder.rglob("*")
                 if file.is_file() and file.relative_to(self.folder).parts[0] != self.leave}
         same = sum(there.get(name) in (hashlib.sha256(data).hexdigest(),
                                        hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())   # as git names it
                    for name, data in here.items())
-        return len(here.keys() | there.keys()) - same
+        return len(here.keys() | there.keys()) - same, sorted(there.keys() - here.keys())
 
 
 def places() -> list[Place]:
@@ -207,7 +217,7 @@ def send(api, changed: list[Place], whole: str, at: str | None) -> None:
                 api.create_repo(place.repo, repo_type="dataset", exist_ok=True)
             print(f"{place.name}:", api.upload_folder(
                 repo_id=place.repo, repo_type=place.kind, folder_path=place.folder, path_in_repo=place.below or None,
-                delete_patterns="*", commit_message=f"Update the {place.name} of {whole}",
+                delete_patterns=(place.compared(api)[1] or None) if place.apart else "*", commit_message=f"Update the {place.name} of {whole}",
                 parent_commit=at if place.kind == "dataset" else None,
                 **({"ignore_patterns": f"{place.leave}/*"} if place.leave else {})).commit_url)
             done = f"the {place.name} was sent and the rest was not"

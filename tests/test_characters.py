@@ -93,6 +93,23 @@ def test_a_cutting_that_stops_in_the_middle_loses_no_view(tmp_path, monkeypatch)
     assert characters.drawn()["miku"]["face"] == 1 and characters.drawn()["miku"]["back"] == .5
 
 
+def test_the_pictures_go_in_folders_and_one_drawn_again_goes_over_its_own(tmp_path, monkeypatch):
+    from PIL import Image
+
+    picture, whole = io.BytesIO(), Image.new("L", (40, 60), 255)
+    Image.new("RGB", (40, 60), "teal").save(picture, "jpeg")
+    monkeypatch.setattr(characters, "FOLDER", tmp_path)
+    monkeypatch.setattr(characters, "PICTURES", tmp_path / "pictures.json")
+    made = {}
+    for name in ("miku", "reimu", "miku"):
+        characters.keep(None, name, picture.getvalue(), made, mask=whole)
+        characters.keep_view(None, name, "face", picture.getvalue(), made, mask=whole)
+    files = [made[name]["file"] for name in ("miku", "reimu")]
+    assert re.fullmatch("([0-9a-f]{2})/miku-\\1[0-9a-f]{4}", files[0])
+    assert {file.relative_to(tmp_path).as_posix() for file in tmp_path.rglob("*.avif")} == {
+        f"{folder}/{file}.avif" for folder in ("small", "large", "face") for file in files}
+
+
 def test_ground_between_the_hair_opens_and_white_clothes_do_not():
     from PIL import Image, ImageDraw
 

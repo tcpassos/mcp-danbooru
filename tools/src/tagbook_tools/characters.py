@@ -48,6 +48,7 @@ What the page [Danbooru Characters](https://huggingface.co/spaces/{space}) reads
 
 - `characters.json`: every character with its posts, series, looks and clothes, from [booru-characters](https://huggingface.co/datasets/Sn0w123/booru-characters) by Sn0w123, by the names Danbooru has today.
 - `pictures.json` and the folders `small`, `large`, `face` and `back`: pictures of the most used characters, drawn by AI ({model}). They show what the tags say and are not official art; the backs are a guess of the model, drawn with [Anima Role Ref KV](https://huggingface.co/AnticPan/Anima-Role-Ref-KV).
+- `originals`: the same pictures as they came from the model, with their ground, to draw the other views from and to cut again.
 
 The characters belong to their owners. The scripts that make all this are in [mcp-danbooru](https://github.com/tcpassos/mcp-danbooru): change it there, not here.
 """
@@ -68,6 +69,8 @@ FRONT = "full body, standing, looking at viewer"
 VIEWS = {"face": ("portrait, close-up, looking at viewer", "a close-up of the head and hair seen from the front", (1000, 1000)),
          "back": ("full body, standing, from behind, facing away, back",
                   "seen from directly behind, whole from head to shoes. The face is not visible", (820, 1200))}
+#: New files in each commit to Hugging Face.
+PART = 1000
 #: The face is the head of the front made larger and drawn over: with more than this it is another face, with
 #: less it keeps the flaws.
 OVER, FACE = .45, 1152
@@ -345,11 +348,17 @@ def ratio(picture) -> float:
     return round(picture.width / picture.height, 3)
 
 
+def in_folder(name: str) -> str:
+    """Where a picture goes. A folder of Hugging Face holds 10,000 files, so they go in 256, by the digest at the end of
+    the name. The page reads the place from the list."""
+    return f"{file_name(name)[-6:-4]}/{file_name(name)}"
+
+
 def keep(comfy: Comfy, name: str, original: bytes, made: dict[str, dict], views: dict | None = None, mask=None) -> None:
     """The front of a character. The views there were are of another picture now, and leave, but for these `views`."""
     from PIL import Image
 
-    front, there, entry = Image.open(io.BytesIO(original)), mask or open_mask(comfy, original), file_name(name)
+    front, there, entry = Image.open(io.BytesIO(original)), mask or open_mask(comfy, original), in_folder(name)
     # Large, it stands over the panels with an outline, which a shadow would get too.
     (small, head), (large, _) = cut(front, there), cut(front, there, shadow=False)
     save(small, FOLDER / "small" / f"{entry}.avif", SIZES["small"])
@@ -578,13 +587,42 @@ def left_out(api, made: dict[str, dict]) -> list[str]:
             if view in entry and view not in made.get(name, {}) and (view == "file" or name in made)]
 
 
+def in_parts(api, repo: str, new: dict[str, Path], what: str) -> None:
+    """Adds these files, by their names there, `PART` at a time."""
+    from huggingface_hub import CommitOperationAdd
+
+    from . import publish
+
+    names, sent = sorted(new), 0
+    try:
+        for start in range(0, len(names), PART):
+            part = names[start:start + PART]
+            api.create_commit(repo, repo_type="dataset", commit_message=f"Add {len(part)} {what} of the characters",
+                              operations=[CommitOperationAdd(name, new[name]) for name in part])
+            sent += len(part)
+            print(f"{sent}/{len(names)} {what} sent", flush=True)
+    except Exception as exc:   # the library and its transfer raise their own kinds, and plain ones
+        raise Wrong(f"{sent} of {len(names)} {what} were sent: {exc.__cause__ or exc}. {publish.HINT} Run it again to go on") from exc
+
+
+def send_new(api, place) -> None:
+    """The pictures that are not there yet, `PART` at a time: thousands in one commit can fail near the end and leave
+    nothing. The page does not ask for them until the list of pictures goes, last, with what changed. Stopped, it goes
+    on from the parts that arrived."""
+    there = place.there(api)
+    new = {name: file for file in FOLDER.rglob("*.avif") if (name := file.relative_to(FOLDER).as_posix()) not in there}
+    if len(new) > PART:
+        api.create_repo(place.repo, repo_type="dataset", exist_ok=True)
+        in_parts(api, place.repo, new, "pictures")
+
+
 def send(args) -> int:
     """`tagbook characters publish`"""
     import httpx
     from huggingface_hub import HfApi
     from huggingface_hub.errors import HfHubHTTPError
 
-    from . import publish
+    from . import originals, publish
 
     if stale() is not False or not (LIST.parent / "README.md").is_file():
         raise Wrong("the list of the characters is not up to date: run `tagbook characters data`")
@@ -594,11 +632,15 @@ def send(args) -> int:
     api = HfApi()
     try:
         changed = []
-        for place in (publish.Place("data", FOLDER, DATASET, "dataset"), publish.Place("page", PAGE, SPACE, "space", leave=FOLDER.name)):
+        for place in (publish.Place("data", FOLDER, DATASET, "dataset", apart=originals.THERE), publish.Place("page", PAGE, SPACE, "space", leave=FOLDER.name)):
             if count := place.changed(api):
                 changed.append(place)
                 print(f"{place.name}: {count} files change in {place.kind} {place.repo}")
-        if not changed:
+        # The originals go last: the page does not need them.
+        new, gone_too = originals.changes(publish.Place("originals", ORIGINALS, DATASET, "dataset").there(api), made)
+        if new or gone_too:
+            print(f"originals: {len(new) + len(gone_too)} files change in dataset {DATASET}, {sum(file.stat().st_size for file in new.values()) / 1e6:.0f} MB to send")
+        if not changed and not new and not gone_too:
             print("nothing to send")
             return 0
         print(f"{len(made)} characters have a picture, {sum('back' in entry for entry in made.values())} of them the back")
@@ -617,7 +659,11 @@ def send(args) -> int:
                 print("nothing was sent")
                 return 0
         publish.signed_in(api)
+        for place in changed:
+            if place.kind == "dataset":
+                send_new(api, place)
         publish.send(api, changed, "the characters", None)
+        originals.send(api, DATASET, new, gone_too)
     except (HfHubHTTPError, httpx.HTTPError, OSError) as exc:
         raise Wrong(f"Hugging Face: {exc}") from exc
     print(f"https://huggingface.co/spaces/{SPACE}")
@@ -665,10 +711,10 @@ def serve(args) -> int:
 
 
 def run(args) -> int:
-    from . import batch
+    from . import batch, originals
 
     try:
-        return {"data": data, "batch": batch.run, "draw": draw, "views": views, "cut": cut_again, "serve": serve, "publish": send}[args.what](args)
+        return {"data": data, "fetch": originals.fetch, "batch": batch.run, "draw": draw, "views": views, "cut": cut_again, "serve": serve, "publish": send}[args.what](args)
     except FileNotFoundError:
         raise
     except Refused as exc:

@@ -101,7 +101,7 @@ About 9 s a picture on an RTX 3070, 2.5 s on an RTX 4090. For some hundred pictu
 
 **The characters** use the same steps, with these differences:
 
-- Before the price, `uv run tagbook characters batch --top <N> --dry-run --cards <cards>` says how many are lacking and how long they take. `--views front face`, or `--views front`, in both, draws only these: the others can be added later, from the originals in `build/characters`. `--people`, in both, passes over robots, creatures and others not known to be a girl or a boy. `--community` in `price` and `start` rents cheaper machines of other people first.
+- Before the price, `uv run tagbook characters batch --top <N> --dry-run --cards <cards>` says how many are lacking and how long they take. `--views front face`, or `--views front`, in both, draws only these: the others can be added later, from the originals in `build/characters`. On a computer without them, `uv run tagbook characters fetch` comes first. `--people`, in both, passes over robots, creatures and others not known to be a girl or a boy. `--community` in `price` and `start` rents cheaper machines of other people first.
 - The fourth step is `uv run tagbook characters batch --top <N> --pod`. Stopped, the same command goes on. Only the cutting is checked, and not what the pictures show: tell the owner.
 - After `pods stop`, look at some of them (`characters serve`), show the owner what `uv run tagbook characters publish --dry-run` says, and wait for a yes. Then `uv run tagbook characters publish --yes` sends the pictures and the page. The part about publishing below is for the Tagbook.
 

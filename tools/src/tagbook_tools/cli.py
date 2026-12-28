@@ -181,6 +181,8 @@ def parser() -> argparse.ArgumentParser:
     sending.add_argument("--dry-run", action="store_true", help="only show what changes")
     sending.add_argument("--yes", action="store_true", help="do not ask: the owner saw what changes and agreed")
     sending.add_argument("--take-away", action="store_true", help="send even when pictures there are not here, and leave with it")
+    fetching = what.add_parser("fetch", help="bring from Hugging Face the pictures and the originals that are not on this computer")
+    fetching.add_argument("--dry-run", action="store_true", help="only say how many")
     serving = what.add_parser("serve", help="open the page on this computer")
     serving.add_argument("--port", type=int, default=8790, help="(%(default)s)")
     serving.add_argument("--no-browser", action="store_true", help="only say the address")

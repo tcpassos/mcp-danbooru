@@ -15,7 +15,7 @@ from mcp import types
 from mcp.shared.memory import create_connected_server_and_client_session as connected
 
 from mcp_danbooru import server, tagbook_page
-from tagbook_tools import characters
+from tagbook_tools import batch, characters
 from tagbook_tools.cli import main
 
 
@@ -86,32 +86,48 @@ def test_the_page_names_where_it_is_published():
 @pytest.fixture
 def there(tmp_path, monkeypatch):
     """A Hugging Face of our own, with nothing yet, and a page with one picture to send."""
-    there = SimpleNamespace(dataset={}, space={}, made=[])
+    there = SimpleNamespace(dataset={}, space={}, made=[], parts=[], fails_at=None, lost=set())
     files = lambda kind: getattr(there, kind)
 
-    def tree(repo, below, recursive, repo_type):
+    def tree(repo, below=None, recursive=True, repo_type=None, revision=None):
         for name, data in files(repo_type).items():
             yield hub.RepoFile(path=name, size=len(data), oid=hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
 
     def upload(repo_id, repo_type, folder_path, delete_patterns, ignore_patterns=None, **rest):
-        files(repo_type).clear()
+        for name in list(files(repo_type)) if delete_patterns == "*" else delete_patterns or []:
+            del files(repo_type)[name]
         for file in Path(folder_path).rglob("*"):
             name = file.relative_to(folder_path).as_posix()
             if file.is_file() and not (ignore_patterns and name.startswith(ignore_patterns.removesuffix("*"))):
                 files(repo_type)[name] = file.read_bytes()
         return SimpleNamespace(commit_url="the commit")
 
-    def download(repo, name, repo_type):
-        (tmp_path / "there.json").write_bytes(there.dataset[name])
-        return str(tmp_path / "there.json")
+    def commit(repo, repo_type, operations, commit_message):
+        if len(there.parts) == there.fails_at:
+            raise OSError("the network went away")
+        for each in operations:
+            if isinstance(each, hub.CommitOperationDelete):
+                del files(repo_type)[each.path_in_repo]
+            else:
+                files(repo_type)[each.path_in_repo] = Path(each.path_or_fileobj).read_bytes()
+        if commit_message.endswith("pictures of the characters"):
+            there.parts.append(len(operations))
+
+    def download(repo, name, repo_type, revision=None, local_dir=tmp_path / "cache"):
+        if name in there.lost:
+            raise OSError("the network went away")
+        characters.write_whole(Path(local_dir) / name, there.dataset[name])
+        return str(Path(local_dir) / name)
 
     monkeypatch.setattr(hub, "HfApi", lambda: SimpleNamespace(
-        list_repo_tree=tree, upload_folder=upload, hf_hub_download=download, whoami=lambda: None,
+        list_repo_tree=tree, upload_folder=upload, create_commit=commit, hf_hub_download=download, whoami=lambda: None,
+        repo_info=lambda repo, repo_type: SimpleNamespace(sha="now"),
         file_exists=lambda repo, name, repo_type: name in there.dataset,
         create_repo=lambda repo, repo_type, **how: there.made.append(repo_type)))
     page = tmp_path / "characters"
     for name, value in {"PAGE": page, "FOLDER": page / "data", "LIST": page / "data" / "characters.json",
-                        "PICTURES": page / "data" / "pictures.json"}.items():
+                        "PICTURES": page / "data" / "pictures.json", "BUILD": tmp_path / "build",
+                        "ORIGINALS": tmp_path / "build" / "characters"}.items():
         monkeypatch.setattr(characters, name, value)
     monkeypatch.setattr(characters, "table", lambda: {"rows": [], "series": []})
     characters.write_whole(page / "index.html", b"page")
@@ -148,6 +164,21 @@ def test_nothing_goes_without_a_yes_or_with_a_file_that_is_not_here(there, monke
     assert not there.dataset and not there.space
 
 
+def test_many_new_pictures_go_in_parts_and_go_on_after_a_failure(there, monkeypatch, capsys):
+    monkeypatch.setattr(characters, "PART", 4)
+    assert main(["characters", "publish", "--yes"]) == 0 and not there.parts   # three fit in one
+    before = there.dataset["pictures.json"]
+    draw("miku", "reimu", "marisa", "sakuya", "youmu")
+    there.fails_at = 1
+    assert main(["characters", "publish", "--yes"]) == 1 and "4 of 12 pictures were sent" in capsys.readouterr().err
+    assert there.dataset["pictures.json"] == before   # the list goes last
+    there.fails_at = None
+    assert main(["characters", "publish", "--yes"]) == 0 and there.parts == [4, 4, 4]
+    assert set(json.loads(there.dataset["pictures.json"])) == {"miku", "reimu", "marisa", "sakuya", "youmu"}
+    assert len([name for name in there.dataset if name.endswith(".avif")]) == 15
+    assert main(["characters", "publish", "--dry-run"]) == 0 and "nothing to send" in capsys.readouterr().out
+
+
 def test_pictures_of_another_computer_are_not_taken_away_unasked(there, capsys):
     draw("miku", "reimu")
     assert main(["characters", "publish", "--yes"]) == 0
@@ -157,3 +188,69 @@ def test_pictures_of_another_computer_are_not_taken_away_unasked(there, capsys):
     assert main(["characters", "publish", "--yes"]) == 1 and "taken away: 1 (reimu)" in capsys.readouterr().out
     assert "face/reimu.avif" in there.dataset
     assert main(["characters", "publish", "--yes", "--take-away"]) == 0 and "face/reimu.avif" not in there.dataset
+
+
+def originals(there) -> set[str]:
+    return {name.rsplit("/", 1)[1] for name in there.dataset if name.startswith("originals/")}
+
+
+def original(name: str, view: str = "front", data: bytes = b"as it came") -> None:
+    characters.write_whole(characters.original_of(name, view), data)
+
+
+def test_the_originals_of_the_page_go_too_and_no_others(there, capsys):
+    draw("miku", "reimu")
+    for name, view in (("miku", "front"), ("miku", "face"), ("miku", "back"), ("reimu", "front")):   # miku's back was taken off
+        original(name, view)
+    batch.take_off(["miku"], ["back"])
+    assert main(["characters", "publish", "--dry-run"]) == 0 and "originals: 4 files change" in capsys.readouterr().out
+    assert main(["characters", "publish", "--yes"]) == 0
+    front, face, other = (characters.original_of(*each).name for each in (("miku",), ("miku", "face"), ("reimu",)))
+    assert originals(there) == {front, face, other, "batch.json"}
+    for name in ("miku", "reimu"):   # beside its pictures of the page
+        assert f"originals/{characters.in_folder(name)}.jpg" in there.dataset
+    capsys.readouterr()
+    assert main(["characters", "publish", "--yes"]) == 0 and "nothing to send" in capsys.readouterr().out
+    # Another picture on the page takes away none of them, and neither does a computer without them.
+    characters.original_of("reimu").unlink()
+    draw("miku", "reimu", "marisa")
+    assert main(["characters", "publish", "--yes"]) == 0 and originals(there) == {front, face, other, "batch.json"}
+    original("miku", data=b"drawn again")
+    made = characters.drawn()
+    del made["miku"]["face"]
+    characters.note(made)
+    (characters.FOLDER / "face" / "miku.avif").unlink()
+    assert main(["characters", "publish", "--yes", "--take-away"]) == 0 and originals(there) == {front, other, "batch.json"}
+    assert b"drawn again" in there.dataset.values()
+
+
+def test_another_computer_brings_what_it_lacks_and_loses_nothing(there, monkeypatch, tmp_path, capsys):
+    draw("miku", "reimu", "marisa")
+    for name in ("miku", "reimu", "marisa"):
+        original(name)
+        original(name, "face")
+    batch.take_off(["sakuya"], ["front"])
+    assert main(["characters", "publish", "--yes"]) == 0
+    first = characters.drawn()
+    page = tmp_path / "other"
+    for name, value in {"FOLDER": page / "data", "LIST": page / "data" / "characters.json", "PICTURES": page / "data" / "pictures.json",
+                        "BUILD": page / "build", "ORIGINALS": page / "build" / "characters"}.items():
+        monkeypatch.setattr(characters, name, value)
+    # Here miku is another picture, and reimu has no face because a person took it off.
+    characters.note({"miku": {"file": "miku", "head": 9}, "reimu": {"file": "reimu"}})
+    original("miku", data=b"mine")
+    batch.take_off(["reimu"], ["face"])
+    assert main(["characters", "fetch", "--dry-run"]) == 0 and len(characters.drawn()) == 2
+    there.lost = {"large/marisa.avif"}
+    assert main(["characters", "fetch"]) == 1 and "marisa" not in characters.drawn()
+    there.lost = set()
+    capsys.readouterr()
+    assert main(["characters", "fetch"]) == 0 and "another picture here" in capsys.readouterr().out
+    made = characters.drawn()
+    assert made["marisa"] == first["marisa"] and made["miku"] == {"file": "miku", "head": 9} and "face" not in made["reimu"]
+    assert characters.original_of("miku").read_bytes() == b"mine" and characters.original_of("marisa", "face").is_file()
+    assert characters.original_of("reimu").is_file() and not characters.original_of("reimu", "face").is_file()
+    assert (characters.FOLDER / "large" / "marisa.avif").is_file() and characters.stale() is False
+    assert batch.came() == {"sakuya": {"front": "taken off"}, "reimu": {"face": "taken off"}}
+    capsys.readouterr()
+    assert main(["characters", "fetch"]) == 0 and "0 characters and 0 files" in capsys.readouterr().out
