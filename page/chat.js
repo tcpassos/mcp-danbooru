@@ -22,7 +22,7 @@ window.chat = (() => {
     if (['ping', 'ui/resource-teardown'].includes(data.method)) send({id: data.id, result: {}});
     else send({id: data.id, error: {code: -32601, message: 'Method not found'}});
   });
-  const opened = ask('ui/initialize', {protocolVersion: '2026-01-26', appInfo: {name: 'Tagbook', version: '1'}, appCapabilities: {}}, 10000).then(({hostContext = {}, hostCapabilities = {}}) => {
+  const opened = ask('ui/initialize', {protocolVersion: '2026-01-26', appInfo: {name: document.title, version: '1'}, appCapabilities: {}}, 10000).then(({hostContext = {}, hostCapabilities = {}}) => {
     send({method: 'ui/notifications/initialized'});
     const {height, maxHeight} = hostContext.containerDimensions ?? {}; fixed = !!height; most = maxHeight || HEIGHT; size();
     return {language: hostContext.locale, writes: !!hostCapabilities.message, links: !!hostCapabilities.openLinks, copies: !!hostCapabilities.sandbox?.permissions?.clipboardWrite};
@@ -30,7 +30,7 @@ window.chat = (() => {
   return {
     // What the chat program says of itself, or nothing when it does not answer.
     opened,
-    // What the tool answered: {tags, idea}. The page may be shown before the tool ends.
+    // What the tool answered: {tags, idea}, or {query} for the characters. The page may be shown before the tool ends.
     wanted: opened.then(there => there ? result : {}),
     // How tall the frame is: the usual, or less for a page with little to show.
     size,

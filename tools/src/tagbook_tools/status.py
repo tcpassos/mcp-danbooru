@@ -7,7 +7,7 @@ import json
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import page, pictures, pods, publish, sentences, tags
+from . import characters, page, pictures, pods, publish, sentences, tags
 from .errors import Wrong
 from .index import INFO_JSON
 
@@ -42,6 +42,16 @@ def of_page() -> Line:
     if why:
         return Line("Page", f"out of date: {' and '.join(why)} changed", "tagbook build")
     return Line("Page", "up to date")
+
+
+def of_characters() -> Line:
+    old = characters.stale()
+    if old is None:
+        return Line("Characters", "their page is not built on this computer")
+    have = f"{len(characters.drawn())} with a picture"
+    if old:
+        return Line("Characters", f"their page is out of date; {have}", "tagbook characters data")
+    return Line("Characters", f"their page is up to date; {have}")
 
 
 def of_sentences() -> Line:
@@ -98,7 +108,8 @@ def run() -> int:
             return Line(name, str(exc))
 
     lines = {name: ask(name, line) for name, line in {
-        "Tags": of_tags, "Page": of_page, "Sentences": of_sentences, "Pictures": of_pictures}.items()}
+        "Tags": of_tags, "Page": of_page, "Sentences": of_sentences, "Pictures": of_pictures,
+        "Characters": of_characters}.items()}
     lines["Published"] = ask("Published", lambda: of_published(lines["Page"].text == "up to date"))
     if pods.KEPT.is_file():
         lines["Pods"] = of_pods()
@@ -106,7 +117,7 @@ def run() -> int:
         print(f"{line.name:<11} {line.text}")
 
     # The nearest to done first. A page that is behind says nothing yet of what is to be sent.
-    step = next((lines[name].step for name in ("Tags", "Page", "Published", "Pictures", "Sentences") if lines[name].step), "")
+    step = next((lines[name].step for name in ("Tags", "Page", "Characters", "Published", "Pictures", "Sentences") if lines[name].step), "")
     if not step:
         step = "tagbook tags, when the tags are old" if page.stale() is not None else "tagbook build"
     print(f"\nNext step: {step}")

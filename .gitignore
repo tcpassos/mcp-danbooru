@@ -11,6 +11,9 @@ venv/
 # The drawn pictures of the Tagbook
 /pictures/
 
+# What the page of the characters reads, made by `tagbook characters`
+/characters/data/
+
 # Unused legacy datasets
 noob_danbooru.json
 danbooru-tags.jsonl

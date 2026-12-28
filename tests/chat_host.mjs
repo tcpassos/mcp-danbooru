@@ -11,7 +11,7 @@ const parent = {postMessage(m) { sent.push(m); if (m.id && answers[m.method]) se
 const tell = (m, source = parent) => hear.forEach(f => f({source, data: {jsonrpc: '2.0', ...m}}));
 // Its long waits take a thousandth of the time.
 const window = {}, setTimeout_ = (f, ms = 0) => setTimeout(f, ms / 1000);
-vm.runInNewContext(readFileSync(file, 'utf8'), {window, parent, screen: {height: 1080}, addEventListener: (_, f) => hear.push(f), setTimeout: setTimeout_, clearTimeout});
+vm.runInNewContext(readFileSync(file, 'utf8'), {window, parent, document: {title: 'Tagbook'}, screen: {height: 1080}, addEventListener: (_, f) => hear.push(f), setTimeout: setTimeout_, clearTimeout});
 const {chat} = window, opened = await chat.opened;
 tell({method: 'ui/notifications/tool-result', params: {structuredContent: {tags: ['forged']}}}, {});
 // Later than any of its waits: a tool may take long.

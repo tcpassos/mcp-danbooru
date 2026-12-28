@@ -1,8 +1,8 @@
-"""Rents graphics cards on Runpod to draw the Tagbook's pictures. It costs money.
+"""Rents graphics cards on Runpod to draw the pictures of the Tagbook and of the characters. It costs money.
 
 Each card is a pod of its own, with ComfyUI and the model of tagbook/pictures.toml. `start` returns
-at once, and `status` says when they are ready, some minutes later; then `tagbook draw --pod` uses
-them. A pod deletes itself after --hours, or before when nobody uses it (pod_server.py). `stop`
+at once, and `status` says when they are ready, some minutes later; then `tagbook draw --pod` and
+`tagbook characters batch --pod` use them. A pod deletes itself after --hours, or before when nobody uses it (pod_server.py). `stop`
 deletes them now. Pods with another name are never touched.
 
 The key of the account goes in RUNPOD_API_KEY, and CIVITAI_TOKEN is used when it is there. Neither
@@ -19,6 +19,7 @@ import io
 import json
 import os
 import secrets
+import ssl
 import sys
 import tarfile
 import time
@@ -42,6 +43,10 @@ DISK = 40
 GRACE = 10
 
 
+class Refusal(Wrong):
+    """Runpod answered that it did not do it."""
+
+
 def ask(query: str, **variables) -> dict:
     headers = {"Content-Type": "application/json", "User-Agent": "mcp-danbooru"}
     if key := os.environ.get("RUNPOD_API_KEY"):
@@ -54,7 +59,7 @@ def ask(query: str, **variables) -> dict:
         hint = ": put the key of the account in RUNPOD_API_KEY" if exc.code in (401, 403) else ""
         raise Wrong(f"Runpod answered {exc.code}{hint}") from None
     if found.get("errors"):
-        raise Wrong(f"Runpod: {found['errors'][0]['message']}")
+        raise Refusal(f"Runpod: {found['errors'][0]['message']}")
     return found["data"]
 
 
@@ -73,18 +78,21 @@ def pod_settings() -> dict:
     return tomllib.loads(SETTINGS.read_text(encoding="utf-8"))["pod"]
 
 
-def price(args) -> float:
-    """Dollars an hour for a card, now."""
-    card = pod_settings()["card"]
-    found = ask("query($id:String){gpuTypes(input:{id:$id}){lowestPrice(input:{gpuCount:1,secureCloud:true})"
-                "{uninterruptablePrice stockStatus}}}", id=card)["gpuTypes"]
-    each = found[0]["lowestPrice"] if found else None
-    if not each or not each["uninterruptablePrice"]:
+def price(args) -> dict[str, float]:
+    """Dollars an hour for a card, now, in each cloud that has it, in the order to rent from."""
+    card, hours = pod_settings()["card"], {}
+    for cloud in ("COMMUNITY", "SECURE") if args.community else ("SECURE",):
+        found = ask("query($id:String,$secure:Boolean){gpuTypes(input:{id:$id}){lowestPrice(input:{gpuCount:1,secureCloud:$secure})"
+                    "{uninterruptablePrice stockStatus}}}", id=card, secure=cloud == "SECURE")["gpuTypes"]
+        each = found[0]["lowestPrice"] if found else None
+        if each and each["uninterruptablePrice"]:
+            hour = hours[cloud] = each["uninterruptablePrice"]
+            print(f"{args.cards} x {card}, {cloud.lower()} cloud: ${hour:.2f} an hour each, at most ${most(hour, args):.2f} "
+                  f"for {args.hours:g} h. In stock: {each['stockStatus']}")
+    if not hours:
         raise Wrong(f"Runpod has no {card} now")
-    hour, balance = each["uninterruptablePrice"], account()["clientBalance"]
-    print(f"{args.cards} x {card}: ${hour:.2f} an hour each, at most ${most(hour, args):.2f} "
-          f"for {args.hours:g} h. In stock: {each['stockStatus']}. Balance: ${balance:.2f}")
-    return hour
+    print(f"Balance: ${account()['clientBalance']:.2f}")
+    return hours
 
 
 def most(hour: float, args) -> float:
@@ -92,9 +100,17 @@ def most(hour: float, args) -> float:
     return hour * args.cards * (args.hours + GRACE / 60)
 
 
+def trust() -> None:
+    """The certificates of certifi for the files of the model."""
+    import certifi
+
+    model.TRUST = ssl.create_default_context(cafile=certifi.where())
+
+
 def bundle() -> str:
     """The files the pod runs. An address of Civitai is changed for the one it leads to, which works
     for some hours and has no key in it."""
+    trust()
     text = SETTINGS.read_text(encoding="utf-8")
     for file in tomllib.loads(text)["model"]["files"].values():
         if "civitai.com" in file["url"]:
@@ -114,15 +130,15 @@ def bundle() -> str:
 def start(args) -> int:
     if there := ours(account()):
         raise Wrong(f"{len(there)} pods named {NAME} are already there: use them, or `stop` first")
-    hour = price(args)
-    if most(hour, args) > args.up_to_dollars:
+    hours = price(args)
+    if most(max(hours.values()), args) > args.up_to_dollars:   # all of them can come from the dearest
         raise Wrong(f"that is more than ${args.up_to_dollars:.2f}: nothing was rented")
     settings, token = pod_settings(), secrets.token_hex(24)
     pods: list[str] = []
     keep(token, pods)   # before there is anything to lose
     end = dt.datetime.now(dt.UTC) + dt.timedelta(hours=args.hours)
     given = {
-        "name": NAME, "cloudType": "SECURE", "gpuTypeId": settings["card"], "gpuCount": 1, "imageName": settings["image"],
+        "name": NAME, "gpuTypeId": settings["card"], "gpuCount": 1, "imageName": settings["image"],
         "containerDiskInGb": DISK, "volumeInGb": 0, "ports": "8000/http", "startSsh": False,
         "allowedCudaVersions": settings["cuda"],
         "dockerArgs": "bash -c 'mkdir -p /work/repo && cd /work/repo && echo $CODE | base64 -d | tar xz && "
@@ -131,16 +147,23 @@ def start(args) -> int:
             "CODE": bundle(), "TOKEN": token, "END": str(end.timestamp()), "COMFYUI": settings["comfyui"]}.items()],
         # The pod ends itself before; this is for when it cannot.
         "terminateAfter": (end + dt.timedelta(minutes=GRACE)).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    for _ in range(args.cards):
+    clouds = list(hours)
+    while clouds and len(pods) < args.cards:
+        hour = hours[clouds[0]]
         try:
             made = ask("mutation($input:PodFindAndDeployOnDemandInput){podFindAndDeployOnDemand(input:$input)"
-                       "{id costPerHr}}", input=given)["podFindAndDeployOnDemand"]
+                       "{id costPerHr}}", input=given | {"cloudType": clouds[0]})["podFindAndDeployOnDemand"]
+        except Refusal as exc:   # so Runpod says that it has no more, too
+            print(f"the {clouds[0].lower()} cloud rented no more: {exc}", file=sys.stderr)
+            clouds.pop(0)
+            continue
         except (Wrong, OSError, ValueError) as exc:   # and it can have been rented all the same
             print(f"Runpod did not confirm one: {exc}", file=sys.stderr)
             break
         if not made:
-            print("one was not rented: Runpod has no more now", file=sys.stderr)
-            break
+            print(f"the {clouds[0].lower()} cloud has no more now", file=sys.stderr)
+            clouds.pop(0)
+            continue
         pods.append(made["id"])
         keep(token, pods)
         if made["costPerHr"] > hour * 1.05:

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tagbook_tools import index, page, pictures, pods, publish, sentences, status, tags
+from tagbook_tools import characters, index, page, pictures, pods, publish, sentences, status, tags
 from tagbook_tools.cli import main
 from tagbook_tools.errors import Wrong
 
@@ -142,6 +142,7 @@ def state(monkeypatch, tmp_path):
     """Where everything is up to date."""
     monkeypatch.setattr(tags, "cut_short", lambda: None)
     monkeypatch.setattr(page, "stale", lambda: [])
+    monkeypatch.setattr(characters, "stale", lambda: False)
     monkeypatch.setattr(sentences, "missing", lambda posts: [])
     monkeypatch.setattr(pictures, "waiting", lambda: ([], []))
     monkeypatch.setattr(pictures, "unasked", lambda people, drawn: [])
@@ -163,6 +164,8 @@ def test_the_next_step_is_the_nearest_to_done(state, monkeypatch, capsys):
     assert step(capsys) == "tagbook draw"
     monkeypatch.setattr(publish.Place, "changed", lambda place, api: 2)
     assert step(capsys) == "tagbook publish"
+    monkeypatch.setattr(characters, "stale", lambda: True)
+    assert step(capsys) == "tagbook characters data"
     monkeypatch.setattr(page, "stale", lambda: ["the rules"])
     assert step(capsys) == "tagbook build"
     monkeypatch.setattr(tags, "cut_short", lambda: "go back")

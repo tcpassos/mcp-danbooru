@@ -23,8 +23,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from collections import Counter, deque
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -249,26 +250,49 @@ class Comfy:
             raise Wrong(f"{self.url} does not have {', '.join(lacking)}: `tagbook model <ComfyUI folder>` puts them there")
         return found
 
-    def draw(self, prompt: str, seed: int, files: dict[str, str]) -> bytes:
+    def draw(self, prompt: str, seed: int, files: dict[str, str], size: tuple[int, int] | None = None) -> bytes:
+        return self.run(self.graph(prompt, seed, files, size))
+
+    def graph(self, prompt: str, seed: int, files: dict[str, str], size: tuple[int, int] | None = None) -> dict[str, dict]:
         model = settings()["model"]
+        wide, high = size or model["size"]
 
         def node(kind: str, **inputs) -> dict:
             return {"class_type": kind, "inputs": inputs}
 
-        graph = {
+        return {
             "model": node("UNETLoader", unet_name=files["diffusion_model"], weight_dtype="default"),
             "turbo": node("LoraLoaderModelOnly", lora_name=files["lora"], strength_model=1.0, model=["model", 0]),
             "clip": node("CLIPLoader", clip_name=files["text_encoder"], type="qwen_image", device="default"),
             "vae": node("VAELoader", vae_name=files["vae"]),
             "prompt": node("CLIPTextEncode", text=prompt, clip=["clip", 0]),
             "nothing": node("CLIPTextEncode", text="", clip=["clip", 0]),
-            "empty": node("EmptyLatentImage", width=model["size"][0], height=model["size"][1], batch_size=1),
+            "empty": node("EmptyLatentImage", width=wide, height=high, batch_size=1),
             "sampler": node("KSampler", seed=seed, steps=model["steps"], cfg=model["cfg"],
                             sampler_name=model["sampler"], scheduler=model["scheduler"], denoise=1.0,
                             model=["turbo", 0], positive=["prompt", 0], negative=["nothing", 0],
                             latent_image=["empty", 0]),
             "decoded": node("VAEDecode", samples=["sampler", 0], vae=["vae", 0]),
             "out": node("PreviewImage", images=["decoded", 0])}
+
+    def upload(self, picture: bytes) -> str:
+        """Sends a picture to be worked on, and gives what its LoadImage takes. Each has a name of its own: several
+        are worked on together, and one must not take the place of another."""
+        line = uuid.uuid4().hex
+        name = hashlib.sha256(picture).hexdigest()[:24]
+        parts = [(f'name="image"; filename="tagbook-{name}.jpg"', picture), ('name="type"', b"temp"), ('name="overwrite"', b"true")]
+        body = b"".join(f"--{line}\r\nContent-Disposition: form-data; {head}\r\n\r\n".encode() + data + b"\r\n" for head, data in parts)
+        asked = urllib.request.Request(f"{self.url}/upload/image", body + f"--{line}--\r\n".encode(), {
+            "Content-Type": f"multipart/form-data; boundary={line}", "User-Agent": "mcp-danbooru", "X-Token": self.token})
+        with urllib.request.urlopen(asked, timeout=60) as answer:
+            return f"{json.load(answer)['name']} [temp]"
+
+    def run(self, graph: dict[str, dict]) -> bytes:
+        """The picture of its node `out`."""
+        return self.run_all(graph)[0]
+
+    def run_all(self, graph: dict[str, dict]) -> list[bytes]:
+        """All the pictures of its node `out`."""
         try:
             asked = json.loads(self.ask("/prompt", {"prompt": graph}))["prompt_id"]
         except urllib.error.HTTPError as exc:
@@ -283,9 +307,9 @@ class Comfy:
             if done and done["status"].get("status_str") == "error":
                 raise Refused(json.dumps(done["status"])[-500:])
             if done and done["status"].get("completed"):
-                image = done["outputs"]["out"]["images"][0]
-                where = {key: image[key] for key in ("filename", "subfolder", "type")}
-                return self.ask("/view?" + urllib.parse.urlencode(where | {"preview": "jpeg;95"}))
+                return [self.ask("/view?" + urllib.parse.urlencode(
+                    {key: image[key] for key in ("filename", "subfolder", "type")} | {"preview": "jpeg;95"}))
+                    for image in done["outputs"]["out"]["images"]]
             if not done and all(each[1] != asked for part in queue.values() for each in part):
                 raise Refused("it left the queue without a picture")
 
@@ -461,7 +485,8 @@ def _draw(args) -> int:
     found = [(comfy, ready(comfy)) for comfy in machines(args)]
     done, whole, failed = [], [], []
     try:
-        for number, (job, entry, seconds) in enumerate(shared(now, found, args), 1):
+        for number, (job, entry, seconds) in enumerate(shared(
+                now, found, args.minutes, lambda comfy, files, job: make(comfy, files, job, args.folder)), 1):
             if entry is None:
                 failed.append(job.tag)
                 continue
@@ -484,13 +509,14 @@ def _draw(args) -> int:
     return int(len(done) < len(now))
 
 
-def shared(now: list[Job], machines: list[tuple[Comfy, dict[str, str]]], args) -> Iterator[tuple]:
-    """Each job with its entry and the seconds it took, as they come, from all the machines. What
+def shared(now: list, machines: list[tuple[Comfy, dict[str, str]]], minutes: float, make_one: Callable,
+           at_once: int | None = None) -> Iterator[tuple]:
+    """Each job with its entry, what `make_one` gives, and the seconds it took, as they come, from all the machines. What
     failed goes back to the end of the line: up to TRIES times when ComfyUI could not draw it, and for
     whoever takes it when the connection was lost. A machine that fails three times in a row is left
     out, and it is over when none is left."""
     todo, came, ended = deque((job, 1) for job in now), queue.SimpleQueue(), []
-    over, stopped = time.monotonic() + args.minutes * 60, threading.Event()
+    over, stopped = time.monotonic() + minutes * 60, threading.Event()
 
     def work(comfy: Comfy, files: dict[str, str]) -> None:
         in_a_row = 0
@@ -503,9 +529,9 @@ def shared(now: list[Job], machines: list[tuple[Comfy, dict[str, str]]], args) -
                     continue
                 started, entry = time.monotonic(), None
                 try:
-                    entry = make(comfy, files, job, args.folder)
+                    entry = make_one(comfy, files, job)
                 except Refused as exc:
-                    print(f"{job.tag}: {exc}", file=sys.stderr)
+                    print(f"{getattr(job, 'tag', job)}: {exc}", file=sys.stderr)
                     turn += 1
                 except (OSError, http.client.HTTPException) as exc:   # OSError: urllib's errors included
                     print(f"{comfy.url}: {exc}", file=sys.stderr)
@@ -523,8 +549,9 @@ def shared(now: list[Job], machines: list[tuple[Comfy, dict[str, str]]], args) -
             came.put(exc)
         came.put(None)
 
-    working = AT_ONCE * len(machines)
-    for each in machines * AT_ONCE:
+    at_once = at_once or AT_ONCE
+    working = at_once * len(machines)
+    for each in machines * at_once:
         threading.Thread(target=work, args=each, daemon=True).start()
     try:
         while working:

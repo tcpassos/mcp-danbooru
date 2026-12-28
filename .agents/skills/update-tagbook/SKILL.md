@@ -1,6 +1,6 @@
 ---
 name: update-tagbook
-description: Update the Tagbook of this repository. Use when asked to update the Danbooru tags, change which tags enter or stay out, write the missing picture sentences, generate pictures on this computer or on rented graphics cards, or send them to Hugging Face.
+description: Update the Tagbook of this repository and the pictures of its page of characters. Use when asked to update the Danbooru tags, change which tags enter or stay out, write the missing picture sentences, generate pictures on this computer or on rented graphics cards, or send them to Hugging Face.
 ---
 
 # Update the Tagbook
@@ -98,6 +98,12 @@ About 9 s a picture on an RTX 3070, 2.5 s on an RTX 4090. For some hundred pictu
 3. `uv run tagbook pods start --cards <cards> --hours <hours> --up-to-dollars <what the owner agreed to>`, with the cards and hours of the price. Then `uv run tagbook pods status`, once a minute, until they are ready. Where the network only lets some addresses through, as in a cloud session, the address of each pod, `<id>-8000.proxy.runpod.net`, has to be allowed first, and taken off the list at the end. If one failed, if it lists none, or if they are not ready after 15 minutes: stop them, and tell the owner what it showed.
 4. `uv run tagbook draw --pod`, with `--minutes` and `--up-to` as above. The pictures come to this computer as they are drawn.
 5. `uv run tagbook pods stop`, always, also when something went wrong. Tell the owner what it says is left and the balance.
+
+**The characters** use the same steps, with these differences:
+
+- Before the price, `uv run tagbook characters batch --top <N> --dry-run --cards <cards>` says how many are lacking and how long they take. `--views front face`, or `--views front`, in both, draws only these: the others can be added later, from the originals in `build/characters`. `--people`, in both, passes over robots, creatures and others not known to be a girl or a boy. `--community` in `price` and `start` rents cheaper machines of other people first.
+- The fourth step is `uv run tagbook characters batch --top <N> --pod`. Stopped, the same command goes on. Only the cutting is checked, and not what the pictures show: tell the owner.
+- After `pods stop`, look at some of them (`characters serve`), show the owner what `uv run tagbook characters publish --dry-run` says, and wait for a yes. Then `uv run tagbook characters publish --yes` sends the pictures and the page. The part about publishing below is for the Tagbook.
 
 The pods delete themselves when the hours are over and after 20 minutes with nobody using them, but that is for accidents. The key goes in the variable `RUNPOD_API_KEY`: the owner sets it, and it is never written in the chat or in a file.
 

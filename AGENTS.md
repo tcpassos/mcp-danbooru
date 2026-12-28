@@ -7,4 +7,5 @@ An MCP server for Danbooru tags and characters, and the Tagbook built from the s
 - Run the tests with `uv run pytest -q`.
 - `data/` and most of `tagbook/` are written by scripts: change the script, not the file. By hand: `tagbook/rules.toml` and `tagbook/pictures.toml`. `tagbook/sentences.txt` is changed with `tagbook sentences add`.
 - `page/` is the page of the Tagbook, written by hand. Its texts are in `page/locales/`, one table a language; the tags are always in English. `page/chat.js` is only for the page inside a chat (`open_tagbook`).
+- `characters/` is the page of the characters, written by hand like `page/`; its `data/` is made by `tagbook characters` and is not in git.
 - Code, commits and documentation are in English. Ask before committing.

@@ -5,7 +5,8 @@ folder of its kind is taken as it is. For what Civitai asks a login for, put an 
 CIVITAI_TOKEN.
 
 Only the standard library here: a rented machine runs it too (pods.py), as
-`python -m tagbook_tools.model <ComfyUI folder> <settings>`.
+`python -m tagbook_tools.model <ComfyUI folder> <settings> characters`. The last word also brings what the
+pictures of the characters need.
 """
 from __future__ import annotations
 
@@ -14,6 +15,8 @@ import http.client
 import json
 import os
 import re
+import shutil
+import ssl
 import struct
 import sys
 import time
@@ -26,6 +29,9 @@ from pathlib import Path
 from .errors import Wrong
 
 TRIES = 5
+#: The certificates to trust, or None for the ones of the system. Windows can keep an old one of a good site, which
+#: Python then takes for the right one: on this computer `trust` puts the ones of certifi here.
+TRUST: ssl.SSLContext | None = None
 
 
 class _SameHost(urllib.request.HTTPRedirectHandler):
@@ -46,7 +52,7 @@ def opened(url: str, start: int = 0):
     if key and urllib.parse.urlsplit(url).hostname == "civitai.com":
         request.add_header("Authorization", f"Bearer {key}")
     try:
-        return urllib.request.build_opener(_SameHost).open(request, timeout=60)
+        return urllib.request.build_opener(_SameHost, urllib.request.HTTPSHandler(context=TRUST)).open(request, timeout=60)
     except urllib.error.HTTPError as exc:
         if exc.code >= 500:
             raise
@@ -107,13 +113,33 @@ def used_name(file: dict) -> str:
     return file.get("renumbered", file["name"])
 
 
-def run(comfyui: Path, settings: Path, dry_run: bool = False) -> int:
+def run(comfyui: Path, settings: Path, dry_run: bool = False, characters: bool = False) -> int:
     models = comfyui / "models"
     if not models.is_dir():
         raise Wrong(f"{comfyui} has no folder `models`")
-    for file in tomllib.loads(settings.read_text(encoding="utf-8"))["model"]["files"].values():
-        install(file, models / file["folder"], dry_run)
+    asked = tomllib.loads(settings.read_text(encoding="utf-8"))
+    for part in ("model", "characters") if characters else ("model",):
+        for file in asked[part]["files"].values():
+            install(file, models / file["folder"], dry_run)
+    if characters:
+        install_node(asked["characters"]["node"], comfyui / "custom_nodes", dry_run)
     return 0
+
+
+def install_node(node: dict, folder: Path, dry_run: bool) -> None:
+    """The node, whole or not at all. One of that name that is there stays as it is."""
+    to = folder / node["name"]
+    if to.exists():
+        print("there:", node["name"])
+    elif dry_run:
+        print("missing: the node", node["name"])
+    else:
+        part = folder / f"{node['name']}.part.disabled"   # ComfyUI does not load a folder called so
+        shutil.rmtree(part, ignore_errors=True)
+        for name, sha256 in node["files"].items():
+            fetch(node["url"] + name, sha256, part / name)
+        os.replace(part, to)
+        print("ready: the node", node["name"], flush=True)
 
 
 def install(file: dict, folder: Path, dry_run: bool) -> None:
@@ -139,6 +165,6 @@ def install(file: dict, folder: Path, dry_run: bool) -> None:
 
 if __name__ == "__main__":
     try:
-        sys.exit(run(*map(Path, sys.argv[1:])))
+        sys.exit(run(*map(Path, sys.argv[1:3]), characters="characters" in sys.argv[3:]))
     except (Wrong, OSError) as exc:
         sys.exit(f"error: {exc}")

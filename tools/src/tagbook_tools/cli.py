@@ -45,6 +45,11 @@ def draw(args) -> int:
     return pictures.draw(args)
 
 
+def characters(args) -> int:
+    from . import characters
+    return characters.run(args)
+
+
 def publish(args) -> int:
     from . import publish
     return publish.run(args)
@@ -56,10 +61,11 @@ def pods(args) -> int:
 
 
 def model(args) -> int:
-    from . import model
+    from . import model, pods
     from .paths import SETTINGS
+    pods.trust()
     try:
-        return model.run(args.comfyui, SETTINGS, args.dry_run)
+        return model.run(args.comfyui, SETTINGS, args.dry_run, args.characters)
     except OSError as exc:
         raise Wrong(str(exc)) from exc
 
@@ -141,6 +147,44 @@ def parser() -> argparse.ArgumentParser:
                      help="stop before drawing when there are more than this (%(default)s): it is hours of the "
                           "graphics card, so its owner decides")
 
+    one = command(characters, "the page of the characters: its data and its pictures")
+    what = one.add_subparsers(dest="what", required=True, metavar="what")
+    what.add_parser("data", help="write the list of the characters and the filters, from the files here: seconds")
+    drawing = what.add_parser("draw", help="draw characters with ComfyUI: those named, or the most used with no picture")
+    drawing.add_argument("names", nargs="*", metavar="NAME", help="drawn again when it has a picture")
+    drawing.add_argument("--top", type=int, metavar="N",
+                         help="instead of names: of the N with the most posts, those with no picture; run it again to go on")
+    drawing.add_argument("--dry-run", action="store_true", help="only say which; it needs no ComfyUI")
+    viewing = what.add_parser("views", help="draw the face and the back, for the sheets, of the characters with a picture")
+    viewing.add_argument("names", nargs="*", metavar="NAME", help="these again; when none is given, all that lack one")
+    viewing.add_argument("--only", choices=["face", "back"], help="only this one")
+    viewing.add_argument("--seed", type=int, default=0, metavar="N", help="another number gives another picture")
+    viewing.add_argument("--remove", action="store_true", help="take them off the page, when none came out right")
+    viewing.add_argument("--dry-run", action="store_true", help="only say how many")
+    many = what.add_parser("batch", help="draw the front, the face and the back of the most used with no picture, on several "
+                                         "machines; only the cutting is checked; run it again to go on")
+    many.add_argument("--top", type=int, required=True, metavar="N", help="of the N with the most posts")
+    many.add_argument("--views", nargs="+", choices=("front", "face", "back"), default=["front", "face", "back"],
+                      help="only these; run it again with others to add them (all three)")
+    many.add_argument("--people", action="store_true",
+                      help="only those the data knows to be a girl or a boy: robots and creatures often come out wrong")
+    many.add_argument("--pod", action="store_true", help="use the pods of `tagbook pods`")
+    many.add_argument("--url", action="append", help="ComfyUI's address; more than one with more of these")
+    many.add_argument("--minutes", type=float, default=600, metavar="M", help="stop after this long (%(default)s)")
+    many.add_argument("--dry-run", action="store_true", help="only say how many and how long, on --cards")
+    many.add_argument("--cards", type=int, default=1, metavar="N", help="for --dry-run (%(default)s)")
+    cutting = what.add_parser("cut", help="cut the drawn pictures off their ground again")
+    cutting.add_argument("names", nargs="*", metavar="NAME", help="only these; when none is given, all")
+    for some in (drawing, viewing, cutting):
+        some.add_argument("--url", default="http://127.0.0.1:8188", help="ComfyUI's address (%(default)s)")
+    sending = what.add_parser("publish", help="show what changes on Hugging Face, ask, and send the data and the page")
+    sending.add_argument("--dry-run", action="store_true", help="only show what changes")
+    sending.add_argument("--yes", action="store_true", help="do not ask: the owner saw what changes and agreed")
+    sending.add_argument("--take-away", action="store_true", help="send even when pictures there are not here, and leave with it")
+    serving = what.add_parser("serve", help="open the page on this computer")
+    serving.add_argument("--port", type=int, default=8790, help="(%(default)s)")
+    serving.add_argument("--no-browser", action="store_true", help="only say the address")
+
     one = command(publish, "show what changes on Hugging Face, ask, and send the pictures and the page",
                   "only show what changes")
     one.add_argument("what", nargs="?", choices=["pictures", "page"], help="only this half; both when none is given")
@@ -157,6 +201,8 @@ def parser() -> argparse.ArgumentParser:
         some = what.add_parser(name, help=text)
         some.add_argument("--cards", type=int, choices=range(1, 9), default=1)
         some.add_argument("--hours", type=float, default=1, help="after this long they delete themselves")
+        some.add_argument("--community", action="store_true",
+                          help="first the cheaper machines of other people, which can stop at any time; the usual ones when there are no more")
         if name == "start":
             some.add_argument("--up-to-dollars", type=float, required=True, help="what the owner agreed to spend")
     what.add_parser("status", help="which are there, and which are ready")
@@ -164,6 +210,7 @@ def parser() -> argparse.ArgumentParser:
 
     one = command(model, "put the model of the pictures in a ComfyUI", "only say what is missing, and its size")
     one.add_argument("comfyui", type=Path, help="the folder of ComfyUI, which has `models` in it")
+    one.add_argument("--characters", action="store_true", help="also what the pictures of the characters need")
     return whole
 
 
@@ -175,8 +222,15 @@ def main(argv: list[str] | None = None) -> int:
         args = asked.parse_args(argv)
         if args.command == "draw" and args.again and not args.only:
             asked.error("--again needs --only")
-        if args.command == "draw" and args.pod and args.url:
+        if (args.command == "draw" or args.command == "characters" and args.what == "batch") and args.pod and args.url:
             asked.error("--pod or --url, not both")
+        if args.command == "characters" and args.what == "batch" and args.top < 1:
+            asked.error("--top is 1 or more")
+        if args.command == "characters" and args.what == "draw":
+            if bool(args.names) == (args.top is not None):
+                asked.error("names, or --top")
+            if args.top is not None and args.top < 1:
+                asked.error("--top is 1 or more")
         if args.command == "show" and bool(args.names) == bool(args.where):
             asked.error("a name, or --where")
         if args.command == "show" or args.command == "sentences" and args.what == "remove":
