@@ -17,9 +17,11 @@ and gives the sentences and the pictures of renamed tags the name of today.
 
 No list says which tag is in which group. A group holds the tags its page lists, the kinds of
 those tags, the tags whose own page points to the group and, last, the tags in no group whose
-kinds it lists. The other general tags with enough posts go to "No group", in a section named
-after the group whose tags mean the closest. What is kept by hand is tagbook/rules.toml
-(which tags enter the page) and the words `Safety` keeps apart in the suggestions.
+kinds it lists, unless those kinds sit in two groups at once. The other general tags with enough
+posts go to "No group": a `[[place]]` rule of rules.toml, the kinds of a parent in no group, or
+the group whose tags mean the closest, never a group the wiki marks explicit. What is kept by
+hand is tagbook/rules.toml (which tags enter the page, and where a tag in no group is shown) and
+the words `Safety` keeps apart in the suggestions.
 
 What is called `own` has a name of ours and not of the wiki, which the page says in its language.
 
@@ -187,8 +189,8 @@ def tags_in(nodes: list[Node]) -> list[str]:
 class Group:
     """A group of the wiki, grown with the tags its page does not list."""
 
-    def __init__(self, name: str, area: str, entries: list) -> None:
-        self.name, self.area = name, area
+    def __init__(self, name: str, area: str, entries: list, explicit: bool = False) -> None:
+        self.name, self.area, self.explicit = name, area, explicit
         self.top = outline(entries)
         self.rest: list[Node] = []           # tags that point to the group, near none of its sections
         self.nodes: dict[str, Node] = {}     # where each tag is first
@@ -240,7 +242,8 @@ class Tree:
             for each in ups:
                 self.below[each].add(tag)
 
-        self.groups = {g["name"]: Group(g["name"], g["area"], g["under"]) for g in index.groups}
+        self.groups = {g["name"]: Group(g["name"], g["area"], g["under"], bool(g.get("explicit")))
+                       for g in index.groups}
         for name, group in self.groups.items():
             group.grow(self.above, sources["pages"].get(name, {}), self.posts)
         self._file_parents()
@@ -263,13 +266,20 @@ class Tree:
                    key=lambda n: (len(self.groups[n].listed), n))
 
     def _file_parents(self) -> None:
-        """A tag in no group goes to the group and section that list most of its kinds."""
+        """A tag in no group goes to the group and section that list most of its kinds.
+        When two groups list as many, the kinds disagree and the tag stays in no group."""
         filed = {tag for group in self.groups.values() for tag in group.nodes}
         for tag in sorted((tag for tag in self.below if tag not in filed), key=lambda t: (len(self.below[t]), t)):
             kinds = sorted(self.below[tag])
-            best = max(self.groups.values(), key=lambda g: (sum(k in g.listed for k in kinds), -len(g.nodes)))
-            if hits := [kind for kind in kinds if kind in best.listed]:
-                best.add(tag, best.section_of(hits), top=not any(node.is_title for node in best.top))
+            votes = Counter(group.name for group in self.groups.values() for kind in kinds if kind in group.listed)
+            if not votes:
+                continue
+            (best, n), *rest = votes.most_common()
+            if rest and rest[0][1] == n:
+                continue
+            group = self.groups[best]
+            hits = [kind for kind in kinds if kind in group.listed]
+            group.add(tag, group.section_of(hits), top=not any(node.is_title for node in group.top))
 
     def related(self, a: str, b: str) -> bool:
         """Whether one is a kind of the other: the pair says nothing."""
@@ -383,8 +393,9 @@ def rules() -> dict:
         read = tomllib.loads(RULES.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as exc:
         raise Wrong(f"{RULES.name}: {exc}") from exc
-    check(read.keys() == {"rule", "hidden", "words", "groups"},
-          "it needs [[rule]], [hidden], [words] and [groups], and nothing else")
+    check(set(read) <= {"rule", "hidden", "words", "groups", "place"}
+          and {"rule", "hidden", "words", "groups"} <= set(read),
+          "it needs [[rule]], [hidden], [words] and [groups], and nothing else besides [[place]]")
     names = {tag["name"] for tag in vocab.default().groups}
     areas = {group["area"] for group in vocab.default().groups}
     for name, found in read["words"].items():
@@ -414,6 +425,18 @@ def rules() -> dict:
             takes = ASKED[what]
             right = value in list(read[takes]) if isinstance(takes, str) else type(value) is takes
             check(right, f"the rule {rule['name']!r}: {what} cannot be {value!r}")
+    seen = set()
+    for rule in read.get("place", []):
+        asked = {what: value for what, value in rule.items() if what not in {"name", "section"}}
+        check(rule.keys() >= {"name", "section"} and asked and set(asked) <= {"called", "first_word", "last_word"},
+              f"a place rule needs a name, a section and called, a first word or a last word: {rule}")
+        check(rule["name"] not in seen, f"two place rules with the name {rule['name']!r}")
+        seen.add(rule["name"])
+        check(rule["section"] in names, f"no group {rule['section']!r}, in the place {rule['name']!r}")
+        for what, value in asked.items():
+            takes = "words" if what == "called" else ASKED[what]
+            right = value in list(read[takes]) if isinstance(takes, str) else type(value) is takes
+            check(right, f"the place {rule['name']!r}: {what} cannot be {value!r}")
     return read
 
 
@@ -454,6 +477,50 @@ def names_of(tree: Tree) -> dict[str, list[str]]:
         if tag in names:
             names[tag].append(plain(alias))
     return names
+
+
+def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
+           names: dict[str, list[str]]) -> dict[str, str | None]:
+    """The section of "No group" for each loose tag: a place rule, then the kinds of a parent
+    in no group, then the group whose tags mean the closest. Never a hidden or explicit group."""
+    read = rules()
+    compiled = {}
+    for name, found in read["words"].items():
+        if isinstance(found, dict):
+            first = {tag.split()[0] for tag in tree.groups[found["first_words_of"]].listed}
+            found = [re.escape(word) for word in sorted(first) if re.fullmatch(found["like"], word)]
+        compiled[name] = words(*found)
+    called = {name: re.compile("|".join(found if isinstance(found, list) else [found["like"]]), re.I)
+              for name, found in read["words"].items()}
+    hidden = groups_in(read["hidden"], tree.groups)
+    blocked = hidden | {name for name, group in tree.groups.items() if group.explicit or group.area == "sex"}
+
+    def meets(tag: str, rule: dict) -> bool:
+        if "called" in rule and not any(called[rule["called"]].search(n) for n in names[tag]):
+            return False
+        if "first_word" in rule and not compiled[rule["first_word"]].fullmatch(tag.split()[0]):
+            return False
+        if "last_word" in rule and not compiled[rule["last_word"]].fullmatch(tag.split()[-1]):
+            return False
+        return True
+
+    near: dict[str, str | None] = {}
+    ruled = set()
+    for tag in tree.loose:
+        rule = next((rule for rule in read.get("place", []) if meets(tag, rule)), None)
+        if rule and rule["section"] not in blocked:
+            near[tag] = rule["section"]
+            ruled.add(tag)
+        else:
+            votes = [vote for vote in close.get(tag, ()) if vote[0] not in blocked]
+            near[tag] = votes[0][0] if votes and votes[0][1] >= CLOSE else None
+    for tag in sorted(tree.loose, key=lambda tag: (len(tree.above.get(tag, ())), tag)):
+        if tag in ruled:
+            continue
+        parents = [parent for parent in tree.above.get(tag, ()) if parent in near]
+        if parents:
+            near[tag] = near[sorted(parents)[0]]
+    return near
 
 
 class Rules:
@@ -539,7 +606,7 @@ class Safety:
     SCHOOL_GROUPS = {"uniforms"}
 
     def __init__(self, tree: Tree, meanings: dict[str, str], close: dict[str, list[tuple[str, float]]]) -> None:
-        about_sex = {name for name, group in tree.groups.items() if group.area == "sex"}
+        about_sex = {name for name, group in tree.groups.items() if group.area == "sex" or group.explicit}
         said, names = meanings_of(tree, meanings), names_of(tree)
 
         def called(tag: str, what: re.Pattern) -> bool:
@@ -548,12 +615,10 @@ class Safety:
         self.sexual = filed_as_sexual(tree)
         young = words(*rules()["words"]["young"])
         #: The group a loose tag is shown under, never one about sex: closeness is a guess.
-        self.near: dict[str, str | None] = {}
+        self.near = placed(tree, close, names)
         for tag, votes in close.items():
             if votes and votes[0][0] in about_sex and not called(tag, young) and not self.INFANT_MEANING.search(said[tag]):
                 self.sexual.add(tag)
-            votes = [vote for vote in votes if vote[0] not in about_sex]
-            self.near[tag] = votes[0][0] if votes and votes[0][1] >= CLOSE else None
         self.young = {tag for tag in tree.all if called(tag, young) or self.YOUNG_MEANING.search(said[tag])
                       or any("school" in name for name in names[tag]) or tree.home.get(tag) in self.SCHOOL_GROUPS}
         self.child = {tag for tag in tree.all if called(tag, self.CHILD)}

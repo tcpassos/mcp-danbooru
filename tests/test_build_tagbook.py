@@ -64,6 +64,13 @@ def test_a_tag_in_no_group_goes_where_its_kinds_are(tree):
     assert "pillow hug" not in tree.groups["posture"].listed
 
 
+def test_a_parent_whose_kinds_disagree_stays_in_no_group(tree):
+    # "fiery horns", "horn ornament" and "horned helmet" sit in three groups: "horns" is not a fire tag.
+    assert "horns" in tree.loose and "demon horns" in tree.loose
+    assert "stuffed toy" in tree.loose
+    assert "ponytail" not in tree.loose
+
+
 def test_every_drawn_tag_is_shown(page):
     assert not {tag for name in page.pictures for tag in name.split(", ")} - set(page.ids)   # when a rule changed: `tagbook draw`
     assert set(page.ids) == set(page.tree.all) - page.out
@@ -107,6 +114,23 @@ def test_a_rule_and_its_list_can_be_added_in_the_file(tree, close, monkeypatch, 
     monkeypatch.setattr(tagbook, "RULES", tmp_path / "rules.toml")
     monkeypatch.setattr(tagbook, "rules", tagbook.cache(tagbook.rules.__wrapped__))
     assert "sword" in tagbook.Rules(tree, {}, close).included
+
+
+def test_a_place_rule_and_a_kind_choose_the_section_of_no_group(page, safety):
+    section_of = {tag: section["name"] for section in page.groups[-1]["sections"]
+                  for tag, _ in section["tags"]}
+    assert section_of["black footwear"] == "Attire"
+    assert section_of["holding hat"] == "Holding tags"
+    assert section_of["holding breath"] == "Face tags"
+    assert section_of["hatsune miku (cosplay)"] == "Artistic license"
+    assert section_of["horns"] == section_of["demon horns"] == "Accessories"
+    assert section_of["mole under eye"] == "Eyes tags"
+    assert section_of["blue halo"] == section_of["halo"]
+    assert section_of["fox girl"] == "Legendary creatures"
+    assert section_of["black nails"] == section_of["blue nails"] == "Makeup"
+    assert not {"Nudity", "Pussy", "Breasts tags", "Sexual attire", "Sex objects", "Ass"} & {
+        section["name"] for section in page.groups[-1]["sections"]}
+    assert safety.near["black footwear"] == "attire"
 
 
 def test_a_hidden_group_is_not_listed_and_its_tags_stay_in_the_others(page):
@@ -258,7 +282,7 @@ def test_a_dry_run_tells_what_a_rule_changed_and_writes_nothing(monkeypatch, cap
     monkeypatch.setattr(tagbook, "committed", lambda: json.loads(tagbook.TAGS.read_text(encoding="utf-8")))
     assert main(["build", "--dry-run"]) == 0
     said = capsys.readouterr().out
-    assert said.count("): none") == 3   # as it is, the rules give what is kept
+    assert said.count("): none") == 4   # as it is, the rules give what is kept
 
     changed = tmp_path / "rules.toml"
     changed.write_text(tagbook.RULES.read_text(encoding="utf-8").replace(

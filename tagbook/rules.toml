@@ -1,8 +1,12 @@
-# Which tags enter the Tagbook page.
+# Which tags enter the Tagbook page, and where a tag in no group of the wiki is shown.
 #
 # A tag goes down the rules in order, and the first rule it meets decides: `include` or `exclude`.
 # A tag that meets none is left out. Characters and series in no group of the Danbooru wiki never
 # get here.
+#
+# A tag the wiki files nowhere is shown in "No group". A `[[place]]` rule, the first it meets,
+# puts it in the section of that wiki group. A kind of a tag in no group follows its parent.
+# The others take the group whose tags mean the closest, or "Others".
 #
 # What a rule can ask. When it asks for several things, all of them have to be true:
 #
@@ -68,8 +72,38 @@ groups = ["phrases"]     # what is written in it
 [words]
 actions = { first_words_of = "verbs and gerunds", like = '\w+ing' }   # taken from the tags of that group
 places = ["against", "behind", "in", "on", "under"]
-missed = ["^sweatdrop$", "^nervous sweating$"]   # these names alone, not the ones that contain them
+missed = ["^sweatdrop$", "^nervous sweating$",
+    # Drawn tags whose kinds sat in two groups, so they left the group that had let them in.
+    "ars almadel salomonis", "^bell jar$", "^bookshelf$", "^boomerang$", "^box$",
+    "^cross of prontera$", "^food-themed bag$", "^grocery bag$", "^insulated delivery bag$",
+    "^mikan box$", "nautilus \\(animal", "^packet$", "^post and rail fence$", "^red sky$",
+    "^reflective floor$", "^sky$", "^stuffed fish$", "^tent$"]
 persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
+holding = ["holding"]
+breath = ["^holding breath$"]
+uniforms = ["uniform", "serafuku"]
+hats = ["hat", "hats"]
+ears = ["ears"]
+earrings = ["earrings"]
+eyes = ["eye", "eyes"]
+horns = ["horns"]
+armor = ["armor"]
+gloves = ["gloves"]
+hoods = ["hood"]
+tails = ["tail"]
+skirts = ["skirt"]
+dresses = ["dress"]
+jackets = ["jacket"]
+swimsuits = ["swimsuit"]
+collars = ["collar"]
+belts = ["belt"]
+footwear = ["footwear"]
+teeth = ["teeth"]
+sweat_words = ["^sweat$", "^nervous sweating$", "^very sweaty$"]
+nails = ["nails"]
+girls = ["girl"]
+magical = ["^magical girl$", "^mechanical magical girl$"]
+cosplay = ['\(cosplay\)$']
 # Also never suggested beside something sexual.
 young = [
     "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten",
@@ -85,3 +119,132 @@ groups = [
     "gender nonconformity", "groups", "holding tags", "image composition", "jobs", "legendary creatures",
     "sex objects", "sports", "transgender", "uniforms", "verbs and gerunds", "visual aesthetic",
 ]
+
+
+# Where a tag in no group is shown. The first rule it meets decides. `section` is a group of the wiki.
+# A kind of that tag then follows it. Exceptions come first.
+
+[[place]]
+name = "holding one's breath"
+called = "breath"
+section = "face tags"
+
+[[place]]
+name = "holding something"
+first_word = "holding"
+section = "holding tags"
+
+[[place]]
+name = "a uniform"
+last_word = "uniforms"
+section = "uniforms"
+
+[[place]]
+name = "sweat"
+called = "sweat_words"
+section = "face tags"
+
+[[place]]
+name = "a hat"
+last_word = "hats"
+section = "headwear"
+
+[[place]]
+name = "ears"
+last_word = "ears"
+section = "ears tags"
+
+[[place]]
+name = "earrings"
+last_word = "earrings"
+section = "ears tags"
+
+[[place]]
+name = "eyes"
+last_word = "eyes"
+section = "eyes tags"
+
+[[place]]
+name = "horns"
+last_word = "horns"
+section = "accessories"
+
+[[place]]
+name = "armor"
+last_word = "armor"
+section = "armor"
+
+[[place]]
+name = "gloves"
+last_word = "gloves"
+section = "handwear"
+
+[[place]]
+name = "a hood"
+last_word = "hoods"
+section = "attire"
+
+[[place]]
+name = "a tail"
+last_word = "tails"
+section = "body parts"
+
+[[place]]
+name = "a skirt"
+last_word = "skirts"
+section = "attire"
+
+[[place]]
+name = "a dress"
+last_word = "dresses"
+section = "attire"
+
+[[place]]
+name = "a jacket"
+last_word = "jackets"
+section = "attire"
+
+[[place]]
+name = "a swimsuit"
+last_word = "swimsuits"
+section = "swimsuit"
+
+[[place]]
+name = "a collar"
+last_word = "collars"
+section = "neck and neckwear"
+
+[[place]]
+name = "a belt"
+last_word = "belts"
+section = "accessories"
+
+[[place]]
+name = "footwear"
+last_word = "footwear"
+section = "attire"
+
+[[place]]
+name = "teeth"
+last_word = "teeth"
+section = "face tags"
+
+[[place]]
+name = "nails"
+last_word = "nails"
+section = "makeup"
+
+[[place]]
+name = "a magical girl"
+called = "magical"
+section = "artistic license"
+
+[[place]]
+name = "a kind of girl"
+last_word = "girls"
+section = "legendary creatures"
+
+[[place]]
+name = "cosplay"
+called = "cosplay"
+section = "artistic license"
