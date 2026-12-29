@@ -1,6 +1,6 @@
 # Languages of the page
 
-Every text of the page is in the tables of this folder. The page takes the first language of the browser that has a table: the exact tag first (`pt-BR`), then the same language (`pt` takes `pt-BR`), then `en`. The tags, the groups and their meanings are Danbooru's, and stay in English.
+Every text of the page is in the tables of this folder. The page takes the first language of the browser that has a table: the exact tag first (`pt-BR`), then the same language (`pt` takes `pt-BR`), then `en`. The tags, the groups and their meanings are Danbooru's, and stay in English. So do the names the page adds beside them: No group, Others, Near this group.
 
 To add a language:
 

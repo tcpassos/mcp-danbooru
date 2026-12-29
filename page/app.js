@@ -78,8 +78,8 @@ for (const [whose, tags] of Object.entries(LOOKS)) for (const a of Object.values
 /* ---- the wiki's outline, with the tags of the chat in front, or the ones of the address: ?tags=smirk,pout&for=an+idea ---- */
 // A name is a number of NAMES; what a tag means and goes with comes later, 250 tags at a time.
 const TAGS = Object.fromEntries(NAMES.map((tag, id) => [tag, {tag, id, posts: POSTS[id], mood: MOODS[id]}]));
-// The names that are not of the wiki are the page's own, in its language.
-for (const g of TREE) { g.slug = g.own ?? g.group; if (g.own) g.group = T(`group.${g.own}`); for (const s of g.sections) if (s.own) s.name = T(`group.${s.own}`); }
+// The names of the groups and their sections stay in English, the ones of the wiki and the ones of the page.
+for (const g of TREE) g.slug = g.own ?? g.group;
 for (const g of TREE) for (const s of g.sections) s.tags = s.tags.map(x => x.length ? [NAMES[x[0]], x[1]] : [NAMES[x], 0]);
 // A tag the wiki files nowhere is shown in the group it was placed near, in a section of its own.
 {
@@ -87,7 +87,7 @@ for (const g of TREE) for (const s of g.sections) s.tags = s.tags.map(x => x.len
   for (const s of loose?.sections ?? []) {
     const group = !s.own && TREE.find(g => g.group === s.name);
     if (!group) { kept.push(s); continue; }
-    group.sections.push({name: T('group.near'), own: 'near', level: 0, size: s.size, tags: s.tags});
+    group.sections.push({name: 'Near this group', own: 'near', level: 0, size: s.size, tags: s.tags});
     group.size += s.tags.length;
     for (const [tag] of s.tags) HOMES[TAGS[tag].id] = TREE.indexOf(group);
   }
@@ -100,7 +100,7 @@ const GROUPS = [...wanted.length ? [{group: T('group.suggestions'), slug: 'sugge
 // Where the page opens when its address says nothing.
 const HOME = wanted.length ? GROUPS[0] : TREE.find(g => g.group === 'Face tags') ?? TREE[0];
 TREE.forEach((g, i) => { const up = []; for (const s of g.sections) { up.length = s.level; s.up = [...up]; up.push(s); s.of = g; for (const [t] of s.tags) if (HOMES[TAGS[t].id] === i) TAGS[t].where ??= s; } });
-const tongue = x => x.own ? LANG : 'en';
+const tongue = x => x.own === true ? LANG : 'en';
 
 /* ---- pictures, cut out of their ground: big or small, fetched as they come near ---- */
 const chunk = tag => `tagbook/t/${Math.floor(TAGS[tag].id / 250)}.json`;

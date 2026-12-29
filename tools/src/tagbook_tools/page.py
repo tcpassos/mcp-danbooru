@@ -23,7 +23,7 @@ the group whose tags mean the closest, never a group the wiki marks explicit. Wh
 hand is tagbook/rules.toml (which tags enter the page, and where a tag in no group is shown) and
 the words `Safety` keeps apart in the suggestions.
 
-What is called `own` has a name of ours and not of the wiki, which the page says in its language.
+What is called `own` has a name of ours and not of the wiki. Those names stay in English, like the groups.
 
 It writes, in build/tagbook, index.json (names, posts, groups and sections), search.json (other
 names), about.json (meanings) and t/<n>.json (what the tags mean and go with, some at a time). It also
