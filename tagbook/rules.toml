@@ -32,6 +32,35 @@ exclude = { grouped = false, posts_below = 50 }
 name = "sexual and about the young"
 exclude = { sexual = true, name = "young" }
 
+# A uniform or a dress stays, even when its meaning names the group that wears it.
+[[rule]]
+name = "clothes of a group"
+include = { name = "clothes", meaning = "cast" }
+
+[[rule]]
+name = "a cast of characters"  # hololive fantasy, not a pose or a look
+exclude = { grouped = false, meaning = "cast" }
+
+[[rule]]
+name = "a live tour"           # the event, not the costume of it
+exclude = { meaning = "tour" }
+
+[[rule]]
+name = "a game title"
+exclude = { in = "titles" }
+
+[[rule]]
+name = "a pun on a name"
+exclude = { name = "puns" }
+
+[[rule]]
+name = "not a picture"         # a meme bucket, a topic, a real-life incident
+exclude = { meaning = "not_picture" }
+
+[[rule]]
+name = "an artist challenge"   # the prompt, not what the picture shows
+exclude = { meaning = "challenge" }
+
 [[rule]]
 name = "about people"          # smile
 include = { in = "people" }
@@ -79,6 +108,28 @@ missed = ["^sweatdrop$", "^nervous sweating$",
     "^mikan box$", "nautilus \\(animal", "^packet$", "^post and rail fence$", "^red sky$",
     "^reflective floor$", "^sky$", "^stuffed fish$", "^tent$"]
 persons = ["boy", "boys", "girl", "girls", "man", "men", "woman", "women"]
+clothes = ["uniform", "costume", "outfit", "dress", "swimsuit"]
+cast = [
+    "use this tag when all", "use only when all", "members are present",
+    "idol unit", "idol trio", "a unit from", "a unit in", "units formed within",
+    "squad from", "squad in",
+    "generation of hololive", "generation of holostars", "generation of love live",
+    "vtuber unit", "vtuber group", "batch of vtubers",
+    "virtual youtuber unit", "virtual youtuber group", "virtual youtuber trio",
+    "group of characters consisting", "character group", "group consisting of",
+    "group including all the members", "group featuring",
+    "ninja team", "school clubs", "one of the clubs", "only current club",
+    "student council of", "nijisanji en", "girl group",
+    "idol group formed", "member idol group", "idol group from", "idol group of",
+    "school idol group", "idol group in",
+]
+tour = ["live tour"]
+puns = ["^name connection$", "^kanji connection$", "^object namesake$", "^number pun$", "^portmanteau$"]
+challenge = [
+    "hashtag where artists", "drawing challenge held every october",
+    "art challenge that involves", "invite their followers to redraw",
+]
+not_picture = ["japanese for meme", "programming language", "real life incident", "video game genre"]
 holding = ["holding"]
 breath = ["^holding breath$"]
 uniforms = ["uniform", "serafuku"]
@@ -128,6 +179,10 @@ young = [
 
 
 # Lists of groups of the Danbooru wiki: whole areas, and groups of the other areas.
+[groups.titles]
+areas = []
+groups = ["fighting games", "history"]
+
 [groups.people]
 areas = ["body", "attire and body accessories", "sex"]
 groups = [
