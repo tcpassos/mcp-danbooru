@@ -4,9 +4,9 @@
 # A tag that meets none is left out. Characters and series in no group of the Danbooru wiki never
 # get here.
 #
-# A tag the wiki files nowhere is shown in "No group". A `[[place]]` rule, the first it meets,
-# puts it in the section of that wiki group. A kind of a tag in no group follows its parent.
-# The others take the group whose tags mean the closest, or "Others".
+# A tag the wiki files nowhere is placed near a wiki group. A `[[place]]` rule, the first it meets,
+# chooses that group. A kind of a tag in no group follows its parent. The others take the group
+# whose tags mean the closest, or stay with no group. The page shows a placed tag in that group.
 #
 # What a rule can ask. When it asks for several things, all of them have to be true:
 #

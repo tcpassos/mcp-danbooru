@@ -81,6 +81,18 @@ const TAGS = Object.fromEntries(NAMES.map((tag, id) => [tag, {tag, id, posts: PO
 // The names that are not of the wiki are the page's own, in its language.
 for (const g of TREE) { g.slug = g.own ?? g.group; if (g.own) g.group = T(`group.${g.own}`); for (const s of g.sections) if (s.own) s.name = T(`group.${s.own}`); }
 for (const g of TREE) for (const s of g.sections) s.tags = s.tags.map(x => x.length ? [NAMES[x[0]], x[1]] : [NAMES[x], 0]);
+// A tag the wiki files nowhere is shown in the group it was placed near, in a section of its own.
+{
+  const loose = TREE.find(g => g.own === "no_group"), kept = [];
+  for (const s of loose?.sections ?? []) {
+    const group = !s.own && TREE.find(g => g.group === s.name);
+    if (!group) { kept.push(s); continue; }
+    group.sections.push({name: T('group.near'), own: 'near', level: 0, size: s.size, tags: s.tags});
+    group.size += s.tags.length;
+    for (const [tag] of s.tags) HOMES[TAGS[tag].id] = TREE.indexOf(group);
+  }
+  if (loose) { loose.sections = kept; loose.size = kept.reduce((n, s) => n + s.tags.length, 0); }
+}
 // Danbooru renames tags: an address made before still opens them.
 const TODAY = Object.fromEntries(Object.entries(FORMER).flatMap(([id, names]) => names.map(([name]) => [name, NAMES[id]])));
 wanted = [...new Set(wanted.map(t => t.trim().toLowerCase().replace(/_/g, ' ')).map(t => TODAY[t] ?? t))].filter(t => Object.hasOwn(TAGS, t));
@@ -95,7 +107,15 @@ const chunk = tag => `tagbook/t/${Math.floor(TAGS[tag].id / 250)}.json`;
 const MORE = {}, learn = tag => load(chunk(tag)).then(part => Object.assign(MORE, part));
 function learnt(tag) {
   const t = TAGS[tag], m = MORE[t.id]; if (t.goes) return true; if (!m) return false;
-  t.about = m[0]; t.goes = Object.fromEntries(m[1].map(([g, ...tags]) => [TREE[g].group, tags.map(i => NAMES[i])])); return true;
+  t.about = m[0];
+  // Related tags follow the group the page shows them in, which can differ from the one of the build.
+  const goes = new Map();
+  for (const [, ...ids] of m[1]) for (const i of ids) {
+    const name = TREE[HOMES[i]]?.group; if (!name) continue;
+    if (!goes.has(name)) goes.set(name, []);
+    goes.get(name).push(NAMES[i]);
+  }
+  t.goes = Object.fromEntries(goes); return true;
 }
 // Goes on once what these tags mean is here, or without it when it takes long: it comes in later. Only the last thing asked for counts.
 let asking = 0;
