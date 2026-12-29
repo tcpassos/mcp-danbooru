@@ -261,9 +261,13 @@ class Tree:
         self.all = sorted({*self.member, *self.loose})
 
     def smallest(self, tag: str, names: list[str]) -> str:
-        """Of these groups the smallest that lists the tag, the most precise."""
-        return min([n for n in names if tag in self.groups[n].listed] or names,
-                   key=lambda n: (len(self.groups[n].listed), n))
+        """Of these groups the smallest that lists the tag, the most precise.
+        Character count lists breasts and penis to say how to count them: a group of the body wins."""
+        found = [n for n in names if tag in self.groups[n].listed] or list(names)
+        body = [n for n in found if self.groups[n].area == "body"]
+        if "character count" in found and body:
+            found = body
+        return min(found, key=lambda n: (len(self.groups[n].listed), n))
 
     def _file_parents(self) -> None:
         """A tag in no group goes to the group and section that list most of its kinds.
@@ -513,6 +517,9 @@ def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
             ruled.add(tag)
         else:
             votes = [vote for vote in close.get(tag, ()) if vote[0] not in blocked]
+            # Holding tags is for holding something. A bag or a book is not that.
+            if votes and votes[0][0] == "holding tags" and tag.split()[0] != "holding":
+                votes = votes[1:]
             near[tag] = votes[0][0] if votes and votes[0][1] >= CLOSE else None
     for tag in sorted(tree.loose, key=lambda tag: (len(tree.above.get(tag, ())), tag)):
         if tag in ruled:

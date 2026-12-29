@@ -133,7 +133,7 @@ A tag goes down the list and the first rule it meets includes or excludes it; on
 
 After changing the file, `tagbook build --dry-run` says in seconds which tags enter and leave, and by which rule. Three kinds of tags never get this far: characters and series in no group (`Tree` in `page.py`), and artist and meta tags, which the index does not hold (`CATEGORIES` in `index.py`). None of this touches the search tools, which see every tag.
 
-A tag the wiki files nowhere is shown in "No group". `[[place]]` in the same file, the first rule it meets, puts it in the section of a wiki group: a uniform, a hat, holding something. A kind of that tag follows it. The others take the group whose tags mean the closest, never a group the wiki marks explicit, or "Others".
+A tag the wiki files nowhere is shown in "No group". `[[place]]` in the same file, the first rule it meets, puts it in the section of a wiki group: a uniform, a hat, holding something. A kind of that tag follows it. The others take the group whose tags mean the closest, never a group the wiki marks explicit, or "Others". A guess of Holding tags counts only when the name starts with holding. Of the groups a tag is in, the page shows it under the smallest, except Character count when it is also in a group of the body: that group lists breasts and penis to say how to count them.
 
 ### Tagbook pictures
 

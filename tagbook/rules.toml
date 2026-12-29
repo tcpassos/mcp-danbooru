@@ -104,6 +104,22 @@ nails = ["nails"]
 girls = ["girl"]
 magical = ["^magical girl$", "^mechanical magical girl$"]
 cosplay = ['\(cosplay\)$']
+body_hood = ["^clitoral hood$"]
+object_hood = ["^kitchen hood$", "^open car hood$"]
+not_creature = ["^product girl$", "^robot girl$"]
+sky = ["sky"]
+halo = ["halo"]
+shoes = ["shoes", "boots"]
+legwear_words = ["socks", "thighhighs", "pantyhose"]
+glasses = ["glasses"]
+print_words = ["print"]
+tattoo = ["tattoo"]
+helmet = ["helmet"]
+wings = ["wings"]
+mask = ["mask"]
+coat = ["coat"]
+gap = ["^thigh gap$"]
+sports_bra = ["sports bra"]
 # Also never suggested beside something sexual.
 young = [
     "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten",
@@ -180,6 +196,16 @@ last_word = "gloves"
 section = "handwear"
 
 [[place]]
+name = "a hood of the body"
+called = "body_hood"
+section = "body parts"
+
+[[place]]
+name = "a hood of a thing"
+called = "object_hood"
+section = "technology"
+
+[[place]]
 name = "a hood"
 last_word = "hoods"
 section = "attire"
@@ -240,6 +266,11 @@ called = "magical"
 section = "artistic license"
 
 [[place]]
+name = "a girl that is not a creature"
+called = "not_creature"
+section = "artistic license"
+
+[[place]]
 name = "a kind of girl"
 last_word = "girls"
 section = "legendary creatures"
@@ -248,3 +279,68 @@ section = "legendary creatures"
 name = "cosplay"
 called = "cosplay"
 section = "artistic license"
+
+[[place]]
+name = "the sky"
+last_word = "sky"
+section = "backgrounds"
+
+[[place]]
+name = "a halo"
+last_word = "halo"
+section = "accessories"
+
+[[place]]
+name = "shoes"
+last_word = "shoes"
+section = "attire"
+
+[[place]]
+name = "legwear"
+last_word = "legwear_words"
+section = "legwear"
+
+[[place]]
+name = "glasses"
+last_word = "glasses"
+section = "eyewear"
+
+[[place]]
+name = "a print"
+last_word = "print_words"
+section = "prints"
+
+[[place]]
+name = "a tattoo"
+last_word = "tattoo"
+section = "visual aesthetic"
+
+[[place]]
+name = "a helmet"
+last_word = "helmet"
+section = "headwear"
+
+[[place]]
+name = "wings"
+last_word = "wings"
+section = "wings"
+
+[[place]]
+name = "a mask"
+last_word = "mask"
+section = "mask"
+
+[[place]]
+name = "a coat"
+last_word = "coat"
+section = "attire"
+
+[[place]]
+name = "a gap of the body"
+called = "gap"
+section = "body parts"
+
+[[place]]
+name = "a sports bra"
+called = "sports_bra"
+section = "attire"

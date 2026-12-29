@@ -71,6 +71,14 @@ def test_a_parent_whose_kinds_disagree_stays_in_no_group(tree):
     assert "ponytail" not in tree.loose
 
 
+def test_character_count_is_not_the_home_of_a_tag_in_another_group(tree):
+    # The wiki lists them there to say how to count, and lists them in a group of the body too.
+    assert tree.home["breasts"] == "body parts"
+    assert tree.home["penis"] == "body parts"
+    assert tree.home["licking penis"] == tree.home["penis ribbon"] == "body parts"
+    assert tree.home["1girl"] == tree.home["no humans"] == "character count"
+
+
 def test_every_drawn_tag_is_shown(page):
     assert not {tag for name in page.pictures for tag in name.split(", ")} - set(page.ids)   # when a rule changed: `tagbook draw`
     assert set(page.ids) == set(page.tree.all) - page.out
@@ -125,9 +133,14 @@ def test_a_place_rule_and_a_kind_choose_the_section_of_no_group(page, safety):
     assert section_of["hatsune miku (cosplay)"] == "Artistic license"
     assert section_of["horns"] == section_of["demon horns"] == "Accessories"
     assert section_of["mole under eye"] == "Eyes tags"
-    assert section_of["blue halo"] == section_of["halo"]
+    assert section_of["blue halo"] == section_of["halo"] == "Accessories"
     assert section_of["fox girl"] == "Legendary creatures"
     assert section_of["black nails"] == section_of["blue nails"] == "Makeup"
+    assert section_of["sky"] == "Backgrounds"
+    assert section_of["clitoral hood"] == "Body parts"
+    assert section_of["bag"] == section_of["book"] == "Others"
+    assert section_of["thigh gap"] == "Body parts"
+    assert section_of["sports bra"] == section_of["black sports bra"] == "Attire"
     assert not {"Nudity", "Pussy", "Breasts tags", "Sexual attire", "Sex objects", "Ass"} & {
         section["name"] for section in page.groups[-1]["sections"]}
     assert safety.near["black footwear"] == "attire"
