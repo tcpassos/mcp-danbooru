@@ -141,8 +141,14 @@ def test_a_place_rule_and_a_kind_choose_the_section_of_no_group(page, safety):
     assert section_of["bag"] == section_of["book"] == "Others"
     assert section_of["thigh gap"] == "Body parts"
     assert section_of["sports bra"] == section_of["black sports bra"] == "Attire"
-    assert not {"Nudity", "Pussy", "Breasts tags", "Sexual attire", "Sex objects", "Ass"} & {
-        section["name"] for section in page.groups[-1]["sections"]}
+    assert section_of["orgasm"] == section_of["after ejaculation"] == "Sex acts"
+    assert section_of["emotionless sex"] == "Sex acts"
+    assert section_of["simulated cooperative fellatio"] == "Simulated sex acts"
+    assert section_of["long dildo"] == "Sex objects"
+    assert section_of["dark anus"] == "Ass"
+    assert section_of["presenting pussy"] == "Pussy"
+    assert section_of["two-tone panties"] == section_of["toned"] == section_of["child"] == "Others"
+    assert "Nudity" not in {section["name"] for section in page.groups[-1]["sections"]}
     assert safety.near["black footwear"] == "attire"
 
 

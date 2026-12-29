@@ -19,7 +19,8 @@ No list says which tag is in which group. A group holds the tags its page lists,
 those tags, the tags whose own page points to the group and, last, the tags in no group whose
 kinds it lists, unless those kinds sit in two groups at once. The other general tags with enough
 posts go to "No group": a `[[place]]` rule of rules.toml, the kinds of a parent in no group, or
-the group whose tags mean the closest, never a group the wiki marks explicit. What is kept by
+the group whose tags mean the closest, never a group the wiki marks explicit. A place rule may
+name such a group. What is kept by
 hand is tagbook/rules.toml (which tags enter the page, and where a tag in no group is shown) and
 the words `Safety` keeps apart in the suggestions.
 
@@ -486,7 +487,8 @@ def names_of(tree: Tree) -> dict[str, list[str]]:
 def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
            names: dict[str, list[str]]) -> dict[str, str | None]:
     """The section of "No group" for each loose tag: a place rule, then the kinds of a parent
-    in no group, then the group whose tags mean the closest. Never a hidden or explicit group."""
+    in no group, then the group whose tags mean the closest. A guess never uses a hidden or
+    explicit group. A place rule may. A tag about the young is not placed in an explicit group."""
     read = rules()
     compiled = {}
     for name, found in read["words"].items():
@@ -497,7 +499,12 @@ def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
     called = {name: re.compile("|".join(found if isinstance(found, list) else [found["like"]]), re.I)
               for name, found in read["words"].items()}
     hidden = groups_in(read["hidden"], tree.groups)
-    blocked = hidden | {name for name, group in tree.groups.items() if group.explicit or group.area == "sex"}
+    explicit = {name for name, group in tree.groups.items() if group.explicit or group.area == "sex"}
+    blocked = hidden | explicit
+    young = words(*read["words"]["young"])
+
+    def about_young(tag: str) -> bool:
+        return any(young.search(name) for name in names[tag])
 
     def meets(tag: str, rule: dict) -> bool:
         if "called" in rule and not any(called[rule["called"]].search(n) for n in names[tag]):
@@ -512,7 +519,7 @@ def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
     ruled = set()
     for tag in tree.loose:
         rule = next((rule for rule in read.get("place", []) if meets(tag, rule)), None)
-        if rule and rule["section"] not in blocked:
+        if rule and rule["section"] not in hidden and not (rule["section"] in explicit and about_young(tag)):
             near[tag] = rule["section"]
             ruled.add(tag)
         else:
@@ -526,7 +533,10 @@ def placed(tree: Tree, close: dict[str, list[tuple[str, float]]],
             continue
         parents = [parent for parent in tree.above.get(tag, ()) if parent in near]
         if parents:
-            near[tag] = near[sorted(parents)[0]]
+            dest = near[sorted(parents)[0]]
+            if dest in explicit and about_young(tag):
+                continue
+            near[tag] = dest
     return near
 
 

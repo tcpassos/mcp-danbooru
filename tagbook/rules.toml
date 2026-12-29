@@ -171,6 +171,12 @@ mask = ["mask"]
 coat = ["coat"]
 gap = ["^thigh gap$"]
 sports_bra = ["sports bra"]
+simulated = ["simulated"]
+# Last words the wiki already files in one explicit group. A new tag with the same last word follows.
+sex_acts = ["fellatio", "handjob", "cunnilingus", "masturbation", "ejaculation", "orgasm", "penetration", "sex"]
+sex_objects = ["dildo", "vibrator"]
+anus = ["anus"]
+pussy = ["pussy"]
 # Also never suggested beside something sexual.
 young = [
     "child", "children", "toddler", "baby", "babies", "infant", "kids?", "kindergarten",
@@ -194,6 +200,35 @@ groups = [
 
 # Where a tag in no group is shown. The first rule it meets decides. `section` is a group of the wiki.
 # A kind of that tag then follows it. Exceptions come first.
+# A guess from meaning never uses a group the wiki marks explicit. A rule here may, when the name
+# itself says the group: the last word is the one the wiki already files there. A tag about the
+# young is not placed in such a group.
+
+[[place]]
+name = "a simulated sex act"
+called = "simulated"
+last_word = "sex_acts"
+section = "simulated sex acts"
+
+[[place]]
+name = "a sex act"
+last_word = "sex_acts"
+section = "sex acts"
+
+[[place]]
+name = "a sex object"
+last_word = "sex_objects"
+section = "sex objects"
+
+[[place]]
+name = "the anus"
+last_word = "anus"
+section = "ass"
+
+[[place]]
+name = "the pussy"
+last_word = "pussy"
+section = "pussy"
 
 [[place]]
 name = "holding one's breath"
