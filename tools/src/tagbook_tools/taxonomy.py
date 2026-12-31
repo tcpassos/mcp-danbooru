@@ -29,7 +29,10 @@ import urllib.request
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 
+import httpx
+
 from .errors import Wrong
+from .index import API as SITE, fetch_all
 from .paths import VOCAB
 
 API = "https://danbooru.donmai.us/wiki_pages/{}.json"
@@ -59,15 +62,29 @@ PAGES: list[tuple[str, str, bool, list[str] | str]] = [
         "short hair", "long hair", "medium hair", "back of the head"]),
     # Iris, pupil and sclera only. Expressions and eye accessories are actions or objects, not what a
     # character looks like.
-    ("eyes_tags", "appearance", False, ["colors", "form of the pupils", "sclera"]),
+    ("eyes_tags", "appearance", False, ["colors", "form of the pupils", "sclera", "number of eyes",
+                                        "inhuman eyes"]),
     ("ears_tags", "appearance", False, ["animal ears", "other ears"]),
     ("skin_color", "appearance", False, ["natural colors", "unnatural colors", "quantity"]),
+    ("hair", "appearance", False, ["facial hair", "fantasy"]),
+    # Only the sizes: the rest of the page is acts and clothes.
+    ("breasts_tags", "appearance", False, ["ranges of breast sizes"]),
     ("wings", "appearance", False, [TOP, "types", "colors (solid)", "insect wings",
                                     "elemental wings", "location (body)", "color variations"]),
     ("attire", "garment", False, ALL),
     ("headwear", "garment", False, ALL),
     ("legwear", "garment", False, ALL),
     ("eyewear", "garment", False, ALL),
+    # Not the sections of what is done with them: "neckwear actions", "glove interactions".
+    ("neck_and_neckwear", "garment", False, [
+        "chokers", "other standalone", "collar designs", "accessories", "ties", "ascots", "neckerchiefs",
+        "necklaces", "scarf"]),
+    ("sleeves", "garment", False, ["colors", "patterns", "length", "trim", "type", "sleeveless", "abnormal sleeves"]),
+    ("handwear", "garment", False, [
+        "gloves", "glove prints", "glove accessories", "glove trims", "glove materials", "glove colors",
+        "other handwear", "rings"]),
+    ("accessories", "garment", False, ["head", "neck", "arms", "legs", "torso", "jewelry", "decorations"]),
+    ("hair", "garment", False, ["accessories for the hair"]),
     ("image_composition", "framing", False, ALL),
     # What a face shows. "Drawing styles" is how a face is drawn, and "meme faces",
     # "looking at..." and "misc" mix in things that are not expressions.
@@ -124,6 +141,20 @@ CURATED: dict[str, dict] = {
         "aroused", "ohhoai", "ohogao", "seductive smile")},
     # Poses no page lists.
     **{tag: {"kind": "pose"} for tag in ("dogeza", "looking back", "sitting backwards")},
+    # Parts of a body that tell a character apart. Their page lists them among all the others.
+    **{tag: {"kind": "appearance", "slot": "body"} for tag in (
+        "abs", "biceps", "claws", "digitigrade", "doll joints", "long legs", "muscular", "narrow waist", "no nose",
+        "pectorals", "robot joints", "scar", "tattoo", "tentacles", "thick thighs", "wide hips")},
+    **{tag: {"kind": "appearance", "slot": "face"} for tag in (
+        "bags under eyes", "colored eyelashes", "eyebrows", "forehead mark", "long eyelashes", "mole", "no mouth",
+        "sharp teeth", "whisker markings")},
+    **{tag: {"kind": "appearance", "slot": "hair"} for tag in (
+        "asymmetrical hair", "braid", "hair bun", "ponytail", "sidecut")},
+    # What clothes have or leave bare. The page of nudity has some of them too.
+    **{tag: {"kind": "garment"} for tag in (
+        "backpack", "bare shoulders", "bow", "off shoulder", "open clothes", "shoulder cutout", "side slit", "sleeveless")},
+    # What every kind of them is, and the wiki only names in passing.
+    **{tag: {"kind": "garment"} for tag in ("jewelry", "earrings", "eyeliner", "eyeshadow", "lipstick", "makeup", "nail polish")},
     "glasgow smile": {"kind": "appearance", "slot": "face"},  # a wound
     **{tag: {"kind": "expression", "slot": "face"} for tag in (
         "averting eyes", "biting own lip", "crying", "crying with eyes open", "empty eyes",
@@ -132,6 +163,10 @@ CURATED: dict[str, dict] = {
         "tearing up", "tongue out", "trembling", "wide-eyed", "yandere", "yawning")},
 }
 
+#: Something done with a garment or a part of the body, or a garment that is not on, and no kind of it.
+DONE = re.compile(r"(?:adjusting|applying|between|biting|grabbed by|grabbing|hands? (?:in|on|under)|holding|hugging|licking|"
+                  r"penis in|presenting|putting on|removed|removing|revealing|tearing|tying|unworn)\b.*|"
+                  r".*\b(?:grab|lift|partially removed|pull|removed|tug|wag|wagging)")
 _HEADER = re.compile(r"\s*h[1-6](?:#[\w-]+)?\.\s*(.+)")
 # A link's bar is followed by the text to show, which can be empty: `[[palm (hand)|]]` shows
 # "palm". In a face such as `[[:|]]` the bar is part of the tag.
@@ -232,15 +267,51 @@ def build(bodies: dict[str, str]) -> dict[str, dict]:
     return taxonomy
 
 
+def fetch_implied() -> dict[str, set[str]]:
+    """What each general tag is a kind of, as Danbooru has it: `white_dress` implies `dress`."""
+    implied: dict[str, set[str]] = defaultdict(set)
+    with httpx.Client(base_url=SITE, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+        for record in fetch_all(client, "/tag_implications.json", {
+                "search[status]": "active", "search[antecedent_tag][category]": "0",
+                "only": "id,antecedent_name,consequent_name"}):
+            tag, kind = (record[name].replace("_", " ") for name in ("antecedent_name", "consequent_name"))
+            implied[tag].add(kind)
+    return implied
+
+
+def inherit(taxonomy: dict[str, dict], implied: dict[str, set[str]]) -> None:
+    """A tag no page lists is a look or a garment when what it implies is one: the wiki lists `dress`, and not
+    each color of it. Not the other kinds, where what implies a tag is seldom a kind of it: a rifle implies
+    `gun`, which the page of the backgrounds has."""
+    listed = set(taxonomy)
+
+    def above(tag: str, seen: set[str]) -> list[str]:
+        """The nearest tags with a kind."""
+        found = []
+        for each in sorted(implied.get(tag, set()) - seen):
+            seen.add(each)
+            found += [each] if each in listed else above(each, seen)
+        return found
+
+    for tag in implied:
+        nearest = above(tag, {tag}) if tag not in listed and not DONE.fullmatch(tag) else []
+        kinds = {taxonomy[each]["kind"] for each in nearest}
+        if kinds in ({"appearance"}, {"garment"}):
+            taxonomy[tag] = {"kind": kinds.pop(), "group": "implied", "slot": nearest[0]}
+            if any(taxonomy[each].get("explicit") for each in nearest):
+                taxonomy[tag]["explicit"] = True
+
+
 def keep_renamed(taxonomy: dict[str, dict], before: dict[str, dict], known: set[str],
                  bodies: dict[str, str]) -> list[str]:
     """Put back the tags of the previous taxonomy that no page mentions any more but the
     index still has, such as the retired ones, and return them. A tag a page
-    still lists, or a CURATED one, is out because of the rules above, and stays out."""
+    still lists, a CURATED one, or one that was of the kind of what it implied, is out because of the rules
+    above, and stays out."""
     listed = {tag for body in bodies.values() for tag, _ in parse(body)}
     kept = sorted(tag for tag, entry in before.items()
                   if tag not in taxonomy and tag in known and tag not in listed
-                  and entry.get("group") != "curated")
+                  and entry.get("group") not in ("curated", "implied"))
     for tag in kept:
         taxonomy[tag] = before[tag]
     return kept
@@ -311,6 +382,7 @@ def run(dry_run: bool = False) -> str:
              json.loads((VOCAB / "tags.json").read_text(encoding="utf-8"))["tags"]}
     before = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {}
     taxonomy = build(bodies)
+    inherit(taxonomy, fetch_implied())
     kept = keep_renamed(taxonomy, before, known, bodies)
     if not dry_run:
         out.write_text(json.dumps(taxonomy, ensure_ascii=False, indent=0, sort_keys=True) + "\n",

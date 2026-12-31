@@ -76,7 +76,7 @@ def run(args) -> int:
     if other := sum(bool(still(name)) for name in set(everyone) - set(names)):
         print(f"{other} passed over, new on Danbooru after {until}")
     if args.people:   # with little known about it, a robot or a Pokemon comes out as something else
-        everyone, names = names, [name for name in names if characters.gender(known[name])]
+        everyone, names = names, [name for name in names if known[name]["gender"]]
         if other := sum(bool(still(name)) for name in set(everyone) - set(names)):
             print(f"{other} passed over, not known to be a girl or a boy")
     needs = {name: some for name in names if (some := still(name))}

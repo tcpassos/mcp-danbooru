@@ -26,8 +26,6 @@ It rewrites:
   data/danbooru_tags.csv               the same tags, with their aliases
 
 and the date in info.json, which comes after all that is built on the index (tags.py).
-characters.jsonl has no source to be read again: the report counts the new characters it does not
-describe.
 
 It reads the public API, one request per second, about 12 minutes.
 """
@@ -79,22 +77,28 @@ def fetch_all(client: httpx.Client, path: str, params: dict[str, str],
     before = ABOVE_ANY_ID
     while True:
         query = dict(params, limit=str(PAGE), page=f"b{before}")
-        response = _get(client, path, query, delay)
-        if response.status_code in (403, 503):
-            raise Wrong(
-                f"Danbooru refused the request (HTTP {response.status_code}). It often turns "
-                "away cloud servers; run this from a home connection.")
-        if response.status_code != 200:
-            raise Wrong(f"{path} answered HTTP {response.status_code}: {response.text[:200]}")
-        page = response.json()
-        if not isinstance(page, list):
-            raise Wrong(f"{path} answered something that is not a list: {str(page)[:200]}")
+        page = read_page(client, path, query, delay)
         records.extend(page)
         print(f"  {path}: {len(records)} records", file=sys.stderr)
         if len(page) < PAGE:
             return records
         before = min(int(record["id"]) for record in page)
         time.sleep(delay)
+
+
+def read_page(client: httpx.Client, path: str, query: dict[str, str], delay: float) -> list[dict]:
+    """The records of one request."""
+    response = _get(client, path, query, delay)
+    if response.status_code in (403, 503):
+        raise Wrong(
+            f"Danbooru refused the request (HTTP {response.status_code}). It often turns "
+            "away cloud servers; run this from a home connection.")
+    if response.status_code != 200:
+        raise Wrong(f"{path} answered HTTP {response.status_code}: {response.text[:200]}")
+    page = response.json()
+    if not isinstance(page, list):
+        raise Wrong(f"{path} answered something that is not a list: {str(page)[:200]}")
+    return page
 
 
 def _get(client: httpx.Client, path: str, query: dict[str, str], delay: float) -> httpx.Response:
@@ -252,27 +256,16 @@ def write_date(today: dt.date) -> None:
 
 # --------------------------------------------------------------------------- report
 
-def _character_entries() -> set[str]:
-    """Character tags that characters.jsonl describes."""
-    if not CHARACTERS.exists():
-        return set()
-    with CHARACTERS.open(encoding="utf-8") as f:
-        return {json.loads(line).get("name") for line in f if line.strip()}
-
-
-def report(old: Snapshot, new: Snapshot, today: dt.date, *, described: set[str], show: int = 40) -> str:
-    """What the refresh changes, in markdown. `described`: the character tags that
-    characters.jsonl covers, by any name."""
+def report(old: Snapshot, new: Snapshot, today: dt.date, *, show: int = 40) -> str:
+    """What the refresh changes, in markdown."""
     old_tags = {t[0]: t for t in old.tags}
     new_tags = {t[0]: t for t in new.tags}
-    described = described | {new.aliases[name][0] for name in described if name in new.aliases}
     by_posts = lambda names: sorted(names, key=lambda n: (-new_tags[n][2], n))
     renamed = sorted((n for n in old_tags if n in new.aliases), key=lambda n: (-new.aliases[n][3], n))
     became = {new.aliases[name][0] for name in renamed}
     added = by_posts(n for n in new_tags if n not in old_tags and n not in became)
     retired = by_posts(n for n, t in new_tags.items() if len(t) > 4 and len(old_tags.get(n, ())) < 5)
     moved = by_posts(n for n in set(old_tags) & set(new_tags) if old_tags[n][1] != new_tags[n][1])
-    undescribed = sum(new_tags[n][1] == 4 and n not in described for n in added)
     counts = Counter(CATEGORIES[new_tags[n][1]] for n in added)
 
     def part(title: str, names: list[str], line) -> list[str]:
@@ -286,7 +279,6 @@ def report(old: Snapshot, new: Snapshot, today: dt.date, *, described: set[str],
         f"- Tags: {len(old.tags)} -> {len(new.tags)}",
         f"- Added: {len(added)} ({', '.join(f'{counts[c]} {c}' for c in sorted(counts)) or 'none'})",
         f"- Aliases: {len(old.aliases)} -> {len(new.aliases)}",
-        f"- New character tags that characters.jsonl does not describe: {undescribed}",
         *part("Renamed", renamed, lambda n: f"- `{n}` is now `{new.aliases[n][0]}`, since {new.aliases[n][1]}"),
         *part("Retired", retired, lambda n: f"- `{n}` ({about(n)}), on {new_tags[n][4] or 'a day not known'}"),
         *part("Added, the most used first", added, lambda n: f"- `{n}` ({about(n)})"),
@@ -306,4 +298,4 @@ def run(dry_run: bool = False) -> str:
     new = build(read, old)
     if not dry_run:
         write(new)
-    return report(old, new, dt.date.today(), described=_character_entries())
+    return report(old, new, dt.date.today())

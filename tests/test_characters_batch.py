@@ -42,7 +42,7 @@ def test_a_character_that_is_not_whole_is_left_out():
 def studio(tmp_path, monkeypatch):
     """Two machines that draw what each picture is of. `faults` says what is wrong with a picture, and `lost` the
     machine that does not answer."""
-    known = [{"id": i, "name": name, "post_count": 9 - i, "relationships": {"parents": []}}
+    known = [{"name": name, "post_count": 9 - i, "gender": "1girl", "parents": []}
              for i, name in enumerate(["miku", "reimu", "marisa", "sakuya", "youmu"])]
     studio = SimpleNamespace(asked=[], faults={}, lost=set(), lock=threading.Lock())
 
@@ -158,9 +158,8 @@ def test_the_views_can_come_on_different_days(studio, capsys):
 
 
 def test_only_people_when_asked(studio, capsys):
-    look = {"miku": ("1girl", ["aqua_hair"]), "reimu": ("1girl", []), "marisa": ("1boy", []), "sakuya": ("1girl", ["blue_eyes"]), "youmu": (None, [])}
     for one in characters.records():
-        one["gender"], one["characteristics"] = look[one["name"]]
+        one["gender"] = {"miku": "1girl", "marisa": "1boy"}.get(one["name"], "")
     assert draw("--people", "--views", "front") == 0
     assert "3 passed over" in capsys.readouterr().out and set(characters.drawn()) == {"miku", "marisa"}
     assert draw("--people", "--views", "front") == 0 and len(studio.asked) == 2

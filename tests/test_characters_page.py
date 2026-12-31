@@ -61,6 +61,11 @@ async def test_what_does_not_exist_is_told(shows_pages):
     assert (await ask(name=None, traits=None, series=None))[1] == {}
 
 
+async def test_a_character_the_page_does_not_have_is_told(shows_pages):
+    said, query = await ask(name="Fujita (dorohedoro)", series="dorohedoro")
+    assert query == {"series": "dorohedoro"} and "does not have fujita (dorohedoro)" in said
+
+
 async def test_a_client_that_shows_no_page_gets_the_link():
     said, query = await ask(name="Ganyu")
     link = next(line for line in said.splitlines() if line.startswith("https://"))

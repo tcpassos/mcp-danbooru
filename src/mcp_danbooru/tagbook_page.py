@@ -25,6 +25,8 @@ _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE if (_HERE / "page").is_dir() else _HERE.parents[1]
 PAGE = _ROOT / "page"
 CHARACTERS = _ROOT / "characters"
+#: The page has the characters with this many posts; the others are only in the tools.
+CHARACTER_POSTS = 100
 TAGS = _ROOT / "tagbook" / "tags.json"
 
 #: What would end the element a file is put in.

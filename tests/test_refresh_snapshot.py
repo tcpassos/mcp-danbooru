@@ -118,7 +118,7 @@ def test_a_tag_counts_as_retired_from_the_last_time():
 
 def test_report_tells_what_was_added_renamed_and_retired():
     new = refresh.build(READ, BEFORE)
-    text = refresh.report(BEFORE, new, dt.date(2026, 12, 25), described=set())
+    text = refresh.report(BEFORE, new, dt.date(2026, 12, 25))
     assert "Danbooru tags on 2026-12-25" in text
     assert "### Renamed (1)\n- `china_dress` is now `qipao`, since 2026-07-22" in text
     assert "- `black_footwear` (general, 231413 posts), on 2025-02-10" in text

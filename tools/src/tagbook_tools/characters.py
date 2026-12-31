@@ -11,7 +11,6 @@ from __future__ import annotations
 import http.client
 import io
 import json
-import logging
 import re
 import sys
 import threading
@@ -22,6 +21,8 @@ from collections import Counter
 from collections.abc import Callable
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from mcp_danbooru.tagbook_page import CHARACTER_POSTS
 
 from .errors import Wrong
 from .paths import BUILD, DATA, ROOT
@@ -46,7 +47,7 @@ tags:
 
 What the page [Danbooru Characters](https://huggingface.co/spaces/{space}) reads:
 
-- `characters.json`: every character with its posts, series, looks and clothes, from [booru-characters](https://huggingface.co/datasets/Sn0w123/booru-characters) by Sn0w123, by the names Danbooru has today.
+- `characters.json`: every character with its posts, series, looks and clothes, counted over the posts of Danbooru.
 - `pictures.json` and the folders `small`, `large`, `face` and `back`: pictures of the most used characters, drawn by AI ({model}). They show what the tags say and are not official art; the backs are a guess of the model, drawn with [Anima Role Ref KV](https://huggingface.co/AnticPan/Anima-Role-Ref-KV).
 - `about`: who the characters are, in the first sentences of their pages of the [Danbooru wiki](https://danbooru.donmai.us/wiki_pages). The texts belong to its contributors.
 - `made.json`: the day each front was drawn and the model that drew it, with the day until when it knows the characters. `recent.json`: those that came to Danbooru later, drawn from their tags alone.
@@ -90,31 +91,18 @@ SHARES = (.5, .2, .05, .01)
 
 
 def records() -> list[dict]:
-    """The characters by the names of today, the most used first. Of two that are one tag now, the one
-    with more posts."""
-    from mcp_danbooru.server import _with_current_names
-
-    # The server makes every request be told, which `tagbook status` would show.
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-
+    """The characters of the page, the most used first."""
     with open(DATA / "characters.jsonl", encoding="utf-8") as lines:
-        found = [_with_current_names(json.loads(line)) for line in lines]
-    return sorted(found, key=lambda one: (-one["post_count"], one["name"]))
+        found = [json.loads(line) for line in lines]
+    return [one for one in found if one["post_count"] >= CHARACTER_POSTS]
 
 
-def gender(one: dict) -> str | None:
-    """`1girl`, `1boy` or None. The data says 1girl of all it knows nothing about, as Pikachu or a robot: it
-    only counts with some hair."""
-    hair = any(tag.replace("_", " ").endswith(" hair") for tag in one["characteristics"])
-    return one["gender"] if hair or one["gender"] == "1boy" else None
-
-
-def first_of(one: dict, by_id: dict[int, dict]) -> dict:
+def first_of(one: dict, by_name: dict[str, dict]) -> dict:
     """The character this one is a version of, however many steps away."""
-    seen = {one["id"]}
-    while parents := [by_id[i] for i in one["relationships"]["parents"] if i in by_id and i not in seen]:
+    seen = {one["name"]}
+    while parents := [by_name[name] for name in one["parents"] if name in by_name and name not in seen]:
         one = max(parents, key=lambda parent: parent["post_count"])
-        seen.add(one["id"])
+        seen.add(one["name"])
     return one
 
 
@@ -151,10 +139,7 @@ def steps(posts: list[int]) -> list[int]:
 def table() -> dict:
     """`rows`: name, posts, gender (0 a girl, 1 a boy, 2 not known), series, looks, clothes and the row of the main character, or -1.
     Series and tags are numbers of their lists. `filters` and `posts` are what the page offers to choose from."""
-    found, kept = records(), {}
-    by_id = {one["id"]: one for one in found}
-    for one in found:
-        kept.setdefault(one["name"], one)
+    kept = {one["name"]: one for one in records()}
     row = {name: i for i, name in enumerate(kept)}
     series, tags = {}, {}
 
@@ -163,8 +148,8 @@ def table() -> dict:
 
     rows = []
     for name, one in kept.items():
-        main = first_of(one, by_id)["name"]
-        rows.append([name.replace("_", " "), one["post_count"], {"1girl": 0, "1boy": 1, None: 2}[gender(one)], numbers(one["copyright"], series),
+        main = first_of(one, kept)["name"]
+        rows.append([name.replace("_", " "), one["post_count"], {"1girl": 0, "1boy": 1, "": 2}[one["gender"]], numbers(one["copyright"], series),
                      numbers(one["characteristics"], tags), numbers(one["clothing"], tags), -1 if main == name else row[main]])
     groups = {tag: entry["group"] for tag, entry in json.loads(TAGS.read_text(encoding="utf-8")).items()}
     return {"series": list(series), "tags": list(tags), "filters": filters(rows, list(tags), groups),
@@ -175,7 +160,7 @@ def prompt(one: dict, view: str = "front") -> str:
     looks, clothes = ([tag.replace("_", " ") for tag in one[part]]
                       for part in ("characteristics", "clothing"))
     name, series = one["name"].replace("_", " "), [each.replace("_", " ") for each in one["copyright"][:1]]
-    said = ", ".join([settings()["model"]["quality"], *filter(None, [gender(one)]), "solo", name, *series, *looks, *clothes[:CLOTHES],
+    said = ", ".join([settings()["model"]["quality"], *filter(None, [one["gender"]]), "solo", name, *series, *looks, *clothes[:CLOTHES],
                       VIEWS[view][0] if view in VIEWS else FRONT, "simple background", "white background"])
     if view in VIEWS:
         return (f"{said}\n\nA character reference picture of {name}, {VIEWS[view][1]}. The whole background is one flat, "
@@ -407,9 +392,9 @@ def data(args) -> int:
 
 def most_used(known: list[dict], count: int) -> list[str]:
     """The characters with the most posts, without the versions of another."""
-    by_id, names = {one["id"]: one for one in known}, {}
+    by_name, names = {one["name"]: one for one in known}, {}
     for one in known:
-        if first_of(one, by_id)["name"] == one["name"]:
+        if first_of(one, by_name)["name"] == one["name"]:
             names.setdefault(one["name"].replace("_", " "))
         if len(names) == count:
             break
