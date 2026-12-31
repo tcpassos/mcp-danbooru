@@ -11,12 +11,13 @@ from functools import cache
 
 from . import pairs, pictures, sentences
 from .errors import Wrong
-from .sentences import NONE, settings
+from .sentences import FAILED, NONE, settings
 
-#: What `--where` takes, and what it lists. Those of `no-picture` and `to-draw` are lines as in
+#: What `--where` takes, and what it lists. Those of `no-picture`, `failed` and `to-draw` are lines as in
 #: sentences.txt, for `add`.
 WHERE = {"in-page": "in the page",
          "no-picture": "decided to have no picture, with `-`",
+         "failed": "could not be drawn, with `?`, and the sentence kept",
          "to-draw": "have a sentence, and `draw` will draw them",
          "cannot-draw": "pairs that the page suggests and their lines do not let be drawn, and why",
          "left-out": "left out of the page, and by which rule"}
@@ -78,6 +79,8 @@ def of_tag(tag: str) -> list[tuple[str, str]]:
         return [*found, ("sentence", "none yet: write one and `tagbook sentences add` it")]
     if item["sentence"] == NONE:
         return [*found, ("picture", "none, decided with `-`")]
+    if item["sentence"].startswith(FAILED):
+        return [*found, ("sentence", written(item)), ("picture", "none, could not draw, with `?`")]
     return [*found, ("sentence", written(item)), ("picture", picture(tag))]
 
 
@@ -108,6 +111,8 @@ def of_pair(tags: list[str]) -> list[tuple[str, str]]:
     own = of.get(name)
     if own and own["sentence"] == NONE:
         return [("picture", "none, decided with `-`")]
+    if own and own["sentence"].startswith(FAILED):
+        return [("sentence", f"{written(own)} (its own)"), ("picture", "none, could not draw, with `?`")]
     if why := cannot(tags):
         return [("picture", f"none: {why}")]
     if own:
@@ -131,12 +136,16 @@ def every(where: str) -> Iterator[tuple[str, str]]:
     elif where == "no-picture":
         yield from ((name, written(item)) for name, item in lines().items() if item["sentence"] == NONE
                     and all(tag in known for tag in name.split(", ")))
+    elif where == "failed":
+        yield from ((name, written(item)) for name, item in lines().items() if item["sentence"].startswith(FAILED)
+                    and all(tag in known for tag in name.split(", ")))
     elif where == "to-draw":
         yield from ((name, written(job.line)) for name, job in waiting()[0].items())
     elif where == "cannot-draw":
         for tags in pairs.suggested():
             name = pairs.name(tags)
-            if lines().get(name, {}).get("sentence") != NONE and (why := cannot(tags)):
+            own = lines().get(name, {}).get("sentence", "")
+            if own != NONE and not own.startswith(FAILED) and (why := cannot(tags)):
                 yield name, f"{name}: {why}"
     else:
         yield from ((name, f"{name}: {why}") for name, why in sorted(by_rules()[1].items()))
@@ -163,9 +172,9 @@ def filters(args) -> dict[str, str | int]:
     return {what: value for what in FILTERS if (value := getattr(args, what)) is not None}
 
 
-def chosen(where: str, group: str | None = None, rule: str | None = None, like: str | None = None,
-           min_posts: int | None = None) -> dict[str, str]:
-    """What to print of each one that stands in this way and passes the filters."""
+def tests_of(where: str, group: str | None = None, rule: str | None = None, like: str | None = None,
+             min_posts: int | None = None) -> list:
+    """The filters of `--where`, as tests of a name."""
     known, tests = sentences.tags(), []
     if like is not None:
         if not like.strip():
@@ -189,6 +198,20 @@ def chosen(where: str, group: str | None = None, rule: str | None = None, like: 
         rule = one_of(rule, "rule", {each["name"] for each in page.rules()["rule"]})
         decided = by_rules()[0]
         tests.append(lambda name: any(decided.get(tag) == rule for tag in name.split(", ")))
+    return tests
+
+
+def only(names, group: str | None = None, rule: str | None = None, like: str | None = None,
+         min_posts: int | None = None) -> set[str]:
+    """The names that pass the filters. `where` is `in-page` so a group can be asked."""
+    tests = tests_of("in-page", group, rule, like, min_posts)
+    return {name for name in names if all(test(name) for test in tests)}
+
+
+def chosen(where: str, group: str | None = None, rule: str | None = None, like: str | None = None,
+           min_posts: int | None = None) -> dict[str, str]:
+    """What to print of each one that stands in this way and passes the filters."""
+    tests = tests_of(where, group, rule, like, min_posts)
     return {name: text for name, text in every(where) if all(test(name) for test in tests)}
 
 

@@ -36,7 +36,7 @@ A penis, testicles or another male sex tag that is not about a woman, and does n
 
 **background**: `green`, which is cut off. `blue` when the subject is green. `white`, which is not cut off, when the subject is green or aqua and stands on the floor (`B`, `L`), since a shadow on blue has the color of clothes. `none` when the place is part of the tag (rain, underwater, a room): the picture then stays whole.
 
-**sentence**: `-` alone for a tag that a picture cannot show.
+**sentence**: `-` alone for a tag that a picture cannot show. `? ` before the sentence when a picture was drawn and stayed wrong: the sentence is kept, and `draw` does not ask for it. `tagbook sentences fail` puts the mark on, and `tagbook sentences retry` takes it off.
 
 ## Slots
 

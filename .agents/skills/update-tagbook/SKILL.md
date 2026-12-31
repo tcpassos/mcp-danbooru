@@ -15,7 +15,7 @@ uv run tagbook status
 
 It changes nothing. It says what is out of date and the next step. Run it again whenever you do not know where things stand.
 
-To know how one tag or pair stands, and why it has no picture: `uv run tagbook show "<tag>"`, or `"<tag>, <tag>"`. `show --where in-page|no-picture|to-draw|cannot-draw|left-out` lists all that stand in one way, narrowed with `--group`, `--rule`, `--like` and `--min-posts`. Use it instead of searching the files.
+To know how one tag or pair stands, and why it has no picture: `uv run tagbook show "<tag>"`, or `"<tag>, <tag>"`. `show --where in-page|no-picture|failed|to-draw|cannot-draw|left-out` lists all that stand in one way, narrowed with `--group`, `--rule`, `--like` and `--min-posts`. Use it instead of searching the files. `no-picture` is `-`, decided to have no picture. `failed` is `? `, a picture that stayed wrong, with the sentence kept.
 
 ## Before starting
 
@@ -85,7 +85,7 @@ The pictures stay in `pictures/`, out of git, and `tagbook/pictures.json` is the
 
 When a sheet is too small to tell, open the picture: `pictures/<person>/<first letter>/` has it cut, and `pictures/<person>/original/` as it was drawn. Things and groups are of the person `anyone`. A detail that takes nothing from the tag, such as a finger in the back, is not a mistake.
 
-For each wrong one, `look` at the tag if its shape is the mistake, rewrite the line to say what went wrong ("both legs straight and close together", "a white sticker with only the code"), `add` it and `draw` again: the changed line is enough. When only the cut is wrong, change its background: the other color, or `white`, the only other one for `B` and `L`. Check the new one the same way. If it is still wrong, write `-`: the next `draw` takes its picture off the list, and no picture is better than a wrong one.
+For each wrong one, `look` at the tag if its shape is the mistake, rewrite the line to say what went wrong ("both legs straight and close together", "a white sticker with only the code"), `add` it and `draw` again: the changed line is enough. When only the cut is wrong, change its background: the other color, or `white`, the only other one for `B` and `L`. Check the new one the same way. If it is still wrong, `tagbook sentences fail` the tag: the sentence stays, marked with `? `, the next `draw` takes its picture off the list, and no picture is better than a wrong one. `-` stays for a tag that a picture cannot show, or that was decided to have none. `tagbook sentences retry` takes the `? ` off when it is worth drawing again.
 
 Tell the owner how many you checked, which ones you changed and which ones you gave up on. Only publish what was checked. If there are too many to check, ask the owner before drawing: they may choose to go without it, and then say so again before publishing.
 

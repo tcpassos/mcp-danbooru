@@ -38,6 +38,8 @@ def apart(a: dict[str, str], b: dict[str, str]) -> str | None:
     for item in (a, b):
         if item["sentence"] == sentences.NONE:
             return f"{item['tag']} has no picture, with `-`"
+        if item["sentence"].startswith(sentences.FAILED):
+            return f"{item['tag']} could not be drawn, with `?`"
         if not item["who"].startswith("one"):
             return f"{item['tag']} is not of one person"
         if item["frame"] not in FRAMES:
@@ -57,7 +59,7 @@ def together(a: dict[str, str], b: dict[str, str]) -> dict[str, str]:
     return {"tag": name(item["tag"] for item in both), "frame": frame,
             "gives": ", ".join(sorted(sentences.gives(a) | sentences.gives(b))) or sentences.NONE,
             "who": "one", "background": ground,
-            "sentence": f"{a['sentence'].removesuffix('.')}, and {b['sentence']}"}
+            "sentence": f"{sentences.kept(a['sentence']).removesuffix('.')}, and {sentences.kept(b['sentence'])}"}
 
 
 def lines() -> Iterator[tuple[dict[str, str], tuple[dict[str, str], dict[str, str]]]]:
@@ -65,5 +67,5 @@ def lines() -> Iterator[tuple[dict[str, str], tuple[dict[str, str], dict[str, st
     of, known = {item["tag"]: item for item in sentences.read()}, sentences.tags()
     for tags in sorted(suggested(), key=lambda tags: (-min(known[tag]["posts"] for tag in tags), tags)):
         if all(tag in of for tag in tags) and (line := of.get(name(tags)) or joined(*(of[tag] for tag in tags))):
-            if line["sentence"] != sentences.NONE:
+            if sentences.asks(line):
                 yield line, tuple(of[tag] for tag in tags)

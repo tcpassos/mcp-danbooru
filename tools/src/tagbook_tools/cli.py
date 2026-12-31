@@ -36,7 +36,7 @@ def build(args) -> int:
 def sentences(args) -> int:
     from . import sentences
     return {"missing": sentences.show_missing, "look": sentences.look, "add": sentences.add, "remove": sentences.remove,
-            "check": sentences.check,
+            "fail": sentences.fail, "retry": sentences.retry, "check": sentences.check,
             "prompt": sentences.show_prompt}[args.what or "missing"](args)
 
 
@@ -102,8 +102,8 @@ def parser() -> argparse.ArgumentParser:
 
     one = command(show, "how a tag or a pair stands, or all that stand in one way")
     one.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
-    one.add_argument("--where", choices=["in-page", "no-picture", "to-draw", "cannot-draw", "left-out"],
-                     help="list all of these instead; no-picture and to-draw in the format of `sentences add`")
+    one.add_argument("--where", choices=["in-page", "no-picture", "failed", "to-draw", "cannot-draw", "left-out"],
+                     help="list all of these instead; no-picture, failed and to-draw in the format of `sentences add`")
     narrow(one, "with --where: only")
 
     one = command(tags, "read Danbooru again: about 40 minutes, 12 GB of memory, from a home connection",
@@ -134,6 +134,14 @@ def parser() -> argparse.ArgumentParser:
     removing.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
     narrow(removing, "instead of names:")
     removing.add_argument("--dry-run", action="store_true", help="only say which")
+    failing = what.add_parser("fail", help="mark with `? `, keep the sentence, and do not draw the picture")
+    failing.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
+    narrow(failing, "instead of names:")
+    failing.add_argument("--dry-run", action="store_true", help="only say which")
+    retrying = what.add_parser("retry", help="take the `? ` off, so that `draw` asks for the picture again")
+    retrying.add_argument("names", nargs="*", metavar="NAME", help='a tag, or two as in "arms up, smile"')
+    narrow(retrying, "instead of names:")
+    retrying.add_argument("--dry-run", action="store_true", help="only say which")
     what.add_parser("check", help="what is wrong in sentences.txt")
     shown = what.add_parser("prompt", help="what is sent to the model")
     shown.add_argument("tag")
@@ -258,7 +266,7 @@ def main(argv: list[str] | None = None) -> int:
                 asked.error("--top is 1 or more")
         if args.command == "show" and bool(args.names) == bool(args.where):
             asked.error("a name, or --where")
-        if args.command == "show" or args.command == "sentences" and args.what == "remove":
+        if args.command == "show" or args.command == "sentences" and args.what in ("remove", "fail", "retry"):
             from .show import filters
             if args.command == "show" and filters(args) and not args.where:
                 asked.error("the filters need --where")

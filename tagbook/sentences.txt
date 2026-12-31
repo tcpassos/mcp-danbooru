@@ -1,4 +1,4 @@
-# tag | frame | gives way | who | background | sentence      (how to write one: the skill update-tagbook)
+# tag | frame | gives way | who | background | sentence      (how to write one: the skill update-tagbook; `-` no picture; `? ` could not be drawn, sentence kept)
 #unicus (idolmaster) | C | top, legs | group | green | #unicus (idolmaster), three idol girls in lavender stage dresses with heart accessories pose together under stage lights.
 + + | F | eyes | one | green | has a bright cross-shaped sparkle in each eye.
 + +, 0 0 | - | - | one | none | -
@@ -4402,7 +4402,7 @@ black helm | F | hair, bangs, face | one | green | wears a black helm, a closed 
 black helmet | F | - | one | green | wears a black helmet, a shiny black motorcycle helmet with an open visor.
 black hijab | F | hair, bangs | one | green | wears a black hijab, a plain headscarf covering hair and neck.
 black hiphighs | C | legs | one | green | wears black hiphighs, sheer black thigh-high stockings ending high on the thighs, with {short}.
-black hole-shaped pupils | X | eyes | one | green | has each pupil drawn as a dark hole with a ring of light.
+black hole-shaped pupils | X | eyes | one | green | ? shapes each pupil as a dark hole with a ring of light around it.
 black hood | F | - | one | green | wears a black hood, pulled up over the head.
 black hoodie | U | top | one | green | wears a black hoodie, with a front pocket.
 black horns | F | hair, bangs | one | green | has black horns, on top of {their} head, over {hair_color} hair.
@@ -5190,7 +5190,7 @@ bone ornament | U | - | one | green | wears a bone ornament, a white bone pinned
 bone print | C | top | one | green | wears a shirt with a bone print, small white bones on red cloth.
 bone tail | B | - | one | green | has a bone tail, a long one made of white bones, seen from the side.
 bone weapon | C | - | one | green | holds a bone weapon, a big club made of a white bone.
-bone-shaped pupils | F | eyes | one | green | has each pupil drawn as a small bone, inside the iris.
+bone-shaped pupils | X | eyes | one | green | ? shapes each pupil as a small bone sitting in the middle of the iris.
 bong | O | - | object | green | a bong, a glass water pipe with a wide base and a long neck, sitting on a table.
 bongun | B | top, legs | one:m | green | is a bongun, a stiff hopping jiangshi in a dark official's robe with a tall hat and talismans.
 bonk | U | - | two | green | bonk, {person} hits {other} lightly on the head with a baseball bat, comic.
@@ -6000,7 +6000,7 @@ butterfly sitting, spread legs | B | feet, legs, top | one | green | does butter
 butterfly tattoo | U | top | one | green | has a butterfly tattoo, a blue butterfly drawn on the upper arm, with {sleeveless}.
 butterfly vibrator | C | top, legs | one:f | green | wears a butterfly vibrator, a pink butterfly-shaped strap-on toy pressed over the crotch with thin waist straps.
 butterfly wings | B | - | one | green | has butterfly wings, big orange and black butterfly wings open behind {their} back.
-butterfly-shaped pupils | X | eyes | one | green | has each pupil drawn as a small butterfly, inside the iris, not wings on the cheek.
+butterfly-shaped pupils | X | eyes | one | green | ? shapes the center of each iris into a small butterfly, wings where the pupil would be.
 butterfly-shaped pupils, pink eyes | F | eyes | one | green | has butterfly-shaped pupils, small butterfly shapes in the middle of both eyes, and has pink eyes, wide open.
 butterfly-shaped pupils, pink pupils | - | - | one | none | -
 buttjob | C | top, legs | two | none | buttjob, {person} grinding a bare ass along {other}'s erect penis tucked between the cheeks from behind.
@@ -6290,7 +6290,7 @@ cat tattoo | U | top | one | green | has a cat tattoo, a small black cat drawn o
 cat testicles | O | - | object | white | cat testicles, two small furry testicles on a cat seen from behind on a plain surface.
 cat's tongue | F | - | one | green | has a cat's tongue, tongue out after hot tea, steam from the cup.
 cat-shaped eyewear | F | - | one | green | wears cat-shaped eyewear, glasses with a frame with two cat ears.
-cat-shaped pupils | X | eyes | one | green | has each pupil drawn as a small cat face, inside the iris, not cat ears around the face.
+cat-shaped pupils | X | eyes | one | green | ? shapes each pupil as a small cat face sitting in the middle of the iris.
 catapult | B | - | one | none | stands beside a catapult, a big wooden war machine with a throwing arm.
 cataracts | F | eyes | one | green | has both eyes covered by a milky white film, the irises clouded.
 catcher (baseball) | B | face, top, legs, feet | one | green | is a catcher (baseball), squatting with a face mask, chest protector and big round glove.
@@ -7222,7 +7222,7 @@ clock hair ornament | F | hair, bangs | one | green | wears a clock hair ornamen
 clock hands | U | - | one | none | stands before a big dial with two long black clock hands.
 clock hat ornament | F | - | one | green | wears a dark blue hat with a clock hat ornament, a round golden clock pinned on it.
 clock necklace | U | top | one | green | wears a clock necklace, a small round golden clock hanging on the chest, with {open_neck}.
-clock-shaped pupils | F | eyes | one | green | has a small clock face with hands drawn in each eye.
+clock-shaped pupils | X | eyes | one | green | ? draws a small clock face with hands in the center of each iris.
 clock-shaped pupils, heterochromia | F | eyes | one | green | has clock eyes, a small clock dial with hands in each iris, and has heterochromia, one blue eye and one golden eye.
 clock-shaped pupils, red eyes | F | eyes | one | green | has clock eyes, a small clock dial with hands in each iris, and has red eyes, wide open.
 clock-shaped pupils, yellow eyes | F | eyes | one | green | has clock eyes, a small clock dial with hands in each iris, and has yellow eyes, wide open.
@@ -8143,7 +8143,7 @@ crescent pendant | U | top | one | green | wears a crescent pendant, a silver mo
 crescent print | C | top | one | green | wears a dark blue shirt with a crescent print of small yellow moons.
 crescent tattoo | U | top | one | green | has a crescent tattoo, a black crescent moon drawn on the upper arm, with {sleeveless}.
 crescent wing ornament | U | - | one | green | wears a crescent wing ornament, gold crescent shapes attached to both shoulders like tiny wings.
-crescent-shaped pupils | X | eyes | one | green | has each pupil drawn as a crescent moon, inside the iris.
+crescent-shaped pupils | X | eyes | one | green | ? shapes each pupil as a crescent moon sitting in the middle of the iris.
 crest | U | - | one | green | stands before a big shield-shaped crest with a golden lion.
 crested hair | F | hair, bangs | one | green | has crested hair, {hair_color} hair standing up in the middle like a bird crest.
 crew cut | F | hair, bangs | one:m | green | has a crew cut, very short cropped hair with a flat top above the eyebrows and clean-shaven sides.
@@ -8375,7 +8375,7 @@ crossed legs, x-shaped pupils | B | eyes | one | green | sits on a chair with cr
 crossed weapons | C | - | one | green | holds two swords crossed in an X in front, crossed weapons.
 crossed wrists | U | - | one | green | holds both arms forward with the wrists crossed over each other, hands open.
 crosshair halo | F | - | one | green | has a crosshair halo, a thin floating ring above the head with crosshair tick marks.
-crosshair pupils | X | eyes | one | green | has each pupil drawn as an aiming cross, the lines crossing the iris.
+crosshair pupils | X | eyes | one | green | ? draws each pupil as an aiming cross, the lines running out across the iris.
 crosshair pupils, grin | F | eyes | one | green | has crosshair pupils, black aiming crosses inside light eyes, and has a grin, a wide smile with all the teeth showing.
 crosshair pupils, symbol-shaped pupils | - | - | one | none | -
 crosshair pupils, teeth | F | eyes | one | green | has crosshair pupils, black aiming crosses inside light eyes, and shows the teeth, a wide clean smile.
@@ -9383,7 +9383,7 @@ dot mouth, sideways glance | F | - | one | green | has a dot mouth, a mouth draw
 dot mouth, tareme | F | eyes | one | green | has a dot mouth, a mouth drawn as one tiny dot, and has tareme, soft drooping eyes with the outer corners pointing down.
 dot mouth, white pupils | F | eyes | one | green | has a dot mouth, a mouth drawn as one tiny dot, and white pupils, each pupil itself a white shape.
 dot nose | F | - | one | green | has a dot nose, a nose drawn as one tiny dot.
-dot pupils | X | eyes | one | green | has pupils drawn as tiny dots, much smaller than a normal round pupil.
+dot pupils | X | eyes | one | green | ? draws each pupil as a tiny dot, much smaller than a normal round pupil.
 dot triangle | U | top | one | green | has a dot triangle, three small black dots forming a triangle on the center of {their} forehead.
 dotera (clothes) | U | top | one | green | wears a dotera (clothes), a thick padded japanese winter house coat with checks.
 doting parent | U | - | one | green | is a doting parent, an adult proudly showing a wallet full of baby photos, hearts around.
@@ -9665,7 +9665,7 @@ drooling | F | - | one | green | is drooling with a hungry look at the corner of
 drooling blood | F | - | one | green | is drooling blood, red liquid dripping from the corner of the mouth down the chin.
 droopy ears | F | - | one | green | has droopy ears, cat ears folded down and sad.
 drop shadow | U | - | one | none | stands in front of a plain white wall with a hard black drop shadow of the same shape beside {them}.
-drop-shaped pupils | X | eyes | one | green | has each pupil drawn as a drop of water, pointed at the top and round at the bottom.
+drop-shaped pupils | X | eyes | one | green | ? shapes each pupil like a water drop, pointed at the top and round at the bottom.
 drop-shaped pupils, hands up | U | eyes | one | green | has drop-shaped pupils, pupils shaped like drops of water, and has hands up, both open hands raised beside the head.
 drop-shaped pupils, heterochromia | F | eyes | one | green | has drop-shaped pupils, pupils shaped like drops of water, and has heterochromia, one blue eye and one golden eye.
 drop-shaped pupils, mismatched pupils | - | - | one | none | -
@@ -11257,7 +11257,7 @@ field hockey | B | top, legs | one | green | plays field hockey, in {sport}, lea
 fierce deity mask (zelda) | F | - | one | green | wears a fierce deity mask (zelda), white horned mask with red markings covering the upper face.
 fiery ears | F | - | one | green | has fiery ears, cat ears made of orange flames.
 fiery hair | U | hair, bangs | one | green | has fiery hair, long hair made of orange flames.
-fiery pupils | F | eyes | one | green | has each pupil drawn as a small flame, inside the iris, not flames beside the eyes.
+fiery pupils | X | eyes | one | green | ? shapes each pupil as a small flame sitting in the middle of the iris.
 fiery tail | B | - | one | green | has a fiery tail, a long tail made of orange and yellow flames streaming behind, seen from the side.
 fiery wings | B | - | one | green | has fiery wings, big ones made of orange flames open behind the back.
 fifa world cup trophy | U | - | one | green | holds up the fifa world cup trophy, a golden figure holding a globe.
@@ -11476,7 +11476,7 @@ fish skeleton hair ornament | F | hair, bangs | one | green | wears a fish skele
 fish tail | B | legs | one | green | has a fish tail, a long shiny blue scaled tail from the lower back while bare human legs and feet remain below.
 fish tattoo | U | top | one | green | has a fish tattoo, a red carp drawn on the upper arm, with {sleeveless}.
 fish-shaped bag | C | top | one | green | carries a fish-shaped bag, a bright orange carp-shaped purse on a shoulder strap.
-fish-shaped pupils | X | eyes | one | green | has each pupil drawn as a small fish, inside the iris, not a fish on the cheek.
+fish-shaped pupils | X | eyes | one | green | ? shapes each pupil as a small fish sitting in the middle of the iris.
 fish-shaped pupils, red eyes | F | eyes | one | green | has red eyes wide open with small fish shapes as pupils inside the light irises.
 fishbowl helmet | F | - | one | green | wears a fishbowl helmet, a clear round glass bowl over the whole head.
 fisherman | C | top, legs | one | green | is a fisherman, in yellow rubber trousers and a hat, holding a net of fish.
@@ -12714,7 +12714,7 @@ gear hair ornament | F | hair, bangs | one | green | wears a gear hair ornament,
 gear halo | F | - | one | green | has a gear halo, a glowing golden gear above the head.
 gear hat ornament | F | - | one | green | wears a dark blue hat with a gear hat ornament, brass gears pinned on it.
 gear second | C | top, legs | one:m | green | is gear second, bare muscular arms steaming with red skin and smoke rising from the shoulders after a burst of speed.
-gear-shaped pupils | X | eyes | one | green | has each pupil drawn as a small gear, inside the iris, not a gear on the cheek.
+gear-shaped pupils | X | eyes | one | green | ? shapes each pupil as a small gear sitting in the middle of the iris.
 geass | F | eyes | one | green | has a glowing purple bird-like mark shining in one eye.
 geisha | U | hair, bangs, top, legs | one | green | is a geisha, white face, small red lips, black high hair with flowers and a rich kimono.
 geissele urg-i | C | - | one:m | green | holds a geissele urg-i, a black assault rifle with a rail handguard across the chest.
@@ -19692,7 +19692,7 @@ lightning bolt earrings | F | - | one | green | wears lightning bolt earrings, y
 lightning bolt hair ornament | F | hair, bangs | one | green | wears a lightning bolt hair ornament, a hairclip shaped like a yellow lightning bolt in {their} {hair_color} hair.
 lightning bolt necklace | U | top | one | green | wears a lightning bolt necklace, a yellow lightning bolt hanging on the chest, with {open_neck}.
 lightning bolt symbol | U | top | one | green | wears a black t-shirt with a big yellow lightning bolt symbol.
-lightning bolt-shaped pupils | X | eyes | one | green | has each pupil drawn as a lightning bolt, inside the iris, not a bolt beside the face.
+lightning bolt-shaped pupils | X | eyes | one | green | ? shapes each pupil as a lightning bolt sitting in the middle of the iris.
 lightning elemental | O | - | object | green | a lightning elemental, a creature made of yellow crackling bolts.
 lightning farron (cosplay) | B | top, legs, hair, bangs | one:f | green | is in lightning farron (cosplay), a navy cropped vest, short skirt and {hair_color} hair swept over one eye.
 lightning glare | U | - | two | green | a lightning glare, bright sparks run between the angry eyes of {person} and {other}.
@@ -21247,7 +21247,7 @@ moogle (cosplay) | B | - | one | white | wears moogle (cosplay), a white fuzzy h
 moon print | C | top | one | green | wears a shirt with a moon print, yellow full moons on dark blue cloth.
 moon tattoo | U | top | one | green | has a moon tattoo, a black full moon drawn on the shoulder, with {sleeveless}.
 moon uniform (houseki no kuni) | C | top, legs | one | green | wears moon uniform, a flowing white and black gem knight outfit with sharp shoulders.
-moon-shaped pupils | F | eyes | one | blue | has each pupil drawn as a crescent moon, inside the iris.
+moon-shaped pupils | X | eyes | one | green | ? shapes each pupil as a crescent moon sitting in the middle of the iris.
 mooning | B | - | one | green | is mooning, pants pulled down to the knees showing bare buttocks while facing away from the viewer.
 moonwalk | B | - | one | green | does a moonwalk, feet shuffling backward while the body seems to glide forward on a stage floor.
 moose antlers | F | - | one | green | has moose antlers, two big flat brown antlers on the head.
@@ -21629,7 +21629,7 @@ musical note hat ornament | F | - | one | green | wears a dark blue hat with a m
 musical note necklace | U | top | one | green | wears a musical note necklace, a golden musical note hanging on the chest, with {open_neck}.
 musical note print | C | top | one | green | wears a shirt with a musical note print, small black notes on white cloth.
 musical note tattoo | U | top | one | green | has a musical note tattoo, black musical notes drawn on the forearm, with {sleeveless}.
-musical note-shaped pupils | X | eyes | one | green | has each pupil drawn as a musical note, inside the iris, not a note on the cheek.
+musical note-shaped pupils | X | eyes | one | green | ? shapes each pupil as a musical note sitting in the middle of the iris.
 musical staff print | C | top | one | green | wears a shirt with a musical staff print, black staff lines with notes around white cloth.
 mussel | U | - | one | green | eats black mussel shells from a pot.
 mustache | F | beard | one | green | has a mustache, a neat dark one above the upper lip, smooth chin.
@@ -23652,7 +23652,7 @@ paw socks | L | legs, feet | one | green | wears paw socks, white socks with pin
 paw stick | U | - | one | green | holds a paw stick, a stick with a soft cat foot at the end.
 paw tattoo | U | top | one | green | has a paw tattoo, black paw prints drawn on the upper arm, with {sleeveless}.
 paw up | B | - | one | green | stands beside a cat that sits with one raised paw up.
-paw-shaped pupils | X | eyes | one | green | has each pupil drawn as a paw print, inside the iris, not a paw on the cheek.
+paw-shaped pupils | X | eyes | one | green | ? shapes each pupil as a paw print sitting in the middle of the iris.
 pawpads | U | - | one | green | shows two big cat paw gloves with pink pawpads to the camera.
 pc-98 (style) | U | - | one | none | is drawn in pc-98 (style), chunky 16-color pixels at low resolution like a 1990s computer game.
 peach hair ornament | F | hair, bangs | one | green | wears a peach hair ornament, a hairclip shaped like a pink peach in {their} {hair_color} hair.
@@ -24789,7 +24789,7 @@ power rack | B | top, legs, feet | one | none | does squats with a bar in a powe
 power ring (green lantern) | U | - | one | green | wears a power ring (green lantern), a thick metal ring glowing green on the right middle finger.
 power suit | B | top, legs, feet | one | green | wears a power suit, a sleek futuristic armor with glowing blue lines that covers the whole body below the neck.
 power suit (metroid) | B | top, legs | one | green | wears power suit (metroid), bulky orange and green armored plates with large round shoulder spheres.
-power symbol-shaped pupils | X | eyes | one | green | has each pupil drawn as a power symbol, a circle broken at the top with a line.
+power symbol-shaped pupils | X | eyes | one | green | ? shapes each pupil as a power symbol, a circle broken at the top with a short line.
 power symbol-shaped pupils, spread legs | C | top, legs, eyes | one | none | sits with spread legs on a chair facing forward, both eyes with white power-button pupils like an open circle and short line on top.
 power-up | C | - | one | green | has a power-up, a burst of golden light and flying stones.
 powered suit (toaru) | B | top, legs | one | green | wears a powered suit (toaru), bulky grey powered armor with jointed plates hugging the whole body.
@@ -25509,7 +25509,7 @@ racist momoi (meme) | F | - | one:f | green | racist momoi (meme), orange-haired
 racket | C | - | one | green | holds a badminton racket with strings.
 radar chart | U | - | one | green | points at a radar chart, a six-cornered web diagram on a board.
 radar hair ornament | F | hair | one | green | wears a radar hair ornament, a small round metal dish antenna in {hair_color} hair.
-radiation symbol-shaped pupils | X | eyes | one | green | has each pupil drawn as a radiation symbol, inside the iris, not on the cheek.
+radiation symbol-shaped pupils | X | eyes | one | green | ? shapes each pupil as a radiation symbol sitting in the middle of the iris.
 rafiki holding simba (meme) | B | top, legs | two | green | rafiki holding simba (meme), {person} lifting {other} swaddled overhead on a rocky ledge like a mandrill priest pose.
 rafters | B | - | one | none | sits on the dark wooden rafters under a roof.
 ragdoll | U | hair, bangs | one | green | holds a ragdoll, a soft cloth doll with red wool {hair_color} hair.
@@ -25663,7 +25663,7 @@ rectangular mouth, triangle mouth | F | - | one | green | has a rectangular mout
 rectangular mouth, wavy mouth | F | - | one | green | has a rectangular mouth, a wide open mouth shaped like a rectangle, shouting, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
 rectangular mouth, wide-eyed | F | - | one | green | has a rectangular mouth, a wide open mouth shaped like a rectangle, shouting, and is wide-eyed, both eyes open as far as they go.
 rectangular mouth, | | | F | eyes | one | green | has a rectangular mouth shaped like a wide open rectangle shouting, each eye only one solid black vertical bar in cartoon style.
-rectangular pupils | X | eyes | one | green | has pupils drawn as wide rectangles lying sideways, like a goat.
+rectangular pupils | X | eyes | one | green | ? draws each pupil as a wide rectangle lying sideways across the iris.
 rectangular pupils, red eyes | F | eyes | one | green | has rectangular pupils, flat wide ones like a goat's inside light eyes, and has red eyes, wide open.
 rectangular pupils, teeth | F | eyes | one | green | has rectangular pupils, flat wide ones like a goat's inside light eyes, and shows the teeth, a wide clean smile.
 rectum | X | - | one | green | rectum, close anatomical view of the pink circular anal opening between bare buttocks.
@@ -28695,7 +28695,7 @@ square eyes | F | eyes | one | green | has both eyes drawn as squares, with stra
 square hair ornament | F | hair, bangs | one | green | wears a square hair ornament, a hairclip shaped like a flat red square in {their} {hair_color} hair.
 square neckline | U | top | one | green | wears a dark top with a square neckline, a neck opening cut in a square.
 square o-ring | U | - | one | green | wears a square o-ring, a flat black square metal loop hanging from a thin black neck strap.
-square pupils | X | eyes | one | green | has each pupil drawn as a black square, inside the iris, not a square on the cheek.
+square pupils | X | eyes | one | green | ? shapes each pupil as a black square sitting in the middle of the iris.
 square tattoo | U | top | one | green | has a square tattoo, a small black square drawn on the upper arm, with {sleeveless}.
 square-end necktie | U | top | one | green | wears a square-end necktie, a narrow knitted tie with a straight flat end over a white shirt.
 squat (exercise) | B | top, legs, feet | one | green | does a squat (exercise) with a bar on the shoulders, in {sport}.
@@ -30810,7 +30810,7 @@ triangle o-ring | U | - | one | green | wears a triangle o-ring, a black triangu
 triangle print | C | top | one | green | wears a shirt with a triangle print, colorful triangles on white cloth.
 triangle-shaped hair | F | hair, bangs | one | green | has triangle-shaped hair, {hair_color} hair getting very wide at the bottom.
 triangle-shaped pubic hair | C | top, legs | one:f | green | has triangle-shaped pubic hair, a neat dark triangle visible above lowered white panties.
-triangle-shaped pupils | X | eyes | one | green | has each pupil drawn as a black triangle, inside the iris, not a triangle on the cheek.
+triangle-shaped pupils | X | eyes | one | green | ? shapes each pupil as a black triangle sitting in the middle of the iris.
 triangular anus | X | top, legs | one | green | has triangular anus, a relaxed gaping anus shaped like a dark triangle between spread buttocks.
 triangular eyewear | F | - | one | green | wears triangular eyewear, sunglasses with triangle glasses.
 triangular headpiece | F | - | one | green | wears a triangular headpiece, a white band around the head with a white cloth triangle on the forehead, like a japanese ghost.
