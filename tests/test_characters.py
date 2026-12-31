@@ -31,8 +31,8 @@ def test_a_version_points_at_a_main_character_that_is_not_a_version(table):
 
 
 def test_two_that_are_versions_of_each_other_do_not_go_round():
-    one, two = ({"id": i, "post_count": i, "relationships": {"parents": [3 - i]}} for i in (1, 2))
-    assert characters.first_of(one, {1: one, 2: two})["id"] in (1, 2)
+    one, two = ({"name": name, "post_count": 1, "parents": [other]} for name, other in ("ab", "ba"))
+    assert characters.first_of(one, {"a": one, "b": two})["name"] in "ab"
 
 
 def test_a_prompt_keeps_its_characteristics_and_clothes():
@@ -190,15 +190,15 @@ def test_the_steps_of_popularity_follow_the_posts():
 def test_the_gender_is_only_said_where_the_data_knows_it(table):
     who = {row[0]: row[2] for row in table["rows"]}
     assert [who[name] for name in ("hatsune miku", "link", "pikachu", "00 gundam", "kirby")] == [0, 1, 2, 2, 2]
-    robot = {"name": "r", "gender": "1girl", "copyright": [], "characteristics": [], "clothing": []}
+    robot = {"name": "r", "gender": "", "copyright": [], "characteristics": [], "clothing": []}
     assert "1girl" not in characters.prompt(robot)
 
 
 @pytest.fixture
 def studio(tmp_path, monkeypatch):
     """A ComfyUI that only writes down who it was asked for; `refuses` are the ones it cannot draw."""
-    known = [{"id": i, "name": name, "post_count": 9 - i, "relationships": {"parents": parents}}
-             for i, (name, parents) in enumerate([("miku", []), ("yuki_miku", [0]), ("reimu", []), ("marisa", []), ("link", [])])]
+    known = [{"name": name, "post_count": 9 - i, "parents": parents}
+             for i, (name, parents) in enumerate([("miku", []), ("yuki_miku", ["miku"]), ("reimu", []), ("marisa", []), ("link", [])])]
     studio = SimpleNamespace(asked=[], refuses=set())
 
     def draw(comfy, prompt, *rest):

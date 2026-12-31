@@ -12,7 +12,7 @@ This repository was called `mcp-danbooru-characters` until version 0.2.0. Its `m
 
 ## Dataset
 
-Character data comes from the [booru-characters](https://huggingface.co/datasets/Sn0w123/booru-characters) dataset by **Sn0w123** on Hugging Face. It contains 21,000+ structured Danbooru character entries with gender, characteristics, clothing, copyright, and relationship graph fields.
+`data/characters.jsonl` has every character Danbooru uses in 20 posts or more, over 69,000: gender, looks, clothes, series and the character each one is a version of. `tagbook tags` counts them over the posts of Danbooru ([how](#the-characters)). A character seldom drawn alone has few looks or none, but always its name.
 
 ## Tag vocabulary search (`suggest_tags`)
 
@@ -68,7 +68,7 @@ It changes nothing. It says what is out of date, and ends with the next step.
 |---|---|---|---|
 | `tagbook status` | what is out of date, and the next step | nothing; online, it compares with what is published | seconds |
 | `tagbook show` | how a tag or a pair stands, such as `show "arms up, smile"`, or all that stand in one way | nothing | seconds |
-| `tagbook tags` | reads Danbooru and updates all that comes from it | a home connection, 12 GB of memory | about 40 minutes |
+| `tagbook tags` | reads Danbooru and updates all that comes from it | a home connection, 12 GB of memory | about 40 minutes, and 25 for each month of posts not read yet |
 | `tagbook build` | applies the rules and makes the data of the page, without asking Danbooru anything | 9 GB of memory | 2 minutes |
 | `tagbook sentences` | lists the tags with no sentence; `add`, `remove`, `check`, `look` and `prompt` work on them | nothing; `look`, the internet | seconds |
 | `tagbook draw` | draws the missing pictures | ComfyUI | 9 s a picture on an RTX 3070 |
@@ -107,9 +107,22 @@ Three files are written by hand, all in `tagbook/`: `rules.toml` says which tags
 
 ### What `tagbook tags` updates
 
-It brings the index up to today: tags that are new, renamed (the former name becomes an alias, with the day) or retired (the tag stays, with the day). No tag the index had is lost; an alias goes when Danbooru deletes it. Then come, in this order, the groups of the wiki, the kinds of the tags, what they mean, the tags used together and what only the Tagbook uses. `characters.jsonl` stays as it is: the server reads its tags by the names of today, and the report counts the characters it lacks.
+It brings the index up to today: tags that are new, renamed (the former name becomes an alias, with the day) or retired (the tag stays, with the day). No tag the index had is lost; an alias goes when Danbooru deletes it. Then come, in this order, the groups of the wiki, the kinds of the tags, what they mean, the tags used together and what only the Tagbook uses. Last but one, the characters are described anew.
 
 It starts only when `data/` and `tagbook/` have nothing uncommitted, so that a run that fails can be undone. If it stops halfway, `status` says how to go on or go back. `--only` runs one part (after `index`, all the others have to follow), and `--dry-run` reads the tags and only says what would change. The meanings that only the Tagbook uses are all read again, as the wiki is edited; `--new-meanings` asks only for those never asked for, which is what a change of the rules needs: `tagbook tags --only wiki --new-meanings`. The report stays in `build/tags.md`: read it and the diff before committing, use it as the pull request description, and tag a release after the merge. Run it from a home connection: Danbooru's Cloudflare often turns away cloud servers.
+
+### The characters
+
+`characters.jsonl` is made by the part `cast` of `tagbook tags`, from the posts file and the posts made after it, which it reads from the API, one request a second for 200 posts: about 25 minutes for each month since the file. They stay in the cache folder, so the next run asks only for what is new, and one cut short goes on. Posts of the last seven days wait for another run, for their tags are still being added.
+
+| Field | A tag enters when |
+|---|---|
+| `characteristics`, `clothing` | it is of the kind appearance or garment in `taxonomy.json`, and 35% (looks) or 15% (clothes) of the posts where the character is alone have it, and at least 3. Alone is with `solo` and no other character tag; when fewer than 10 posts are so, all those with `solo` count |
+| `gender` | half of those posts have `1girl` or `1boy`, and not the other too; empty for a robot or an animal |
+| `copyright` | half of all the posts of the character have the series; one comes before the wider one it is part of |
+| `parents` | Danbooru says the character implies that one, as `yuki_miku` implies `hatsune_miku` |
+
+A look or a garment missing from many characters is a tag without a kind: add its section of the wiki to `PAGES`, or the tag to `CURATED`, in `tools/src/tagbook_tools/taxonomy.py`. What implies a look or a garment is one too, so `white_dress` follows `dress`. The page of the characters shows those with 100 posts or more; the tools know all.
 
 ### Tagbook page
 

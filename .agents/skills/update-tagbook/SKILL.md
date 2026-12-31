@@ -32,7 +32,7 @@ uv run tagbook tags
 uv run tagbook build
 ```
 
-`tags` takes about 40 minutes. It brings the tags, groups, kinds and meanings up to today, and gives the sentences and pictures of renamed tags their new name. `build` takes two minutes and leaves the list of the Tagbook in `tagbook/tags.json`. To see what Danbooru has that the index does not, without changing anything, run `uv run tagbook tags --dry-run` before.
+`tags` takes about 40 minutes, and 25 for each month of posts not read yet. It brings the tags, groups, kinds and meanings up to today, and gives the sentences and pictures of renamed tags their new name. `build` takes two minutes and leaves the list of the Tagbook in `tagbook/tags.json`. To see what Danbooru has that the index does not, without changing anything, run `uv run tagbook tags --dry-run` before.
 
 - Read `build/tags.md`, what changed on Danbooru. When tags in common use lost their kind, the wiki moved them to another section: tell the owner, because the search by kind no longer finds them.
 - Read `build/tagbook.md`: it compares with the last commit, and says which rule let each tag in or left it out. Tell the owner what is new and gone, and any group that is in no list of the rules.

@@ -24,6 +24,7 @@ import asyncio
 import logging
 import sqlite3
 import zlib
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -127,6 +128,10 @@ class CooccurrenceIndex:
         self._categories: dict[str, int] | None = None
         self._character_traits: frozenset[str] | None = None
 
+    #: How many characters must have a look or a garment for it to be one of the usual ones,
+    #: which the character tools already give.
+    _TRAIT_OF = 20
+
     # Generic noise tags that add no information as pose companions — they are
     # either too broad, belong elsewhere in the prompt, or are meta/safety tags.
     _NOISE_TAGS: frozenset[str] = frozenset({
@@ -146,18 +151,18 @@ class CooccurrenceIndex:
     def _load_character_traits(self) -> frozenset[str]:
         if self._character_traits is not None:
             return self._character_traits
-        traits: set[str] = set(self._SUBJECT_COUNT_TAGS)
+        having: Counter[str] = Counter()
         if self._characters_jsonl.exists():
             try:
                 import json as _json
                 with self._characters_jsonl.open(encoding="utf-8") as f:
                     for line in f:
                         rec = _json.loads(line)
-                        for trait in (*rec.get("characteristics", []), *rec.get("clothing", [])):
-                            traits.add(_today(trait))
+                        having.update((*rec.get("characteristics", []), *rec.get("clothing", [])))
             except Exception as exc:
                 logger.warning("CooccurrenceIndex: failed to load character traits: %s", exc)
-        self._character_traits = frozenset(traits)
+        self._character_traits = self._SUBJECT_COUNT_TAGS | {
+            tag for tag, characters in having.items() if characters >= self._TRAIT_OF}
         return self._character_traits
 
     def _load_categories(self) -> dict[str, int]:
@@ -213,7 +218,7 @@ class CooccurrenceIndex:
 
         Args:
             exclude_character_traits: When True (default), removes tags that appear
-                as ``characteristics`` or ``clothing`` in the character database
+                as ``characteristics`` or ``clothing`` of many characters in the character database
                 (characters.jsonl). This strips appearance/outfit traits that are
                 already handled by the character pipeline, leaving only act-specific,
                 positional, and contextual tags.

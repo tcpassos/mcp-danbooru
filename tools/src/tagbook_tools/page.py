@@ -964,9 +964,7 @@ def for_pictures(page: Page, who: dict[str, str], pairs: dict[str, list[str]]) -
 def posts_matrix() -> tuple[sp.csr_matrix, dict[str, int]]:
     snapshot = read_snapshot()
     names = [tag[0] for tag in snapshot.tags]
-    kept = related.posts_file(snapshot)
-    posts = sp.load_npz(kept).tocsr() if kept.is_file() else related.read_posts(snapshot)
-    return posts, {plain(name): i for i, name in enumerate(names)}
+    return related.posts_matrix(snapshot), {plain(name): i for i, name in enumerate(names)}
 
 
 def drawn() -> set[str]:

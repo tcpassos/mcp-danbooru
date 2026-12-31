@@ -25,6 +25,7 @@ PARTS = {
     "taxonomy": "what kind of thing each tag is",
     "meanings": "what each tag means, and the search by meaning",
     "related": "the tags used together",
+    "cast": "who the characters are: looks, clothes, series and versions",
     "wiki": "what only the Tagbook uses: kinds, links to the groups and the meanings of rare tags",
 }
 #: The ones that can say what they would change.

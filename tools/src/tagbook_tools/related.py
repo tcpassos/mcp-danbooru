@@ -118,6 +118,12 @@ def read_posts(snapshot: Snapshot, path: Path | None = None) -> sp.csr_matrix:
     return posts
 
 
+def posts_matrix(snapshot: Snapshot) -> sp.csr_matrix:
+    """The posts x tags matrix as it was kept, or read again."""
+    kept = posts_file(snapshot)
+    return sp.load_npz(kept).tocsr() if kept.is_file() else read_posts(snapshot)
+
+
 def _split(tag_strings: pa.Array) -> tuple[np.ndarray, np.ndarray, list[str]]:
     lists = pc.split_pattern(tag_strings, " ")
     tags = lists.flatten().dictionary_encode()

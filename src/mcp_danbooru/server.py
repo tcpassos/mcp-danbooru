@@ -51,7 +51,7 @@ except Exception:
 mcp = FastMCP(
     "Danbooru",
     instructions=(
-        "This server knows Danbooru's tag vocabulary and 21,000+ Danbooru anime characters. "
+        "This server knows Danbooru's tag vocabulary and 69,000+ Danbooru anime characters. "
         "Use it to write prompts for image models that take Danbooru tags.\n"
         "\n"
         "TAGS:\n"
@@ -111,7 +111,9 @@ def _format_entry(record: dict) -> str:
     char_tag = _character_tag(record)
     copyrights = record.get("copyright") or []
     franchise_line = f"\nfranchise_tag: {copyrights[0]}" if copyrights else ""
-    return f"character_tag: {char_tag}{franchise_line}\nprompt_tags: {_build_tag_string(record)}"
+    note = "" if record["characteristics"] or record["clothing"] else (
+        "\nnote: Danbooru has too few pictures of this character alone to say how it looks; describe it in words")
+    return f"character_tag: {char_tag}{franchise_line}\nprompt_tags: {_build_tag_string(record)}{note}"
 
 def _build_tag_string(record: dict) -> str:
     """Assemble a prompt-ready tag string from the structured record fields."""
@@ -127,12 +129,12 @@ def _build_tag_string(record: dict) -> str:
     parts += characteristics + clothing
     return ", ".join(p for p in parts if p)
 
-def _build_indexes(by_id):
+def _build_indexes(by_name):
     name_index = {}
     series_index = {}
     trait_index = {}
 
-    for record in by_id.values():
+    for record in by_name.values():
         norm_name = _display_name(record["name"])
         copyrights_disp = [_display_name(c) for c in record.get("copyright", [])]
 
@@ -166,17 +168,6 @@ def _renamed(name: str, category: str) -> str:
     return now if vocab.default().tags.get(now, ("",))[0] == category else name
 
 
-def _with_current_names(record: dict) -> dict:
-    """The record with the names its tags have today: the dataset keeps those of its time."""
-    def now(name: str) -> str:
-        current = vocab.default().current(name)
-        return name if current == vocab.normalize(name) else current.replace(" ", "_")
-
-    return record | {"name": now(record["name"])} | {
-        part: list(dict.fromkeys(map(now, record.get(part) or [])))
-        for part in ("copyright", "characteristics", "clothing")}
-
-
 def _load():
     here = os.path.dirname(os.path.abspath(__file__))
     # Inside the package when installed from a wheel; the repository's data/ otherwise.
@@ -184,21 +175,19 @@ def _load():
     if not os.path.isdir(data):
         data = os.path.join(here, "..", "..", "data")
     path = os.path.join(data, "characters.jsonl")
-    by_id = {}
     by_name = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
             record = json.loads(line)
-            record = _with_current_names(record)
-            by_id[record["id"]] = record
-            name = _display_name(record["name"])   # two that became one tag: the one with more posts
-            if record.get("post_count", 0) >= by_name.get(name, {}).get("post_count", 0):
-                by_name[name] = record
+            by_name[_display_name(record["name"])] = record
+    versions = {}
+    for name, record in by_name.items():
+        for parent in record["parents"]:
+            versions.setdefault(_display_name(parent), []).append(name)
 
-    name_idx, series_idx, trait_idx = _build_indexes(by_id)
-    return by_id, by_name, name_idx, series_idx, trait_idx
+    return by_name, versions, *_build_indexes(by_name)
 
-_BY_ID, _BY_NAME, _INDEX, _SERIES_INDEX, _TRAIT_INDEX = _load()
+_BY_NAME, _VERSIONS, _INDEX, _SERIES_INDEX, _TRAIT_INDEX = _load()
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -319,18 +308,12 @@ def get_character_variants(character_name: str, max_results: int = 20) -> str:
             "Use search_characters() to find the correct name first."
         )
 
-    children_ids = record.get("relationships", {}).get("children", [])
-    if not children_ids:
+    children = _VERSIONS.get(norm)
+    if not children:
         return f"'{character_name}' has no registered variants in the database."
 
-    variants = []
-    for child_id in children_ids:
-        child = _BY_ID.get(child_id)
-        if child:
-            variants.append((child.get("post_count", 0), _character_tag(child)))
-
-    variants.sort(key=lambda x: -x[0])
-    lines = [f"- {tag}" for _, tag in variants[:max_results]]
+    variants = sorted(children, key=lambda child: -_BY_NAME[child]["post_count"])
+    lines = [f"- {_character_tag(_BY_NAME[child])}" for child in variants[:max_results]]
     return f"Variants of '{character_name}' ({len(variants)} found):\n" + "\n".join(lines)
 
 
@@ -652,6 +635,9 @@ def open_tagbook(ctx: Context, idea: Annotated[str, BeforeValidator(lambda idea:
 #: How many series open_characters looks in when several have the words it was given.
 _SERIES_MAX = 8
 
+#: The characters the page has, which are not all.
+_ON_PAGE = {name for name, record in _BY_NAME.items() if record["post_count"] >= tagbook_page.CHARACTER_POSTS}
+
 
 @mcp.resource(tagbook_page.CHARACTERS_URI, name="characters", title="Characters", mime_type=tagbook_page.MIME,
               description="Danbooru characters, each with a reference sheet",
@@ -663,7 +649,7 @@ def characters_page() -> str:
 def _series_named(words: str) -> list[str]:
     """The series with these words, by the names the page has: the one called just so, or the largest ones."""
     asked = _normalize(_renamed(words, "series")).split()
-    found = [key for key in _SERIES_INDEX if asked and set(asked) <= set(key.split())]
+    found = [key for key in _SERIES_INDEX if asked and set(asked) <= set(key.split()) and _ON_PAGE.intersection(_SERIES_INDEX[key])]
     found = [key for key in found if key.split() == asked] or sorted(found, key=lambda key: -len(_SERIES_INDEX[key]))
     return [next(name for name in map(_display_name, _BY_NAME[_SERIES_INDEX[key][0]]["copyright"]) if _normalize(name) == key)
             for key in found[:_SERIES_MAX]]
@@ -691,8 +677,12 @@ def open_characters(ctx: Context, name: Annotated[str, BeforeValidator(lambda na
     name, series = " ".join(name.split()), " ".join(series.split())
     query, notes, sets = {}, [], []
     one = _resolve(name) if name else None
+    if one and _character_tag(one) not in _ON_PAGE:
+        notes.append(f"The page does not have {_character_tag(one)}, which has few pictures on Danbooru; "
+                     "get_character_tags gives its tags.")
+        name, one = "", None
     if name and not one:
-        found = _intersect(_INDEX, _normalize(name.replace("_", " ")).split()) or set()
+        found = _ON_PAGE & (_intersect(_INDEX, _normalize(name.replace("_", " ")).split()) or set())
         if len(found) == 1:
             one = _BY_NAME[found.pop()]
         elif found:
@@ -711,14 +701,15 @@ def open_characters(ctx: Context, name: Annotated[str, BeforeValidator(lambda na
                 notes.append(f"No series is called '{series}'.")
         tags = []
         for trait in dict.fromkeys(vocab.normalize(_renamed(trait, "general")) for trait in traits[:20]):
-            if having := _TRAIT_INDEX.get(_normalize(trait)):
-                sets.append(set(having))
+            if having := _ON_PAGE.intersection(_TRAIT_INDEX.get(_normalize(trait), ())):
+                sets.append(having)
                 if trait in ("1girl", "1boy"):
                     query["gender"] = trait[1:]
                 else:
                     tags.append(trait)
             else:
-                near = sorted((key for key in _TRAIT_INDEX if set(trait.split()) <= set(key.split())), key=lambda key: -len(_TRAIT_INDEX[key]))
+                near = sorted((key for key in _TRAIT_INDEX if set(trait.split()) <= set(key.split())
+                               and _ON_PAGE.intersection(_TRAIT_INDEX[key])), key=lambda key: -len(_TRAIT_INDEX[key]))
                 notes.append(f"No character has the trait '{trait}'" + (f"; there is {', '.join(near[:5])}." if near else "."))
         if tags:
             query["tags"] = "|".join(tags)

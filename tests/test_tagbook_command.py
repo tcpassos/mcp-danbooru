@@ -62,7 +62,7 @@ def test_a_run_that_stops_can_go_on_or_go_back(reading, capsys):
     reading.fails = "meanings"
     assert main(["tags"]) == 1
     said = capsys.readouterr().err
-    assert "--only meanings --only related --only wiki`, or go back with `git restore --source" in said
+    assert "--only meanings --only related --only cast --only wiki`, or go back with `git restore --source" in said
     assert reading.date() is None and main(["build"]) == 1 and "did not end" in capsys.readouterr().err
     assert main(["tags"]) == 1 and "did not end" in capsys.readouterr().err
     reading.git("add", ".")
@@ -70,9 +70,9 @@ def test_a_run_that_stops_can_go_on_or_go_back(reading, capsys):
     assert tags.cut_short()
     reading.fails = None
     assert main(["tags", "--only", "meanings"]) == 0 and reading.date() is None and tags.cut_short()
-    assert main(["tags", "--only", "wiki", "--only", "related"]) == 0
+    assert main(["tags", "--only", "wiki", "--only", "cast", "--only", "related"]) == 0
     assert reading.date()["date"] and tags.cut_short() is None
-    assert reading.ran[-3:] == ["meanings", "related", "wiki"]
+    assert reading.ran[-4:] == ["meanings", "related", "cast", "wiki"]
 
 
 def test_a_run_put_back_with_git_is_forgotten(reading):
@@ -111,7 +111,7 @@ def test_only_new_meanings_goes_to_the_part_that_reads_them(reading, capsys):
     assert main(["tags", "--only", "index", "--new-meanings"]) == 1 and "goes with the part wiki" in capsys.readouterr().err
     reading.git("restore", ".")
     reading.fails = "related"
-    assert main(["tags", "--new-meanings"]) == 1 and "--only related --only wiki --new-meanings`" in capsys.readouterr().err
+    assert main(["tags", "--new-meanings"]) == 1 and "--only related --only cast --only wiki --new-meanings`" in capsys.readouterr().err
 
 
 def test_one_part_does_not_change_the_date(reading):
