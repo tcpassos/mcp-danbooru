@@ -176,7 +176,7 @@ def asked(people: list[str]) -> Iterator[tuple[str, str, dict[str, str]]]:
     most used tags come first, and the pairs of tags after them."""
     known = sentences.tags()
     items = [item for item in sentences.read()
-             if item["sentence"] != sentences.NONE and item["tag"] in known]
+             if sentences.asks(item) and item["tag"] in known]
     items.sort(key=lambda item: (-known[item["tag"]]["posts"], item["tag"]))
     for person in people:
         for item in items:

@@ -1,4 +1,4 @@
-# tag | frame | gives way | who | background | sentence      (how to write one: the skill update-tagbook)
+# tag | frame | gives way | who | background | sentence      (how to write one: the skill update-tagbook; `-` no picture; `? ` could not be drawn, sentence kept)
 #unicus (idolmaster) | C | top, legs | group | green | #unicus (idolmaster), three idol girls in lavender stage dresses with heart accessories pose together under stage lights.
 + + | F | eyes | one | green | has a bright cross-shaped sparkle in each eye.
 + +, 0 0 | - | - | one | none | -

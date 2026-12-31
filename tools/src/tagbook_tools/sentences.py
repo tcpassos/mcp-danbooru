@@ -4,8 +4,9 @@
 `look` is for a tag whose meaning does not say what it looks like: it asks Danbooru for posts that
 have it, and leaves a sheet of them in build/look/. `add` checks a file of new or corrected lines
 and, when none is wrong, puts them in tagbook/sentences.txt, which stays in alphabetical order.
-`remove` takes the `-` off tags and pairs. `tagbook show` lists them, in the format of `add`.
-`prompt` shows what is sent to the model.
+`remove` takes the `-` off tags and pairs. `fail` marks a sentence with `? `, so the picture is not
+drawn and the sentence stays; `retry` takes that mark off. `tagbook show` lists them, in the format
+of `add`. `prompt` shows what is sent to the model.
 
 The people, their clothes and the words that ask for other clothes are in tagbook/pictures.toml.
 How to write a line: .agents/skills/update-tagbook/references/writing-sentences.md
@@ -40,6 +41,8 @@ CUT = {"green", "blue"}
 #: The frames that show the floor, with the shadow of the person on it.
 FLOOR = {"B", "L"}
 NONE = "-"
+#: A picture that stayed wrong: the sentence is kept after this, and `draw` does not ask for it.
+FAILED = "? "
 #: Said in a sentence of two, both lose the everyday clothes.
 UNDRESSED = re.compile(r"\b(nude|naked|no clothes)\b", re.I)
 
@@ -91,7 +94,7 @@ def write(items: list[dict[str, str]]) -> None:
 
 
 def slots(item: dict[str, str]) -> set[str]:
-    return {name for _, name, _, _ in string.Formatter().parse(item["sentence"]) if name is not None}
+    return {name for _, name, _, _ in string.Formatter().parse(kept(item["sentence"])) if name is not None}
 
 
 def limits(item: dict[str, str]) -> set[str]:
@@ -108,6 +111,16 @@ def gives(item: dict[str, str]) -> set[str]:
     return {part.strip() for part in item["gives"].split(",")} - {NONE}
 
 
+def kept(said: str) -> str:
+    """The sentence itself, without the mark of a picture that could not be drawn."""
+    return said[len(FAILED):] if said.startswith(FAILED) else said
+
+
+def asks(item: dict[str, str]) -> bool:
+    """Whether a line asks for a picture: it has a sentence, and that sentence is not marked failed."""
+    return item["sentence"] != NONE and not item["sentence"].startswith(FAILED)
+
+
 @cache
 def place_words() -> dict[str, re.Pattern]:
     return {place: re.compile(r"\b(" + "|".join(words) + r")\b", re.I)
@@ -122,6 +135,11 @@ def problem(item: dict[str, str]) -> str | None:
         return f"who cannot be {item['who']!r}"
     if said == NONE:
         return None
+    if said.startswith("?"):
+        rest = kept(said)
+        if not said.startswith(FAILED) or rest in ("", NONE) or rest.startswith("?"):
+            return "a picture that could not be drawn keeps its sentence after `? `"
+        return problem({**item, "sentence": rest})
     try:
         asks = slots(item)
     except ValueError as exc:
@@ -220,7 +238,7 @@ def sexual(item: dict[str, str]) -> bool:
     """Whether the picture is of a sexual tag. A pair is sexual when either of its tags is."""
     known = tags()
     names = item["tag"].split(", ")
-    said = item["sentence"].lower()
+    said = kept(item["sentence"]).lower()
     return any(
         known.get(name, {}).get("sexual")
         or "ohogao" in name
@@ -242,7 +260,7 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
     beside = person(who["same" if kind == "same" else "other"])
     fill = {**who, "person": who["noun"], "other": beside["noun"],
             **{slot: beside[slot[2:]] for slot in PAIR if slot.startswith("o_")}}
-    said = item["sentence"].format(**fill)
+    said = kept(item["sentence"]).format(**fill)
     looks = [who[tag] for tag, part in (("hair_tag", "hair"), ("beard_tag", "beard"))
              if tag in who and part not in gone and frame not in "LX"]
     tags = {"one": ", ".join([who["tags"], *looks]), "two": "1girl, 1boy, adult",
@@ -440,13 +458,78 @@ def remove(args) -> int:
     return 0
 
 
+def why_not_failed(item: dict[str, str] | None) -> str | None:
+    """Why this line cannot be marked as a picture that could not be drawn, or None."""
+    if item is None:
+        return "has no line"
+    if item["sentence"] == NONE:
+        return "has no picture, with `-`"
+    if item["sentence"].startswith(FAILED):
+        return "already marked with `?`"
+    return None
+
+
+def fail(args) -> int:
+    """Marks sentences with `? `: `draw` leaves those pictures, and the sentences stay for a later try."""
+    from . import show
+
+    lines = {item["tag"]: item for item in read()}
+    known = tags()
+    can = {name for name, item in lines.items()
+           if asks(item) and all(tag in known for tag in name.split(", "))}
+    asked = set(map(show.named, args.names)) or show.only(can, **show.filters(args))
+    wrong = [f"{tag}: " + (why_not_failed(lines.get(tag)) or "not in the page")
+             for tag in sorted(asked - can)]
+    if wrong:
+        print("\n".join(wrong))
+        print(f"nothing was marked: {len(wrong)} wrong of {len(asked)}")
+        return 1
+    if not asked:
+        raise Wrong("no tag or pair that passes these filters has a sentence to keep, so there is nothing to mark")
+    if not args.dry_run:
+        write([{**item, "sentence": FAILED + item["sentence"]} if item["tag"] in asked else item
+               for item in lines.values()])
+    pairs = sum(", " in tag for tag in asked)
+    print("\n".join(sorted(asked)))
+    print(f"`?` {'to be put' if args.dry_run else 'put'} on {len(asked) - pairs} tags and {pairs} pairs; "
+          f"the sentences stay, and `tagbook sentences retry` takes the mark off")
+    return 0
+
+
+def retry(args) -> int:
+    """Takes the `? ` off: the sentence is still there, and `draw` asks for the picture again."""
+    from . import show
+
+    lines = {item["tag"]: item for item in read()}
+    can = show.chosen("failed", **show.filters(args)).keys()
+    asked = set(map(show.named, args.names)) or can
+    wrong = [f"{tag}: " + ("has no line" if tag not in lines else "is not marked with `?`"
+                           if not lines[tag]["sentence"].startswith(FAILED) else "not in the page")
+             for tag in sorted(asked - can)]
+    if wrong:
+        print("\n".join(wrong))
+        print(f"nothing was retried: {len(wrong)} wrong of {len(asked)}")
+        return 1
+    if not asked:
+        raise Wrong("no tag or pair that passes these filters is marked with `?`, so there is nothing to retry")
+    if not args.dry_run:
+        write([{**item, "sentence": kept(item["sentence"])} if item["tag"] in asked else item
+               for item in lines.values()])
+    pairs = sum(", " in tag for tag in asked)
+    print("\n".join(sorted(asked)))
+    print(f"`?` {'to be taken' if args.dry_run else 'taken'} off {len(asked) - pairs} tags and {pairs} pairs; "
+          f"`tagbook draw` asks for those pictures again")
+    return 0
+
+
 def check(args) -> int:
     items = read()
     wrong = problems(items)
     if [item["tag"] for item in items] != sorted(item["tag"] for item in items):
         wrong.append("the lines are not in alphabetical order: `add` puts them in order")
     print("\n".join([*wrong, f"{len(items)} lines, {len(wrong)} wrong, "
-                     f"{sum(item['sentence'] == NONE for item in items)} with no picture"]))
+                     f"{sum(item['sentence'] == NONE for item in items)} with no picture, "
+                     f"{sum(item['sentence'].startswith(FAILED) for item in items)} could not be drawn"]))
     return bool(wrong)
 
 
@@ -457,6 +540,7 @@ def show_prompt(args) -> int:
         (item for item, _ in pairs.lines() if item["tag"] == args.tag), None)
     if item is None or item["sentence"] == NONE:
         raise Wrong(f"{args.tag!r} has no sentence")
+    item = {**item, "sentence": kept(item["sentence"])}
     seen = tags().get(item["tag"], {}).get("who")
     name = args.person or next(name for name in [*settings()["drawn"], *settings()["people"]] if fits(item, name, seen))
     print(prompt(item, name))

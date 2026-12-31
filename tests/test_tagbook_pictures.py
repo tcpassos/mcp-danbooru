@@ -52,6 +52,8 @@ def test_every_sentence_makes_a_prompt_for_every_person(person):
     ("snow | B | - | two | none | {person} and {other} play in the snow.", "wear {warm} and {o_warm}"),
     ("snow | B | top | two | none | {person} plays in the snow with {other} in {warm}.", "wear {warm} and {o_warm}"),
     ("hat | F | - | one | green | wears a hat", "period"),
+    ("hat | F | - | one | green | ?", "keeps its sentence after"),
+    ("hat | F | - | one | green | ?wears a hat.", "keeps its sentence after"),
     ("hat | O | - | one | green | a red hat.", "go together"),
     ("sleeping | U | - | one | none | lies with closed eyes.", "wear {sleep}"),
     ("old | F | - | one:grandpa | green | is old.", "who cannot be 'one:grandpa'"),
@@ -69,6 +71,7 @@ def test_a_wrong_line_says_why(text, what):
     "| | | F | eyes | one | green | has both eyes drawn as two lines.",
     "sword | O | - | object | green | a long sword.",
     "sex | - | - | one | none | -",
+    "hat | F | - | one | green | ? wears a hat.",
     "old woman | F | - | one:old-woman | green | is an old woman.",
     "old | F | - | one:old-woman, old-man | green | is very old.",
     "hug, looking at another | U | - | two | green | {person} hugs {other}, looking at {other}.",
@@ -302,6 +305,53 @@ def test_remove_takes_names_or_what_show_takes(kept, capsys):
     for wrong in ([], ["rare", "--group", "Hair"]):
         with pytest.raises(SystemExit):
             remove(*wrong)
+
+
+def fail(*asked: str) -> int:
+    forget()
+    return main(["sentences", "fail", *asked])
+
+
+def retry(*asked: str) -> int:
+    forget()
+    return main(["sentences", "retry", *asked])
+
+
+def test_fail_keeps_the_sentence_and_retry_asks_for_the_picture_again(kept, capsys):
+    add(kept, "scarf | U | - | one | green | wears a red scarf.\n")
+    before = sentences.SENTENCES.read_text()
+    assert fail("hat", "--dry-run") == 0 and sentences.SENTENCES.read_text() == before
+    capsys.readouterr()
+    assert fail("hat") == 0
+    assert "hat | F | - | one | green | ? wears a red hat." in sentences.SENTENCES.read_text()
+    assert "none, could not draw, with `?`" in said(capsys, "hat")
+    assert said(capsys, "--where", "failed").splitlines()[1:] == ["hat | F | - | one | green | ? wears a red hat."]
+    assert "hat | F" not in said(capsys, "--where", "to-draw")
+    assert main(["sentences", "prompt", "hat"]) == 0 and "? wears" not in capsys.readouterr().out
+    assert fail("hat") == 1 and "already marked" in capsys.readouterr().out
+    assert retry("scarf") == 1 and "is not marked" in capsys.readouterr().out
+    assert retry("hat") == 0 and sentences.SENTENCES.read_text() == before
+    assert "to draw" in said(capsys, "hat")
+
+
+def test_fail_takes_the_picture_off_the_list(run, kept, capsys):
+    assert run("--only", "hat") == 0
+    assert fail("hat") == 0
+    capsys.readouterr()
+    assert run("--dry-run") == 0
+    out = capsys.readouterr().out
+    assert "no longer asked for" in out and "hat" in out
+    assert run() == 0 and "hat" not in pictures.manifest().get("young-woman", {})
+    assert retry("hat") == 0
+    assert run("--only", "hat") == 0 and "hat" in pictures.manifest()["young-woman"]
+
+
+def test_a_failed_tag_keeps_its_pair_from_being_drawn(kept, capsys):
+    with_pair(kept)
+    add(kept, "scarf | U | - | one | green | wears a red scarf.\n")
+    assert fail("scarf") == 0
+    assert "scarf could not be drawn, with `?`" in said(capsys, "hat, scarf")
+    assert "hat, scarf: scarf could not be drawn, with `?`" in said(capsys, "--where", "cannot-draw")
 
 
 def test_remove_takes_all_or_none_and_leaves_sentences_alone(kept, capsys):
@@ -661,7 +711,7 @@ def test_draw_refuses_more_than_was_agreed(run, capsys):
 
 
 def test_the_kept_pictures_are_of_kept_sentences():
-    lines = {item["tag"] for item in sentences.read() if item["sentence"] != sentences.NONE}
+    lines = {item["tag"] for item in sentences.read() if sentences.asks(item)}
     lines |= {item["tag"] for item, _ in pairs.lines()}
     for tags in pictures.manifest().values():
         assert tags.keys() <= lines

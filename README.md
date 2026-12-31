@@ -154,11 +154,19 @@ uv run tagbook show --where no-picture --group Hands    # which have it; also --
 uv run tagbook sentences remove --group Hands           # takes it off them; the same filters, or names: "split, standing"
 ```
 
+A picture that was drawn and stayed wrong keeps its sentence, marked with `? `. `draw` does not ask for it. To try again later:
+
+```bash
+uv run tagbook sentences fail "drop-shaped pupils"      # marks it; the same filters as remove
+uv run tagbook show --where failed                      # which have it
+uv run tagbook sentences retry "drop-shaped pupils"     # takes the mark off; `draw` asks for the picture again
+```
+
 The filters are the group in the page, the name of the rule of `rules.toml` that decided the tag (`--rule "a kind of person"`), the name (`--like standing`, `--like "holding *"`, or `--like ","` for the pairs) and the posts (`--min-posts 1000`). A tag has to pass all that are given, and a pair passes with either of its tags, but needs the posts in both.
 
 To give them a sentence instead, save that list to a file, write the sentences in it and `sentences add` it.
 
-With no line, a tag waits for a sentence and a pair is drawn from the lines of its two tags, when both have one. The other lists of `--where` are `in-page`, `to-draw`, `cannot-draw` (suggested pairs that their lines do not let be drawn, and why) and `left-out` (tags the rules leave out, and by which).
+With no line, a tag waits for a sentence and a pair is drawn from the lines of its two tags, when both have one. The other lists of `--where` are `in-page`, `failed`, `to-draw`, `cannot-draw` (suggested pairs that their lines do not let be drawn, and why) and `left-out` (tags the rules leave out, and by which).
 
 The model, with where each file comes from, is in `pictures.toml` too, and `tagbook model <ComfyUI folder>` installs it, with `--characters` also what the pictures of the characters need. For many pictures, `tagbook pods` rents graphics cards on Runpod, up to a price you give, and `draw --pod` and `characters batch --pod` use them.
 
