@@ -218,7 +218,7 @@ Only what is missing or changed is drawn: `tagbook/pictures.json`, which `draw` 
 ### Option A — run directly with `uvx` (recommended)
 
 ```bash
-uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.7.0 mcp-danbooru
+uvx --from git+https://github.com/tcpassos/mcp-danbooru@v0.8.0 mcp-danbooru
 ```
 
 ### Option B — install from source
@@ -243,7 +243,7 @@ Add the server to your MCP client config (e.g. Claude Desktop `claude_desktop_co
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/tcpassos/mcp-danbooru@v0.7.0",
+        "git+https://github.com/tcpassos/mcp-danbooru@v0.8.0",
         "mcp-danbooru"
       ]
     }
