@@ -32,6 +32,13 @@ cfg = 1.0
 sampler = "euler"
 scheduler = "simple"
 
+# The look of a line where `style` gives way, for what the usual one draws as a real person would have it.
+# Each person has a plainer description for it, in a table of their own: a detailed one brings the usual eyes
+# back. It stays out of `[model]`: a change here asks again only for the pictures of those lines.
+[cartoon]
+quality = "masterpiece, best quality, safe"
+tags = "cartoon, flat color, thick outlines"
+
 # The files. `tagbook model` puts them in a ComfyUI, and checks that they are these.
 [model.files.diffusion_model]
 name = "NovaAnimeAMV8029B.safetensors"         # https://civitai.com/models/3070047, v8.0:2.9B
@@ -131,6 +138,7 @@ everyday = [
 #   hair ... feet     the parts of the look, which a tag can take the place of ("gives way")
 #   sleeveless, collared, open_neck, short    what to wear so that a tag can be seen
 #   swim, sleep, sport, warm, formal          what to wear where everyday clothes are out of place
+#   cartoon           what changes in the look of `[cartoon]`
 
 [people.young-woman]
 sex = "f"
@@ -156,6 +164,11 @@ sleep = "light grey pajamas with long sleeves"
 sport = "a white and red sports t-shirt and black sports shorts"
 warm = "a beige winter coat, a red knitted scarf and brown gloves"
 formal = "an elegant long white dress"
+
+[people.young-woman.cartoon]
+who = "a simple cartoon drawing of an adult woman"
+hair = "long blackish brown hair"
+bangs = "bangs"
 
 [people.adult-woman]
 sex = "f"
@@ -183,6 +196,11 @@ sport = "a light grey sports t-shirt and black sports trousers"
 warm = "a camel winter coat, a cream knitted scarf and brown gloves"
 formal = "an elegant long burgundy dress"
 
+[people.adult-woman.cartoon]
+who = "a simple cartoon drawing of a mature woman"
+hair = "shoulder-length brown hair"
+bangs = "straight bangs"
+
 [people.old-woman]
 sex = "f"
 seed = 722
@@ -208,6 +226,11 @@ sleep = "pale lilac flannel pajamas with long sleeves"
 sport = "a plum purple sports jacket and dark grey sports trousers"
 warm = "a dark purple winter coat, a grey knitted scarf and grey gloves"
 formal = "an elegant long plum purple dress"
+
+[people.old-woman.cartoon]
+who = "a simple cartoon drawing of an elderly woman"
+hair = "curly grey hair"
+face = "an aged face"
 
 [people.young-man]
 sex = "m"
@@ -235,6 +258,11 @@ sport = "a white and red sports t-shirt and black sports shorts"
 warm = "a black winter coat, a grey knitted scarf and black gloves"
 formal = "an elegant black suit with a white shirt and a black tie"
 
+[people.young-man.cartoon]
+who = "a simple cartoon drawing of an adult man"
+hair = "short black hair"
+bangs = "messy bangs"
+
 [people.adult-man]
 sex = "m"
 seed = 743
@@ -260,6 +288,10 @@ sleep = "dark burgundy pajamas with long sleeves"
 sport = "a light grey sports t-shirt and black sports trousers"
 warm = "a dark brown winter coat, a cream knitted scarf and brown gloves"
 formal = "an elegant dark grey suit with a white shirt and a burgundy tie"
+
+[people.adult-man.cartoon]
+who = "a simple cartoon drawing of a mature man"
+hair = "short black hair with grey temples"
 
 [people.old-man]
 sex = "m"
@@ -288,3 +320,8 @@ sleep = "striped flannel pajamas with long sleeves"
 sport = "a dark blue sports jacket and grey sports trousers"
 warm = "a dark brown winter coat, a dark blue knitted scarf and brown gloves"
 formal = "an elegant dark blue suit with a white shirt and a grey tie"
+
+[people.old-man.cartoon]
+who = "a simple cartoon drawing of an elderly man"
+hair = "a bald head and short grey hair on the sides"
+face = "an aged face"

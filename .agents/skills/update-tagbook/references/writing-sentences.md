@@ -28,6 +28,8 @@ The prompt is the person, then the sentence: "A beautiful adult woman ... with l
 
 **gives way**: the parts of the person that the tag takes the place of, or `-`: `hair`, `bangs`, `beard`, `eyes`, `face`, `top`, `legs`, `feet`. The person's own is then left out of the prompt, so the sentence has to say what is there. A tag about hair needs `hair, bangs`; a dress needs `top, legs`; a shirt, `top`; shoes, `feet`.
 
+One more can give way: `style`, the usual look of the pictures. Add it when the tag only exists in a simple drawing, such as eyes that are buttons or an X: the usual look draws normal eyes with a detail in the iris. The picture is then a cartoon, of the same person described in fewer words. Say what is there instead: "has two big thick black X marks in place of {their} eyes, with no iris and no eyelashes." It is for one person, and never for a sexual tag.
+
 **who**: `one`; `two` (a woman and a man); `same` (two of one sex); `pov` (the drawn person, and only a penis or a hand from the viewer); `group` (a crowd); `object` (nobody). `one:` and who alone can have it, when the tag says who the person is: a sex (`one:f`, `one:m`) or people of `pictures.toml` by name, for an age (`one:old-woman,old-man` for `old`). `missing` says the sex the posts show; the scripts already follow it, so write a sex only to correct it. Ages are never found by the scripts.
 
 Ask it of each tag: would someone who searches it be surprised by this person? A young woman is wrong for `balding`, `groom` or `wrinkled skin`. She is right for what anyone can put on or do, even when the posts are mostly of men: `fake beard`, `suit`, `knight`. A person who does not fit is not drawn, and the page shows the picture of one who does, in grey, as soon as there is one. Until then the tag has only its meaning.
@@ -107,7 +109,7 @@ It prints the whole meaning and the tags that go with this one, and leaves a she
 
 ## Two tags together
 
-A pair, such as `arms up, smile`, is drawn from the lines of both tags, in the wider of their frames. Write a line for it only to correct its picture: the name is both tags in alphabetical order, joined by a comma, and the rest is a line like any other. Say both things in one sentence, with what went wrong said plainly:
+A pair, such as `arms up, smile`, is drawn from the lines of both tags, in the wider of their frames. Write a line for it only to correct its picture: the name is both tags in alphabetical order, joined by a comma, and the rest is a line like any other, with its own `style` when one of the tags has it. Say both things in one sentence, with what went wrong said plainly:
 
 ```
 arms up, crying | C | - | one | green | raises both arms straight above {their} head, with tears running down {their} cheeks.

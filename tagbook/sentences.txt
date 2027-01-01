@@ -35,7 +35,7 @@
 + +, x-shaped pupils | F | eyes | one | green | has + + eyes, bright cross-shaped sparkles in both eyes, white x marks in the middle of both eyes.
 + +, yellow pupils | F | eyes | one | green | has + + eyes, bright cross-shaped sparkles in both eyes, inside light eyes.
 + - | F | eyes | one | green | has a plus sign drawn in one pupil and a minus sign drawn in the other.
-. . | F | eyes | one | green | has both eyes drawn as two tiny black dots, with no iris or white.
+. . | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris, no white and no eyelashes.
 . ., :3 | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a small cat-like smile with the lips curled like a w.
 . ., :< | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a small mouth bent down like an upside-down v, unhappy.
 . ., :d | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a big open happy smile.
@@ -148,7 +148,7 @@
 2nd generation (hololive) | C | top, legs | group | green | 2nd generation (hololive), five hololive vtuber styles grouped together as one ensemble cast.
 2nd live tour ~blooming with ooo~ | C | top, legs | group | green | 2nd live tour ~blooming with ooo~, a group of school idols on stage in matching pastel performance outfits with floral motifs.
 2others | C | top, legs | group | green | 2others, two faceless grey humanoid figures in plain clothes standing side by side at equal height.
-3 3 | F | eyes | one | green | has a 3 3 face, two closed eyes drawn like the number three.
+3 3 | F | eyes, style | one | green | ? has two black number 3 shapes in place of {their} eyes, with no iris and no eyelashes.
 360 panorama | B | - | one | none | stands at the center of a 360 panorama, the horizon curving wide with duplicated edges that meet.
 3: | F | - | one | green | has a small cat frown, the mouth turned down in the shape of a 3.
 3:, arm at side | C | - | one | green | has a 3: face, a small upset cat-like mouth turned down, and arm at side, one arm hanging straight down and the other hand on the hip.
@@ -6008,7 +6008,7 @@ buttjob over clothes | C | top, legs | two | green | buttjob over clothes, {pers
 buttjob under clothes | C | top, legs | two | none | buttjob under clothes, {person}'s ass rubbing the erect penis of {other} trapped under {person}'s skirt fabric from behind.
 button badge | U | - | one | green | wears a big round button badge with a yellow star pinned on the chest.
 button dress | C | top, legs | one | blue | wears a button dress, a green dress with a full row of buttons down the front.
-button eyes | F | eyes | one | green | has two black sewing buttons with holes in place of the eyes.
+button eyes | F | eyes, style | one | green | has two big round black sewing buttons with four holes in place of {their} eyes, like a cloth doll.
 button eyes, red eyes | F | eyes | one | green | has button eyes, two big black sewing buttons in place of the eyes, like a cloth doll, and has red eyes, wide open.
 button gap | U | top | one | green | button gap, small gap between tight shirt buttons exposing a sliver of cleavage.
 button hair ornament | F | hair, bangs | one | green | wears a button hair ornament, a hairclip shaped like a big round red button with four holes in {their} {hair_color} hair.
@@ -7692,7 +7692,7 @@ completely nude | C | top, legs | one | green | is completely nude, bare from ne
 completely unamused | F | - | one | green | is completely unamused, dead flat stare with half-closed eyes and a straight mouth.
 completionist cape (runescape) | B | - | one | green | wears a completionist cape (runescape), a long flowing white and gold cape with intricate trim down the back.
 complex exterior | B | - | one | none | complex exterior, a crowded city street with tangled wires, stacked signs and detailed buildings filling the background behind {them}.
-compound eyes | F | eyes | one | green | has large insect eyes made of many small hexagonal cells, like a fly.
+compound eyes | F | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly.
 compound eyes, fighting stance | B | eyes | one | green | stands in a fighting stance with knees bent and fists raised, big red compound insect eyes made of many small cells.
 compound eyes, glowing eyes | F | eyes | one | green | has glowing compound eyes, bright red insect eyes of many cells shining with light.
 compound eyes, hands up | U | eyes | one | green | raises both open hands beside the head, big red compound insect eyes made of many small cells.
@@ -10454,7 +10454,7 @@ eye of senri | U | top | one | green | wears a coat whose back shows three semic
 eye on hat | F | - | one | green | wears an eye on hat, a purple hat with one big eye on it.
 eye over eye | F | eyes | one | green | has one eye drawn on top of the other eye, the two eyes stacked.
 eye poke | F | eyes | one | green | gets an eye poke, a fingertip touching the open eye while the lid is pulled back.
-eye pop | F | eyes | one | green | has both eyes popping far out of the head on short stalks.
+eye pop | F | eyes, style | one | green | ? has both eyeballs popping far out of {their} head in shock, like an old slapstick cartoon.
 eye pov | F | eyes | one | green | eye pov, view framed by an eyelid-shaped border with lashes and black vignette corners.
 eye print | C | top | one | green | wears a shirt with an eye print, many open eyes on purple cloth.
 eye reflection | F | eyes | one | green | has a burning city clearly reflected in the shine of one eye.
@@ -12726,7 +12726,7 @@ gem (steven universe) | U | - | one:f | green | is a gem (steven universe), with
 gem (symbol) | U | - | one | green | stands before a big blue gem (symbol), a flat drawn diamond sign.
 gem alert magnifying glass (meme) | F | - | one | green | gem alert magnifying glass (meme), one eye huge behind a lens with a glowing gem icon reflected inside the glass.
 gem belt | C | - | one | green | wears a gem belt, a golden belt with a big red gem.
-gem eyes | F | eyes | one | blue | has both eyes made of cut green gems, faceted, not ordinary irises.
+gem eyes | F | eyes, style | one | green | ? has two big faceted red cut gems in place of {their} eyes, with no iris and no pupil.
 gem hair ornament | F | hair, bangs | one | green | wears a gem hair ornament, a hairclip shaped like a big red cut stone in {their} {hair_color} hair.
 gem hat ornament | F | - | one | green | wears a dark blue hat with a gem hat ornament, a big red gem pinned on it.
 gem on head | F | - | one | green | has a gem on head, a red cut stone shining in the middle of the forehead.
@@ -13250,7 +13250,7 @@ good girl (phrase) | F | - | one:f | green | good girl (phrase), looking up with
 good luck knot | U | - | one | green | holds a red good luck knot, a woven chinese cord sign with a tassel.
 good morning my brother! (meme) | C | top, legs | two | none | good morning my brother! (meme), {person} in {sleep} straddles {other} in {o_sleep} on a bed leaning down with a cheerful grin.
 goodbye | U | - | one | green | waves one hand with a sad smile, saying goodbye.
-googly eyes | F | eyes | one | green | wears plastic toy eyes with rolling black dots over the real eyes, covering them.
+googly eyes | F | eyes, style | one | green | ? has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes.
 googly eyes, green eyes | F | eyes | one | blue | wears plastic googly toy eyes with rolling black dots over the lids and wide green eyes beneath.
 googly eyes, v | U | eyes | one | green | wears two big round white plastic toy eyes with rolling black dots stuck over the real eyes, and makes a v sign with two fingers.
 goosebumps | U | top | one | green | has goosebumps, tiny raised dots along the bare forearm, shivering, with {sleeveless}.
@@ -16073,7 +16073,7 @@ heart-shaped boob challenge | U | top | one | green | does heart-shaped boob cha
 heart-shaped boob challenge, one eye closed | U | top | one | green | does heart-shaped boob challenge, both hands forming a heart over bare breasts with fingers hiding the nipples, and has one eye closed, winking with a light smile.
 heart-shaped buckle | C | - | one | green | wears a heart-shaped buckle, a belt with a silver heart-shaped buckle.
 heart-shaped charm | U | - | one | green | holds a red heart-shaped charm on a key ring.
-heart-shaped eyes | F | eyes | one | green | has both eyes themselves drawn as pink hearts, not hearts sitting inside the eyes.
+heart-shaped eyes | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, like a cartoon character in love, with no iris and no eyelashes.
 heart-shaped eyes, heart-shaped pupils | F | eyes | one | green | has heart-shaped eyes fully formed as pink hearts, with smaller bright pink heart pupils inside.
 heart-shaped eyes, looking at another | U | eyes | two | green | {person} has heart-shaped eyes fully formed as pink hearts, looking at {other}.
 heart-shaped eyes, one eye closed | F | eyes | one | green | has heart-shaped eyes as pink hearts, one eye closed in a wink and the other a full pink heart.
@@ -20690,7 +20690,7 @@ mechanical boots | L | feet | one | green | wears mechanical boots, big white me
 mechanical cyclops eye | F | eyes | one | green | has one large metal lens in the middle of the forehead, and no other eyes.
 mechanical dress | C | top, legs | one:f | green | wears mechanical dress, a white dress fused with exposed gears, pistons and metal plates at the hips and shoulders.
 mechanical ears | F | - | one | green | has mechanical ears, metal robot cat ears with blue lights.
-mechanical eyes | F | eyes | one | green | has both eyes replaced by camera lenses, with metal rings and glass, not yellow irises.
+mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot.
 mechanical eyes, orange eyes | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has orange eyes, wide open.
 mechanical eyes, red pupils | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has red pupils, each pupil itself a red shape.
 mechanical eyes, red sclera | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has red sclera, in place of the white of the eyes.
@@ -23300,7 +23300,7 @@ oxygen mask | F | - | one | green | wears an oxygen mask, a clear plastic breath
 oxygen tank | C | top | one | green | wears an oxygen tank, two yellow steel bottles on the back with a mask.
 oyakodon (sex) | C | top, legs | group | none | oyakodon (sex), an older woman and younger woman together pleasuring one partner on a bed, three adults.
 p corp uniform | C | top, legs | one | green | wears a p corp uniform, a dark suit with a colored tie.
-pac-man eyes | F | eyes | one | green | has both eyes drawn as circles with a wedge cut out, like a round game character.
+pac-man eyes | F | eyes, style | one | green | has two black pie-cut dots in place of {their} eyes, each a black disc with a white wedge cut out of its side.
 pachinko ball | X | - | one | green | holds one shiny small steel pachinko ball.
 pacific high school uniform | C | top, legs | one | green | wears the pacific high school uniform, worn by an adult as a costume.
 pacifier | F | - | one | green | sucks a pacifier, a pink plastic pacifier between the lips on a white shield disc.
@@ -24273,7 +24273,7 @@ pitching | B | top, legs | one | green | is pitching, one leg high and the arm b
 pitfall | B | - | one | none | falls in a pitfall, a hidden hole covered with leaves.
 pith helmet | F | - | one | green | wears a pith helmet, a white hard explorer hat with a wide brim.
 pixel art | U | - | one | none | is drawn in pixel art, big visible square pixels like an old video game.
-pixel eyes | F | eyes | one | green | has eyes made of square pixels on a dark visor, not glasses over normal eyes.
+pixel eyes | F | eyes, style | one | green | has a black screen in place of the upper face, showing two glowing blue eyes made of square pixels.
 pixel sunglasses | F | - | one | green | wears pixel sunglasses, black glasses made of big square blocks.
 pixelated | U | - | one | none | is pixelated, drawn with big square dots like an old game.
 pixels | U | - | one | green | breaks into small colorful pixels at one side.
@@ -25653,7 +25653,7 @@ recruitment bag (arknights) | U | - | one | green | opens recruitment bag (arkni
 rectangular 6koma | O | - | object | green | rectangular 6koma, a comic page split into six numbered panels in two rows without characters inside.
 rectangular cage | B | - | one | green | stands inside a rectangular cage, a tall box-shaped iron cage with vertical bars around the body.
 rectangular earrings | F | - | one | green | wears rectangular earrings, flat golden rectangles hanging from the ears.
-rectangular eyes | F | eyes | one | green | has both eyes drawn as rectangles, with straight sides and square corners.
+rectangular eyes | F | eyes, style | one | green | has two tall solid black rectangles in place of {their} eyes, like a simple robot face, with no iris, no white and no eyelashes.
 rectangular eyewear | F | - | one | green | wears rectangular eyewear, glasses with narrow rectangle-shaped black frames.
 rectangular halo | U | - | one | green | has a rectangular halo, a floating bright frame with four corners above the head.
 rectangular mouth | F | - | one | green | has an open mouth drawn as a rectangle, with straight sides and square corners.
@@ -28326,11 +28326,11 @@ soldier | C | top, legs | one | blue | is a soldier in a camouflage uniform with
 soldier's set (zelda) | B | top, legs | one:m | green | wears soldier's set (zelda), a brown hylian soldier armor set with chainmail and leather straps.
 soles | L | feet | one | white | shows soles, both bare foot bottoms toward the camera with wrinkled arches.
 soles together | B | top, legs, feet | one | green | sits with both foot soles together and knees out, in {sport}.
-solid circle eyes | F | eyes | one | green | has both eyes drawn as solid black circles, with no iris, pupil, or white.
+solid circle eyes | F | eyes, style | one | green | ? has two plain solid black circles in place of {their} eyes, with no iris, no white and no eyelashes.
 solid circle pupils | X | eyes | one | green | has large solid black circle pupils filling most of each eye.
 solid eye | F | - | one:m | green | wears solid eye, a grey metal eyepatch over the left eye with a small antenna on top.
-solid eyes | F | eyes | one | green | has both eyes filled with one flat red, with no iris, pupil, or white.
-solid oval eyes | F | eyes | one | green | has both eyes drawn as solid black ovals, with no iris, pupil, or white.
+solid eyes | F | eyes, style | one | green | ? has two flat solid red eyes, one plain color from edge to edge, with no iris, no pupil and no white.
+solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes.
 solid oval eyes, turn pale | F | eyes | one | green | solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face, and has turn pale, face gone white and blue from fear, blue lines over the forehead.
 solid oval eyes, | | | F | eyes | one | green | solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
 solid snake (cosplay) | C | top, legs | one:m | green | wears solid snake (cosplay), blue tactical suit, grey bandana and black eye patch with a cardboard box at the feet.
@@ -28544,7 +28544,7 @@ spiral fingerprint | X | - | one | green | has a spiral fingerprint, a fingertip
 spiral horn | F | - | one | green | has a spiral horn, one long white twisted horn on the forehead.
 spiral notebook | U | - | one | green | holds a spiral notebook, a blue one with wire rings.
 spiral print | C | top | one | green | wears a shirt with a spiral print, black spirals on white cloth.
-spiral-only eyes | F | eyes | one | green | has both eyes drawn entirely as black spirals, with no iris or pupil.
+spiral-only eyes | F | eyes, style | one | green | has two big black spiral lines in place of {their} eyes, with no iris, no white and no eyelashes, dizzy.
 spirit | U | - | one | green | is a spirit, a pale see-through glowing figure floating in the air.
 spirit (super smash bros.) | U | - | one | blue | holds a spirit (super smash bros.), a floating white flame inside a red and yellow round token in one hand.
 spirit blossom (league) | C | top, legs | one | green | wears spirit blossom (league), flowing white and pink ghost-themed robes with petal patterns and wide sleeves.
@@ -28691,7 +28691,7 @@ sputnik and pogrom | B | top, legs | one:f | green | wears sputnik and pogrom, a
 spy | C | top, legs | one | green | is a spy, in a black suit with sunglasses, hiding behind a newspaper with holes.
 spyglass | U | - | one | green | looks through a golden long spyglass.
 square 4koma | U | - | one | none | square 4koma, one page split into four equal panels in a two-by-two grid with numbered arrows between them.
-square eyes | F | eyes | one | green | has both eyes drawn as squares, with straight sides, not almonds.
+square eyes | F | eyes, style | one | green | has two big flat white squares with sharp corners and a black outline in place of {their} eyes, each with a black square inside, and no eyelashes.
 square hair ornament | F | hair, bangs | one | green | wears a square hair ornament, a hairclip shaped like a flat red square in {their} {hair_color} hair.
 square neckline | U | top | one | green | wears a dark top with a square neckline, a neck opening cut in a square.
 square o-ring | U | - | one | green | wears a square o-ring, a flat black square metal loop hanging from a thin black neck strap.
@@ -28715,7 +28715,7 @@ squid hat | F | - | one | green | wears a squid hat, a white hat shaped like a s
 squid print | U | top | one | green | wears a squid print shirt, blue tee patterned with purple cartoon squids across the fabric.
 squidbeak splatoon | C | top, legs | group | green | squidbeak splatoon, three inkling agents in varied gear with suction cups and splat weapons posing together.
 squiffer (splatoon) | U | - | one | blue | holds a squiffer (splatoon), a long yellow charger gun shaped like a spray bottle in both hands.
-squiggle eyes | F | eyes | one | green | has both eyes drawn as wavy squiggle lines, not round pupils.
+squiggle eyes | F | eyes, style | one | green | ? has two thick black wavy lines lying flat in place of {their} eyes, like the letter W, with no iris, no white and no eyelashes.
 squinting | F | - | one | green | is squinting, eyes half shut to see something far away.
 squirrel boy | C | top, legs | one:m | green | is a squirrel boy, an adult man with fluffy squirrel ears and a big bushy tail, acorn pin on a vest.
 squirrel costume | B | top, legs, feet | one | green | wears a squirrel costume, a brown squirrel suit with a huge curled tail.
@@ -29605,7 +29605,7 @@ sylph | C | top, legs | one | green | is a sylph, a wispy air spirit with large 
 sylveon (cosplay) | C | top, legs | one:f | green | wears sylveon (cosplay), a pink and white dress with large ribbon feelers and a fluffy tail.
 symbol in eye | F | eyes | one | green | has a yellow star drawn inside the iris of each eye, around the pupil, not on the cheek.
 symbol ricochet | U | - | one | white | symbol ricochet, a pink heart bouncing off the cheek and flying away with motion lines.
-symbol-shaped eyes | F | eyes | one | green | has symbol-shaped eyes, each eye drawn as one big yellow star instead of an iris and a pupil, happy open mouth.
+symbol-shaped eyes | F | eyes, style | one | green | has two big flat yellow stars in place of {their} eyes, covering them, with no iris and no eyelashes.
 symbol-shaped hair | F | hair, bangs | one | green | has symbol-shaped hair, {hair_color} bangs styled into a clear heart shape on the forehead.
 symbol-shaped pupils | X | eyes | one | green | has symbol-shaped pupils, pupils in the shape of bright spades.
 symbol-shaped pupils, torogao | F | eyes, face | one | green | has symbol-shaped pupils, pupils in the shape of bright spades, and torogao, half-lidded moist eyes and slack parted lips, flushed cheeks in quiet ecstasy.
@@ -31997,7 +31997,7 @@ waving, | | | U | eyes | one | green | is waving, one open hand raised in greeti
 wavy background | U | - | one | none | stands before a wavy background of soft pink curved bands.
 wavy ends | F | hair, bangs | one | green | has straight {hair_color} hair with wavy ends.
 wavy eyebrows | F | - | one | green | has wavy eyebrows, brows like small waves, worried.
-wavy eyes | F | eyes | one | green | has both eyes drawn as wavy circles, the outline rippling instead of smooth.
+wavy eyes | F | eyes, style | one | green | ? has wavy eyes, two big round eyes with trembling, rippling outlines around the irises, about to cry.
 wavy hair | U | hair, bangs | one | green | has wavy hair, long {hair_color} hair in soft waves.
 wavy mouth | F | - | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
 wavy mouth, wide oval eyes | F | eyes | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed, and has wide oval eyes, big egg-shaped shining ones.
@@ -32335,7 +32335,7 @@ wide face | F | - | one | green | has wide face, head drawn exaggeratedly broad 
 wide hips | C | top, legs | one | green | has wide hips, hips clearly wider than the shoulders, shown in a tight white dress that clings at the sides.
 wide mouth | F | - | one | green | has a wide mouth, grinning from ear to ear.
 wide nose | F | face | one | green | has a wide nose, a broad flat bridge and nostrils shown in frontal close-up.
-wide oval eyes | F | eyes | one | green | has both eyes drawn as wide horizontal solid white ovals, with no brown iris.
+wide oval eyes | F | eyes, style | one | green | ? has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, with no iris and no pupil.
 wide ponytail | F | hair, bangs | one | green | has a wide ponytail, a very thick {hair_color} hair tail that fans out behind the head.
 wide shot | B | - | one | none | stands small in the middle of a big empty field, wide shot.
 wide sleeves | U | top, legs | one | green | wears a robe with wide sleeves, very broad hanging sleeves, both arms held out.
@@ -32422,7 +32422,7 @@ winged wand | U | - | one | green | holds a pink stick with a star and two small
 winged weapon | C | - | one | green | holds a sword with white feather wings at its guard, winged weapon.
 wingjob | C | top, legs | one | green | wingjob, stroking a partner's penis between soft folded wing feathers at the lap.
 wings | B | - | one | green | has wings, a pair of big white feathered wings open behind {their} back.
-wings as eyes | F | eyes | one | green | has small wings in place of the eyes, no eyeballs drawn.
+wings as eyes | F | eyes, style | one | green | has two small white feathered wings in place of {their} eyes, with no iris and no pupil.
 wings over eyes | F | eyes | one | green | has a pair of small white wings covering both eyes, wings over eyes.
 wings through clothes | U | top | one | green | has black wings coming out of slits in the back of a coat, wings through clothes.
 wingtip collar | U | top | one | green | wears a wingtip collar, a stiff white shirt collar with small triangular wing folds at the tips, with {collared}.
@@ -32596,7 +32596,7 @@ x hat ornament | F | - | one | green | wears a dark blue hat with a x hat orname
 x mouth | F | - | one | green | has the mouth itself drawn as a small black X, not an X on the chin.
 x navel | U | - | one | green | has x navel, belly button drawn as a simple black X on the bare stomach.
 x ornament | U | - | one | green | wears a x ornament, a big red x pinned on the chest.
-x x | F | eyes | one | green | has both eyes drawn as black crosses, the eyes themselves shaped like X.
+x x | F | eyes, style | one | green | has two big thick black X marks in place of {their} eyes, like a knocked out cartoon character.
 x-cross (bdsm) | B | top, legs | one | green | is on an x-cross (bdsm), wrists and ankles strapped to a tall black X-shaped wooden frame.
 x-drive (symphogear) | C | top, legs | one | green | wears x-drive (symphogear), glowing white armor plates over a bodysuit with winglike energy fins.
 x-ray | C | top, legs | one | none | x-ray, a ghostly transparent overlay shows bones and organs inside the body during sex in the same frame as the outer view.
