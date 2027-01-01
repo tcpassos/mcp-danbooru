@@ -2297,7 +2297,7 @@ aqua sarong | C | legs | one | blue | wears an aqua sarong, a light blue green, 
 aqua sash | C | - | one | blue | wears an aqua sash, a light blue green, a wide band of cloth tied around the waist.
 aqua scales | F | - | one | blue | has aqua scales, small shining blue green scales on the cheeks and neck.
 aqua scarf | U | - | one | blue | wears an aqua scarf, a light blue green, wound around {their} neck.
-aqua sclera | X | eyes | one | blue | has the white of both eyes colored aqua, while the irises stay brown.
+aqua sclera | X | eyes | one | blue | has the whole white of both eyes solid aqua, with a red iris in each eye.
 aqua scrunchie | F | hair, bangs | one | blue | wears an aqua scrunchie, a light blue green, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 aqua serafuku | C | top, legs | one | blue | wears an aqua serafuku, a light blue green, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 aqua serafuku set | C | top, legs | one:f | green | wears an aqua serafuku set, aqua sailor blouse and matching aqua pleated skirt with white collar.
@@ -5771,7 +5771,7 @@ brown sarong | C | legs | one | green | wears a brown sarong, a cloth wrapped ar
 brown sash | C | - | one | green | wears a brown sash, a wide band of cloth tied around the waist.
 brown scales | F | - | one | green | has brown scales, small shining lizard scales on the cheeks and neck.
 brown scarf | U | - | one | green | wears a brown scarf, wound around {their} neck.
-brown sclera | X | eyes | one | green | has the white of both eyes colored brown, while the irises stay a different shade.
+brown sclera | X | eyes | one | green | has the whole white of both eyes solid brown, with a blue iris in each eye.
 brown scrunchie | F | hair, bangs | one | green | wears a brown scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 brown serafuku | C | top, legs | one | green | wears a brown serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 brown serafuku set | C | top, legs | one | green | wears brown serafuku set, a brown sailor shirt and matching brown pleated skirt with white collar and red neckerchief.
@@ -7594,7 +7594,7 @@ colored petticoat | C | legs | one | green | wears a colored petticoat, a black 
 colored pubic hair | C | legs | one | blue | colored pubic hair, bright pink curls above a bare crotch, unnaturally dyed.
 colored pussy | C | top, legs | one | green | has colored pussy, bright blue outer lips visible between spread thighs, no usual pink tone.
 colored saliva | F | - | one | green | has colored saliva, a strand of bright blue drool stretching from the lower lip.
-colored sclera | X | eyes | one | green | has the white of both eyes colored purple, not white, while the irises stay brown.
+colored sclera | X | eyes | one | green | has the whole white of both eyes solid purple, with a gold iris in each eye.
 colored sclera, constricted pupils | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has constricted pupils, tiny pupils in wide open eyes, shocked.
 colored sclera, evil grin | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has an evil grin, a wide menacing smile with teeth, eyes in shadow.
 colored sclera, evil smile | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has an evil smile, a sinister smile, eyebrows slanted down, eyes narrow.
@@ -13637,7 +13637,7 @@ green sarong | C | legs | one | blue | wears a green sarong, a cloth wrapped aro
 green sash | C | - | one | blue | wears a green sash, a wide band of cloth tied around the waist.
 green scales | F | - | one | blue | has green scales, small shining lizard scales on the cheeks and neck.
 green scarf | U | - | one | blue | wears a green scarf, wound around {their} neck.
-green sclera | X | eyes | one | blue | has the white of both eyes colored green, while the irises stay brown.
+green sclera | X | eyes | one | blue | has the whole white of both eyes solid green, with a red iris in each eye.
 green scrunchie | F | hair, bangs | one | blue | wears a green scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 green serafuku | C | top, legs | one | blue | wears a green serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 green serafuku set | C | top, legs | one | green | wears green serafuku set, green sailor shirt and matching green pleated skirt, white collar and red scarf.
@@ -23042,7 +23042,7 @@ orange sarong | C | legs | one | green | wears an orange sarong, a cloth wrapped
 orange sash | C | - | one | green | wears an orange sash, a wide band of cloth tied around the waist.
 orange scales | F | - | one | green | has orange scales, small shining fish scales on the cheeks and neck.
 orange scarf | U | - | one | green | wears an orange scarf, wound around {their} neck.
-orange sclera | X | eyes | one | green | has the white of both eyes colored orange, while the irises stay brown.
+orange sclera | X | eyes | one | green | has the whole white of both eyes solid orange, with a blue iris in each eye.
 orange sclera, teeth | F | eyes | one | green | has orange sclera, in place of the white of the eyes, and shows the teeth, a wide clean smile.
 orange sclera, yellow eyes | F | eyes | one | green | has orange sclera, in place of the white of the eyes, and has yellow eyes, wide open.
 orange scrunchie | F | hair, bangs | one | green | wears an orange scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
