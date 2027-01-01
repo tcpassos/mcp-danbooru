@@ -40,6 +40,8 @@ def test_every_sentence_makes_a_prompt_for_every_person(person):
     ("hat | Z | - | one | green | wears a hat.", "frame"),
     ("hat | F | - | one | red | wears a hat.", "background"),
     ("hat | F | head | one | green | wears a hat.", "gives way"),
+    ("hug | U | style | two | green | {person} hugs {other}.", "`style` only gives way"),
+    ("nipples | F | style | one | green | is nude.", "`style` only gives way"),
     ("hat | F | - | one | green | wears a hat on {her} head.", "no such slot"),
     ("hat | F | - | one | green | wears a hat on {} head.", "no such slot"),
     ("hat | F | - | one | green | wears a hat on {their head.", "slots"),
@@ -95,6 +97,22 @@ def test_a_sexual_prompt_asks_for_explicit_and_not_safe():
     assert ", explicit," in face and ", safe," not in face
     assert ", pov," in face and "1boy" not in face
     assert "young man" not in face
+
+
+@pytest.mark.parametrize("person", sentences.settings()["people"])
+def test_a_line_where_the_style_gives_way_is_a_cartoon_of_the_same_person(person):
+    usual = line("x x | F | eyes | one | green | has two black X marks in place of {their} eyes.")
+    look, who = sentences.settings()["cartoon"], sentences.person(person)
+    made, kept = sentences.prompt({**usual, "gives": "eyes, style"}, person), sentences.prompt(usual, person)
+    assert made.startswith(look["quality"]) and f"x x, {look['tags']}, " in made
+    assert who["cartoon"]["who"][1:] in made and who["who"] not in made and who["top"] in made
+    assert look["tags"] not in kept and who["who"][1:] in kept
+
+
+def test_a_pair_is_a_cartoon_when_one_of_its_tags_is():
+    both = pairs.joined(line("x x | F | eyes, style | one | green | has two black X marks in place of {their} eyes."),
+                        line("arms up | C | - | one | green | raises both arms."))
+    assert sentences.settings()["cartoon"]["tags"] in sentences.prompt(both, "young-woman")
 
 
 def test_lines_and_pictures_follow_a_renamed_tag_and_nothing_is_drawn_again(monkeypatch, tmp_path):

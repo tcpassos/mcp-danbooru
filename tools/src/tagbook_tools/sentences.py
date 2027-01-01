@@ -31,7 +31,9 @@ SENTENCES, TAGS = KEPT / "sentences.txt", KEPT / "tags.json"
 KEYS = ("tag", "frame", "gives", "who", "background", "sentence")
 FRAMES = {"F": "portrait", "U": "upper body", "C": "cowboy shot", "B": "full body", "L": "lower body",
           "X": "close-up", "O": "no humans"}
-PARTS = {"hair", "bangs", "beard", "eyes", "face", "top", "legs", "feet"}
+#: The usual look of the pictures, which gives way to the one of `[cartoon]` in pictures.toml.
+STYLE = "style"
+PARTS = {"hair", "bangs", "beard", "eyes", "face", "top", "legs", "feet", STYLE}
 KINDS = {"one", "two", "same", "pov", "group", "object"}
 GROUNDS = {"green": "saturated, pure emerald green, like a film green screen",
            "blue": "saturated, pure bright blue, like a film blue screen",
@@ -152,6 +154,8 @@ def problem(item: dict[str, str]) -> str | None:
         return "a shadow on a blue floor has the color of clothes, and they are cut off with it: use white"
     if gone - PARTS:
         return f"gives way cannot have {sorted(gone - PARTS)}"
+    if STYLE in gone and (kind != "one" or sexual(item)):
+        return "`style` only gives way in a picture of one person that is not sexual"
     if asks - SELF - PAIR:
         return f"no such slot: {sorted(asks - SELF - PAIR)}"
     if (kind == "object") != (item["frame"] == "O"):
@@ -250,7 +254,7 @@ def sexual(item: dict[str, str]) -> bool:
 
 def quality(item: dict[str, str]) -> str:
     """The quality tags of the prompt. Sexual pictures ask for `explicit`, not `safe`."""
-    said = settings()["model"]["quality"]
+    said = settings()["cartoon" if STYLE in gives(item) else "model"]["quality"]
     return re.sub(r"\bsafe\b", "explicit", said) if sexual(item) else said
 
 
@@ -268,7 +272,7 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
             "pov": ", ".join([who["tags"], *looks, "pov"]),
             "group": "multiple others, adult", "object": ""}[kind]
     if kind in ("one", "pov"):
-        body = f"{described(who, gone, frame)}, {said}"
+        body = f"{described(who | who['cartoon'] if STYLE in gone else who, gone, frame)}, {said}"
     elif kind in ("two", "same"):
         # The clothes of the other person only give way when the sentence says what they are.
         others = gone if any(f"o_{place}" in slots(item) for place in PLACES) or UNDRESSED.search(said) else set()
@@ -278,7 +282,8 @@ def prompt(item: dict[str, str], name: str, ground: str | None = None) -> str:
         body = said
     ground = ground or item["background"]
     flat = f"simple background, {ground} background" if ground in GROUNDS else ""
-    first = ", ".join(part for part in (quality(item), tags, item["tag"], FRAMES[frame], flat) if part)
+    style = settings()["cartoon"]["tags"] if STYLE in gone else ""
+    first = ", ".join(part for part in (quality(item), tags, item["tag"], style, FRAMES[frame], flat) if part)
     return f"{first}\n\n{capital(body)}" + (
         f" The whole background is one flat, {GROUNDS[ground]}.\n\n"
         f"flat background, {ground} {'screen' if ground in CUT else 'background'}, {FRAMES[frame]}" if flat else "")
