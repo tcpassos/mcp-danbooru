@@ -36,21 +36,21 @@
 + +, yellow pupils | F | eyes | one | green | has + + eyes, bright cross-shaped sparkles in both eyes, inside light eyes.
 + - | F | eyes | one | green | has a plus sign drawn in one pupil and a minus sign drawn in the other.
 . . | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris, no white and no eyelashes.
-. ., :3 | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a small cat-like smile with the lips curled like a w.
-. ., :< | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a small mouth bent down like an upside-down v, unhappy.
-. ., :d | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a big open happy smile.
-. ., :o | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and a small round open mouth, a little surprised.
+. ., :3 | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a small cat-like smile with the lips curled like a w.
+. ., :< | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a small mouth bent down like an upside-down v, unhappy.
+. ., :d | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a big open happy smile.
+. ., :o | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a small round open mouth, a little surprised.
 . ., = = | - | - | one | none | -
 . ., > < | - | - | one | none | -
 . ., ^ ^ | - | - | one | none | -
-. ., ^^^ | F | eyes | one | white | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, with three short black lines drawn above the head like a small crown of surprise marks.
+. ., ^^^ | F | eyes, style | one | white | has two tiny black dots in place of {their} eyes, with no iris and no white, and three pointed surprise marks drawn beside the head.
 . ., black eyes | - | - | one | none | -
-. ., blush stickers | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, and two round pink circles on the cheeks.
+. ., blush stickers | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and two flat pink oval stickers on the cheeks.
 . ., closed eyes | - | - | one | none | -
-. ., happy | F | eyes | one | green | has a happy open smile and a plain cartoon face with only one tiny black dot for each eye, no iris and no white.
+. ., happy | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a warm wide happy smile.
 . ., jitome | - | - | one | none | -
-. ., looking at another | U | eyes | two | green | {person} has a . . face, eyes drawn as two tiny black dots, looking at {other}, who looks straight ahead.
-. ., no mouth | F | eyes | one | green | has a plain cartoon face with only one tiny black dot for each eye, no iris and no white, with only a nose on a smooth face and no mouth drawn.
+. ., looking at another | U | eyes | two | green | {person} has two tiny black dots in place of the eyes, with no iris and no white, looking at {other}, who looks straight ahead.
+. ., no mouth | F | eyes, style | one | green | has two tiny black dots in place of {their} eyes, with no iris and no white, and a blank space where the mouth should be, with no lips drawn.
 . ., o o | - | - | one | none | -
 . ., solid circle eyes | - | - | one | none | -
 . ., | | | - | - | one | none | -
@@ -276,7 +276,7 @@
 :3, heads together | U | - | two | green | {person} and {other} rest their heads together, side by side, smiling, and {person} has a :3 face, a small cat-like smile with the lips curled like a w.
 :3, heart hands duo | U | - | two | green | {person} and {other} make heart hands duo, each with one hand joined in the shape of one heart between them, and {person} has a :3 face, a small cat-like smile with the lips curled like a w.
 :3, heart tail | B | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and heart tail, the tip of a fluffy tail bent into a clear heart shape behind {them}.
-:3, heart-shaped eyes | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and heart-shaped eyes, both eyes fully formed as pink hearts.
+:3, heart-shaped eyes | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, with no iris and no eyelashes, and a small cat-like smile with the lips curled like a w.
 :3, horizontal pupils | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and horizontal pupils, yellow eyes with wide flat horizontal pupils like those of a goat.
 :3, hugging doll | U | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and hugging doll, a teddy bear held to the chest with both arms.
 :3, jitome | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and jitome, flat half-closed eyes with a straight upper lid, unimpressed.
@@ -292,8 +292,8 @@
 :3, skin fang | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and a skin fang, a small pointed tooth drawn as part of the lip line in an open smile.
 :3, smile | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and a gentle closed-mouth smile.
 :3, smug | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and smug, half-closed eyes, one raised eyebrow and a self-satisfied smile.
-:3, solid circle eyes | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and solid circle eyes, both eyes drawn as solid black circles on a chibi cartoon face.
-:3, solid oval eyes | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+:3, solid circle eyes | F | eyes, style | one | green | has two plain solid black circles in place of {their} eyes, with no iris, no white and no eyelashes, and a small cat-like smile with the lips curled like a w.
+:3, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes, and a small cat-like smile with the lips curled like a w.
 :3, sparkling eyes | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and sparkling eyes, wide eyes full of star-shaped sparkles, amazed.
 :3, split mouth | F | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and a split mouth, a wide monster mouth cut open to the cheeks with sharp teeth.
 :3, thumbs up | U | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and gives a thumbs up, one closed hand with the thumb raised, smiling.
@@ -303,7 +303,7 @@
 :3, w | U | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and a w sign with one hand, three middle fingers up.
 :3, w arms | U | - | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and w arms, both arms raised with bent elbows and open hands, in the shape of a w.
 :3, white pupils | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and white pupils, each pupil itself a white shape.
-:3, wide oval eyes | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and wide oval eyes, big egg-shaped shining ones.
+:3, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and a small cat-like smile with the lips curled like a w.
 :3, xd | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and an xd face, eyes squeezed shut like > < and mouth wide open laughing.
 :3, yellow pupils | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and yellow pupils, inside light eyes.
 :3, yellow sclera | F | eyes | one | green | has a :3 face, a small cat-like smile with the lips curled like a w, and yellow sclera, in place of the white of the eyes.
@@ -468,7 +468,7 @@
 :d, single claw pose | U | - | one | green | has a :d face, a big open happy smile, and makes a single claw pose, one hand up with curled fingers like claws, the other low at the hip.
 :d, single paw pose | U | - | one | green | has a :d face, a big open happy smile, and single paw pose, one hand raised with fingers curled like a cat paw near the cheek, other arm at side.
 :d, skin fang | F | - | one | green | has a :d face, a big open happy smile, and has a skin fang, a small pointed tooth drawn as part of the lip line in an open smile.
-:d, solid circle eyes | F | eyes | one | green | has a :d face, solid circle eyes drawn as solid black circles with a big open happy smile on a chibi cartoon face.
+:d, solid circle eyes | F | eyes, style | one | green | has two plain solid black circles in place of {their} eyes, with no iris, no white and no eyelashes, and a big open happy smile.
 :d, sparkling eyes | F | - | one | green | has a :d face, sparkling eyes full of star-shaped sparkles and a big open happy smile.
 :d, spread arms | C | - | one | green | has a :d face, a big open happy smile, and has spread arms, both arms opened wide to the sides.
 :d, spread fingers | U | - | one | green | has a :d face, a big open happy smile, and holds up one hand with spread fingers, all five fingers wide apart.
@@ -487,7 +487,7 @@
 :d, w arms | U | - | one | green | has a :d face, a big open happy smile, and has w arms, both arms raised with bent elbows and open hands, in the shape of a w.
 :d, w over eye | F | eyes | one | green | has a :d face, a big open happy smile, and holds three spread fingers over one eye, w over eye.
 :d, waving | U | - | one | green | has a :d face, a big open happy smile, and is waving, one open hand raised in greeting, smiling.
-:d, wide oval eyes | F | eyes | one | green | has a :d face, wide oval shining eyes and a big open happy smile.
+:d, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and a big open happy smile.
 :d, x3 | F | eyes | one | green | has a :d face, eyes squeezed like an x3 cat mouth with a big open happy smile.
 :d, | | | F | eyes | one | green | has a :d face, each eye one solid black vertical bar with a big open happy smile in funny cartoon style.
 :i | F | - | one | green | presses the lips into a flat line with short marks at both corners.
@@ -520,7 +520,7 @@
 :o, rectangular mouth | F | - | one | green | has a :o face, a rectangular mouth shaped like a wide open rectangle, shouting with surprise.
 :o, shading eyes | U | - | one | green | has a :o face, a small round open mouth, a little surprised, and is shading {their} eyes, one flat hand held at {their} forehead like a visor against the sun, looking far away, {their} other arm hanging down at {their} side.
 :o, sleepy | F | - | one | green | has a :o face with a small round open mouth, a little surprised, and is sleepy, eyes nearly closed, rubbing one eye.
-:o, solid circle eyes | F | eyes | one | green | has a :o face, solid circle eyes drawn as solid black circles with a small round open surprised mouth.
+:o, solid circle eyes | F | eyes, style | one | green | has two plain solid black circles in place of {their} eyes, with no iris, no white and no eyelashes, and a small round open mouth, a little surprised.
 :o, spread fingers | U | - | one | green | has a :o face, a small round open mouth, a little surprised, and holds up one hand with spread fingers, all five fingers wide apart.
 :o, staring | F | - | one | green | has a :o face, wide unmoving staring eyes fixed on the camera with a small round open mouth.
 :o, surprised | F | - | one | green | has a :o face, surprised with eyes wide and a small round open mouth, eyebrows high.
@@ -1234,7 +1234,7 @@
 ^^^, screaming | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is screaming, mouth wide open, eyes squeezed shut.
 ^^^, shaded face | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear.
 ^^^, sigh | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, and lets out a sigh, eyes closed, a small white puff of air from the mouth.
-^^^, solid oval eyes | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+^^^, solid oval eyes | F | eyes, style | one | white | has two plain solid black upright ovals in place of {their} eyes, with no iris and no white, and three pointed surprise marks drawn beside the head.
 ^^^, strangling | U | top | two | white | strangling, {person}'s hands wrapped tight around {other}'s throat from the front, {other} gasping, and {person} is surprised, with three short black lines drawn above the head like a small crown of surprise marks.
 ^^^, surprise kiss | F | - | two | white | {person} gives {other} a surprise kiss on the cheek, {other} with wide eyes and a red face, and {person} is surprised, with three short black lines drawn above the head like a small crown of surprise marks.
 ^^^, surprised | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is surprised, eyes wide and mouth open, eyebrows high.
@@ -1247,7 +1247,7 @@
 ^^^, walking | B | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is walking forward, one foot in front, arms swinging.
 ^^^, waving | U | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is waving, one open hand raised in greeting, smiling.
 ^^^, wavy mouth | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-^^^, wide oval eyes | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has wide oval eyes, big egg-shaped shining ones.
+^^^, wide oval eyes | F | eyes, style | one | white | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and three pointed surprise marks drawn beside the head.
 ^^^, wide-eyed | F | - | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, is wide-eyed, both eyes open as far as they go.
 ^^^, xd | F | eyes | one | white | is surprised, with three short black lines drawn above the head like a small crown of surprise marks, has an xd face, eyes squeezed shut like > < and mouth wide open laughing.
 ^^^, | | | F | eyes | one | green | has cartoon eyes with each eye only one solid black vertical bar, and three short black surprise lines above the head.
@@ -1926,7 +1926,7 @@ anger vein, teeth | F | - | one | green | has anger vein, a red cross-shaped car
 anger vein, troll face | F | face | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry, has a troll face, half-lidded eyes and a wide smug grin like a meme expression.
 anger vein, turn pale | F | - | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry, has turn pale, face gone white and blue from fear, blue lines over the forehead.
 anger vein, wavy mouth | F | - | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry, has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-anger vein, wide oval eyes | F | eyes | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry, has wide oval eyes, big egg-shaped shining ones.
+anger vein, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, angry, and a red cross-shaped mark on the forehead.
 anger vein, wide-eyed | F | - | one | green | has anger vein, a red cross-shaped cartoon mark on the forehead, angry, is wide-eyed, both eyes open as far as they go.
 anger vein, | | | F | eyes | one | green | has a plain cartoon face, each eye only one solid black vertical bar, and a red cross-shaped cartoon mark on the forehead.
 angewomon (cosplay) | C | top, legs | one:f | green | wears angewomon (cosplay), white winged helm, blue leotard with gold trim and large feathered angel wings.
@@ -4481,7 +4481,7 @@ black sclera, no pupils | F | eyes | one | green | has black sclera, in place of
 black sclera, one eye covered | F | eyes | one | green | has black sclera, in place of the white of the eyes, and has one eye covered by a black patch.
 black sclera, one-eyed | F | eyes | one | green | has black sclera, in place of the white of the eyes, and is one-eyed, one eye open and the other closed for good with a scar.
 black sclera, orange eyes | F | eyes | one | green | has black sclera, in place of the white of the eyes, and has orange eyes, wide open.
-black sclera, pixel eyes | F | eyes | one | green | has black sclera, in place of the white of the eyes, and has pixel eyes, square dots for eyes on a dark screen mask.
+black sclera, pixel eyes | F | eyes, style | one | green | has a black screen in place of the upper face, showing two glowing blue eyes made of square pixels, with solid black around each pixel eye and no white.
 black sclera, red eyes | F | eyes | one | green | has black sclera, in place of the white of the eyes, and has red eyes, wide open.
 black sclera, teeth | F | eyes | one | green | has black sclera, in place of the white of the eyes, and shows the teeth, a wide clean smile.
 black sclera, third eye | F | bangs, eyes | one | green | has black sclera, in place of the white of the eyes, and has a third eye, one more open eye in the middle of the bare forehead, bangs parted to both sides.
@@ -4605,7 +4605,7 @@ blank eyes, running | B | eyes, top, legs, feet | one | green | is running to th
 blank eyes, scared | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and is scared, eyes wide with tiny pupils, trembling mouth, hands near the face.
 blank eyes, screaming | - | - | one | none | -
 blank eyes, shaded face | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear.
-blank eyes, solid oval eyes | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+blank eyes, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, blank of any iris or pupil, with no white and no eyelashes.
 blank eyes, streaming tears | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has streaming tears, two thick streams of water pouring from the eyes in a funny way.
 blank eyes, surprised | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and is surprised, eyes wide and mouth open, eyebrows high.
 blank eyes, tears | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has tears, big drops running down both cheeks.
@@ -4615,7 +4615,7 @@ blank eyes, turn pale | F | eyes | one | green | has plain white eyes without ir
 blank eyes, walking | B | eyes | one | white | has blank eyes, plain white eyes without iris or pupil, and is walking forward, one foot in front, arms swinging.
 blank eyes, wavy mouth | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
 blank eyes, white eyes | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has white eyes, wide open.
-blank eyes, wide oval eyes | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has wide oval eyes, big egg-shaped shining ones.
+blank eyes, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, with no iris and no pupil.
 blank eyes, wide-eyed | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and is wide-eyed, both eyes open as far as they go.
 blank eyes, | | | F | eyes | one | green | has blank eyes, plain white eyes without iris or pupil, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
 blank page | U | - | one | green | holds an open notebook with a blank page, white and empty.
@@ -5031,7 +5031,7 @@ blush stickers, happy | F | - | one | green | has blush stickers, two simple rou
 blush stickers, headpat | U | - | two | green | {person} gives {other} a headpat, one hand softly on top of the head, {other} happy with closed eyes, and {person} has blush stickers, two simple round pink circles on the cheeks.
 blush stickers, heads together | U | - | two | green | {person} and {other} rest their heads together, side by side, smiling, and {person} has blush stickers, two simple round pink circles on the cheeks.
 blush stickers, heart in mouth | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and has a heart in mouth, a small pink heart on the tongue, mouth open.
-blush stickers, heart-shaped eyes | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and has heart-shaped eyes, both eyes fully formed as pink hearts.
+blush stickers, heart-shaped eyes | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, with no iris and no eyelashes, and two flat pink oval stickers on the cheeks.
 blush stickers, hugging doll | U | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and is hugging doll, a teddy bear held to the chest with both arms.
 blush stickers, hugging object | U | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and is hugging object, both arms around a big soft cushion.
 blush stickers, jitome | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and has jitome, flat half-closed eyes with a straight upper lid, unimpressed.
@@ -5054,8 +5054,8 @@ blush stickers, sigh | F | - | one | green | has blush stickers, two simple roun
 blush stickers, skin fang | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and has a skin fang, a small pointed tooth drawn as part of the lip line in an open smile.
 blush stickers, sleepy | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and is sleepy, eyes nearly closed, rubbing one eye.
 blush stickers, smug | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and is smug, half-closed eyes, one raised eyebrow and a self-satisfied smile.
-blush stickers, solid circle eyes | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and solid circle eyes, both eyes drawn as solid black circles on a chibi cartoon face.
-blush stickers, solid oval eyes | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+blush stickers, solid circle eyes | F | eyes, style | one | green | has two plain solid black circles in place of {their} eyes, with no iris, no white and no eyelashes, and two flat pink oval stickers on the cheeks.
+blush stickers, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes, and two flat pink oval stickers on the cheeks.
 blush stickers, sparkling eyes | F | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and has sparkling eyes, wide eyes full of star-shaped sparkles, amazed.
 blush stickers, spread arms | C | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and has spread arms, both arms opened wide to the sides.
 blush stickers, standing on one leg | B | - | one | green | stands on one leg with the other knee raised, two big round pink circles on the cheeks.
@@ -5069,7 +5069,7 @@ blush stickers, w arms | U | - | one | green | has blush stickers, two simple ro
 blush stickers, walking | B | - | one | white | has blush stickers, two simple round pink circles on the cheeks, and is walking forward, one foot in front, arms swinging.
 blush stickers, waving | U | - | one | green | has blush stickers, two simple round pink circles on the cheeks, and is waving, one open hand raised in greeting, smiling.
 blush stickers, white pupils | F | eyes | one | green | has blush stickers, two round pink circles on the cheeks, and white pupils, each pupil itself a white shape.
-blush stickers, wide oval eyes | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and has wide oval eyes, big egg-shaped shining ones.
+blush stickers, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and two flat pink oval stickers on the cheeks.
 blush stickers, x3 | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and has an x3 face, eyes squeezed like an X and a cat mouth.
 blush stickers, xd | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and has an xd face, eyes squeezed shut like > < and mouth wide open laughing.
 blush stickers, | | | F | eyes | one | green | has blush stickers, two simple round pink circles on the cheeks, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
@@ -6009,7 +6009,7 @@ buttjob under clothes | C | top, legs | two | none | buttjob under clothes, {per
 button badge | U | - | one | green | wears a big round button badge with a yellow star pinned on the chest.
 button dress | C | top, legs | one | blue | wears a button dress, a green dress with a full row of buttons down the front.
 button eyes | F | eyes, style | one | green | has two big round black sewing buttons with four holes in place of {their} eyes, like a cloth doll.
-button eyes, red eyes | F | eyes | one | green | has button eyes, two big black sewing buttons in place of the eyes, like a cloth doll, and has red eyes, wide open.
+button eyes, red eyes | F | eyes, style | one | green | has two big round red sewing buttons with four holes in place of {their} eyes, like a cloth doll.
 button gap | U | top | one | green | button gap, small gap between tight shirt buttons exposing a sliver of cleavage.
 button hair ornament | F | hair, bangs | one | green | wears a button hair ornament, a hairclip shaped like a big round red button with four holes in {their} {hair_color} hair.
 button nose | F | face | one | green | has a button nose, a small round tip centered on the face in close view.
@@ -6956,7 +6956,7 @@ cleft of venus | C | legs | one:f | green | has cleft of venus, a neat vertical 
 clenched butt | C | legs | one | green | has clenched butt, rear muscles tight under thin white panties while standing with tense legs, with {short}.
 clenched hand | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest.
 clenched hand, clenched teeth | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest, and has clenched teeth, teeth pressed hard together and showing, tense face.
-clenched hand, compound eyes | U | eyes | one | green | has big red insect eyes made of many small cells, one fist held in front of the chest.
+clenched hand, compound eyes | U | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, and one hand closed in a tight fist in front of the chest.
 clenched hand, constricted pupils | U | eyes | one | green | has clenched hand, one hand closed in a tight fist in front of the chest, and has constricted pupils, tiny pupils in wide open eyes, shocked.
 clenched hand, determined | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest, and is determined, eyebrows down, sharp look and a firm mouth.
 clenched hand, embarrassed | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest, and is embarrassed, face red, eyes looking away and a wavy mouth.
@@ -7034,7 +7034,7 @@ clenched hand, white eyes | U | eyes | one | green | has clenched hand, one hand
 clenched hand, wide-eyed | U | - | one | green | has clenched hand, one hand closed in a tight fist in front of the chest, and is wide-eyed, both eyes open as far as they go.
 clenched hands | U | - | one | green | has clenched hands, both hands closed in tight fists in front of the chest.
 clenched hands, clenched teeth | U | - | one | green | has clenched hands, both hands closed in tight fists in front of the chest, and has clenched teeth, teeth pressed hard together and showing, tense face.
-clenched hands, compound eyes | U | eyes | one | green | has big red insect eyes made of many small cells, both fists held in front of the chest.
+clenched hands, compound eyes | U | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, and both hands closed in tight fists in front of the chest.
 clenched hands, double biceps pose | U | top | one | green | has clenched hands, both hands closed in tight fists in front of the chest, and does the double biceps pose, both arms raised and bent to show the muscles, in a sports tank top.
 clenched hands, embarrassed | U | - | one | green | has clenched hands, both hands closed in tight fists in front of the chest, and is embarrassed, face red, eyes looking away and a wavy mouth.
 clenched hands, excited | U | - | one | green | has clenched hands, both hands closed in tight fists in front of the chest, and is excited, fists raised to the chest, sparkling eyes and an open smile.
@@ -7378,7 +7378,7 @@ closed mouth, expressionless | F | - | one | green | has a closed mouth, calm fa
 closed mouth, fang out | F | - | one | green | has a closed mouth, calm face, a fang out, one small sharp tooth over the lip of a closed mouth.
 closed mouth, foodgasm | F | - | one | green | has a closed mouth, calm face, foodgasm, eyes rolled up, cheeks flushed and tongue out over a steaming bowl of noodles.
 closed mouth, frown | F | - | one | green | has a closed mouth, calm face, a frown, eyebrows drawn together and mouth turned down.
-closed mouth, googly eyes | F | eyes | one | green | wears two big round white plastic toy eyes with rolling black dots stuck over the real eyes, mouth closed, comic.
+closed mouth, googly eyes | F | eyes, style | one | green | has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes, and a closed mouth, calm.
 closed mouth, grey pupils | F | eyes | one | green | has a closed mouth, calm face, grey pupils, inside light eyes.
 closed mouth, hand on own wrist | U | - | one | green | has a closed mouth, calm face, and holds one hand on own wrist.
 closed mouth, hands on own chin | U | - | one | green | has a closed mouth, calm face, and rests both hands on own chin, elbows on a table.
@@ -7615,7 +7615,7 @@ colored sclera, heterochromia | F | eyes | one | green | has colored sclera, the
 colored sclera, horizontal pupils | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has horizontal pupils, yellow eyes with wide flat horizontal pupils like those of a goat.
 colored sclera, light trail | B | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and runs forward leaving a light trail, a long bright blue line of light in the air.
 colored sclera, makeup | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and wears makeup, red lips, pink cheeks and colored eyelids.
-colored sclera, mechanical eyes | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has mechanical eyes, eyes like camera lenses with metal rings and a red light.
+colored sclera, mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, and purple around each lens in place of white.
 colored sclera, middle finger | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and middle finger, right hand raised toward camera with middle finger extended.
 colored sclera, mismatched sclera | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has mismatched sclera, the left one black and the right one white, in place of the white of the eyes.
 colored sclera, mouth drool | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has a mouth drool, a line of saliva running from the corner of the open mouth, asleep.
@@ -7624,7 +7624,7 @@ colored sclera, no mouth | F | eyes | one | green | has colored sclera, the whit
 colored sclera, no pupils | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has no pupils, both eyes with a plain iris and no pupil in either eye.
 colored sclera, one eye covered | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has one eye covered by a black patch.
 colored sclera, one-eyed | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and is one-eyed, one eye open and the other closed for good with a scar.
-colored sclera, pixel eyes | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has pixel eyes, square dots for eyes on a dark screen mask.
+colored sclera, pixel eyes | F | eyes, style | one | green | has a black screen in place of the upper face, showing two glowing blue eyes made of square pixels, with purple around them in place of white.
 colored sclera, red pupils | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and has red pupils, each pupil itself a red shape.
 colored sclera, rolling eyes | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and is rolling eyes, eyes turned up to one side, bored and annoyed.
 colored sclera, scared | F | eyes | one | green | has colored sclera, the whites of both eyes black in place of white, and is scared, eyes wide with tiny pupils, trembling mouth, hands near the face.
@@ -7693,15 +7693,15 @@ completely unamused | F | - | one | green | is completely unamused, dead flat st
 completionist cape (runescape) | B | - | one | green | wears a completionist cape (runescape), a long flowing white and gold cape with intricate trim down the back.
 complex exterior | B | - | one | none | complex exterior, a crowded city street with tangled wires, stacked signs and detailed buildings filling the background behind {them}.
 compound eyes | F | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly.
-compound eyes, fighting stance | B | eyes | one | green | stands in a fighting stance with knees bent and fists raised, big red compound insect eyes made of many small cells.
-compound eyes, glowing eyes | F | eyes | one | green | has glowing compound eyes, bright red insect eyes of many cells shining with light.
-compound eyes, hands up | U | eyes | one | green | raises both open hands beside the head, big red compound insect eyes made of many small cells.
-compound eyes, legs apart | B | eyes | one | green | stands with the feet wide apart, big glowing red insect eyes made of many small cells.
-compound eyes, looking ahead | F | eyes | one | green | has compound eyes, big red insect eyes made of many small cells, and is looking ahead, face toward the viewer, eyes straight forward.
-compound eyes, no pupils | F | eyes | one | green | has compound eyes, big red insect eyes made of many small cells, and has no pupils, both eyes with a plain iris and no pupil in either eye.
-compound eyes, outstretched arm | U | eyes | one | green | stretches one arm straight to the side, big red compound insect eyes made of many small cells.
-compound eyes, standing | C | eyes | one | green | is standing straight with big red insect eyes made of many small cells.
-compound eyes, white eyes | F | eyes | one | green | has compound insect eyes of red cells around wide white eye whites.
+compound eyes, fighting stance | B | eyes, style | one | green | stands in a fighting stance, fists raised and knees bent, with two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly.
+compound eyes, glowing eyes | F | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, both shining with light.
+compound eyes, hands up | U | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, and both open hands raised beside the head.
+compound eyes, legs apart | B | eyes, style | one | green | stands with the legs apart and the feet wide, with two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly.
+compound eyes, looking ahead | F | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, and is looking ahead, face toward the viewer.
+compound eyes, no pupils | F | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, with no round pupil in either eye.
+compound eyes, outstretched arm | U | eyes, style | one | green | has two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly, and one arm stretched straight to the side.
+compound eyes, standing | C | eyes, style | one | green | is standing straight, relaxed arms, with two huge red insect eyes made of many small hexagons in place of {their} eyes, like a fly.
+compound eyes, white eyes | F | eyes, style | one | green | has two huge white insect eyes made of many small hexagons in place of {their} eyes, like a fly, with no red iris.
 compressed breasts | U | top | one:f | green | has compressed breasts, breasts bulging larger than the tight shirt would suggest, seams straining at the sides.
 compression shirt | U | top | one:m | green | wears a compression shirt, a tight black athletic shirt clinging to chest and abs, short sleeves.
 compression sleeve | U | top | one | green | wears a compression sleeve, a tight black sports tube on one arm, with {sleeveless}.
@@ -10292,7 +10292,7 @@ expressionless, falling | B | legs | one | none | is expressionless with a strai
 expressionless, fetal position | B | - | one | green | is expressionless, no emotion at all, mouth straight, and lies on one side in the fetal position, knees and arms pulled to the chest.
 expressionless, floating | B | - | one | green | is expressionless, no emotion at all, mouth straight, and is floating calmly in the air, feet hanging down.
 expressionless, floating object | U | - | one | green | is expressionless, no emotion at all, mouth straight, and looks at a floating object, a blue book hanging in the air above one open hand.
-expressionless, googly eyes | F | eyes | one | green | wears two big round white plastic toy eyes with rolling black dots stuck over the real eyes, straight mouth, no emotion.
+expressionless, googly eyes | F | eyes, style | one | green | has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes, and a blank face with the mouth in one straight line.
 expressionless, grey eyes | F | eyes | one | green | is expressionless, no emotion at all, mouth straight, and has grey eyes, wide open.
 expressionless, half-closed eyes | F | - | one | green | is expressionless, no emotion at all, mouth straight, and has half-closed eyes, heavy lowered eyelids, calm face.
 expressionless, hand in pocket | C | - | one | green | is expressionless, no emotion at all, mouth straight, and has hand in pocket, one hand in the pocket of the trousers, the other arm hanging down.
@@ -10844,7 +10844,7 @@ facing another, shaded face | U | eyes | two | green | {person} is facing anothe
 facing another, sideways glance | U | - | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} gives a sideways glance, head still and only the eyes moved to the corner.
 facing another, sideways mouth | U | face | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} sideways mouth, profile face with the mouth drawn on the cheek side in cartoon style.
 facing another, sitting on person | B | - | two | green | {person} is facing another with closed eyes, face turned to {other}, and sitting on person, {person} sitting on the lap of {other} facing forward.
-facing another, solid oval eyes | U | eyes | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+facing another, solid oval eyes | U | eyes | two | green | {person} is facing {other}, face turned to {other}, and has two plain solid black upright ovals in place of the eyes, with no iris and no white.
 facing another, surprise kiss | U | - | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} gives {other} a surprise kiss on the cheek, {other} with wide eyes and a red face.
 facing another, surprised | U | - | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} is surprised, eyes wide and mouth open, eyebrows high.
 facing another, tareme | U | eyes | two | green | {person} is facing another with closed eyes, face turned to {other}, and {person} has tareme, soft drooping eyes with the outer corners pointing down.
@@ -11236,7 +11236,7 @@ fewer digits, grin | U | - | one | green | has fewer digits on a raised cartoon 
 fewer digits, hand on own hip | C | - | one | green | has fewer digits on the hand resting on the hip, three thick fingers and no pinky in cartoon style, standing relaxed.
 fewer digits, hands up | U | - | one | green | has fewer digits with both cartoon hands raised beside the head, only three thick fingers on each hand.
 fewer digits, makeup | U | - | one | green | has fewer digits on a raised cartoon hand and wears makeup, red lips, pink cheeks and colored eyelids.
-fewer digits, mechanical eyes | F | eyes | one | green | has fewer digits on a cartoon hand and mechanical eyes like camera lenses with metal rings and a red light.
+fewer digits, mechanical eyes | U | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and raises one hand that has only three fingers.
 fewer digits, one eye covered | U | - | one | green | has fewer digits on a raised three-finger hand and one eye covered by a black patch.
 fewer digits, red sclera | U | eyes | one | green | raises a cartoon hand with only three thick fingers and no pinky, red sclera filling the white of both wide eyes.
 fewer digits, standing | B | - | one | green | stands straight showing fewer digits, one hand raised with only three thick cartoon fingers and no pinky.
@@ -13025,7 +13025,7 @@ glowing eyes, legs apart | B | eyes | one | green | stands with the feet wide ap
 glowing eyes, light trail | B | eyes | one | white | runs forward leaving a long bright blue light trail, with bright red eyes shining with light, shadowed face.
 glowing eyes, looking ahead | F | eyes | one | green | has glowing eyes, bright red eyes shining with light, shadowed face, and is looking ahead, face toward the viewer, eyes straight forward.
 glowing eyes, looking down | F | eyes | one | green | looks down with bent head and bright red eyes shining with light, shadowed face.
-glowing eyes, mechanical eyes | F | eyes | one | green | has mechanical camera-lens eyes with metal rings and red lights, both shining.
+glowing eyes, mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, both lenses shining with red light.
 glowing eyes, no mouth | F | eyes | one | green | has bright red eyes shining with light, shadowed face and no mouth, only eyes and nose on smooth skin.
 glowing eyes, no pupils | F | eyes | one | green | has glowing eyes, bright red eyes shining with light, shadowed face, and has no pupils, both eyes with a plain iris and no pupil in either eye.
 glowing eyes, on one knee | B | eyes | one | green | is down on one knee, the other foot on the floor, bright red eyes shining with light.
@@ -13251,8 +13251,8 @@ good luck knot | U | - | one | green | holds a red good luck knot, a woven chine
 good morning my brother! (meme) | C | top, legs | two | none | good morning my brother! (meme), {person} in {sleep} straddles {other} in {o_sleep} on a bed leaning down with a cheerful grin.
 goodbye | U | - | one | green | waves one hand with a sad smile, saying goodbye.
 googly eyes | F | eyes, style | one | green | ? has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes.
-googly eyes, green eyes | F | eyes | one | blue | wears plastic googly toy eyes with rolling black dots over the lids and wide green eyes beneath.
-googly eyes, v | U | eyes | one | green | wears two big round white plastic toy eyes with rolling black dots stuck over the real eyes, and makes a v sign with two fingers.
+googly eyes, green eyes | F | eyes, style | one | blue | has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes, and the discs are green.
+googly eyes, v | U | eyes, style | one | green | has two round white plastic toy eyes with loose black discs inside in place of {their} eyes, with no eyelashes, and makes a v sign, two fingers up beside the face.
 goosebumps | U | top | one | green | has goosebumps, tiny raised dots along the bare forearm, shivering, with {sleeveless}.
 gopnik | B | top, legs | one | green | is a gopnik, squatting in a black track suit with three stripes and a flat cap.
 gorget | U | top | one | green | wears a gorget, a shiny metal armor collar around the throat over dark clothes.
@@ -13858,7 +13858,7 @@ grin, head on head | F | - | two | green | {person} rests {their} chin on top of
 grin, heads together | U | - | two | green | {person} and {other} rest their heads together, side by side, smiling, and {person} has a grin, a wide smile with all the teeth showing.
 grin, heart arms | U | - | one | green | has a wide grin with all the teeth showing, both arms above the head curved into a big heart shape.
 grin, heart hands duo | U | - | two | green | {person} and {other} make heart hands duo, each with one hand joined in the shape of one heart between them, and {person} has a grin, a wide smile with all the teeth showing.
-grin, heart-shaped eyes | F | eyes | one | green | has a wide grin with all the teeth showing, both eyes fully formed as pink hearts.
+grin, heart-shaped eyes | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, with no iris and no eyelashes, and a wide grin with all the teeth showing.
 grin, high five | U | - | two | green | a high five, {person} and {other} clap their raised hands, and {person} has a grin, a wide smile with all the teeth showing.
 grin, horizontal pupils | F | eyes | one | green | has a wide grin with all the teeth showing, yellow eyes with wide flat horizontal goat-like pupils.
 grin, index finger raised | U | - | one | green | has a wide grin with all the teeth showing, one index finger raised beside the face pointing up.
@@ -13866,7 +13866,7 @@ grin, index fingers raised | U | - | one | green | has a wide grin with all the 
 grin, indian style | B | - | one | green | has a wide grin with all the teeth showing, sitting on the floor legs crossed in front indian style.
 grin, light trail | B | - | one | white | has a wide grin with all the teeth showing, running forward leaving a long bright blue light trail in the air.
 grin, locked arms | C | - | two | green | {person} and {other} walk with locked arms, elbows hooked, and {person} has a grin, a wide smile with all the teeth showing.
-grin, mechanical eyes | F | eyes | one | green | has a wide grin with all the teeth showing, eyes like camera lenses with metal rings and a red light.
+grin, mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and a wide grin with all the teeth showing.
 grin, middle finger | F | - | one | green | has a wide grin with all the teeth showing, right hand raised toward the camera with middle finger extended.
 grin, multiple drawing challenge | - | - | one | none | -
 grin, narrowed eyes | F | - | one | green | has a wide grin with all the teeth showing, eyes nearly shut in suspicion.
@@ -15621,7 +15621,7 @@ happy, sigh | F | - | one | green | is happy with a warm wide smile, eyes closed
 happy, sitting on lap | C | legs, top | two | green | sitting on lap, {person} sits sideways on the thighs of {other} with one arm around {o_their} neck, and {person} is happy, with a warm wide smile and bright eyes.
 happy, skin fang | F | - | one | green | is happy, with a warm wide smile and bright eyes, while has a skin fang, a small pointed tooth drawn as part of the lip line in an open smile.
 happy, smile | F | - | one | green | is happy, with a warm wide smile, bright eyes and a gentle closed-mouth smile.
-happy, solid oval eyes | F | eyes | one | green | is happy, with a warm wide smile and bright eyes, while solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+happy, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes, and a warm wide happy smile.
 happy, sparkling eyes | F | - | one | green | is happy, with a warm wide smile and bright eyes, while has sparkling eyes, wide eyes full of star-shaped sparkles, amazed.
 happy, split mouth | F | - | one | green | has bright happy eyes and a wide monster mouth cut open to the cheeks with sharp teeth.
 happy, spread arms | C | - | one | green | is happy, with a warm wide smile and bright eyes, while has spread arms, both arms opened wide to the sides.
@@ -16074,10 +16074,10 @@ heart-shaped boob challenge, one eye closed | U | top | one | green | does heart
 heart-shaped buckle | C | - | one | green | wears a heart-shaped buckle, a belt with a silver heart-shaped buckle.
 heart-shaped charm | U | - | one | green | holds a red heart-shaped charm on a key ring.
 heart-shaped eyes | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, like a cartoon character in love, with no iris and no eyelashes.
-heart-shaped eyes, heart-shaped pupils | F | eyes | one | green | has heart-shaped eyes fully formed as pink hearts, with smaller bright pink heart pupils inside.
-heart-shaped eyes, looking at another | U | eyes | two | green | {person} has heart-shaped eyes fully formed as pink hearts, looking at {other}.
-heart-shaped eyes, one eye closed | F | eyes | one | green | has heart-shaped eyes as pink hearts, one eye closed in a wink and the other a full pink heart.
-heart-shaped eyes, symbol-shaped pupils | F | eyes | one | green | has heart-shaped eyes as pink hearts with bright spade-shaped pupils in the center of each.
+heart-shaped eyes, heart-shaped pupils | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, with no eyelashes, and a smaller bright pink heart in the center of each.
+heart-shaped eyes, looking at another | U | eyes | two | green | {person} has two big solid pink hearts in place of the eyes, with no iris and no eyelashes, looking at {other}.
+heart-shaped eyes, one eye closed | F | eyes, style | one | green | has one eye closed in a wink, and one big solid pink heart in place of the open eye, with no iris and no eyelashes.
+heart-shaped eyes, symbol-shaped pupils | F | eyes, style | one | green | has two big solid pink hearts in place of {their} eyes, with no eyelashes, and a small bright spade in the center of each.
 heart-shaped eyewear | F | - | one | green | wears heart-shaped eyewear, red glasses with heart-shaped frames.
 heart-shaped hair | F | hair, bangs | one | green | has heart-shaped hair, long {hair_color} hair whose locks curve together in the shape of a big heart.
 heart-shaped innertube | C | top, legs, feet | one | green | stands in {swim} inside a heart-shaped innertube, a swimming ring around the waist, red and shaped like a heart.
@@ -19502,7 +19502,7 @@ lemur tail | B | - | one | green | has a lemur tail, a long one with black and w
 length markings | U | top | one:m | green | has length markings, black ink ruler lines and numbers drawn up the sternum beside an erect penis for scale.
 lenny face | F | - | one | green | has a lenny face, raised brows, small eyes to the side and a sly smile.
 lens eye | F | eyes | one | green | has one eye replaced by a round camera lens.
-lens eye, mechanical eyes | F | eyes | one | green | has a lens eye, one eye replaced by a round camera glass, and has mechanical eyes, eyes like camera lenses with metal rings and a red light.
+lens eye, mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, one lens larger and rounder than the other.
 lens eye, orange eyes | F | eyes | one | green | has a lens eye, one eye replaced by a round camera glass, and has orange eyes, wide open.
 lens eye, single mechanical eye | F | eyes | one | green | has a lens eye, one eye replaced by a round camera glass, and has a single mechanical eye, one human eye and one eye like a camera lens with metal around it.
 lens flare | U | - | one | none | stands in front of the sun with a bright lens flare, a row of shining colored circles.
@@ -19956,7 +19956,7 @@ looking ahead, sanpaku | F | eyes | one | green | is looking ahead, face toward 
 looking ahead, serious | F | - | one | green | is looking ahead, face toward the viewer, eyes straight forward, and is serious, steady eyes and a firm closed mouth.
 looking ahead, shading eyes | U | - | one | green | is looking ahead, face toward the viewer, eyes straight forward, and is shading {their} eyes, one flat hand held at {their} forehead like a visor against the sun, looking far away, {their} other arm hanging down at {their} side.
 looking ahead, sideways mouth | - | - | one | none | -
-looking ahead, solid oval eyes | F | eyes | one | green | is looking ahead, face toward the viewer, eyes straight forward, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+looking ahead, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes, and is looking ahead, face toward the viewer.
 looking ahead, sparkling eyes | F | - | one | green | is looking ahead, face toward the viewer, eyes straight forward, and has sparkling eyes, wide eyes full of star-shaped sparkles, amazed.
 looking ahead, tareme | F | eyes | one | green | is looking ahead, face toward the viewer, eyes straight forward, and has tareme, soft drooping eyes with the outer corners pointing down.
 looking ahead, turning head | U | - | one | green | is looking ahead, face toward the viewer, eyes straight forward, and is turning head to look to one side, body forward.
@@ -20691,10 +20691,10 @@ mechanical cyclops eye | F | eyes | one | green | has one large metal lens in th
 mechanical dress | C | top, legs | one:f | green | wears mechanical dress, a white dress fused with exposed gears, pistons and metal plates at the hips and shoulders.
 mechanical ears | F | - | one | green | has mechanical ears, metal robot cat ears with blue lights.
 mechanical eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot.
-mechanical eyes, orange eyes | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has orange eyes, wide open.
-mechanical eyes, red pupils | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has red pupils, each pupil itself a red shape.
-mechanical eyes, red sclera | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and has red sclera, in place of the white of the eyes.
-mechanical eyes, teeth | F | eyes | one | green | has mechanical eyes, eyes like camera lenses with metal rings and a red light, and shows the teeth, a wide clean smile.
+mechanical eyes, orange eyes | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and orange glass in each lens.
+mechanical eyes, red pupils | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and a small red light in the center of each lens.
+mechanical eyes, red sclera | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and red around each lens in place of white.
+mechanical eyes, teeth | F | eyes, style | one | green | has two black camera lenses set into {their} face in place of the eyes, with metal rings, like a robot, and shows the teeth in a wide clean smile.
 mechanical gloves | U | top | one | green | wears mechanical gloves, big metal machine gloves with pipes, with {sleeveless}.
 mechanical hair | F | hair, bangs | one | green | has mechanical hair, hair made of white metal plates and cables.
 mechanical halo | U | - | one | green | has a mechanical halo, a floating metal ring with blue lights behind the head.
@@ -22195,7 +22195,7 @@ no mouth, outstretched arms | U | - | one | green | has no mouth, only eyes and 
 no mouth, pointing at another | U | - | two | green | {person} is pointing at another, one finger stretched to {other}, who looks surprised, and {person} has no mouth, only eyes and nose on a smooth face.
 no mouth, profile | F | - | one | green | has no mouth, only eyes and nose on a smooth face, and shows the face in profile, seen exactly from the side.
 no mouth, scared | F | - | one | green | is scared, wide eyes with tiny pupils, and has no mouth at all, only smooth skin below the nose.
-no mouth, solid oval eyes | F | eyes | one | green | has no mouth, only eyes and nose on a smooth face, and solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face.
+no mouth, solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris and no white, and a blank space where the mouth should be, with no lips drawn.
 no mouth, walking | B | - | one | white | has no mouth, only eyes and nose on a smooth face, and is walking forward, one foot in front, arms swinging.
 no mouth, white eyes | F | eyes | one | green | has no mouth, only eyes and nose on a smooth face, and has white eyes, wide open.
 no mouth, wide-eyed | F | - | one | green | has no mouth, only eyes and nose on a smooth face, and is wide-eyed, both eyes open as far as they go.
@@ -22402,7 +22402,7 @@ o o, triangle mouth | F | eyes | one | green | has an o o face, round wide open 
 o o, turn pale | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and has turn pale, face gone white and blue from fear, blue lines over the forehead.
 o o, waving | U | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and is waving, one open hand raised in greeting, smiling.
 o o, wavy mouth | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-o o, wide oval eyes | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and has wide oval eyes, big egg-shaped shining ones.
+o o, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a thick black rim and a tiny pupil, stunned, in place of {their} eyes.
 o o, wide-eyed | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and is wide-eyed, both eyes open as far as they go.
 o o, xd | - | - | one | none | -
 o o, | | | F | eyes | one | green | has an o o face, round wide open eyes with tiny pupils, stunned, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
@@ -22870,7 +22870,7 @@ open mouth, single claw pose | U | - | one | green | has an open mouth, teeth an
 open mouth, single paw pose | U | - | one | green | has an open mouth, teeth and tongue showing, talking, and single paw pose, one hand raised with fingers curled like a cat paw near the cheek, other arm at side.
 open mouth, skin fang | F | - | one | green | has an open mouth, teeth and tongue showing, talking, and has a skin fang, a small pointed tooth drawn as part of the lip line in an open smile.
 open mouth, sobbing | F | eyes | one | green | has an open mouth, teeth and tongue showing, talking, and is sobbing, shoulders shaking, both hands over the eyes, tears.
-open mouth, spiral-only eyes | F | eyes | one | green | has an open mouth, teeth and tongue showing, talking, and has spiral-only eyes, both eyes drawn entirely as black spirals, dizzy.
+open mouth, spiral-only eyes | F | eyes, style | one | green | has two big black spiral lines in place of {their} eyes, with no iris, no white and no eyelashes, dizzy, and an open mouth with teeth and tongue showing.
 open mouth, spread arms | C | - | one | green | has an open mouth, teeth and tongue showing, talking, and has spread arms, both arms opened wide to the sides.
 open mouth, surprise hug | U | - | two | green | a surprise hug, {person} jumps at {other} from behind, and {person} has an open mouth, teeth and tongue showing, talking.
 open mouth, teeth | F | - | one | green | has an open mouth, teeth and tongue showing, talking, and shows the teeth, a wide clean smile.
@@ -27098,7 +27098,7 @@ shaded face, troll face | F | eyes, face | one | green | has a shaded face, the 
 shaded face, tsurime | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear, and has tsurime, sharp eyes with the outer corners pointing up.
 shaded face, turn pale | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear, and has turn pale, face gone white and blue from fear, blue lines over the forehead.
 shaded face, wavy mouth | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-shaded face, wide oval eyes | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear, and has wide oval eyes, big egg-shaped shining ones.
+shaded face, wide oval eyes | F | eyes, style | one | green | has a flat dark shadow covering the upper face, and two big blank white ovals, wider than tall, with a black outline showing in that shadow in place of {their} eyes.
 shaded face, wide-eyed | F | eyes | one | green | has a shaded face, the upper half of the face in dark shadow, only a cold mouth clear, and is wide-eyed, both eyes open as far as they go.
 shaded face, | | | F | eyes | one | green | has the upper half of the face in dark shadow, each eye only one solid black vertical bar, in a funny cartoon style.
 shading eyes | U | - | one | green | is shading {their} eyes, one flat hand held at {their} forehead like a visor against the sun, looking far away, {their} other arm hanging down at {their} side.
@@ -28331,8 +28331,8 @@ solid circle pupils | X | eyes | one | green | has large solid black circle pupi
 solid eye | F | - | one:m | green | wears solid eye, a grey metal eyepatch over the left eye with a small antenna on top.
 solid eyes | F | eyes, style | one | green | ? has two flat solid red eyes, one plain color from edge to edge, with no iris, no pupil and no white.
 solid oval eyes | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes.
-solid oval eyes, turn pale | F | eyes | one | green | solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face, and has turn pale, face gone white and blue from fear, blue lines over the forehead.
-solid oval eyes, | | | F | eyes | one | green | solid oval eyes, both eyes drawn as solid black ovals on a simple chibi face, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
+solid oval eyes, turn pale | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris and no white, and a white drained face, the color gone from the skin, shocked.
+solid oval eyes, | | | F | eyes, style | one | green | has two plain solid black upright ovals in place of {their} eyes, with no iris, no white and no eyelashes, each oval crossed by one solid black vertical bar.
 solid snake (cosplay) | C | top, legs | one:m | green | wears solid snake (cosplay), blue tactical suit, grey bandana and black eye patch with a cardboard box at the feet.
 solo | B | - | one | green | is solo, one adult standing alone in the frame with no other people visible.
 solo focus | C | top, legs | one | green | is solo focus, one sharp adult in front while a blurry figure lurks far behind.
@@ -29967,7 +29967,7 @@ tears, uneven eyes | F | - | one | green | has big tears running down both cheek
 tears, v arms | C | - | one | green | has tears, big drops running down both cheeks, and makes v arms, both hands together in front of the chest with elbows out and fingers pointed down in a V shape.
 tears, wariza | B | - | one | green | has tears, big drops running down both cheeks, and sits in wariza, on the floor with the lower legs folded outward beside the hips.
 tears, wavy mouth | F | - | one | green | has tears, big drops running down both cheeks, and has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-tears, wide oval eyes | F | eyes | one | green | has tears, big drops running down both cheeks, and has wide oval eyes, big egg-shaped shining ones.
+tears, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and big tear drops running down both cheeks.
 tears, wide spread legs | C | legs, top | one | green | has tears, big drops running down both cheeks, and wide spread legs, lying on the back with thighs spread in a near split, knees bent outward.
 tears, wide-eyed | F | - | one | green | has tears, big drops running down both cheeks, and is wide-eyed, both eyes open as far as they go.
 tears, wince | F | - | one | green | has tears, big drops running down both cheeks, and has a wince, one eye squeezed shut and teeth together, in sudden pain.
@@ -30802,7 +30802,7 @@ triangle hands duo | U | - | two | green | triangle hands duo, {person} and {oth
 triangle mouth | F | - | one | green | has an open mouth whose outline is a sharp triangle, with three straight sides.
 triangle mouth, turn pale | F | - | one | green | has a triangle mouth, a small open mouth shaped like a triangle, and has turn pale, face gone white and blue from fear, blue lines over the forehead.
 triangle mouth, white pupils | F | eyes | one | green | has a triangle mouth, a small open mouth shaped like a triangle, and white pupils, each pupil itself a white shape.
-triangle mouth, wide oval eyes | F | eyes | one | green | has a triangle mouth, a small open mouth shaped like a triangle, and has wide oval eyes, big egg-shaped shining ones.
+triangle mouth, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and an open mouth whose outline is a sharp triangle.
 triangle mouth, | | | F | eyes | one | green | has a small open mouth shaped like a triangle, each eye only one solid black vertical bar with no white, in a funny cartoon style.
 triangle necklace | U | top | one | green | wears a triangle necklace, a golden triangle hanging on the chest, with {open_neck}.
 triangle nose | F | - | one | green | has a triangle nose, {their} nose drawn as one small simple black triangle, cartoon style, calm face.
@@ -32000,7 +32000,7 @@ wavy eyebrows | F | - | one | green | has wavy eyebrows, brows like small waves,
 wavy eyes | F | eyes, style | one | green | ? has wavy eyes, two big round eyes with trembling, rippling outlines around the irises, about to cry.
 wavy hair | U | hair, bangs | one | green | has wavy hair, long {hair_color} hair in soft waves.
 wavy mouth | F | - | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed.
-wavy mouth, wide oval eyes | F | eyes | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed, and has wide oval eyes, big egg-shaped shining ones.
+wavy mouth, wide oval eyes | F | eyes, style | one | green | has two big blank white ovals, wider than tall, with a black outline in place of {their} eyes, and a mouth drawn as a trembling wavy line, embarrassed.
 wavy mouth, wide-eyed | F | - | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed, and is wide-eyed, both eyes open as far as they go.
 wavy mouth, wince | F | - | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed, and has a wince, one eye squeezed shut and teeth together, in sudden pain.
 wavy mouth, | | | F | eyes | one | green | has a wavy mouth, a mouth drawn as a trembling wavy line, embarrassed, and has no irises, each eye only one solid black vertical bar, in a funny cartoon style.
