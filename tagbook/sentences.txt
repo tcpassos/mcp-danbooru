@@ -2297,7 +2297,7 @@ aqua sarong | C | legs | one | blue | wears an aqua sarong, a light blue green, 
 aqua sash | C | - | one | blue | wears an aqua sash, a light blue green, a wide band of cloth tied around the waist.
 aqua scales | F | - | one | blue | has aqua scales, small shining blue green scales on the cheeks and neck.
 aqua scarf | U | - | one | blue | wears an aqua scarf, a light blue green, wound around {their} neck.
-aqua sclera | X | eyes, style | one | white | has dark brown eyes on aqua sclera, the part of each eye around the iris filled with flat aqua, like a demon.
+aqua sclera | F | eyes, style | one | white | has dark brown eyes on aqua sclera, the part of each eye around the iris filled with flat aqua, like a demon.
 aqua scrunchie | F | hair, bangs | one | blue | wears an aqua scrunchie, a light blue green, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 aqua serafuku | C | top, legs | one | blue | wears an aqua serafuku, a light blue green, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 aqua serafuku set | C | top, legs | one:f | green | wears an aqua serafuku set, aqua sailor blouse and matching aqua pleated skirt with white collar.
@@ -4935,7 +4935,7 @@ blue sarong | C | legs | one | green | wears a blue sarong, a cloth wrapped arou
 blue sash | C | - | one | green | wears a blue sash, a wide band of cloth tied around the waist.
 blue scales | F | - | one | green | has blue scales, small shining fish scales on the cheeks and neck.
 blue scarf | U | - | one | green | wears a blue scarf, wound around {their} neck.
-blue sclera | X | eyes, style | one | green | has bright yellow eyes on blue sclera, the part of each eye around the iris filled with flat blue, like a demon.
+blue sclera | F | eyes | one | green | has bright yellow eyes on blue sclera, the part of each eye around the iris filled with flat blue, like a demon.
 blue sclera, bright pupils | F | eyes | one | green | has blue sclera, in place of the white of the eyes, and has bright pupils, white glowing pupils in the middle of the eyes.
 blue sclera, hands up | U | eyes | one | green | has blue sclera, in place of the white of the eyes, and has hands up, both open hands raised beside the head.
 blue sclera, happy | F | eyes | one | green | has blue sclera, in place of the white of the eyes, and is happy, with a warm wide smile and bright eyes.
@@ -5771,7 +5771,7 @@ brown sarong | C | legs | one | green | wears a brown sarong, a cloth wrapped ar
 brown sash | C | - | one | green | wears a brown sash, a wide band of cloth tied around the waist.
 brown scales | F | - | one | green | has brown scales, small shining lizard scales on the cheeks and neck.
 brown scarf | U | - | one | green | wears a brown scarf, wound around {their} neck.
-brown sclera | X | eyes, style | one | green | has bright yellow eyes on brown sclera, the part of each eye around the iris filled with flat brown, like a demon.
+brown sclera | F | eyes | one | green | has bright yellow eyes on brown sclera, the part of each eye around the iris filled with flat brown, like a demon.
 brown scrunchie | F | hair, bangs | one | green | wears a brown scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 brown serafuku | C | top, legs | one | green | wears a brown serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 brown serafuku set | C | top, legs | one | green | wears brown serafuku set, a brown sailor shirt and matching brown pleated skirt with white collar and red neckerchief.
@@ -13637,7 +13637,7 @@ green sarong | C | legs | one | blue | wears a green sarong, a cloth wrapped aro
 green sash | C | - | one | blue | wears a green sash, a wide band of cloth tied around the waist.
 green scales | F | - | one | blue | has green scales, small shining lizard scales on the cheeks and neck.
 green scarf | U | - | one | blue | wears a green scarf, wound around {their} neck.
-green sclera | X | eyes, style | one | blue | has dark red eyes on green sclera, the part of each eye around the iris filled with flat green, like a demon.
+green sclera | F | eyes | one | blue | has dark red eyes on green sclera, the part of each eye around the iris filled with flat green, like a demon.
 green scrunchie | F | hair, bangs | one | blue | wears a green scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 green serafuku | C | top, legs | one | blue | wears a green serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 green serafuku set | C | top, legs | one | green | wears green serafuku set, green sailor shirt and matching green pleated skirt, white collar and red scarf.
@@ -13792,7 +13792,7 @@ grey sarong | C | legs | one | green | wears a grey sarong, a cloth wrapped arou
 grey sash | C | - | one | green | wears a grey sash, a wide band of cloth tied around the waist.
 grey scales | F | - | one | green | has grey scales, small shining fish scales on the cheeks and neck.
 grey scarf | U | - | one | green | wears a grey scarf, wound around {their} neck.
-grey sclera | X | eyes, style | one | green | has bright red eyes on grey sclera, the part of each eye around the iris filled with flat grey, like a demon.
+grey sclera | F | eyes | one | green | has bright red eyes on grey sclera, the part of each eye around the iris filled with flat grey, like a demon.
 grey scrunchie | F | hair, bangs | one | green | wears a grey scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 grey serafuku | C | top, legs | one | green | wears a grey serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 grey serafuku set | C | top, legs | one | green | wears grey serafuku set, grey sailor shirt and matching grey pleated skirt with white collar and scarf.
@@ -21050,7 +21050,7 @@ mismatched pupils, symbol-shaped pupils | - | - | one | none | -
 mismatched pupils, tsurime | F | eyes | one | green | has mismatched pupils, the left pupil itself black and the right pupil itself white, and has tsurime, sharp eyes with the outer corners pointing up.
 mismatched pupils, white pupils | - | - | one | none | -
 mismatched pupils, x-shaped pupils | - | - | one | none | -
-mismatched sclera | X | eyes, style | one | green | has one eye with a solid black eyeball and a red iris, and the other eye with a normal white eyeball and a red iris.
+mismatched sclera | F | eyes | one | green | has one eye with a solid black eyeball and a red iris, and the other eye with a normal white eyeball and a red iris.
 mismatched sclera, pink eyes | F | eyes | one | green | has mismatched sclera, the left one black and the right one white, in place of the white of the eyes, and has pink eyes, wide open.
 mismatched sclera, red eyes | F | eyes | one | green | has mismatched sclera, the left one black and the right one white, in place of the white of the eyes, and has red eyes, wide open.
 mismatched sclera, teeth | F | eyes | one | green | has mismatched sclera, the left one black and the right one white, in place of the white of the eyes, and shows the teeth, a wide clean smile.
@@ -23042,7 +23042,7 @@ orange sarong | C | legs | one | green | wears an orange sarong, a cloth wrapped
 orange sash | C | - | one | green | wears an orange sash, a wide band of cloth tied around the waist.
 orange scales | F | - | one | green | has orange scales, small shining fish scales on the cheeks and neck.
 orange scarf | U | - | one | green | wears an orange scarf, wound around {their} neck.
-orange sclera | X | eyes, style | one | green | has dark blue eyes on orange sclera, the part of each eye around the iris filled with flat orange, like a demon.
+orange sclera | F | eyes | one | green | has dark blue eyes on orange sclera, the part of each eye around the iris filled with flat orange, like a demon.
 orange sclera, teeth | F | eyes | one | green | has orange sclera, in place of the white of the eyes, and shows the teeth, a wide clean smile.
 orange sclera, yellow eyes | F | eyes | one | green | has orange sclera, in place of the white of the eyes, and has yellow eyes, wide open.
 orange scrunchie | F | hair, bangs | one | green | wears an orange scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
@@ -24186,7 +24186,7 @@ pink sarong | C | legs | one | green | wears a pink sarong, a cloth wrapped arou
 pink sash | C | - | one | green | wears a pink sash, a wide band of cloth tied around the waist.
 pink scales | F | - | one | green | has pink scales, small shining fish scales on the cheeks and neck.
 pink scarf | U | - | one | green | wears a pink scarf, wound around {their} neck.
-pink sclera | X | eyes, style | one | green | has dark brown eyes on pink sclera, the part of each eye around the iris filled with flat pink, like a demon.
+pink sclera | F | eyes | one | green | has dark brown eyes on pink sclera, the part of each eye around the iris filled with flat pink, like a demon.
 pink sclera, teeth | F | eyes | one | green | has pink sclera, in place of the white of the eyes, and shows the teeth, a wide clean smile.
 pink scrunchie | F | hair, bangs | one | green | wears a pink scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 pink serafuku | C | top, legs | one | green | wears a pink serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
@@ -25277,7 +25277,7 @@ purple sarong | C | legs | one | green | wears a purple sarong, a cloth wrapped 
 purple sash | C | - | one | green | wears a purple sash, a wide band of cloth tied around the waist.
 purple scales | F | - | one | green | has purple scales, small shining fish scales on the cheeks and neck.
 purple scarf | U | - | one | green | wears a purple scarf, wound around {their} neck.
-purple sclera | X | eyes, style | one | green | has bright yellow eyes on purple sclera, the part of each eye around the iris filled with flat purple, like a demon.
+purple sclera | F | eyes | one | green | has bright yellow eyes on purple sclera, the part of each eye around the iris filled with flat purple, like a demon.
 purple sclera, white eyes | F | eyes | one | green | has purple sclera, in place of the white of the eyes, and has white eyes, wide open.
 purple scrunchie | F | hair, bangs | one | green | wears a purple scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 purple serafuku | C | top, legs | one | green | wears a purple serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
@@ -32769,7 +32769,7 @@ yellow sarong | C | legs | one | green | wears a yellow sarong, a cloth wrapped 
 yellow sash | C | - | one | green | wears a yellow sash, a wide band of cloth tied around the waist.
 yellow scales | F | - | one | green | has yellow scales, small shining fish scales on the cheeks and neck.
 yellow scarf | U | - | one | green | wears a yellow scarf, wound around {their} neck.
-yellow sclera | X | eyes, style | one | green | has bright red eyes on yellow sclera, the part of each eye around the iris filled with flat yellow, like a demon.
+yellow sclera | F | eyes | one | green | has bright red eyes on yellow sclera, the part of each eye around the iris filled with flat yellow, like a demon.
 yellow scrunchie | F | hair, bangs | one | green | wears a yellow scrunchie, a puffy cloth ring holding {their} {hair_color} hair in a ponytail.
 yellow serafuku | C | top, legs | one | green | wears a yellow serafuku, a sailor uniform top with a square collar and a pleated skirt, worn as a costume.
 yellow serafuku set | C | top, legs | one | green | wears a yellow serafuku set, a yellow sailor shirt and matching yellow pleated skirt with a navy collar.
